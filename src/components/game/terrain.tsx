@@ -4,6 +4,7 @@ import { finishInstancePool as hideRest } from "./instance-pool.ts";
 import { createGroundUpdatePlanner } from "./ground-update-planner.ts";
 import { createPondWater } from "./pond-water.ts";
 import { PondGrass } from "./pond-grass-scene.tsx";
+import { MeadowTufts } from "./meadow-tufts.tsx";
 import { createPondTreeSway } from "./pond-tree-sway.ts";
 import { createPondAutumn } from "./pond-autumn.ts";
 import { floraRollEligible, ruinsExtraThorn, ruinsThornInstead } from "./flora-eligibility.ts";
@@ -857,6 +858,7 @@ export function Terrain() {
         <GroundMaterial />
       </mesh>
       <PondGrass />
+      <MeadowTufts />
       <group ref={autumnGroup} dispose={null} />
       {/* Canonical deck picking remains available even if the decorative download fails. */}
       <mesh name="reedwake-deck-pick" position={[REEDWAKE_BRIDGE.x, REEDWAKE_BRIDGE.deckY, REEDWAKE_BRIDGE.z]} rotation={[-Math.PI / 2, 0, 0]} onPointerDown={(e) => onDown(e)} onPointerMove={(e) => onMove(e)} onPointerUp={(e) => onUp(e)}>
