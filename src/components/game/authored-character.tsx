@@ -1,6 +1,7 @@
 import { Color } from "three";
 import { useRowan } from "./rowan-character-context.ts";
 import { useCharacterGeometry, type CharacterPart } from "./authored-character-data.ts";
+import { getToonGradientMap } from "./stylized-shading.ts";
 
 export function AuthoredCharacterGeometry({ part, size, authored = true, side = 1 }: {
   part: CharacterPart; size: readonly [number, number, number]; authored?: boolean; side?: number;
@@ -12,7 +13,7 @@ export function AuthoredCharacterGeometry({ part, size, authored = true, side = 
     <primitive object={attachment.geometry} attach="geometry" dispose={null} />
     {!rowan.ghost && attachment.details.map((detail, index) => (
       <mesh key={index} name={`rowan-detail:${part}`} geometry={detail.geometry} dispose={null} raycast={noPick}>
-        <meshStandardMaterial color={detail.tint === "hair" ? rowan.hair : detail.tint === "skin" ? new Color(rowan.skin).multiplyScalar(0.65) : detail.color} roughness={0.82} />
+        <meshToonMaterial color={detail.tint === "hair" ? rowan.hair : detail.tint === "skin" ? new Color(rowan.skin).multiplyScalar(0.65) : detail.color} gradientMap={getToonGradientMap()} />
       </mesh>
     ))}
   </>;
@@ -28,8 +29,7 @@ export function AuthoredCharacterFace({ skin, authored = true, ghost = false }: 
   skin: string; authored?: boolean; ghost?: boolean;
 }) {
   const geometry = useCharacterGeometry(authored);
-  const rowan = useRowan();
-  if (!geometry?.head || ghost || (authored && rowan.geometry)) return null;
+  if (!geometry?.head || ghost) return null;
   return (
     <group>
       {[-0.095, 0.095].map(x => (

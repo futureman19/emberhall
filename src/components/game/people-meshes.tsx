@@ -1,4 +1,5 @@
 import { RowanCharacterProvider } from "./rowan-character.tsx";
+import { getToonGradientMap } from "./stylized-shading.ts";
 import { equipmentMaterial, type EquipmentSurface } from "./equipment-material.ts";
 import { AuthoredCharacterGeometry, AuthoredCharacterFace, AuthoredCharacterTunic } from "./authored-character.tsx";
 import { Html } from "@react-three/drei";
@@ -110,7 +111,7 @@ function Mat({ color, ghost }: { color: string; ghost: boolean }) {
   }
   // R3F reuses this material across ghost/invisibility transitions. Restore
   // every switched property explicitly; removed scalar props can reset to 0.
-  return <meshStandardMaterial color={color} roughness={0.82} opacity={1} transparent={false} depthWrite={true} emissive="#000000" emissiveIntensity={1} />;
+  return <meshToonMaterial color={color} gradientMap={getToonGradientMap()} opacity={1} transparent={false} depthWrite={true} emissive="#000000" emissiveIntensity={1} />;
 }
 
 function Hatchet({ ghost }: { ghost: boolean }) {
