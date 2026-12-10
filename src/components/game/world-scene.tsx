@@ -56,7 +56,6 @@ import { Crops } from "./crop-meshes";
 import { Fauna } from "./fauna-meshes";
 import { Gates } from "./gate-meshes";
 import { Lighting } from "./lighting";
-import { PostFx } from "./post-fx";
 import { EmberdeepScene } from "./emberdeep-scene";
 import { inEmberdeep } from "@/game/emberdeep";
 import { Sky } from "./sky";
@@ -1969,7 +1968,6 @@ export function WorldScene() {
       }}
     >
       <Lighting shadows={graphics.shadows} />
-      <PostFx enabled={graphics.shadows} />
       <GraphicsProbe />
       {!underground && <Sky />}
       <WeatherFx />
