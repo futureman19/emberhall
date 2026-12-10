@@ -32,21 +32,33 @@ export function AuthoredCharacterFace({ skin, authored = true, ghost = false }: 
   if (!geometry?.head || ghost || (authored && rowan.geometry)) return null;
   return (
     <group>
-      {[-0.1, 0.1].map(x => (
-        <group key={x} position={[x, 0.015, -0.216]}>
-          <mesh scale={[0.022, 0.032, 0.012]} raycast={noPick}>
-            <sphereGeometry args={[1, 12, 8]} />
-            <meshStandardMaterial color="#29211e" roughness={0.65} />
+      {[-0.095, 0.095].map(x => (
+        <group key={x} position={[x, 0.02, -0.214]}>
+          {/* Expressive cartoon eye */}
+          <mesh scale={[0.036, 0.046, 0.016]} raycast={noPick}>
+            <sphereGeometry args={[1, 14, 10]} />
+            <meshStandardMaterial color="#1f1816" roughness={0.35} />
           </mesh>
-          <mesh position={[-0.006, 0.01, -0.011]} raycast={noPick}>
-            <sphereGeometry args={[0.006, 8, 6]} />
-            <meshBasicMaterial color="#fff3d9" />
+          {/* Crisp catchlight */}
+          <mesh position={[-0.01, 0.015, -0.014]} raycast={noPick}>
+            <sphereGeometry args={[0.011, 8, 6]} />
+            <meshBasicMaterial color="#fff8e8" />
+          </mesh>
+          {/* Cute eyebrow */}
+          <mesh position={[0, 0.058, -0.004]} rotation={[0, 0, x < 0 ? 0.12 : -0.12]} raycast={noPick}>
+            <boxGeometry args={[0.056, 0.014, 0.012]} />
+            <meshStandardMaterial color="#2b211c" roughness={0.8} />
+          </mesh>
+          {/* Rosy cheek */}
+          <mesh position={[x < 0 ? -0.028 : 0.028, -0.048, -0.002]} scale={[0.028, 0.016, 0.01]} raycast={noPick}>
+            <sphereGeometry args={[1, 10, 8]} />
+            <meshStandardMaterial color="#e88574" roughness={0.85} />
           </mesh>
         </group>
       ))}
-      <mesh position={[0, -0.035, -0.221]} scale={[0.025, 0.025, 0.023]} raycast={noPick}>
-        <sphereGeometry args={[1, 8, 6]} />
-        <meshStandardMaterial color={skin} roughness={0.82} />
+      <mesh position={[0, -0.028, -0.222]} scale={[0.03, 0.026, 0.026]} raycast={noPick}>
+        <sphereGeometry args={[1, 10, 8]} />
+        <meshStandardMaterial color={skin} roughness={0.75} />
       </mesh>
     </group>
   );
