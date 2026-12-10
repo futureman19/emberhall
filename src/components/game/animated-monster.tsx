@@ -28,8 +28,8 @@ export function AnimatedMonster({c}:{c:Creature}) {
     o.castShadow=!wraith;
     const mats=(Array.isArray(o.material)?o.material:[o.material]).map(m=>{
      const copy=m.clone();copy.transparent=true;copy.depthWrite=!wraith;
-     if(wraith&&copy instanceof MeshStandardMaterial){copy.emissive.set('#30265e');copy.emissiveIntensity=.6;}
-     if(boss&&copy instanceof MeshStandardMaterial){copy.color.set('#8b6042');copy.emissive.set('#a52608');copy.emissiveIntensity=.35;}
+     if(wraith&&copy instanceof MeshStandardMaterial){copy.emissive.set('#5c45b8');copy.emissiveIntensity=.85;}
+     if(boss&&copy instanceof MeshStandardMaterial){copy.color.set('#8b6042');copy.emissive.set('#d9380b');copy.emissiveIntensity=.48;}
      owned.push(copy);return copy;
     });o.material=Array.isArray(o.material)?mats:mats[0]!;
    }});setArt(scene);

@@ -1962,7 +1962,7 @@ export function WorldScene() {
       onCreated={({ gl }) => {
         gl.setClearColor("#1a1c18", 1);
         gl.toneMapping = THREE.ACESFilmicToneMapping;
-        gl.toneMappingExposure = 1.36;
+        gl.toneMappingExposure = 1.40;
         gl.shadowMap.enabled = getGraphicsSettings().shadows;
         gl.shadowMap.type = THREE.PCFShadowMap;
       }}

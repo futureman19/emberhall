@@ -1,6 +1,9 @@
-import { useLayoutEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
+import { useFrame } from "@react-three/fiber";
 import { useBlacksmithScene } from "./blacksmith-kit";
 import * as THREE from "three";
+import { InstancedMesh, Object3D, type MeshStandardMaterial } from "three";
+import { interactivePulse } from "./stylized-shading";
 import { groundY } from "@/game/height";
 import { getWorld } from "@/game/live";
 import { useGame } from "@/game/store";
@@ -29,9 +32,18 @@ function Layer({
   ghost?: boolean;
   highlight?: boolean;
 }) {
-  const ref = useRef<THREE.InstancedMesh>(null);
-  const dummy = useMemo(() => new THREE.Object3D(), []);
-  useLayoutEffect(() => {
+  const ref = useRef<InstancedMesh>(null);
+  const matRef = useRef<MeshStandardMaterial>(null);
+  const dummy = useMemo(() => new Object3D(), []);
+  useFrame(({ clock }) => {
+    if (!matRef.current) return;
+    if (highlight && !ghost) {
+      matRef.current.emissiveIntensity = 0.28 + 0.24 * interactivePulse(clock.getElapsedTime());
+    } else {
+      matRef.current.emissiveIntensity = highlight ? 0.35 : 0;
+    }
+  });
+  useEffect(() => {
     const mesh = ref.current;
     if (!mesh) return;
     items.forEach((p, i) => {
@@ -49,10 +61,11 @@ function Layer({
     <instancedMesh ref={ref} args={[undefined, undefined, items.length]} frustumCulled={false} raycast={() => {}} castShadow={!ghost} receiveShadow={!ghost}>
       <boxGeometry args={[VOX * GAP, VOX * GAP, VOX * GAP]} />
       <meshStandardMaterial
+        ref={matRef}
         color={color}
         roughness={roughness}
         metalness={metalness}
-        emissive={highlight ? "#c9a36a" : "#000000"}
+        emissive={highlight ? "#e8b85a" : "#000000"}
         emissiveIntensity={highlight ? 0.35 : 0}
         transparent={fade < 1}
         opacity={fade}
