@@ -18,7 +18,7 @@ import * as THREE from "three";
 import { COURT, MAP, VIEW, PLACES, inRuins } from "@/game/atlas";
 import { biomeAt, biomeWeights } from "@/game/biome";
 import { buildingBox } from "@/game/building-size";
-import { GROUND_SHADER, makeDirtTex, makeGrassTex } from "@/game/ground-tex";
+import { GROUND_SHADER, makeDirtTex, makeGrassBumpTex, makeGrassTex } from "@/game/ground-tex";
 import { groundY } from "@/game/height";
 import { getWorld } from "@/game/live";
 import { hash2 } from "@/game/rng";
@@ -238,7 +238,7 @@ function coverAt(world: World, x: number, z: number, dest: Float32Array, i: numb
 }
 
 function GroundMaterial({ far = false }: { far?: boolean }) {
-  const maps = useMemo(() => ({ grass: makeGrassTex(), dirt: makeDirtTex() }), []);
+  const maps = useMemo(() => ({ grass: makeGrassTex(), dirt: makeDirtTex(), bump: makeGrassBumpTex() }), []);
   const pondWater = useMemo(createPondWater, []);
   useEffect(() => () => pondWater.dispose(), [pondWater]);
   useFrame((_, delta) => {
@@ -253,7 +253,9 @@ function GroundMaterial({ far = false }: { far?: boolean }) {
       userData={{ pondWater: pondWater.uniforms }}
       vertexColors
       map={maps.grass}
-      roughness={0.96}
+      bumpMap={far ? undefined : maps.bump}
+      bumpScale={0.18}
+      roughness={0.94}
       metalness={0.02}
       customProgramCacheKey={() => (far ? "vale-ground-far-lanternwood-v3" : "vale-ground-lanternwood-pond-v3")}
       onBeforeCompile={(shader) => {

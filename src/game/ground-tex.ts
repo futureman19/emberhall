@@ -69,6 +69,7 @@ export function makeGrassTex() {
     const band = Math.floor(clump * 5) / 5;
     const stroke = fbm(u * 1.5 + w * 0.6, v * 5.2, 16, 17);
     const patch = fbm(u * 0.5 + 4, v * 0.5, 4, 11);
+    const tuft = fbm(u * 7.5, v * 7.5, 32, 41);
     const tone = band * 0.55 + clump * 0.25 + stroke * 0.2;
     let r = 0.16 + tone * 0.24;
     let g = 0.40 + tone * 0.30 - patch * 0.04;
@@ -79,7 +80,25 @@ export function makeGrassTex() {
       g = g * (1 - d) + (0.54 + tone * 0.12) * d;
       b = b * (1 - d) + (0.18 + stroke * 0.04) * d;
     }
+    // Stylized grass-blade tuft shadows & sunlit tips
+    if (tuft > 0.72) {
+      r += 0.10;
+      g += 0.14;
+      b += 0.04;
+    } else if (tuft < 0.28) {
+      r *= 0.76;
+      g *= 0.80;
+      b *= 0.78;
+    }
     return [Math.min(255, r * 255), Math.min(255, g * 255), Math.min(255, b * 255)];
+  });
+}
+
+export function makeGrassBumpTex() {
+  return makeTex(256, (u, v) => {
+    const h = fbm(u * 6.0, v * 6.0, 24, 31) * 0.65 + fbm(u * 14.0, v * 14.0, 48, 53) * 0.35;
+    const val = Math.min(255, Math.max(0, Math.round(h * 255)));
+    return [val, val, val];
   });
 }
 
