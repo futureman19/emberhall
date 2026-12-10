@@ -255,7 +255,7 @@ function GroundMaterial({ far = false }: { far?: boolean }) {
       map={maps.grass}
       roughness={0.96}
       metalness={0.02}
-      customProgramCacheKey={() => (far ? "vale-ground-far-lanternwood-v2" : "vale-ground-lanternwood-pond-v1")}
+      customProgramCacheKey={() => (far ? "vale-ground-far-lanternwood-v3" : "vale-ground-lanternwood-pond-v3")}
       onBeforeCompile={(shader) => {
         shader.uniforms.uDirt = { value: maps.dirt };
         shader.uniforms.uOrigin = GROUND_FADE.uOrigin;
@@ -286,9 +286,12 @@ vec4 sampledDiffuseColor = texture2D(map, wuv);
 vec3 dirt = texture2D(uDirt, wuv * 0.71 + 0.17).rgb;
 float n = fbm(vWp.xz * 0.19);
 float n2 = fbm(vWp.xz * 0.73 + 4.0);
+float band = mix(n, floor(n * 4.5) / 4.5, 0.55);
 vec3 nature = mix(sampledDiffuseColor.rgb, dirt, clamp(vCover.y, 0.0, 1.0) * 0.82);
 nature = mix(nature, vec3(0.42, 0.40, 0.36), clamp(vCover.z, 0.0, 1.0) * 0.7);
-nature *= 0.78 + n * 0.34 + n2 * 0.12;
+nature *= (0.80 + band * 0.32 + n2 * 0.10) * mix(vec3(0.92, 0.96, 0.90), vec3(1.08, 1.04, 0.88), band);
+float luma = dot(nature, vec3(0.299, 0.587, 0.114));
+nature = mix(vec3(luma), nature, 1.18);
 float living = clamp(vCover.x + vCover.y, 0.0, 1.0);
 vec3 close = mix(sampledDiffuseColor.rgb * 0.35 + diffuseColor.rgb * 0.7, nature, living);
 ${LANTERNWOOD_GROUND_GLSL}
