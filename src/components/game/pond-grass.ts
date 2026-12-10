@@ -114,7 +114,7 @@ vec2 pondGrassWind(vec2 root) {
 function bladeGeometry() {
   const geo = new BufferGeometry();
   const positions: number[] = [], colors: number[] = [], indices: number[] = [];
-  const dark = new Color("#344825"), light = new Color("#9aaa58"), color = new Color();
+  const dark = new Color("#2b5e2e"), light = new Color("#8ec450"), color = new Color();
   const levels = [0, 0.34, 0.7, 1];
   for (const h of levels) {
     const halfWidth = 0.095 * (1 - h) + 0.025 * Math.sin(h * Math.PI);

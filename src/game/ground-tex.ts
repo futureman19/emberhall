@@ -66,16 +66,18 @@ export function makeGrassTex() {
   return makeTex(512, (u, v) => {
     const w = fbm(u + 2.2, v + 1.4, 8, 3);
     const clump = fbm(u + w * 1.8, v - w * 1.6, 8, 1);
+    const band = Math.floor(clump * 5) / 5;
+    const stroke = fbm(u * 1.5 + w * 0.6, v * 5.2, 16, 17);
     const patch = fbm(u * 0.5 + 4, v * 0.5, 4, 11);
-    const fine = fbm(u * 3.1, v * 3.1, 24, 23);
-    let r = 0.2 + clump * 0.22 + fine * 0.05;
-    let g = 0.28 + clump * 0.26 - patch * 0.04 + fine * 0.04;
-    let b = 0.1 + clump * 0.1;
-    if (patch > 0.58) {
-      const d = (patch - 0.58) / 0.42;
-      r = r * (1 - d) + (0.38 + fine * 0.08) * d;
-      g = g * (1 - d) + (0.3 + clump * 0.06) * d;
-      b = b * (1 - d) + (0.16 + fine * 0.04) * d;
+    const tone = band * 0.55 + clump * 0.25 + stroke * 0.2;
+    let r = 0.16 + tone * 0.24;
+    let g = 0.40 + tone * 0.30 - patch * 0.04;
+    let b = 0.14 + tone * 0.14;
+    if (patch > 0.62) {
+      const d = (patch - 0.62) / 0.38;
+      r = r * (1 - d) + (0.44 + stroke * 0.10) * d;
+      g = g * (1 - d) + (0.54 + tone * 0.12) * d;
+      b = b * (1 - d) + (0.18 + stroke * 0.04) * d;
     }
     return [Math.min(255, r * 255), Math.min(255, g * 255), Math.min(255, b * 255)];
   });

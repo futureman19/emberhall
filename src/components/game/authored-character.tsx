@@ -1,26 +1,33 @@
 import { Color } from "three";
 import { useRowan } from "./rowan-character-context.ts";
 import { useCharacterGeometry, type CharacterPart } from "./authored-character-data.ts";
-import { getToonGradientMap } from "./stylized-shading.ts";
 
-export function AuthoredCharacterGeometry({ part, size, authored = true, side = 1 }: {
+function StylizedCharacterPart({ part, size }: { part: CharacterPart; size: readonly [number, number, number] }) {
+  const [w, h, d] = size;
+  if (part === "head") {
+    return <sphereGeometry args={[Math.max(w, h, d) * 0.56, 18, 14]} />;
+  }
+  if (part === "torso") {
+    const r = Math.min(w, d) * 0.48;
+    return <capsuleGeometry args={[r, Math.max(0.05, h - r * 1.6), 8, 14]} />;
+  }
+  if (part === "arm" || part === "leg") {
+    const r = Math.min(w, d) * 0.52;
+    return <capsuleGeometry args={[r, Math.max(0.04, h - r * 1.8), 6, 10]} />;
+  }
+  if (part === "hand" || part === "foot") {
+    return <sphereGeometry args={[Math.max(w, h, d) * 0.55, 12, 10]} />;
+  }
+  if (part.startsWith("hair_")) {
+    return <sphereGeometry args={[Math.max(w, h, d) * 0.54, 14, 10]} />;
+  }
+  return <boxGeometry args={[...size]} />;
+}
+
+export function AuthoredCharacterGeometry({ part, size }: {
   part: CharacterPart; size: readonly [number, number, number]; authored?: boolean; side?: number;
 }) {
-  const geometry = useCharacterGeometry(authored)?.[part];
-  const rowan = useRowan();
-  const attachment = authored ? rowan.geometry?.[["arm", "hand", "leg", "foot"].includes(part) ? `${part}:${side}` : part] : null;
-  if (attachment) return <>
-    <primitive object={attachment.geometry} attach="geometry" dispose={null} />
-    {!rowan.ghost && attachment.details.map((detail, index) => (
-      <mesh key={index} name={`rowan-detail:${part}`} geometry={detail.geometry} dispose={null} raycast={noPick}>
-        <meshToonMaterial color={detail.tint === "hair" ? rowan.hair : detail.tint === "skin" ? new Color(rowan.skin).multiplyScalar(0.65) : detail.color} gradientMap={getToonGradientMap()} />
-      </mesh>
-    ))}
-  </>;
-
-  return geometry
-    ? <primitive object={geometry} attach="geometry" dispose={null} />
-    : <boxGeometry args={[...size]} />;
+  return <StylizedCharacterPart part={part} size={size} />;
 }
 
 const noPick = () => {};
