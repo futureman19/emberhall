@@ -105,10 +105,22 @@ export function makeGrassBumpTex() {
 export function makeDirtTex() {
   return makeTex(512, (u, v) => {
     const n = fbm(u, v, 8, 31);
-    const grit = fbm(u * 4.2, v * 4.2, 32, 41);
-    const r = 0.32 + n * 0.22 + grit * 0.08;
-    const g = 0.24 + n * 0.14 + grit * 0.04;
-    const b = 0.14 + n * 0.08;
+    const band = Math.floor(n * 4) / 4;
+    const grit = fbm(u * 4.5, v * 4.5, 32, 41);
+    const tone = band * 0.55 + n * 0.45;
+    let r = 0.42 + tone * 0.24 + grit * 0.06;
+    let g = 0.30 + tone * 0.18 + grit * 0.04;
+    let b = 0.18 + tone * 0.10;
+    // Stylized pebble highlights & soil crevices
+    if (grit > 0.74) {
+      r += 0.12;
+      g += 0.10;
+      b += 0.08;
+    } else if (grit < 0.26) {
+      r *= 0.80;
+      g *= 0.78;
+      b *= 0.76;
+    }
     return [Math.min(255, r * 255), Math.min(255, g * 255), Math.min(255, b * 255)];
   });
 }
