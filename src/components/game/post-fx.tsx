@@ -18,9 +18,9 @@ export function PostFx({ enabled = true }: { enabled?: boolean }) {
     comp.addPass(new RenderPass(scene, camera));
     const bloom = new UnrealBloomPass(
       new Vector2(size.width, size.height),
-      0.22, // subtle warm bloom strength
-      0.45, // radius
-      0.88, // high threshold so only bright highlights/emissives glow
+      0.30, // cozy storybook bloom strength
+      0.55, // radius
+      0.82, // threshold so hearth/torches/sunlit highlights glow
     );
     comp.addPass(bloom);
     comp.addPass(new OutputPass());

@@ -7,9 +7,9 @@ import { hash2 } from "@/game/rng";
 import { getToonGradientMap } from "./stylized-shading";
 
 const NO_PICK = () => {};
-const RADIUS = 20;
-const MAX_TUFTS = 360;
-const MAX_FLOWERS = 90;
+const RADIUS = 26;
+const MAX_TUFTS = 720;
+const MAX_FLOWERS = 160;
 
 export function MeadowTufts() {
   const tuftRef = useRef<InstancedMesh>(null);
@@ -72,13 +72,13 @@ export function MeadowTufts() {
           tCount++;
         }
 
-        if (h > 0.84 && fCount < MAX_FLOWERS) {
+        if (h > 0.78 && fCount < MAX_FLOWERS) {
           dummy.position.set(px + 0.14, py + 0.09, pz - 0.12);
           dummy.rotation.set(0, h * 6.28, 0);
-          dummy.scale.set(1, 1, 1);
+          dummy.scale.set(1.15, 1.15, 1.15);
           dummy.updateMatrix();
           flowers.setMatrixAt(fCount, dummy.matrix);
-          col.set(h > 0.92 ? "#f6dc65" : h > 0.88 ? "#fff4d8" : "#a8d8ff");
+          col.set(h > 0.92 ? "#f6dc65" : h > 0.86 ? "#fff4d8" : h > 0.82 ? "#c79aff" : "#a8d8ff");
           flowers.setColorAt(fCount, col);
           fCount++;
         }
