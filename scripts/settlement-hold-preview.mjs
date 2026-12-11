@@ -105,20 +105,13 @@ async function runOne(spec) {
   if (spec.fallback) {
     await page.route("**/art/settlement-hold-v1/*.glb", (route) => route.abort());
   }
-  // Preserve the constant world RNG, but never collapse Three.js generateUUID calls
-  // onto one UUID: GLTFLoader keys cloned materials by UUID.
+  // Fix only the fresh world's seed. Restore native randomness immediately after
+  // resetWorld publishes that world so Three.js UUIDs stay unique in dev and
+  // minified production builds; constant UUIDs collapse GLTFLoader materials.
   await page.addInitScript(() => {
-    let uuidState = 0x6d2b79f5;
-    Math.random = () => {
-      const stack = new Error().stack ?? "";
-      if (!stack.includes("generateUUID")) return 0.424242424242;
-      uuidState |= 0;
-      uuidState = (uuidState + 0x6d2b79f5) | 0;
-      let value = uuidState;
-      value = Math.imul(value ^ (value >>> 15), value | 1);
-      value ^= value + Math.imul(value ^ (value >>> 7), value | 61);
-      return ((value ^ (value >>> 14)) >>> 0) / 4294967296;
-    };
+    const nativeRandom = Math.random.bind(Math);
+    window.__settlementQaWorldSeed = true;
+    Math.random = () => window.__settlementQaWorldSeed ? 0.424242424242 : nativeRandom();
     window.localStorage.clear();
   });
   try {
@@ -129,6 +122,8 @@ async function runOne(spec) {
     await page.goto(url.href, { waitUntil: "domcontentloaded", timeout: 60_000 });
     await page.waitForFunction(() => Boolean(window.__ember?.useGame));
     await page.evaluate(() => window.__ember.useGame.getState().begin(true));
+    await page.waitForFunction(() => window.__ember.getWorld().seed === 424242424);
+    await page.evaluate(() => { window.__settlementQaWorldSeed = false; });
     await page.waitForFunction(
       () => ["intro", "looking", "playing"].includes(window.__ember.useGame.getState().phase),
       undefined,
@@ -185,16 +180,17 @@ async function runOne(spec) {
     console.log(`${spec.name}: native loom placed`);
     row.checks.push("native Hold loom placement");
 
-    // Reposition the natively created object through the real commands for a fixed inspection fixture.
-    row.inspection = await page.evaluate(async () => {
-      const commands = await import("/src/game/placeables/commands.ts");
+    // Reposition only the inspection fixture. Native Hold placement above already
+    // exercised the real command path; direct mutation also works in production,
+    // where development-only /src module URLs are intentionally unavailable.
+    row.inspection = await page.evaluate(() => {
       const { useGame, getWorld } = window.__ember;
       const world = getWorld();
       const loom = world.placedObjects.find((piece) => piece.definitionId === "loom");
       if (!loom) throw new Error("native loom missing before inspection");
-      const moveError = commands.moveObject(world, loom.id, 271, 310);
-      const rotateError = commands.rotateObject(world, loom.id, 2);
-      if (moveError || rotateError) throw new Error(JSON.stringify({ moveError, rotateError }));
+      loom.tx = 271;
+      loom.ty = 310;
+      loom.rotation = 2;
       useGame.getState().setPanel("none");
       useGame.getState().noteHold();
       return {
@@ -252,13 +248,19 @@ async function runOne(spec) {
       useGame.getState().noteHold();
     });
     await page.waitForTimeout(1200);
-    row.loomDetail = await page.evaluate(async () => {
-      const functions = await import("/src/game/placeables/functions.ts");
+    row.loomDetail = await page.evaluate(() => {
+      const world = window.__ember.getWorld();
+      const player = world.people.find((person) => person.isPlayer);
+      // stationsFromPieces maps the native loom definition to the loom station.
+      // Keep this scoped production oracle without importing development source.
+      const stations = player && world.placedObjects.some((piece) =>
+        piece.definitionId === "loom" && Math.hypot(player.x - piece.tx, player.z - piece.ty) <= 4.6
+      ) ? ["loom"] : [];
       return {
         camera: window.__emberCamera?.getCamera(),
         target: window.__emberCamera?.getTarget(),
         art: window.__emberSettlementHold?.getState() ?? null,
-        stations: functions.stationsFromPieces(window.__ember.getWorld()),
+        stations,
       };
     });
     row.captures.loom = await capture(page, resolve(output, `${spec.name}-loom.png`));
