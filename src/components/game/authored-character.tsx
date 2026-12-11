@@ -1,4 +1,4 @@
-import { Color } from "three";
+import { BackSide, Color } from "three";
 import { useRowan } from "./rowan-character-context.ts";
 import { useCharacterGeometry, type CharacterPart } from "./authored-character-data.ts";
 
@@ -39,6 +39,11 @@ export function AuthoredCharacterFace({ skin, authored = true, ghost = false }: 
   if (!geometry?.head || ghost) return null;
   return (
     <group>
+      {/* Subtle inverted-hull ink outline for storybook readability */}
+      <mesh raycast={noPick}>
+        <sphereGeometry args={[0.255, 16, 12]} />
+        <meshBasicMaterial color="#1c1614" side={BackSide} />
+      </mesh>
       {[-0.095, 0.095].map(x => (
         <group key={x} position={[x, 0.02, -0.214]}>
           {/* Expressive cartoon eye */}
