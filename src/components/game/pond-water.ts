@@ -120,7 +120,9 @@ float pondWet = pondMask(vWp.xz);
 if (pondWet > 0.0) {
   // Linear-space teal/slate water, not a bright opaque ring decal. Replace the
   // grass splat only inside the wet core, preserving the authored bank blend.
-  diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.048, 0.105, 0.125), pondWet * 0.88);
+  diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.08, 0.36, 0.42), pondWet * 0.88);
+  float foam = smoothstep(0.14, 0.32, pondWet) * (1.0 - smoothstep(0.32, 0.52, pondWet));
+  diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.82, 0.94, 0.95), foam * 0.55);
 }`)
         .replace("#include <roughnessmap_fragment>", `#include <roughnessmap_fragment>
 roughnessFactor = mix(roughnessFactor, 0.24, pondWet);`)
@@ -141,7 +143,7 @@ if (pondWet > 0.0) {
   float fresnel = 0.035 + 0.38 * pow(1.0 - facing, 3.0);
   vec3 reflection = reflect(-normalize(vViewPosition), normal);
   float sheen = smoothstep(-0.3, 0.85, reflection.y);
-  outgoingLight = mix(outgoingLight, vec3(0.24, 0.32, 0.35) * (0.72 + 0.28 * sheen), pondWet * fresnel);
+  outgoingLight = mix(outgoingLight, vec3(0.38, 0.72, 0.78) * (0.72 + 0.28 * sheen), pondWet * fresnel);
 }
 #include <opaque_fragment>`);
     },
