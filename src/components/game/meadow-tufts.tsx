@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef } from "react";
+import { useFrame } from "@react-three/fiber";
 import { Color, ConeGeometry, InstancedMesh, MeshStandardMaterial, Object3D } from "three";
 import { COURT } from "@/game/atlas";
 import { groundY } from "@/game/height";
@@ -14,12 +15,29 @@ const MAX_FLOWERS = 160;
 export function MeadowTufts() {
   const tuftRef = useRef<InstancedMesh>(null);
   const flowerRef = useRef<InstancedMesh>(null);
-  const tuftGeo = useMemo(() => new ConeGeometry(0.08, 0.34, 4), []);
-  const flowerGeo = useMemo(() => new ConeGeometry(0.06, 0.14, 5), []);
-  const tuftMat = useMemo(
-    () => new MeshStandardMaterial({ color: "#5fa842", roughness: 0.88 }),
-    [],
-  );
+  const tuftGeo = useMemo(() => new ConeGeometry(0.11, 0.62, 4), []);
+  const flowerGeo = useMemo(() => new ConeGeometry(0.06, 0.16, 5), []);
+  const windTime = useMemo(() => ({ value: 0 }), []);
+  const tuftMat = useMemo(() => {
+    const mat = new MeshStandardMaterial({ color: "#5fa842", roughness: 0.86 });
+    mat.onBeforeCompile = (shader) => {
+      shader.uniforms.uWindTime = windTime;
+      shader.vertexShader = `uniform float uWindTime;\n${shader.vertexShader}`.replace(
+        "#include <begin_vertex>",
+        `#include <begin_vertex>
+        float tip = clamp((position.y + 0.31) / 0.62, 0.0, 1.0);
+        vec4 worldPos = instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0);
+        float wave = sin(uWindTime * 2.2 + worldPos.x * 0.65 + worldPos.z * 0.45);
+        transformed.x += wave * 0.16 * tip * tip;
+        transformed.z += cos(uWindTime * 1.7 + worldPos.z * 0.55) * 0.08 * tip * tip;`,
+      );
+    };
+    return mat;
+  }, [windTime]);
+
+  useFrame((_, delta) => {
+    windTime.value += delta;
+  });
   const flowerMat = useMemo(
     () => new MeshStandardMaterial({ color: "#ffffff", roughness: 0.7, emissive: "#221a08", emissiveIntensity: 0.15 }),
     [],
