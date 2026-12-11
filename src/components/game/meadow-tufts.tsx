@@ -8,14 +8,14 @@ import { hash2 } from "@/game/rng";
 import { getToonGradientMap } from "./stylized-shading";
 
 const NO_PICK = () => {};
-const RADIUS = 28;
-const MAX_TUFTS = 2400;
-const MAX_FLOWERS = 240;
+const RADIUS = 36;
+const MAX_TUFTS = 3600;
+const MAX_FLOWERS = 280;
 
 export function MeadowTufts() {
   const tuftRef = useRef<InstancedMesh>(null);
   const flowerRef = useRef<InstancedMesh>(null);
-  const tuftGeo = useMemo(() => new ConeGeometry(0.24, 0.82, 4), []);
+  const tuftGeo = useMemo(() => new ConeGeometry(0.26, 0.95, 4), []);
   const flowerGeo = useMemo(() => new ConeGeometry(0.09, 0.22, 5), []);
   const windTime = useMemo(() => ({ value: 0 }), []);
   const tuftMat = useMemo(() => {
@@ -78,13 +78,13 @@ export function MeadowTufts() {
         const pz = ty + oz;
         const py = groundY(w, px, pz);
 
-        for (let b = 0; b < 3 && tCount < MAX_TUFTS; b++) {
+        for (let b = 0; b < 4 && tCount < MAX_TUFTS; b++) {
           const bh = hash2(tx + b * 7, ty - b * 11, w.seed + 43 + b);
-          const bx = px + (bh - 0.5) * 0.45;
-          const bz = pz + (hash2(tx - b * 5, ty + b * 9, w.seed + 59) - 0.5) * 0.45;
+          const bx = px + (bh - 0.5) * 0.55;
+          const bz = pz + (hash2(tx - b * 5, ty + b * 9, w.seed + 59) - 0.5) * 0.55;
           const by = groundY(w, bx, bz);
-          const s = 0.8 + bh * 0.75;
-          dummy.position.set(bx, by + 0.18 * s, bz);
+          const s = 0.85 + bh * 0.45;
+          dummy.position.set(bx, by + 0.35 * s, bz);
           dummy.rotation.set((bh - 0.5) * 0.3, bh * Math.PI * 2, (bh - 0.5) * 0.3);
           dummy.scale.set(s, s, s);
           dummy.updateMatrix();
