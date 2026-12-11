@@ -38,9 +38,12 @@ function Layer({
   useFrame(({ clock }) => {
     if (!matRef.current) return;
     if (highlight && !ghost) {
-      matRef.current.emissiveIntensity = 0.28 + 0.24 * interactivePulse(clock.getElapsedTime());
+      const pulse = interactivePulse(clock.getElapsedTime());
+      matRef.current.emissiveIntensity = 0.28 + 0.24 * pulse;
+      if (ref.current) ref.current.scale.setScalar(1 + 0.025 * pulse);
     } else {
       matRef.current.emissiveIntensity = highlight ? 0.35 : 0;
+      if (ref.current) ref.current.scale.setScalar(1);
     }
   });
   useEffect(() => {

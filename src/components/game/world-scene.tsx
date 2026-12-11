@@ -56,6 +56,7 @@ import { Crops } from "./crop-meshes";
 import { Fauna } from "./fauna-meshes";
 import { Gates } from "./gate-meshes";
 import { Lighting } from "./lighting";
+import { FootstepDust } from "./footstep-dust";
 import { EmberdeepScene } from "./emberdeep-scene";
 import { inEmberdeep } from "@/game/emberdeep";
 import { Sky } from "./sky";
@@ -1968,6 +1969,7 @@ export function WorldScene() {
       }}
     >
       <Lighting shadows={graphics.shadows} />
+      <FootstepDust />
       <GraphicsProbe />
       {!underground && <Sky />}
       <WeatherFx />
