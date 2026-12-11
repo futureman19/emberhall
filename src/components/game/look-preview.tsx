@@ -1,5 +1,6 @@
 import { RowanCharacterProvider } from "./rowan-character.tsx";
 import { AuthoredCharacterGeometry, AuthoredCharacterFace, AuthoredCharacterTunic } from "./authored-character.tsx";
+import { applyFresnelRimHighlight, getToonGradientMap } from "./stylized-shading.ts";
 // The looking-glass preview — the vale's own chibi figure, drawn live in 3D
 // from the same proportions as people-meshes.tsx (FIGURE in look/figure.ts).
 // The mirror answers to fingers: drag to turn them, and when left alone it
@@ -17,7 +18,7 @@ const LEGS = "#3a342e";
 const FEET = "#2e241c";
 
 function Mat({ color }: { color: string }) {
-  return <meshStandardMaterial color={color} roughness={0.82} />;
+  return <meshToonMaterial ref={applyFresnelRimHighlight} color={color} gradientMap={getToonGradientMap()} />;
 }
 
 export function Hair({ look }: { look: ResolvedLook }) {

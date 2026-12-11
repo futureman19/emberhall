@@ -3,11 +3,12 @@ import { useFrame } from "@react-three/fiber";
 import { useBlacksmithScene } from "./blacksmith-kit";
 import * as THREE from "three";
 import { InstancedMesh, Object3D, type MeshStandardMaterial } from "three";
-import { interactivePulse } from "./stylized-shading";
+import { getChamferedBlockGeometry, getContactShadowTexture, interactivePulse, sampleVoxelTone } from "./stylized-shading";
 import { groundY } from "@/game/height";
 import { getWorld } from "@/game/live";
 import { useGame } from "@/game/store";
 import { getHoldBuild } from "@/game/placeables/build-mode";
+import { PLACEABLE_BY_ID } from "@/game/placeables/catalog";
 import { PALETTE } from "@/game/placeables/materials";
 import { ghostTint, worldVoxels } from "@/game/placeables/pose";
 import { VOX, type Block } from "@/game/placeables/types";
@@ -35,6 +36,8 @@ function Layer({
   const ref = useRef<InstancedMesh>(null);
   const matRef = useRef<MeshStandardMaterial>(null);
   const dummy = useMemo(() => new Object3D(), []);
+  const tone = useMemo(() => new THREE.Color(), []);
+  const chamferGeo = useMemo(() => getChamferedBlockGeometry(VOX * GAP, 0.105), []);
   useFrame(({ clock }) => {
     if (!matRef.current) return;
     if (highlight && !ghost) {
@@ -53,16 +56,19 @@ function Layer({
       dummy.position.copy(p);
       dummy.updateMatrix();
       mesh.setMatrixAt(i, dummy.matrix);
+      if (!ghost) {
+        mesh.setColorAt(i, sampleVoxelTone(p, tone, 0.08));
+      }
     });
     mesh.instanceMatrix.needsUpdate = true;
+    if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
     mesh.count = items.length;
     mesh.computeBoundingSphere();
-  }, [items, dummy]);
+  }, [items, dummy, ghost, tone]);
   if (items.length === 0) return null;
   const fade = ghost ? 0.34 : opacity;
   return (
-    <instancedMesh ref={ref} args={[undefined, undefined, items.length]} frustumCulled={false} raycast={() => {}} castShadow={!ghost} receiveShadow={!ghost}>
-      <boxGeometry args={[VOX * GAP, VOX * GAP, VOX * GAP]} />
+    <instancedMesh ref={ref} args={[chamferGeo, undefined, items.length]} frustumCulled={false} raycast={() => {}} castShadow={!ghost} receiveShadow={!ghost} dispose={null}>
       <meshStandardMaterial
         ref={matRef}
         color={color}
@@ -107,8 +113,33 @@ function Piece({
   }, [voxels]);
   const authored = useBlacksmithScene(definitionId, !ghost && !highlight);
   const tint = ghost ? ghostTint(!getHoldBuild().reason) : null;
+  const shadowRect = useMemo(() => {
+    if (ghost || definitionId.startsWith("floor_")) return null;
+    const fp = PLACEABLE_BY_ID[definitionId]?.footprint;
+    if (!fp) return { cx: tx + VOX * 0.5, cz: ty + VOX * 0.5, w: 0.9, d: 0.9 };
+    let x0 = fp.x0, x1 = fp.x1, z0 = fp.z0, z1 = fp.z1;
+    if (rotation === 1) { x0 = fp.z0; x1 = fp.z1; z0 = -fp.x1; z1 = -fp.x0; }
+    else if (rotation === 2) { x0 = -fp.x1; x1 = -fp.x0; z0 = -fp.z1; z1 = -fp.z0; }
+    else if (rotation === 3) { x0 = -fp.z1; x1 = -fp.z0; z0 = fp.x0; z1 = fp.x1; }
+    const cx = tx + (x0 + x1 + 1) * VOX * 0.5;
+    const cz = ty + (z0 + z1 + 1) * VOX * 0.5;
+    const w = Math.max(0.7, (x1 - x0 + 1) * VOX + 0.36);
+    const d = Math.max(0.7, (z1 - z0 + 1) * VOX + 0.36);
+    return { cx, cz, w, d };
+  }, [definitionId, ghost, rotation, tx, ty]);
   return (
     <group>
+      {shadowRect && (
+        <mesh
+          name="placeable-contact-shadow"
+          rotation={[-Math.PI / 2, 0, 0]}
+          position={[shadowRect.cx, y0 + 0.014, shadowRect.cz]}
+          raycast={() => {}}
+        >
+          <planeGeometry args={[shadowRect.w, shadowRect.d]} />
+          <meshBasicMaterial map={getContactShadowTexture()} transparent opacity={0.46} depthWrite={false} polygonOffset polygonOffsetFactor={-1} />
+        </mesh>
+      )}
       {authored ? (
         <group name={`blacksmith-${definitionId}`} position={[tx + VOX / 2, y0, ty + VOX / 2]} rotation={[0, rotation * Math.PI / 2, 0]}>
           <primitive object={authored} position={[-VOX / 2, 0, -VOX / 2]} dispose={null} />

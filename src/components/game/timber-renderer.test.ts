@@ -31,7 +31,7 @@ test("actual GLTFLoader meshes: nine distinct assets, baked axes, bounded anchor
     hashes.add(hash);
     assert.equal(hash, manifest.assets[id].sha256);
     assert.equal(bytes.byteLength, manifest.assets[id].bytes);
-    if (id === "oak") assert.equal(hash, "a15b175045d2fcaa5b62ce92505b87eb8e5df13dda490756b837b14318047e63");
+    if (id === "oak") assert.equal(hash, "722df18ee1f9f3498b003b177456ca438b154d40d70d24332ec55a9d46205117");
     const { scene } = await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), "");
     const geometry = extractTimberGeometry(scene, id);
     for (const part of ["trunk", "crown"] as const) {

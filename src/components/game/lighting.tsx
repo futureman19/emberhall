@@ -139,17 +139,17 @@ export function Lighting({ shadows }: { shadows: boolean }) {
     <>
       <color ref={bg} attach="background" args={["#e6ebe3"]} />
       <fogExp2 ref={fog} attach="fog" args={["#c2cbbd", 0.007]} />
-      <ambientLight ref={amb} intensity={0.62} color="#f2ead8" />
+      <ambientLight ref={amb} intensity={0.58} color="#ece6d8" />
       <directionalLight
         ref={dir}
         castShadow={shadows}
         position={[COURT.tx + 22, 40, COURT.ty + 14]}
-        intensity={1.98}
+        intensity={1.94}
         color="#fff1c8"
         shadow-mapSize-width={2048}
         shadow-mapSize-height={2048}
       />
-      <hemisphereLight ref={hemi} args={["#d2dfd0", "#4a3b2c", 0.36]} />
+      <hemisphereLight ref={hemi} args={["#c5d0c4", "#3a3228", 0.29]} />
       <group ref={sun} frustumCulled={false}>
         <mesh frustumCulled={false} renderOrder={-1}>
           <sphereGeometry args={[2.4, 20, 14]} />

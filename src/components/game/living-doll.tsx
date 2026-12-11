@@ -16,6 +16,7 @@ import {
   AuthoredCharacterGeometry,
   AuthoredCharacterTunic,
 } from "./authored-character.tsx";
+import { applyFresnelRimHighlight, getToonGradientMap } from "./stylized-shading.ts";
 
 // The living paperdoll — the vale's real chibi figure standing in the You
 // drawer, dressed in exactly what the world shows: per-slot wardrobe tints,
@@ -24,7 +25,7 @@ import {
 // turn, left alone it slowly twirls like the looking glass.
 
 function Mat({ color }: { color: string }) {
-  return <meshStandardMaterial color={color} roughness={0.82} />;
+  return <meshToonMaterial ref={applyFresnelRimHighlight} color={color} gradientMap={getToonGradientMap()} />;
 }
 
 function DollBody({

@@ -1,3 +1,4 @@
+import { useFrame } from "@react-three/fiber";
 import { useLayoutEffect, useMemo, useRef } from "react";
 import { beginWorldTouch } from "./use-world-touch";
 import { architectureKitName, retainArchitectureInteriorVoxel } from "./architecture-kit.ts";
@@ -26,6 +27,7 @@ import { VOX } from "@/game/placeables/types";
 import type { Block } from "@/game/placeables/types";
 import { PALETTE } from "@/game/placeables/materials";
 import { SPECS } from "@/game/placeables/legacy-buildings";
+import { duskNightWarmth, getChamferedBlockGeometry, getContactShadowTexture, getWarmLightPoolTexture, sampleVoxelTone } from "./stylized-shading";
 
 const B = VOX;
 /** Default cube scale. 1.04 fuses faces — player houses + hall/keep. */
@@ -79,6 +81,11 @@ function BlockLayer({
 }) {
   const ref = useRef<THREE.InstancedMesh>(null);
   const dummy = useMemo(() => new THREE.Object3D(), []);
+  const tone = useMemo(() => new THREE.Color(), []);
+  const chamferGeo = useMemo(
+    () => (pickOnly ? undefined : getChamferedBlockGeometry(scale, scale > B ? 0.065 : 0.095)),
+    [pickOnly, scale],
+  );
   useLayoutEffect(() => {
     const mesh = ref.current;
     if (!mesh) return;
@@ -86,22 +93,27 @@ function BlockLayer({
       dummy.position.copy(p);
       dummy.updateMatrix();
       mesh.setMatrixAt(i, dummy.matrix);
+      if (!pickOnly && !ghost) {
+        mesh.setColorAt(i, sampleVoxelTone(p, tone, 0.07));
+      }
     });
     mesh.instanceMatrix.needsUpdate = true;
+    if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
     mesh.count = items.length;
     mesh.computeBoundingSphere();
-  }, [items, dummy]);
+  }, [items, dummy, pickOnly, ghost, tone]);
   if (items.length === 0) return null;
   const fade = ghost ? 0.11 : opacity;
   return (
     <instancedMesh
       ref={ref}
-      args={[undefined, undefined, items.length]}
+      args={[chamferGeo, undefined, items.length]}
       castShadow={!ghost && !pickOnly}
       receiveShadow={!ghost && !pickOnly}
       renderOrder={ghost ? 2 : 0}
+      dispose={chamferGeo ? null : undefined}
     >
-      <boxGeometry args={[scale, scale, scale]} />
+      {!chamferGeo && <boxGeometry args={[scale, scale, scale]} />}
       <meshStandardMaterial
         color={color}
         roughness={roughness}
@@ -114,6 +126,69 @@ function BlockLayer({
         depthWrite={!pickOnly && fade >= 1}
       />
     </instancedMesh>
+  );
+}
+
+function BuildingGroundingAndLightPool({ b, y0 }: { b: Building; y0: number }) {
+  const spec = SPECS[b.kind];
+  const poolMat = useRef<THREE.MeshBasicMaterial>(null);
+  const w = (spec.x1 - spec.x0 + 1) * B;
+  const d = (spec.z1 - spec.z0 + 1) * B;
+  const cx = b.tx + (spec.x0 + spec.x1 + 1) * B * 0.5;
+  const cz = b.ty + (spec.z0 + spec.z1 + 1) * B * 0.5;
+  const hasWarmWindows = spec.enterable || b.kind === "forge" || b.kind === "kitchen" || b.kind === "market";
+  useFrame(({ clock }) => {
+    if (!poolMat.current || !hasWarmWindows) return;
+    const warmth = duskNightWarmth(getWorld().hour);
+    if (warmth <= 0.005) {
+      poolMat.current.visible = false;
+      return;
+    }
+    const t = clock.elapsedTime * 5.4 + b.tx * 1.9 + b.ty * 2.7;
+    const flicker = 0.92 + 0.08 * Math.sin(t) + 0.04 * Math.sin(t * 2.1);
+    poolMat.current.visible = true;
+    poolMat.current.opacity = Math.min(0.62, warmth * 0.44 * flicker);
+  });
+  return (
+    <>
+      <mesh
+        name={`building-contact-shadow-${b.kind}`}
+        rotation={[-Math.PI / 2, 0, 0]}
+        position={[cx, y0 + 0.013, cz]}
+        raycast={() => {}}
+      >
+        <planeGeometry args={[w + 0.85, d + 0.85]} />
+        <meshBasicMaterial
+          map={getContactShadowTexture()}
+          transparent
+          opacity={0.44}
+          depthWrite={false}
+          polygonOffset
+          polygonOffsetFactor={-1}
+        />
+      </mesh>
+      {hasWarmWindows && (
+        <mesh
+          name={`building-light-pool-${b.kind}`}
+          rotation={[-Math.PI / 2, 0, 0]}
+          position={[cx, y0 + 0.022, cz + d * 0.5 + 0.65]}
+          raycast={() => {}}
+        >
+          <planeGeometry args={[Math.min(w * 0.95 + 1.2, 4.8), 2.9]} />
+          <meshBasicMaterial
+            ref={poolMat}
+            map={getWarmLightPoolTexture()}
+            color="#ffad52"
+            transparent
+            opacity={0}
+            blending={THREE.AdditiveBlending}
+            depthWrite={false}
+            polygonOffset
+            polygonOffsetFactor={-2}
+          />
+        </mesh>
+      )}
+    </>
   );
 }
 
@@ -259,6 +334,7 @@ function OneBuilding({ b, inside }: { b: Building; inside: boolean }) {
       }}
     >
       {exterior && authored && <primitive name={`blender-${kitName}-exterior`} object={authored} position={[b.tx, y0, b.ty]} dispose={null} />}
+      <BuildingGroundingAndLightPool b={b} y0={y0} />
       {furnishings && <primitive name={`blender-interior-${b.kind}`} object={furnishings} position={[b.tx, y0, b.ty]} dispose={null} />}
       {furnishings && KINDS.map(k => (
         <BlockLayer key={`${k}-furniture-proxy`} items={layers.furnitureProxies[k]} pickOnly {...palette[k]} scale={B * (spec.fuse ? FUSE : GAP)} />
@@ -307,9 +383,44 @@ export function Buildings() {
   const youX = useGame((s) => s.snap.youX);
   const youZ = useGame((s) => s.snap.youZ);
   const here = occupant(buildings, youX, youZ);
+  const hearth = useRef<THREE.PointLight>(null);
   const list = buildings.length ? buildings : [{ id: "hall", kind: "hall" as const, tx: COURT.tx, ty: COURT.ty - 2, beds: [] }];
+  useFrame(({ clock }) => {
+    if (!hearth.current) return;
+    const w = getWorld();
+    const warmth = duskNightWarmth(w.hour);
+    if (warmth <= 0.01) {
+      hearth.current.intensity = 0;
+      return;
+    }
+    const p = w.people.find((x) => x.isPlayer);
+    const px = p?.x ?? COURT.tx;
+    const pz = p?.z ?? COURT.ty;
+    let bestDist = Infinity;
+    let bx = COURT.tx;
+    let bz = COURT.ty;
+    for (const b of list) {
+      if (b.kind === "rampart" || b.kind === "rampartV" || b.kind === "notice" || b.kind === "board") continue;
+      const d = Math.hypot(b.tx - px, b.ty - pz);
+      if (d < bestDist) {
+        bestDist = d;
+        bx = b.tx;
+        bz = b.ty + 1.8;
+      }
+    }
+    if (bestDist < 26) {
+      const t = clock.elapsedTime * 5.4 + bx * 1.3;
+      const flicker = 0.9 + 0.1 * Math.sin(t) + 0.04 * Math.sin(t * 2.3);
+      const fall = Math.max(0, 1 - bestDist / 26);
+      hearth.current.position.set(bx, groundY(w, bx, bz) + 2.1, bz);
+      hearth.current.intensity = warmth * 1.55 * fall * flicker;
+    } else {
+      hearth.current.intensity = 0;
+    }
+  });
   return (
     <group>
+      <pointLight ref={hearth} color="#ffaa54" intensity={0} distance={14} decay={1.7} />
       {list.map((b) => (
         <OneBuilding key={b.id} b={b} inside={here?.id === b.id} />
       ))}

@@ -1,23 +1,23 @@
 {
   "head": {
-    "vertices": 152,
-    "triangles": 300,
+    "vertices": 444,
+    "triangles": 876,
     "boundsBlender": [
       [
-        -0.24514839053153992,
+        -0.25,
         -0.2199999988079071,
         -0.2199999988079071
       ],
       [
-        0.24514839053153992,
+        0.25,
         0.2199999988079071,
         0.2199999988079071
       ]
     ]
   },
   "torso": {
-    "vertices": 326,
-    "triangles": 640,
+    "vertices": 350,
+    "triangles": 688,
     "boundsBlender": [
       [
         -0.30250000953674316,
@@ -32,24 +32,24 @@
     ]
   },
   "arm": {
-    "vertices": 50,
-    "triangles": 96,
+    "vertices": 58,
+    "triangles": 112,
     "boundsBlender": [
       [
         -0.06499999761581421,
-        -0.06499999761581421,
+        -0.06337031722068787,
         -0.14000000059604645
       ],
       [
         0.06499999761581421,
-        0.06499999761581421,
+        0.06337031722068787,
         0.14000000059604645
       ]
     ]
   },
   "hand": {
-    "vertices": 152,
-    "triangles": 300,
+    "vertices": 216,
+    "triangles": 428,
     "boundsBlender": [
       [
         -0.06499999761581421,
@@ -64,24 +64,24 @@
     ]
   },
   "leg": {
-    "vertices": 50,
-    "triangles": 96,
+    "vertices": 58,
+    "triangles": 112,
     "boundsBlender": [
       [
         -0.07999999821186066,
-        -0.09000000357627869,
+        -0.08774351328611374,
         -0.10999999940395355
       ],
       [
         0.07999999821186066,
-        0.09000000357627869,
+        0.08774351328611374,
         0.10999999940395355
       ]
     ]
   },
   "foot": {
-    "vertices": 152,
-    "triangles": 300,
+    "vertices": 216,
+    "triangles": 428,
     "boundsBlender": [
       [
         -0.09000000357627869,
@@ -96,8 +96,8 @@
     ]
   },
   "cloak": {
-    "vertices": 82,
-    "triangles": 160,
+    "vertices": 102,
+    "triangles": 200,
     "boundsBlender": [
       [
         -0.2800000011920929,
@@ -106,14 +106,14 @@
       ],
       [
         0.2800000011920929,
-        0.054999999701976776,
+        0.057500001043081284,
         0.25
       ]
     ]
   },
   "helm": {
-    "vertices": 152,
-    "triangles": 300,
+    "vertices": 216,
+    "triangles": 428,
     "boundsBlender": [
       [
         -0.27000001072883606,
@@ -128,8 +128,8 @@
     ]
   },
   "hood": {
-    "vertices": 152,
-    "triangles": 300,
+    "vertices": 216,
+    "triangles": 428,
     "boundsBlender": [
       [
         -0.27000001072883606,
@@ -144,8 +144,8 @@
     ]
   },
   "belt": {
-    "vertices": 152,
-    "triangles": 300,
+    "vertices": 216,
+    "triangles": 428,
     "boundsBlender": [
       [
         -0.12999999523162842,
@@ -176,8 +176,8 @@
     ]
   },
   "hair_shagSide": {
-    "vertices": 152,
-    "triangles": 300,
+    "vertices": 216,
+    "triangles": 428,
     "boundsBlender": [
       [
         -0.05999999865889549,

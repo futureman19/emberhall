@@ -1,50 +1,123 @@
 import { useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
-import { Color, ConeGeometry, InstancedMesh, MeshStandardMaterial, Object3D } from "three";
+import {
+  ConeGeometry,
+  DoubleSide,
+  InstancedBufferAttribute,
+  InstancedMesh,
+  MeshStandardMaterial,
+  Vector2,
+} from "three";
 import { COURT } from "@/game/atlas";
-import { groundY } from "@/game/height";
 import { getWorld } from "@/game/live";
-import { hash2 } from "@/game/rng";
-import { getToonGradientMap } from "./stylized-shading";
+import type { World } from "@/game/types";
+import {
+  createCurvedTuftClusterGeometry,
+  MAX_MEADOW_FLOWERS,
+  MAX_TUFT_CLUSTERS,
+  MEADOW_CELL_STEP,
+  MEADOW_STREAM_RADIUS,
+  populateMeadowAroundPlayer,
+} from "./meadow-tufts-data";
 
 const NO_PICK = () => {};
-const RADIUS = 36;
-const MAX_TUFTS = 3600;
-const MAX_FLOWERS = 280;
 
 export function MeadowTufts() {
   const tuftRef = useRef<InstancedMesh>(null);
   const flowerRef = useRef<InstancedMesh>(null);
-  const tuftGeo = useMemo(() => new ConeGeometry(0.26, 0.95, 4), []);
-  const flowerGeo = useMemo(() => new ConeGeometry(0.09, 0.22, 5), []);
-  const windTime = useMemo(() => ({ value: 0 }), []);
+  const { tuftGeo, phases } = useMemo(() => {
+    const geo = createCurvedTuftClusterGeometry();
+    const ph = new InstancedBufferAttribute(new Float32Array(MAX_TUFT_CLUSTERS), 1);
+    geo.setAttribute("meadowPhase", ph);
+    return { tuftGeo: geo, phases: ph };
+  }, []);
+  const flowerGeo = useMemo(() => new ConeGeometry(0.085, 0.2, 5), []);
+
+  const uniforms = useMemo(
+    () => ({
+      uWindTime: { value: 0 },
+      uPlayerCenter: { value: new Vector2(COURT.tx, COURT.ty) },
+      uFadeStart: { value: MEADOW_STREAM_RADIUS - 7.5 },
+      uFadeEnd: { value: MEADOW_STREAM_RADIUS - 0.5 },
+    }),
+    [],
+  );
+
   const tuftMat = useMemo(() => {
-    const mat = new MeshStandardMaterial({ color: "#76c94d", roughness: 0.82 });
+    const mat = new MeshStandardMaterial({
+      color: "#ffffff",
+      vertexColors: true,
+      roughness: 0.88,
+      metalness: 0.0,
+      side: DoubleSide,
+    });
+    mat.name = "emberhall-world-meadow-grass";
+    mat.userData.meadowWind = uniforms;
+    mat.customProgramCacheKey = () => "emberhall-meadow-curved-grass-v2";
     mat.onBeforeCompile = (shader) => {
-      shader.uniforms.uWindTime = windTime;
-      shader.vertexShader = `uniform float uWindTime;\n${shader.vertexShader}`.replace(
-        "#include <begin_vertex>",
-        `#include <begin_vertex>
-        float tip = clamp((position.y + 0.41) / 0.82, 0.0, 1.0);
-        vec4 worldPos = instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0);
-        float wave = sin(uWindTime * 2.4 + worldPos.x * 0.65 + worldPos.z * 0.45);
-        transformed.x += wave * 0.24 * tip * tip;
-        transformed.z += cos(uWindTime * 1.8 + worldPos.z * 0.55) * 0.12 * tip * tip;`,
-      );
+      shader.uniforms.uWindTime = uniforms.uWindTime;
+      shader.uniforms.uPlayerCenter = uniforms.uPlayerCenter;
+      shader.uniforms.uFadeStart = uniforms.uFadeStart;
+      shader.uniforms.uFadeEnd = uniforms.uFadeEnd;
+      shader.vertexShader = shader.vertexShader
+        .replace(
+          "#include <common>",
+          `#include <common>
+uniform float uWindTime;
+uniform vec2 uPlayerCenter;
+uniform float uFadeStart;
+uniform float uFadeEnd;
+attribute float meadowPhase;`,
+        )
+        .replace(
+          "#include <begin_vertex>",
+          `#include <begin_vertex>
+vec2 rootXZ = instanceMatrix[3].xz;
+float distToPlayer = length(rootXZ - uPlayerCenter);
+float ringVis = 1.0 - smoothstep(uFadeStart, uFadeEnd, distToPlayer);
+float tip = clamp(position.y / 0.78, 0.0, 1.0);
+float gust = 0.55 + 0.45 * sin(uWindTime * 0.85 - rootXZ.x * 0.38 - rootXZ.y * 0.29);
+vec2 worldWind = vec2(
+  0.06 + 0.14 * gust + 0.045 * sin(uWindTime * 2.1 + meadowPhase),
+  0.025 + 0.055 * cos(uWindTime * 1.55 - rootXZ.x * 0.24 + rootXZ.y * 0.33 + meadowPhase)
+);
+vec2 localBend = vec2(
+  dot(worldWind, normalize(instanceMatrix[0].xz)),
+  dot(worldWind, normalize(instanceMatrix[2].xz))
+);
+transformed.xz += localBend * (tip * tip);
+transformed *= ringVis;`,
+        );
     };
     return mat;
-  }, [windTime]);
+  }, [uniforms]);
 
-  useFrame((_, delta) => {
-    windTime.value += delta;
-  });
   const flowerMat = useMemo(
     () => new MeshStandardMaterial({ color: "#ffffff", roughness: 0.7, emissive: "#221a08", emissiveIntensity: 0.15 }),
     [],
   );
 
+  const streamState = useRef<{
+    world: World | null;
+    tiles: World["tiles"] | null;
+    seed: number;
+    rev: number;
+    cellX: number;
+    cellZ: number;
+    occHash: number;
+    poll: number;
+  }>({
+    world: null,
+    tiles: null,
+    seed: -1,
+    rev: -1,
+    cellX: Number.NaN,
+    cellZ: Number.NaN,
+    occHash: -1,
+    poll: 0,
+  });
+
   useEffect(() => {
-    void getToonGradientMap();
     return () => {
       tuftGeo.dispose();
       flowerGeo.dispose();
@@ -53,81 +126,71 @@ export function MeadowTufts() {
     };
   }, [tuftGeo, flowerGeo, tuftMat, flowerMat]);
 
-  useEffect(() => {
+  useFrame((_, delta) => {
     const tufts = tuftRef.current;
     const flowers = flowerRef.current;
     if (!tufts || !flowers) return;
     const w = getWorld();
-    const dummy = new Object3D();
-    const col = new Color();
-    let tCount = 0;
-    let fCount = 0;
-
-    for (let dz = -RADIUS; dz <= RADIUS; dz++) {
-      for (let dx = -RADIUS; dx <= RADIUS; dx++) {
-        if (dx * dx + dz * dz > RADIUS * RADIUS) continue;
-        const tx = COURT.tx + dx;
-        const ty = COURT.ty + dz;
-        if (w.tiles[ty]?.[tx]?.kind !== "grass") continue;
-        const h = hash2(tx, ty, w.seed + 71);
-        if (h < 0.15) continue;
-
-        const ox = (hash2(tx, ty, w.seed + 13) - 0.5) * 0.72;
-        const oz = (hash2(tx, ty, w.seed + 29) - 0.5) * 0.72;
-        const px = tx + ox;
-        const pz = ty + oz;
-        const py = groundY(w, px, pz);
-
-        for (let b = 0; b < 4 && tCount < MAX_TUFTS; b++) {
-          const bh = hash2(tx + b * 7, ty - b * 11, w.seed + 43 + b);
-          const bx = px + (bh - 0.5) * 0.55;
-          const bz = pz + (hash2(tx - b * 5, ty + b * 9, w.seed + 59) - 0.5) * 0.55;
-          const by = groundY(w, bx, bz);
-          const s = 0.85 + bh * 0.45;
-          dummy.position.set(bx, by + 0.35 * s, bz);
-          dummy.rotation.set((bh - 0.5) * 0.3, bh * Math.PI * 2, (bh - 0.5) * 0.3);
-          dummy.scale.set(s, s, s);
-          dummy.updateMatrix();
-          tufts.setMatrixAt(tCount, dummy.matrix);
-          col.setHSL(0.28 + (bh - 0.5) * 0.04, 0.54, 0.35 + bh * 0.16);
-          tufts.setColorAt(tCount, col);
-          tCount++;
-        }
-
-        if (h > 0.78 && fCount < MAX_FLOWERS) {
-          dummy.position.set(px + 0.14, py + 0.09, pz - 0.12);
-          dummy.rotation.set(0, h * 6.28, 0);
-          dummy.scale.set(1.15, 1.15, 1.15);
-          dummy.updateMatrix();
-          flowers.setMatrixAt(fCount, dummy.matrix);
-          col.set(h > 0.92 ? "#f6dc65" : h > 0.86 ? "#fff4d8" : h > 0.82 ? "#c79aff" : "#a8d8ff");
-          flowers.setColorAt(fCount, col);
-          fCount++;
-        }
-      }
+    const you = w.people.find((p) => p.isPlayer);
+    const px = you?.x ?? COURT.tx;
+    const pz = you?.z ?? COURT.ty;
+    uniforms.uPlayerCenter.value.set(px, pz);
+    if (Number.isFinite(delta)) {
+      uniforms.uWindTime.value += Math.max(0, Math.min(delta, 0.05));
     }
 
-    tufts.count = tCount;
-    tufts.instanceMatrix.needsUpdate = true;
-    if (tufts.instanceColor) tufts.instanceColor.needsUpdate = true;
+    const cellX = Math.round(px / MEADOW_CELL_STEP) * MEADOW_CELL_STEP;
+    const cellZ = Math.round(pz / MEADOW_CELL_STEP) * MEADOW_CELL_STEP;
+    const st = streamState.current;
+    st.poll += Number.isFinite(delta) ? Math.max(0, Math.min(delta, 0.25)) : 0;
 
-    flowers.count = fCount;
-    flowers.instanceMatrix.needsUpdate = true;
-    if (flowers.instanceColor) flowers.instanceColor.needsUpdate = true;
-  }, []);
+    let occHash = st.occHash;
+    if (st.poll >= 0.25 || st.world !== w) {
+      st.poll = 0;
+      occHash =
+        (w.buildings?.length ?? 0) * 131 +
+        (w.placedObjects?.length ?? 0) * 37 +
+        (w.plots?.length ?? 0) * 17 +
+        (w.campfires?.length ?? 0) * 7 +
+        (w.saplings?.length ?? 0) * 3;
+    }
+
+    if (
+      st.world !== w ||
+      st.tiles !== w.tiles ||
+      st.seed !== w.seed ||
+      st.rev !== (w.landRev ?? 0) ||
+      st.cellX !== cellX ||
+      st.cellZ !== cellZ ||
+      st.occHash !== occHash
+    ) {
+      populateMeadowAroundPlayer(w, px, pz, tufts, phases, flowers);
+      st.world = w;
+      st.tiles = w.tiles;
+      st.seed = w.seed;
+      st.rev = w.landRev ?? 0;
+      st.cellX = cellX;
+      st.cellZ = cellZ;
+      st.occHash = occHash;
+    }
+  });
 
   return (
     <group>
       <instancedMesh
+        name="world-meadow-curved-grass"
         ref={tuftRef}
-        args={[tuftGeo, tuftMat, MAX_TUFTS]}
+        args={[tuftGeo, tuftMat, MAX_TUFT_CLUSTERS]}
+        count={0}
         frustumCulled={false}
         raycast={NO_PICK}
         receiveShadow
       />
       <instancedMesh
+        name="world-meadow-wildflowers"
         ref={flowerRef}
-        args={[flowerGeo, flowerMat, MAX_FLOWERS]}
+        args={[flowerGeo, flowerMat, MAX_MEADOW_FLOWERS]}
+        count={0}
         frustumCulled={false}
         raycast={NO_PICK}
       />

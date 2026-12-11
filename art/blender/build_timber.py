@@ -59,14 +59,35 @@ def tube(name, points, radii, mat):
  return ob
 
 def lobe(name, p, size, mat, yaw=0):
- bpy.ops.mesh.primitive_uv_sphere_add(segments=10, ring_count=6, location=xyz(p))
+ bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=1, location=xyz(p))
  ob=bpy.context.object; ob.name=name; ob.scale=(size[0],size[2],size[1]); ob.rotation_euler.z=-yaw
  # Small fixed asymmetry makes softer hand-shaped silhouettes, no random stream.
- for v in ob.data.vertices:
-  v.co.x *= 1+.065*math.sin(v.co.z*5+v.co.y*3)
+ for i, v in enumerate(ob.data.vertices):
+  v.co.x *= 1+.055*math.sin(v.co.z*5+v.co.y*3)
+  v.co.y *= 1+.045*math.cos(v.co.x*4+v.co.z*4)
+  v.co.z *= 1+.04*math.sin(v.co.x*3-v.co.y*5)
  for poly in ob.data.polygons:poly.use_smooth=True
  ob.data.materials.append(mat)
+ ob['is_foliage']=True
  return ob
+
+def apply_fluffy_canopy_normals(ob, center_z):
+ # Outward-projected ("fluffy") canopy normals hide sphere-intersection seams
+ # and catch warm sun lighting uniformly across clustered foliage masses.
+ center=Vector((0.0, 0.0, center_z))
+ ob.data.polygons.foreach_set('use_smooth', [True]*len(ob.data.polygons))
+ ob.data.update()
+ norms=[]
+ for v in ob.data.vertices:
+  outward=(v.co - center)
+  if outward.length < 1e-4:
+   outward=Vector((0.0, 0.0, 1.0))
+  else:
+   outward.normalize()
+  # Blend 75% outward canopy dome normal + 25% local vertex normal for depth
+  blended=(outward*0.75 + v.normal*0.25)
+  norms.append(blended.normalized() if blended.length > 1e-4 else outward)
+ ob.data.normals_split_custom_set_from_vertices(norms)
 
 def normalize(objects, bottom, top, radius):
  bpy.context.view_layer.update()
@@ -102,9 +123,11 @@ if ONLY and manifest_path.exists():
  manifest=json.loads(manifest_path.read_text())
 else:
  manifest={'generator':'Blender '+bpy.app.version_string,'coordinates':'Y-up; assembled mature ground pivot; runtime trunk/crown anchors baked by loader','assets':{}}
+assets=manifest['assets']
+assert isinstance(assets, dict)
 oak=(OUT/'oak.glb').read_bytes()
-assert hashlib.sha256(oak).hexdigest()=='e38306e785170da4e66399611d7e1e715d4ccb40b9693883f63abb66055f0f8a'
-manifest['assets'].setdefault('oak',{'url':'/art/lanternwood/oak.glb','bytes':len(oak),'sha256':hashlib.sha256(oak).hexdigest(),'source':'art/blender/oak-kit.blend','design':'Approved oak retained byte-identical; original local-part anchors'})
+assert hashlib.sha256(oak).hexdigest()=='722df18ee1f9f3498b003b177456ca438b154d40d70d24332ec55a9d46205117'
+assets['oak']={'url':'/art/lanternwood/oak.glb','bytes':len(oak),'sha256':hashlib.sha256(oak).hexdigest(),'source':'art/blender/oak-kit.blend','design':'Approved stylized oak with fluffy canopy normals; original local-part anchors'}
 for species in IDS:
  bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete(use_global=False)
  WHITE=material('export_runtime_palette',(1,1,1));bark=material(species+'_editable_bark',(.34,.23,.15));leaf=material(species+'_editable_leaf',(.26,.42,.24))
@@ -161,6 +184,8 @@ for species in IDS:
    a=k*2.4; y=2.15+k*.37
    crown.append(tube('ghostwood_crown_bough_'+str(k),[(.02,y-.38,0),(math.cos(a)*.32,y-.14,math.sin(a)*.32),(math.cos(a)*.63,y,math.sin(a)*.63)],[.045,.032,.012],leaf))
  normalize(trunk,0,2.1,.88);normalize(crown,1.7,4.2,1.14)
+ for ob in crown:
+  if ob.get('is_foliage'):apply_fluffy_canopy_normals(ob, 2.75)
  stump=[tube(species+'_cut_bole',[(0,0,0),(.012,.14,0),(0,.29,0)],[width*1.45,width*1.2,width*1.1],bark)]
  normalize(stump,0,.29,.4)
  groups={'trunk':trunk,'crown':crown,'stump':stump}
@@ -170,6 +195,7 @@ for species in IDS:
   for i,o in enumerate(small):
    o.name=species+'_'+part+'_editable_'+str(i)
    for v in o.data.vertices:v.co*=1.2/4.2
+   if part=='sapling_crown' and o.get('is_foliage'):apply_fluffy_canopy_normals(o, 2.75*(1.2/4.2))
   groups[part]=small
  bpy.context.scene['timber_species']=species;bpy.context.scene['design']=DESIGNS[species]
  bpy.context.scene['runtime_contract']='Ground Y-up export; mature trunk offset -1.05, crown -2.95; neutral export material'
@@ -186,6 +212,6 @@ for species in IDS:
   game=[(v.x,v.z,-v.y) for v in co]
   parts[o.name]={'vertices':len(co),'triangles':sum(len(p.vertices)-2 for p in o.data.polygons),'min':[round(min(p[i] for p in game),6) for i in range(3)],'max':[round(max(p[i] for p in game),6) for i in range(3)]}
  data=dest.read_bytes()
- manifest['assets'][species]={'url':'/art/lanternwood/'+dest.name,'source':source.relative_to(ROOT).as_posix(),'design':DESIGNS[species],'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest(),'parts':parts}
+ assets[species]={'url':'/art/lanternwood/'+dest.name,'source':source.relative_to(ROOT).as_posix(),'design':DESIGNS[species],'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest(),'parts':parts}
 manifest_path.write_text(json.dumps(manifest,indent=2)+'\n')
-print('TIMBER_EXPORT_OK '+json.dumps({id:a['bytes'] for id,a in manifest['assets'].items()}))
+print('TIMBER_EXPORT_OK '+json.dumps({id:a['bytes'] for id,a in assets.items()}))

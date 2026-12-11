@@ -27,7 +27,7 @@ def rounded(name,size,bevel,material):
     bpy.ops.mesh.primitive_cube_add(size=1)
     o=bpy.context.object;o.name=name;o.dimensions=(size[0],size[2],size[1]);bpy.ops.object.transform_apply(location=False,rotation=False,scale=True)
     o.data.materials.append(material)
-    b=o.modifiers.new('soft hand-shaped edges','BEVEL');b.width=bevel;b.segments=4
+    b=o.modifiers.new('soft hand-shaped edges','BEVEL');b.width=bevel;b.segments=5
     o.modifiers.new('weighted surface normals','WEIGHTED_NORMAL')
     return o
 
@@ -63,21 +63,24 @@ def register(name,objects,anchor):
     for o in objects:o['part']=name;o['anchor']=list(anchor);o['render_only']=True
     parts[name]=objects
 
-# Original FIGURE dimensions/anchors. Broad cheeks, softly tapered jaw.
-o=rounded('head',(.5,.44,.44),.095,skin)
+# Original FIGURE dimensions/anchors. Broad cheeks, softly tapered jaw + cute sculpted ears.
+o=rounded('head',(.5,.44,.44),.115,skin)
 for v in o.data.vertices:
-    if v.co.z<0:v.co.x*=.91
-register('head',[o],(0,.88,0))
-register('torso',[rings('tailored tunic',[(-.18,.45,.30,0),(-.14,.48,.30,0),(-.10,.43,.28,0),(.07,.40,.28,0),(.13,.44,.27,0),(.18,.26,.23,0)],cloth),*[ellipsoid('seated shoulder', (side*.235,.055,0),(.135,.19,.245),cloth) for side in [-1,1]]],(0,.48,0))
-register('arm',[rings('soft tapered sleeve',[(-.14,.105,.115,0),(-.115,.13,.13,0),(.085,.13,.13,0),(.14,.09,.10,0)],cloth,12)],(.32,.42,0))
-register('hand',[rounded('mitten hand',(.13,.10,.13),.04,skin)],(.32,.26,0))
-register('leg',[rings('trouser leg',[(-.11,.14,.16,0),(-.07,.16,.18,0),(.08,.15,.16,0),(.11,.13,.14,0)],leather,12)],(.11,.19,0))
-register('foot',[rounded('rounded boot',(.18,.08,.24),.032,leather)],(.11,.04,.02))
+    if v.co.z<0:v.co.x*=.92
+ears=[ellipsoid('sculpted ear',(side*.225,-.01,0),(.05,.095,.075),skin) for side in [-1,1]]
+register('head',[o,*ears],(0,.88,0))
+register('torso',[rings('tailored tunic',[(-.18,.485,.30,0),(-.135,.49,.295,0),(-.08,.44,.28,0),(.06,.415,.28,0),(.13,.45,.275,0),(.18,.28,.235,0)],cloth,20),*[ellipsoid('seated shoulder', (side*.235,.055,0),(.135,.195,.245),cloth) for side in [-1,1]]],(0,.48,0))
+register('arm',[rings('soft tapered sleeve',[(-.14,.11,.118,0),(-.10,.13,.13,0),(.08,.13,.13,0),(.14,.095,.105,0)],cloth,14)],(.32,.42,0))
+register('hand',[rounded('mitten hand',(.13,.10,.13),.046,skin)],(.32,.26,0))
+register('leg',[rings('trouser leg',[(-.11,.142,.162,0),(-.06,.16,.18,0),(.075,.152,.164,0),(.11,.135,.145,0)],leather,14)],(.11,.19,0))
+# Rounded cuffed boot with sole anchor exact at -0.04 so min.y + FIGURE.foot.y == 0
+boot_sole=rounded('rounded boot',(.18,.08,.24),.036,leather)
+register('foot',[boot_sole],(.11,.04,.02))
 # Curved cloak surface is fully closed: a draped elliptical panel, no cloth sim.
-register('cloak',[rings('draped cape',[(-.25,.53,.09,.01),(-.20,.56,.12,.01),(.05,.42,.09,0),(.22,.25,.07,-.02),(.25,.22,.06,-.02)],cloth)],(0,.50,.18))
-register('helm',[rounded('rounded steel cap',(.54,.22,.50),.09,gold)],(0,1.06,0))
-register('hood',[rounded('soft hood',(.54,.26,.52),.105,cloth)],(0,1.06,-.02))
-register('belt',[rounded('rounded belt pouch',(.26,.16,.06),.025,gold)],(0,.48,-.16))
+register('cloak',[rings('draped cape',[(-.25,.535,.095,.01),(-.19,.56,.12,.01),(.05,.43,.095,0),(.22,.26,.075,-.02),(.25,.225,.065,-.02)],cloth,20)],(0,.50,.18))
+register('helm',[rounded('rounded steel cap',(.54,.22,.50),.098,gold)],(0,1.06,0))
+register('hood',[rounded('soft hood',(.54,.26,.52),.112,cloth)],(0,1.06,-.02))
+register('belt',[rounded('rounded belt pouch',(.26,.16,.06),.028,gold)],(0,.48,-.16))
 # Hair cap: fitted scalp rather than a floating box; swept bangs made from lobes.
 cap=rings('fitted hair crown',[(-.075,.51,.46,0),(-.045,.54,.50,0),(.015,.53,.48,.01),(.07,.42,.38,.02),(.105,.18,.15,.01),(.11,.02,.02,0)],hair)
 bangs=[]

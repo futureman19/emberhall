@@ -1,5 +1,5 @@
 import { RowanCharacterProvider } from "./rowan-character.tsx";
-import { getToonGradientMap } from "./stylized-shading.ts";
+import { applyFresnelRimHighlight, getContactShadowTexture } from "./stylized-shading.ts";
 import { equipmentMaterial, type EquipmentSurface } from "./equipment-material.ts";
 import { AuthoredCharacterGeometry, AuthoredCharacterFace, AuthoredCharacterTunic } from "./authored-character.tsx";
 import { Html } from "@react-three/drei";
@@ -111,7 +111,7 @@ function Mat({ color, ghost }: { color: string; ghost: boolean }) {
   }
   // R3F reuses this material across ghost/invisibility transitions. Restore
   // every switched property explicitly; removed scalar props can reset to 0.
-  return <meshToonMaterial color={color} gradientMap={getToonGradientMap()} opacity={1} transparent={false} depthWrite={true} emissive="#000000" emissiveIntensity={1} />;
+  return <meshStandardMaterial ref={applyFresnelRimHighlight} color={color} roughness={0.82} opacity={1} transparent={false} depthWrite={true} emissive="#000000" emissiveIntensity={1} />;
 }
 
 function Hatchet({ ghost }: { ghost: boolean }) {
@@ -1177,6 +1177,12 @@ function Figure({
   return (
     <RowanCharacterProvider enabled={p.isPlayer && authored} skin={look.skin} hair={look.hairColor} ghost={ghost}>
     <group name={p.isPlayer ? "emberhall-player-figure" : "emberhall-npc-figure"} ref={root} visible={!(p.isPlayer && firstPerson)} position={[p.x, groundAt(p.x, p.z, p.story) + (p.isPlayer ? keepPlayerOffset(p.x, p.z) : 0) + hover, p.z]} rotation={[0, civicVisualYaw(p.facing, authored), 0]}>
+      {!ghost && (
+        <mesh name="character-contact-shadow" rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.018, 0]} raycast={() => {}}>
+          <planeGeometry args={[0.88, 0.88]} />
+          <meshBasicMaterial map={getContactShadowTexture()} transparent opacity={0.58} depthWrite={false} polygonOffset polygonOffsetFactor={-1} />
+        </mesh>
+      )}
       {cloak && (
         <mesh position={[0, FIGURE.cloak.y + bob, FIGURE.cloak.z]} castShadow={!ghost}>
           <AuthoredCharacterGeometry part="cloak" size={FIGURE.cloak.size} authored={authored} />
