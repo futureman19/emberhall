@@ -1,0 +1,73 @@
+{
+  "pack": "pack7-flora-v1",
+  "title": "Emberhall Pack 7: Foliage & Flora (Third Silhouettes + Ground Cover)",
+  "generated_on": "Google Colab T4 (Blender 4.2.9 LTS, Cycles CUDA 48-sample denoised)",
+  "source_blend": "C:/Users/futur/Desktop/emberhall-art-pilots/pack7-flora-v1/pack7_flora.blend",
+  "contact_sheet": "pack7_day_night_contact_sheet.png",
+  "verification": {
+    "source_verify": "SOURCE_VERIFY_OK total_tris=5744",
+    "gltf_loader_verify": "GLTF_LOADER_VERIFY_OK"
+  },
+  "assets": [
+    {
+      "id": "weeping_willow",
+      "file": "weeping_willow.glb",
+      "bytes": 83916,
+      "meshes": 3,
+      "tris": 1400,
+      "materials": 3,
+      "size": [2.44, 3.44, 2.26],
+      "minY": 0.0
+    },
+    {
+      "id": "ancient_yew",
+      "file": "ancient_yew.glb",
+      "bytes": 46588,
+      "meshes": 4,
+      "tris": 668,
+      "materials": 4,
+      "size": [2.11, 3.32, 1.98],
+      "minY": 0.0
+    },
+    {
+      "id": "ghostwood_tree",
+      "file": "ghostwood_tree.glb",
+      "bytes": 49032,
+      "meshes": 3,
+      "tris": 744,
+      "materials": 3,
+      "size": [2.43, 3.38, 1.84],
+      "minY": 0.0
+    },
+    {
+      "id": "thorn_bramble_thicket",
+      "file": "thorn_bramble_thicket.glb",
+      "bytes": 42828,
+      "meshes": 5,
+      "tris": 628,
+      "materials": 5,
+      "size": [1.74, 0.92, 1.60],
+      "minY": 0.0
+    },
+    {
+      "id": "reagent_herb_cluster",
+      "file": "reagent_herb_cluster.glb",
+      "bytes": 62268,
+      "meshes": 6,
+      "tris": 952,
+      "materials": 6,
+      "size": [1.08, 0.71, 1.08],
+      "minY": 0.0
+    },
+    {
+      "id": "water_lily_cattails",
+      "file": "water_lily_cattails.glb",
+      "bytes": 83304,
+      "meshes": 6,
+      "tris": 1352,
+      "materials": 6,
+      "size": [1.29, 1.09, 1.35],
+      "minY": 0.0
+    }
+  ]
+}
