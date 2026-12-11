@@ -23,19 +23,21 @@ PALETTE = {
     "dark_wood": "#3a322c",
     "deep_wood": "#2e241c",
     "rust": "#a85a42",
+    "banner_rust": "#c67755",
     "ranger": "#6a7a48",
     "gold": "#c9a36a",
     "steel": "#8a8680",
     "iron": "#45413d",
     "pale": "#c9c3b6",
     "ember": "#e8b96a",
+    "lantern_glass": "#f2c879",
     "ghost": "#ece6d8",
     "shadow": "#211e1c",
 }
 ANCHORS = {
     "wall_lantern": "Wall contact at (0,0,0); front faces game -Z; light hangs +Y and -Z.",
     "hanging_sign": "Wall contact at (0,0,0); bracket extends -Z; sign hangs +Y.",
-    "rust_banner": "Top-wall rail centered at origin; cloth hangs +Y from the rail.",
+    "rust_banner": "Top-wall rail centered at origin; cloth hangs down -Y from the rail.",
     "shutter_pair": "Window centre at origin; front faces game -Z; static open dressing.",
     "eave_brace": "Inside corner at origin; bracket extends +X and +Y.",
     "loom_workstation": "Ground pivot at (0,0,0); front and bench face game -Z.",
@@ -82,9 +84,9 @@ def material(key):
     bsdf.inputs["Base Color"].default_value = rgba(PALETTE[key])
     bsdf.inputs["Roughness"].default_value = 0.82
     bsdf.inputs["Metallic"].default_value = 0.0
-    if key == "ember":
+    if key in {"ember", "lantern_glass"}:
         bsdf.inputs["Emission Color"].default_value = rgba(PALETTE[key])
-        bsdf.inputs["Emission Strength"].default_value = 2.2
+        bsdf.inputs["Emission Strength"].default_value = 2.2 if key == "ember" else 1.8
     if key in {"gold", "steel", "iron"}:
         bsdf.inputs["Roughness"].default_value = 0.58
         bsdf.inputs["Metallic"].default_value = 0.18 if key == "gold" else 0.32
@@ -158,14 +160,14 @@ def flame(col, centre, pixel=0.055):
 def build_lantern(col):
     box(col, "wall_plate", (0, 0.92, 0), (0.28, 0.62, 0.08), "iron")
     box(col, "plate_inset", (0, 0.92, -0.05), (0.16, 0.44, 0.035), "gold")
-    box(col, "bracket_arm", (0, 1.25, -0.30), (0.11, 0.11, 0.58), "iron")
+    box(col, "bracket_arm", (0, 1.25, -0.30), (0.14, 0.14, 0.58), "steel")
     for i in range(3):
-        box(col, f"stepped_brace_{i}", (0, 1.04 + i * 0.075, -0.13 - i * 0.10), (0.09, 0.09, 0.18), "iron")
-    cylinder(col, "hanging_pin", (0, 1.18, -0.56), 0.045, 0.28, "gold", axis="Y")
+        box(col, f"stepped_brace_{i}", (0, 1.04 + i * 0.075, -0.13 - i * 0.10), (0.11, 0.11, 0.18), "steel")
+    cylinder(col, "hanging_pin", (0, 1.18, -0.56), 0.055, 0.28, "gold", axis="Y")
     box(col, "lantern_top", (0, 0.91, -0.56), (0.48, 0.10, 0.46), "iron")
     box(col, "roof_cap", (0, 1.01, -0.56), (0.34, 0.12, 0.32), "deep_wood")
     box(col, "lantern_base", (0, 0.36, -0.56), (0.46, 0.10, 0.44), "iron")
-    box(col, "warm_glass", (0, 0.63, -0.56), (0.29, 0.43, 0.28), "ember", bevel=False)
+    box(col, "warm_glass", (0, 0.63, -0.56), (0.33, 0.43, 0.32), "lantern_glass", bevel=False)
     for x in (-0.19, 0.19):
         for z in (-0.74, -0.38):
             box(col, "corner_frame", (x, 0.63, z), (0.055, 0.52, 0.055), "steel")
@@ -205,11 +207,11 @@ def build_banner(col):
         y = -0.08 - row * cell
         for column in range(width):
             x = (column - (width - 1) / 2) * cell
-            z = -0.02 + (0.018 if row % 3 == 1 else 0)
-            box(col, f"wool_{row}_{column}", (x, y, z), (cell * 0.99, cell * 0.99, 0.045), "rust", bevel=False)
+            z = -0.02 + (0.032 if row % 3 == 1 else 0)
+            box(col, f"wool_{row}_{column}", (x, y, z), (cell * 0.99, cell * 0.99, 0.045), "banner_rust", bevel=False)
     for x in (-0.42, 0.42):
-        box(col, "gold_side_trim", (x, -0.63, -0.055), (0.055, 1.16, 0.025), "gold", bevel=False)
-    box(col, "gold_top_trim", (0, -0.11, -0.055), (0.88, 0.055, 0.025), "gold", bevel=False)
+        box(col, "gold_side_trim", (x, -0.63, -0.055), (0.07, 1.16, 0.025), "gold", bevel=False)
+    box(col, "gold_top_trim", (0, -0.11, -0.055), (0.88, 0.065, 0.025), "gold", bevel=False)
     flame(col, (0, -0.69, -0.065), pixel=0.082)
 
 
@@ -485,7 +487,7 @@ def main():
         "triangleBudgetPerAsset": 5000,
         "renderDevice": device,
         "blenderVersion": bpy.app.version_string,
-        "integrationStatus": "Review assets only; no game code, placement, collision, deployment, or gameplay acceptance claimed.",
+        "integrationStatus": "Visual-only authored pack; runtime integration and acceptance are tracked separately.",
         "assets": [],
     }
     for asset in ASSET_ORDER:
@@ -517,7 +519,7 @@ def main():
         col.hide_viewport = index != 0
     bpy.context.scene["asset_pack"] = manifest["pack"]
     bpy.context.scene["source_readme"] = "Six named collections share one origin. Toggle one collection visible at a time; STUDIO is never exported."
-    bpy.ops.wm.save_as_mainfile(filepath=str(out / "source" / "settlement_hold.blend"))
+    bpy.ops.wm.save_as_mainfile(filepath=str(out / "source" / "settlement_hold.blend"), compress=False)
     (out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     print("GAMEFORGE_RESULT " + json.dumps({"ok": True, "assets": len(manifest["assets"]), "device": device, "output": str(out)}), flush=True)
 

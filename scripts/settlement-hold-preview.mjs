@@ -249,8 +249,8 @@ async function runOne(spec) {
       await page.evaluate(() => {
         const { useGame, getWorld } = window.__ember;
         const player = getWorld().people.find((person) => person.isPlayer);
-        player.x = 269.5;
-        player.z = 311.5;
+        player.x = 269.75;
+        player.z = 309.5;
         player.path = [];
         useGame.getState().noteHold();
       });
@@ -335,6 +335,7 @@ async function runOne(spec) {
         assert.ok(object?.present && object.visible, `${spec.name}: ${name} present and visible`);
         assert.ok(object.onScreen, `${spec.name}: ${name} on screen at the real camera`);
         assert.ok(object.meshes > 0 && object.triangles > 0, `${spec.name}: ${name} actual mesh geometry`);
+        assert.equal(object.occlusion.length, 0, `${spec.name}: ${name} has no occluded material centers at the tactical camera`);
       }
       const loom = loomObjects.find((entry) => entry.name === "settlement-hold-loom");
       assert.ok(loom?.present && loom.visible && loom.onScreen, `${spec.name}: authored loom visible in its clear fixture`);

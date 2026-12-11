@@ -5,6 +5,7 @@ import test from "node:test";
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import {
+  SETTLEMENT_HOLD_BANK_MOUNTS,
   settlementHoldLoomTransform,
   settlementHoldPreviewFromSearch,
   type SettlementHoldAsset,
@@ -22,6 +23,24 @@ async function load(id: SettlementHoldAsset) {
     "",
   );
   return { bytes, scene: gltf.scene };
+}
+
+async function loadBank() {
+  const bytes = readFileSync(new URL("public/art/lanternwood/bank.glb", root));
+  const gltf = await new GLTFLoader().parseAsync(
+    bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength),
+    "",
+  );
+  return gltf.scene;
+}
+
+function mounted(scene: THREE.Group, mount: { position: [number, number, number]; rotationY: number; scale: number }) {
+  const model = scene.clone(true);
+  model.position.set(...mount.position);
+  model.rotation.y = mount.rotationY;
+  model.scale.setScalar(mount.scale);
+  model.updateMatrixWorld(true);
+  return model;
 }
 
 test("Settlement & Hold art is an exact opt-in and never persists itself", () => {
@@ -60,6 +79,55 @@ test("the three integrated GLBs match their audited hashes, geometry and anchors
   assert.ok(lantern.min.z < -0.7 && lantern.max.z <= 0.05, "lantern bracket leaves the -Z wall");
   const banner = new THREE.Box3().setFromObject((await load("rust_banner")).scene);
   assert.ok(banner.min.y < -1.8 && banner.max.y < 0.15, "banner hangs down from its top rail");
+});
+
+test("polished bank attachments clear the solid wall, roof and each other", async () => {
+  const [{ scene: lanternScene }, { scene: bannerScene }, bank] = await Promise.all([
+    load("wall_lantern"),
+    load("rust_banner"),
+    loadBank(),
+  ]);
+  const materials = (scene: THREE.Group) => {
+    const found = new Map<string, THREE.MeshStandardMaterial>();
+    scene.traverse((object) => {
+      if (!(object instanceof THREE.Mesh)) return;
+      const material = Array.isArray(object.material) ? object.material[0] : object.material;
+      if (material) found.set(material.name, material as THREE.MeshStandardMaterial);
+    });
+    return found;
+  };
+  const cloth = materials(bannerScene).get("EH_banner_rust");
+  assert.ok(cloth, "lighter rust cloth survives GLB export");
+  const luminance = (color: THREE.Color) => color.r * 0.2126 + color.g * 0.7152 + color.b * 0.0722;
+  assert.ok(luminance(cloth.color) > luminance(new THREE.Color("#a85a42")) * 1.35);
+  const glass = materials(lanternScene).get("EH_lantern_glass");
+  assert.ok(glass, "dedicated warm lantern glass survives GLB export");
+  assert.ok(glass.emissiveIntensity >= 1.5);
+  assert.ok(glass.emissive.r > glass.emissive.b * 1.5);
+
+  const lantern = mounted(lanternScene, SETTLEMENT_HOLD_BANK_MOUNTS.lantern);
+  const banner = mounted(bannerScene, SETTLEMENT_HOLD_BANK_MOUNTS.banner);
+  bank.updateMatrixWorld(true);
+  for (const [name, model, mount] of [
+    ["lantern", lantern, SETTLEMENT_HOLD_BANK_MOUNTS.lantern],
+    ["banner", banner, SETTLEMENT_HOLD_BANK_MOUNTS.banner],
+  ] as const) {
+    const bounds = new THREE.Box3().setFromObject(model);
+    assert.ok(bounds.min.z >= 1.49 - 0.0001, `${name} does not penetrate the front plaster face`);
+    assert.ok(bounds.max.x < -0.56, `${name} leaves the bank doorway clear`);
+    assert.ok(bounds.min.y > 0.41, `${name} clears the stone footing`);
+    assert.ok(bounds.max.y < 2.28, `${name} stays below the roof base`);
+    // Corner-mounted props project beyond the roof; measure above their wall support instead.
+    const roofOrigin = new THREE.Vector3(THREE.MathUtils.clamp(mount.position[0], -1.49, 1.49), 6, 1.495);
+    const roofHits = new THREE.Raycaster(roofOrigin, new THREE.Vector3(0, -1, 0)).intersectObject(bank, true);
+    assert.ok(
+      roofHits.some((hit) => hit.point.y > bounds.max.y + 0.35),
+      `${name} has measured clearance below the real bank roof`,
+    );
+  }
+  const lanternBounds = new THREE.Box3().setFromObject(lantern);
+  const bannerBounds = new THREE.Box3().setFromObject(banner);
+  assert.ok(lanternBounds.max.x < bannerBounds.min.x, "corner lantern and adjacent banner have distinct front-left mounting bays");
 });
 
 test("the authored loom stays inside the existing Hold footprint at every rotation", async () => {

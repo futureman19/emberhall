@@ -10,6 +10,12 @@ export const SETTLEMENT_HOLD_VERSION = "v1";
 
 export type SettlementHoldAsset = "wall_lantern" | "rust_banner" | "loom_workstation";
 
+/** Measured front-left corner lantern and adjacent banner; separated, with the doorway clear. */
+export const SETTLEMENT_HOLD_BANK_MOUNTS = {
+  lantern: { position: [-1.75, 0.62, 1.61] as [number, number, number], rotationY: Math.PI, scale: 1 },
+  banner: { position: [-1.0, 1.55, 1.61] as [number, number, number], rotationY: Math.PI, scale: 0.55 },
+};
+
 /** Explicit, non-persistent opt-in. Ordinary games never request these GLBs. */
 export function settlementHoldPreviewFromSearch(search: string): boolean {
   return new URLSearchParams(search).get(SETTLEMENT_HOLD_QUERY) === SETTLEMENT_HOLD_VERSION;

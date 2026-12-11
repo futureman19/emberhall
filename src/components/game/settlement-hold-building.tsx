@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useThree } from "@react-three/fiber";
 import * as THREE from "three";
-import { settlementHoldPreviewEnabled, useSettlementHoldScene } from "./settlement-hold-art";
+import { SETTLEMENT_HOLD_BANK_MOUNTS, settlementHoldPreviewEnabled, useSettlementHoldScene } from "./settlement-hold-art";
 
 const PROBE_NAMES = [
   "settlement-hold-bank-lantern",
@@ -102,20 +102,23 @@ function SettlementHoldProbe() {
   return null;
 }
 
-/** Authored attachments use the bank generator's actual wall coordinates. */
+/** Authored attachments use measured, separated bank mounting bays. */
 export function SettlementHoldBuilding({ x, y, z }: { x: number; y: number; z: number }) {
   const enabled = settlementHoldPreviewEnabled();
   const lantern = useSettlementHoldScene("wall_lantern", enabled);
   const banner = useSettlementHoldScene("rust_banner", enabled);
   if (!enabled) return null;
+  const lanternMount = SETTLEMENT_HOLD_BANK_MOUNTS.lantern;
+  const bannerMount = SETTLEMENT_HOLD_BANK_MOUNTS.banner;
   return (
     <group name="settlement-hold-bank" position={[x, y, z]} userData={{ decorative: true }}>
       {lantern && (
         <primitive
           name="settlement-hold-bank-lantern"
           object={lantern}
-          position={[-1.4, 0.62, 1.54]}
-          rotation={[0, Math.PI, 0]}
+          position={lanternMount.position}
+          rotation={[0, lanternMount.rotationY, 0]}
+          scale={lanternMount.scale}
           dispose={null}
         />
       )}
@@ -123,9 +126,9 @@ export function SettlementHoldBuilding({ x, y, z }: { x: number; y: number; z: n
         <primitive
           name="settlement-hold-bank-banner"
           object={banner}
-          position={[-1.15, 2.25, 1.61]}
-          rotation={[0, Math.PI, 0]}
-          scale={0.65}
+          position={bannerMount.position}
+          rotation={[0, bannerMount.rotationY, 0]}
+          scale={bannerMount.scale}
           dispose={null}
         />
       )}
