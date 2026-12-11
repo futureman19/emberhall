@@ -1,0 +1,73 @@
+{
+  "pack": "pack8-animals-v1",
+  "title": "Emberhall Pack 8: Animals & Ambient Wildlife",
+  "generated_on": "Google Colab T4 (Blender 4.2.9 LTS, Cycles CUDA 48-sample denoised) + local Blender 5.2.1 Y=0 GLB re-export",
+  "source_blend": "C:/Users/futur/Desktop/emberhall-art-pilots/pack8-animals-v1/pack8_animals.blend",
+  "contact_sheet": "pack8_day_night_contact_sheet.png",
+  "verification": {
+    "source_verify": "SOURCE_VERIFY_OK total_tris=6316",
+    "gltf_loader_verify": "GLTF_LOADER_VERIFY_OK"
+  },
+  "assets": [
+    {
+      "id": "red_squirrel",
+      "file": "red_squirrel.glb",
+      "bytes": 73292,
+      "meshes": 5,
+      "tris": 892,
+      "materials": 5,
+      "size": [0.19, 0.39, 0.40],
+      "minY": 0.0
+    },
+    {
+      "id": "meadow_hare",
+      "file": "meadow_hare.glb",
+      "bytes": 69756,
+      "meshes": 4,
+      "tris": 856,
+      "materials": 4,
+      "size": [0.26, 0.48, 0.52],
+      "minY": 0.0
+    },
+    {
+      "id": "pond_duck",
+      "file": "pond_duck.glb",
+      "bytes": 74208,
+      "meshes": 8,
+      "tris": 892,
+      "materials": 8,
+      "size": [0.27, 0.42, 0.55],
+      "minY": 0.0
+    },
+    {
+      "id": "barrow_raven",
+      "file": "barrow_raven.glb",
+      "bytes": 57944,
+      "meshes": 6,
+      "tris": 684,
+      "materials": 6,
+      "size": [0.31, 0.52, 0.48],
+      "minY": 0.0
+    },
+    {
+      "id": "grazing_sheep",
+      "file": "grazing_sheep.glb",
+      "bytes": 78100,
+      "meshes": 4,
+      "tris": 960,
+      "materials": 4,
+      "size": [0.66, 0.90, 1.19],
+      "minY": 0.0
+    },
+    {
+      "id": "antlered_stag",
+      "file": "antlered_stag.glb",
+      "bytes": 155832,
+      "meshes": 5,
+      "tris": 2032,
+      "materials": 5,
+      "size": [0.70, 1.97, 1.59],
+      "minY": 0.0
+    }
+  ]
+}
