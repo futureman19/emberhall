@@ -1,0 +1,15 @@
+{
+  "pack": "pack6-terrain-v1",
+  "title": "Emberhall Colab Pack 6: Terrain & Ground Features",
+  "sourceBlend": "C:/Users/futur/Desktop/emberhall-art-pilots/pack6-terrain-v1/pack6_terrain.blend",
+  "contactSheet": "pack6_day_night_contact_sheet.png",
+  "totalTriangles": 3332,
+  "assets": [
+    { "id": "mossy_shale_cliff", "file": "mossy_shale_cliff.glb", "bytes": 29996, "meshes": 4, "triangles": 436, "materials": 4, "minY": 0.0 },
+    { "id": "road_milestone_kerb", "file": "road_milestone_kerb.glb", "bytes": 37880, "meshes": 8, "triangles": 528, "materials": 8, "minY": 0.0 },
+    { "id": "stepping_stone_ford", "file": "stepping_stone_ford.glb", "bytes": 51336, "meshes": 9, "triangles": 756, "materials": 9, "minY": 0.0 },
+    { "id": "barrow_flagstones", "file": "barrow_flagstones.glb", "bytes": 37872, "meshes": 6, "triangles": 556, "materials": 6, "minY": 0.0 },
+    { "id": "ash_mound_wall", "file": "ash_mound_wall.glb", "bytes": 35544, "meshes": 6, "triangles": 508, "materials": 6, "minY": 0.0 },
+    { "id": "mudbank_boulder_cluster", "file": "mudbank_boulder_cluster.glb", "bytes": 43100, "meshes": 9, "triangles": 548, "materials": 9, "minY": 0.0 }
+  ]
+}

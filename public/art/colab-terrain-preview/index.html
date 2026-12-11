@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Emberhall - Colab Pack 6 Terrain &amp; Ground Features Scale QA</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #14171a; color: #ece6d8; font-family: system-ui, sans-serif; overflow: hidden; }
+    #hud {
+      position: fixed; top: 12px; left: 12px; right: 12px; z-index: 10;
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+      background: rgba(20, 23, 26, 0.88); border: 1px solid #5a4534; border-radius: 10px; padding: 10px 14px;
+    }
+    .title { font-weight: 700; font-size: 15px; }
+    .sub { font-size: 12px; color: #b8b2a6; }
+    .controls { display: flex; flex-wrap: wrap; gap: 6px; }
+    button {
+      background: #252b31; color: #ece6d8; border: 1px solid #5a4534; border-radius: 6px;
+      padding: 6px 10px; font-size: 12px; cursor: pointer;
+    }
+    button.active { background: #6a4a32; border-color: #c9a36a; color: #fff; }
+    #status {
+      position: fixed; bottom: 12px; left: 12px; z-index: 10;
+      background: rgba(20, 23, 26, 0.88); border: 1px solid #3a4046; border-radius: 8px;
+      padding: 8px 12px; font-size: 12px; color: #c9a36a;
+    }
+    canvas { display: block; width: 100vw; height: 100vh; }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "../woodland-shrine/vendor/three.module.js",
+        "three/addons/": "../woodland-shrine/vendor/addons/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="hud">
+    <div>
+      <div class="title">Emberhall - Colab Pack 6: Terrain &amp; Ground Features Scale QA</div>
+      <div class="sub">6 verified GLBs (3,332 tris) | 1m tile grid | cyan pillar = 1.75m player height reference</div>
+    </div>
+    <div class="controls">
+      <button id="btn-game-cam" class="active">Game Camera</button>
+      <button id="btn-close-cam">Close-up</button>
+      <button id="btn-day" class="active">Day</button>
+      <button id="btn-night">Dusk / Night</button>
+    </div>
+  </div>
+  <div id="status">Loading 6 verified Pack 6 GLBs...</div>
+  <script type="module" src="./gallery.js"></script>
+</body>
+</html>
