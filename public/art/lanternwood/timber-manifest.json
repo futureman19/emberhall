@@ -13,8 +13,8 @@
       "url": "/art/lanternwood/timber-pine.glb",
       "source": "art/blender/timber-pine.blend",
       "design": "Scalloped evergreen tiers, lifted branch tips and rounded leader",
-      "bytes": 90784,
-      "sha256": "b1a6eb8270e6a9abbb0cb5dac94638fe69245257829427d8b919ec88570b6128",
+      "bytes": 15372,
+      "sha256": "44524cfd14949195d67f06d9516e0c4413384e1474a5195b84c019a8fe1eb5e1",
       "parts": {
         "pine_trunk": {
           "vertices": 272,
@@ -92,8 +92,8 @@
       "url": "/art/lanternwood/timber-willow.glb",
       "source": "art/blender/timber-willow.blend",
       "design": "Arched arms, umbrella crown and long soft pendant foliage",
-      "bytes": 76008,
-      "sha256": "72a718f7b2ef42ff10663b109c6cb19f465cfcb520f391369dc9e9870feebef0",
+      "bytes": 22316,
+      "sha256": "49eda276dbd8c21b908a232e8c9336a4c4a19642be9b55cc1763ecb185235a9a",
       "parts": {
         "willow_trunk": {
           "vertices": 296,
@@ -171,8 +171,8 @@
       "url": "/art/lanternwood/timber-birch.glb",
       "source": "art/blender/timber-birch.blend",
       "design": "Slender twin forks and airy alternating oval leaf sprays",
-      "bytes": 56972,
-      "sha256": "da88a759631af9efa842e830ab1cbe9264293d42c059a9c18e1bbdf9258179d0",
+      "bytes": 19780,
+      "sha256": "de739a15399b9b9ce4b34b9b048cbbc595fdf19ca83e462bca166e085f80d93c",
       "parts": {
         "birch_trunk": {
           "vertices": 248,
