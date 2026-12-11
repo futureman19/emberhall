@@ -129,6 +129,8 @@
     "src/components/game/rowan-character.tsx",
     "src/components/game/screen-rain.tsx",
     "src/components/game/settings-gump.tsx",
+    "src/components/game/settlement-hold-art.ts",
+    "src/components/game/settlement-hold-building.tsx",
     "src/components/game/settlement-kit.ts",
     "src/components/game/signage-kit.ts",
     "src/components/game/sky-math.ts",
@@ -37510,13 +37512,13 @@
       "canonicalId": "src/components/game/building-meshes.tsx#insideLabel",
       "family": "renderer-helper",
       "catalogSources": [
-        "src/components/game/building-meshes.tsx:54"
+        "src/components/game/building-meshes.tsx:55"
       ],
       "sourceNames": [
         "insideLabel"
       ],
       "rendererLocations": [
-        "src/components/game/building-meshes.tsx:54"
+        "src/components/game/building-meshes.tsx:55"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -37576,13 +37578,13 @@
       "canonicalId": "src/components/game/building-meshes.tsx#occupant",
       "family": "renderer-helper",
       "catalogSources": [
-        "src/components/game/building-meshes.tsx:39"
+        "src/components/game/building-meshes.tsx:40"
       ],
       "sourceNames": [
         "occupant"
       ],
       "rendererLocations": [
-        "src/components/game/building-meshes.tsx:39"
+        "src/components/game/building-meshes.tsx:40"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -48608,6 +48610,336 @@
       "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
     },
     {
+      "id": "renderer-helper:src/components/game/settlement-hold-art.ts#load",
+      "canonicalId": "src/components/game/settlement-hold-art.ts#load",
+      "family": "renderer-helper",
+      "catalogSources": [
+        "src/components/game/settlement-hold-art.ts:47"
+      ],
+      "sourceNames": [
+        "load"
+      ],
+      "rendererLocations": [
+        "src/components/game/settlement-hold-art.ts:47"
+      ],
+      "rendererMapping": "direct AST declaration/name",
+      "surfaces": [
+        "src/components/game/settlement-hold-art.ts"
+      ],
+      "jsxTags": [],
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/settlement-hold-art.ts:40"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:!pending",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/settlement-hold-art.ts:40"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:object instanceof THREE.Mesh",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/settlement-hold-art.ts:40"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "present",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/settlement-hold-art.ts:40"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/components/game/settlement-hold-art.ts:40"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
+      "id": "renderer-helper:src/components/game/settlement-hold-art.ts#settlementHoldLoomTransform",
+      "canonicalId": "src/components/game/settlement-hold-art.ts#settlementHoldLoomTransform",
+      "family": "renderer-helper",
+      "catalogSources": [
+        "src/components/game/settlement-hold-art.ts:33"
+      ],
+      "sourceNames": [
+        "settlementHoldLoomTransform"
+      ],
+      "rendererLocations": [
+        "src/components/game/settlement-hold-art.ts:33"
+      ],
+      "rendererMapping": "direct AST declaration/name",
+      "surfaces": [
+        "src/components/game/settlement-hold-art.ts"
+      ],
+      "jsxTags": [],
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/settlement-hold-art.ts:26"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "present",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/settlement-hold-art.ts:26"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/components/game/settlement-hold-art.ts:26"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
+      "id": "renderer-helper:src/components/game/settlement-hold-art.ts#settlementHoldPreviewEnabled",
+      "canonicalId": "src/components/game/settlement-hold-art.ts#settlementHoldPreviewEnabled",
+      "family": "renderer-helper",
+      "catalogSources": [
+        "src/components/game/settlement-hold-art.ts:25"
+      ],
+      "sourceNames": [
+        "settlementHoldPreviewEnabled"
+      ],
+      "rendererLocations": [
+        "src/components/game/settlement-hold-art.ts:25"
+      ],
+      "rendererMapping": "direct AST declaration/name",
+      "surfaces": [
+        "src/components/game/settlement-hold-art.ts"
+      ],
+      "jsxTags": [],
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/settlement-hold-art.ts:18"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "present",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/settlement-hold-art.ts:18"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/components/game/settlement-hold-art.ts:18"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
+      "id": "renderer-helper:src/components/game/settlement-hold-art.ts#settlementHoldPreviewFromSearch",
+      "canonicalId": "src/components/game/settlement-hold-art.ts#settlementHoldPreviewFromSearch",
+      "family": "renderer-helper",
+      "catalogSources": [
+        "src/components/game/settlement-hold-art.ts:21"
+      ],
+      "sourceNames": [
+        "settlementHoldPreviewFromSearch"
+      ],
+      "rendererLocations": [
+        "src/components/game/settlement-hold-art.ts:21"
+      ],
+      "rendererMapping": "direct AST declaration/name",
+      "surfaces": [
+        "src/components/game/settlement-hold-art.ts"
+      ],
+      "jsxTags": [],
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/settlement-hold-art.ts:14"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "present",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/settlement-hold-art.ts:14"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/components/game/settlement-hold-art.ts:14"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
+      "id": "renderer-helper:src/components/game/settlement-hold-art.ts#useSettlementHoldScene",
+      "canonicalId": "src/components/game/settlement-hold-art.ts#useSettlementHoldScene",
+      "family": "renderer-helper",
+      "catalogSources": [
+        "src/components/game/settlement-hold-art.ts:69"
+      ],
+      "sourceNames": [
+        "useSettlementHoldScene"
+      ],
+      "rendererLocations": [
+        "src/components/game/settlement-hold-art.ts:69"
+      ],
+      "rendererMapping": "direct AST declaration/name",
+      "surfaces": [
+        "src/components/game/settlement-hold-art.ts"
+      ],
+      "jsxTags": [],
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/settlement-hold-art.ts:62"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:!enabled",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/settlement-hold-art.ts:62"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:active",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/settlement-hold-art.ts:62"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:enabled && loaded?.id === id",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/settlement-hold-art.ts:62"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "present",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/settlement-hold-art.ts:62"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/components/game/settlement-hold-art.ts:62"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
       "id": "renderer-helper:src/components/game/settlement-kit.ts#retainSettlementInteriorVoxel",
       "canonicalId": "src/components/game/settlement-kit.ts#retainSettlementInteriorVoxel",
       "family": "renderer-helper",
@@ -52591,7 +52923,7 @@
         "src/components/game/oak-stumps.tsx:4",
         "src/components/game/people-meshes.tsx:29",
         "src/components/game/pile-meshes.tsx:2",
-        "src/components/game/placeable-meshes.tsx:7",
+        "src/components/game/placeable-meshes.tsx:12",
         "src/components/game/pond-autumn.ts:13",
         "src/components/game/pond-grass.ts:4",
         "src/components/game/sky.tsx:7",
@@ -54244,13 +54576,13 @@
       "canonicalId": "src/components/game/placeable-meshes.tsx#placeable-contact-shadow",
       "family": "renderer-name",
       "catalogSources": [
-        "src/components/game/placeable-meshes.tsx:134"
+        "src/components/game/placeable-meshes.tsx:144"
       ],
       "sourceNames": [
         "Piece"
       ],
       "rendererLocations": [
-        "src/components/game/placeable-meshes.tsx:134"
+        "src/components/game/placeable-meshes.tsx:144"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -54293,6 +54625,64 @@
       "status": "inventoried",
       "evidence": [
         "src/components/game/placeable-meshes.tsx:134"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
+      "id": "renderer-name:src/components/game/placeable-meshes.tsx#settlement-hold-loom",
+      "canonicalId": "src/components/game/placeable-meshes.tsx#settlement-hold-loom",
+      "family": "renderer-name",
+      "catalogSources": [
+        "src/components/game/placeable-meshes.tsx:159"
+      ],
+      "sourceNames": [
+        "Piece"
+      ],
+      "rendererLocations": [
+        "src/components/game/placeable-meshes.tsx:159"
+      ],
+      "rendererMapping": "direct AST declaration/name",
+      "surfaces": [
+        "src/components/game/placeable-meshes.tsx"
+      ],
+      "jsxTags": null,
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/placeable-meshes.tsx:159"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "present",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/placeable-meshes.tsx:159"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/components/game/placeable-meshes.tsx:159"
       ],
       "batchOwner": "phase-0-inventory; future-authoring-unassigned",
       "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
@@ -54409,6 +54799,180 @@
       "status": "inventoried",
       "evidence": [
         "src/components/game/river-bridge.tsx:34"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
+      "id": "renderer-name:src/components/game/settlement-hold-building.tsx#settlement-hold-bank",
+      "canonicalId": "src/components/game/settlement-hold-building.tsx#settlement-hold-bank",
+      "family": "renderer-name",
+      "catalogSources": [
+        "src/components/game/settlement-hold-building.tsx:119"
+      ],
+      "sourceNames": [
+        "SettlementHoldBuilding"
+      ],
+      "rendererLocations": [
+        "src/components/game/settlement-hold-building.tsx:119"
+      ],
+      "rendererMapping": "direct AST declaration/name",
+      "surfaces": [
+        "src/components/game/settlement-hold-building.tsx"
+      ],
+      "jsxTags": null,
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/settlement-hold-building.tsx:112"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "present",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/settlement-hold-building.tsx:112"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/components/game/settlement-hold-building.tsx:112"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
+      "id": "renderer-name:src/components/game/settlement-hold-building.tsx#settlement-hold-bank-banner",
+      "canonicalId": "src/components/game/settlement-hold-building.tsx#settlement-hold-bank-banner",
+      "family": "renderer-name",
+      "catalogSources": [
+        "src/components/game/settlement-hold-building.tsx:132"
+      ],
+      "sourceNames": [
+        "SettlementHoldBuilding"
+      ],
+      "rendererLocations": [
+        "src/components/game/settlement-hold-building.tsx:132"
+      ],
+      "rendererMapping": "direct AST declaration/name",
+      "surfaces": [
+        "src/components/game/settlement-hold-building.tsx"
+      ],
+      "jsxTags": null,
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/settlement-hold-building.tsx:124"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "present",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/settlement-hold-building.tsx:124"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/components/game/settlement-hold-building.tsx:124"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
+      "id": "renderer-name:src/components/game/settlement-hold-building.tsx#settlement-hold-bank-lantern",
+      "canonicalId": "src/components/game/settlement-hold-building.tsx#settlement-hold-bank-lantern",
+      "family": "renderer-name",
+      "catalogSources": [
+        "src/components/game/settlement-hold-building.tsx:122"
+      ],
+      "sourceNames": [
+        "SettlementHoldBuilding"
+      ],
+      "rendererLocations": [
+        "src/components/game/settlement-hold-building.tsx:122"
+      ],
+      "rendererMapping": "direct AST declaration/name",
+      "surfaces": [
+        "src/components/game/settlement-hold-building.tsx"
+      ],
+      "jsxTags": null,
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/settlement-hold-building.tsx:115"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "present",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/settlement-hold-building.tsx:115"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/components/game/settlement-hold-building.tsx:115"
       ],
       "batchOwner": "phase-0-inventory; future-authoring-unassigned",
       "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
@@ -55806,13 +56370,13 @@
       "canonicalId": "src/components/game/building-meshes.tsx#BlockLayer",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/building-meshes.tsx:59"
+        "src/components/game/building-meshes.tsx:60"
       ],
       "sourceNames": [
         "BlockLayer"
       ],
       "rendererLocations": [
-        "src/components/game/building-meshes.tsx:59"
+        "src/components/game/building-meshes.tsx:60"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -55932,13 +56496,13 @@
       "canonicalId": "src/components/game/building-meshes.tsx#BuildingGroundingAndLightPool",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/building-meshes.tsx:132"
+        "src/components/game/building-meshes.tsx:133"
       ],
       "sourceNames": [
         "BuildingGroundingAndLightPool"
       ],
       "rendererLocations": [
-        "src/components/game/building-meshes.tsx:132"
+        "src/components/game/building-meshes.tsx:133"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -56010,13 +56574,13 @@
       "canonicalId": "src/components/game/building-meshes.tsx#Buildings",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/building-meshes.tsx:379"
+        "src/components/game/building-meshes.tsx:381"
       ],
       "sourceNames": [
         "Buildings"
       ],
       "rendererLocations": [
-        "src/components/game/building-meshes.tsx:379"
+        "src/components/game/building-meshes.tsx:381"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -56121,13 +56685,13 @@
       "canonicalId": "src/components/game/building-meshes.tsx#GhostAt",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/building-meshes.tsx:463"
+        "src/components/game/building-meshes.tsx:465"
       ],
       "sourceNames": [
         "GhostAt"
       ],
       "rendererLocations": [
-        "src/components/game/building-meshes.tsx:463"
+        "src/components/game/building-meshes.tsx:465"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -56213,13 +56777,13 @@
       "canonicalId": "src/components/game/building-meshes.tsx#OneBuilding",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/building-meshes.tsx:195"
+        "src/components/game/building-meshes.tsx:196"
       ],
       "sourceNames": [
         "OneBuilding"
       ],
       "rendererLocations": [
-        "src/components/game/building-meshes.tsx:195"
+        "src/components/game/building-meshes.tsx:196"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -56229,6 +56793,7 @@
         "BlockLayer",
         "BuildingGroundingAndLightPool",
         "LanternwoodBuilding",
+        "SettlementHoldBuilding",
         "group",
         "primitive"
       ],
@@ -56461,13 +57026,13 @@
       "canonicalId": "src/components/game/building-meshes.tsx#PlaceGhost",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/building-meshes.tsx:456"
+        "src/components/game/building-meshes.tsx:458"
       ],
       "sourceNames": [
         "PlaceGhost"
       ],
       "rendererLocations": [
-        "src/components/game/building-meshes.tsx:456"
+        "src/components/game/building-meshes.tsx:458"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -56529,13 +57094,13 @@
       "canonicalId": "src/components/game/building-meshes.tsx#PreviewLayer",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/building-meshes.tsx:432"
+        "src/components/game/building-meshes.tsx:434"
       ],
       "sourceNames": [
         "PreviewLayer"
       ],
       "rendererLocations": [
-        "src/components/game/building-meshes.tsx:432"
+        "src/components/game/building-meshes.tsx:434"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -67727,13 +68292,13 @@
       "canonicalId": "src/components/game/placeable-meshes.tsx#Layer",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/placeable-meshes.tsx:19"
+        "src/components/game/placeable-meshes.tsx:24"
       ],
       "sourceNames": [
         "Layer"
       ],
       "rendererLocations": [
-        "src/components/game/placeable-meshes.tsx:19"
+        "src/components/game/placeable-meshes.tsx:24"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -67860,13 +68425,13 @@
       "canonicalId": "src/components/game/placeable-meshes.tsx#Piece",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/placeable-meshes.tsx:87"
+        "src/components/game/placeable-meshes.tsx:92"
       ],
       "sourceNames": [
         "Piece"
       ],
       "rendererLocations": [
-        "src/components/game/placeable-meshes.tsx:87"
+        "src/components/game/placeable-meshes.tsx:92"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -67898,10 +68463,18 @@
           "applicability": "source contract; runtime unverified"
         },
         {
-          "id": "predicate:authored",
+          "id": "predicate:blacksmith",
           "status": "inventoried",
           "evidence": [
-            "src/components/game/placeable-meshes.tsx:65"
+            "src/components/game/placeable-meshes.tsx:92"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:definitionId === \"loom\"",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/placeable-meshes.tsx:92"
           ],
           "applicability": "source contract; runtime unverified"
         },
@@ -67918,6 +68491,14 @@
           "status": "inventoried",
           "evidence": [
             "src/components/game/placeable-meshes.tsx:87"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:pilotLoom && loomPose",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/placeable-meshes.tsx:92"
           ],
           "applicability": "source contract; runtime unverified"
         },
@@ -67981,13 +68562,13 @@
       "canonicalId": "src/components/game/placeable-meshes.tsx#Placeables",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/placeable-meshes.tsx:163"
+        "src/components/game/placeable-meshes.tsx:182"
       ],
       "sourceNames": [
         "Placeables"
       ],
       "rendererLocations": [
-        "src/components/game/placeable-meshes.tsx:163"
+        "src/components/game/placeable-meshes.tsx:182"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -68392,6 +68973,222 @@
       "status": "inventoried",
       "evidence": [
         "src/components/game/screen-rain.tsx:10"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
+      "id": "renderer:src/components/game/settlement-hold-building.tsx#SettlementHoldBuilding",
+      "canonicalId": "src/components/game/settlement-hold-building.tsx#SettlementHoldBuilding",
+      "family": "renderer",
+      "catalogSources": [
+        "src/components/game/settlement-hold-building.tsx:111"
+      ],
+      "sourceNames": [
+        "SettlementHoldBuilding"
+      ],
+      "rendererLocations": [
+        "src/components/game/settlement-hold-building.tsx:111"
+      ],
+      "rendererMapping": "direct AST declaration/name",
+      "surfaces": [
+        "src/components/game/settlement-hold-building.tsx"
+      ],
+      "jsxTags": [
+        "SettlementHoldProbe",
+        "group",
+        "primitive"
+      ],
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/settlement-hold-building.tsx:106"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:!enabled",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/settlement-hold-building.tsx:106"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "present",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/settlement-hold-building.tsx:106"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/components/game/settlement-hold-building.tsx:106"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
+      "id": "renderer:src/components/game/settlement-hold-building.tsx#SettlementHoldProbe",
+      "canonicalId": "src/components/game/settlement-hold-building.tsx#SettlementHoldProbe",
+      "family": "renderer",
+      "catalogSources": [
+        "src/components/game/settlement-hold-building.tsx:24"
+      ],
+      "sourceNames": [
+        "SettlementHoldProbe"
+      ],
+      "rendererLocations": [
+        "src/components/game/settlement-hold-building.tsx:24"
+      ],
+      "rendererMapping": "direct AST declaration/name",
+      "surfaces": [
+        "src/components/game/settlement-hold-building.tsx"
+      ],
+      "jsxTags": [],
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/settlement-hold-building.tsx:24"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:!(child instanceof THREE.Mesh)",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/settlement-hold-building.tsx:24"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:!(hit.object instanceof THREE.Mesh) || hit.distance >= targetDistance - 0.03",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/settlement-hold-building.tsx:24"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:!hierarchyVisible(hit.object)",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/settlement-hold-building.tsx:24"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:!object",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/settlement-hold-building.tsx:24"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:!parent.visible",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/settlement-hold-building.tsx:24"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:!qa || !settlementHoldPreviewEnabled()",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/settlement-hold-building.tsx:24"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:Array.isArray(child.material)",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/settlement-hold-building.tsx:24"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:blockers.length",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/settlement-hold-building.tsx:24"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:material",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/settlement-hold-building.tsx:24"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:parent === object",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/settlement-hold-building.tsx:24"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:window.__emberSettlementHold === probe",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/settlement-hold-building.tsx:24"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "present",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/settlement-hold-building.tsx:24"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/components/game/settlement-hold-building.tsx:24"
       ],
       "batchOwner": "phase-0-inventory; future-authoring-unassigned",
       "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
@@ -271367,9 +272164,13 @@
       "sourceNames": [
         "Rotation"
       ],
-      "rendererLocations": [],
-      "rendererMapping": "unresolved; vocabulary/catalog inventory only",
-      "surfaces": [],
+      "rendererLocations": [
+        "src/components/game/settlement-hold-art.ts:5"
+      ],
+      "rendererMapping": "family consumer; per-ID dispatch unverified",
+      "surfaces": [
+        "src/components/game/settlement-hold-art.ts"
+      ],
       "jsxTags": null,
       "states": [
         {
@@ -271413,9 +272214,13 @@
       "sourceNames": [
         "Rotation"
       ],
-      "rendererLocations": [],
-      "rendererMapping": "unresolved; vocabulary/catalog inventory only",
-      "surfaces": [],
+      "rendererLocations": [
+        "src/components/game/settlement-hold-art.ts:5"
+      ],
+      "rendererMapping": "family consumer; per-ID dispatch unverified",
+      "surfaces": [
+        "src/components/game/settlement-hold-art.ts"
+      ],
       "jsxTags": null,
       "states": [
         {
@@ -271459,9 +272264,13 @@
       "sourceNames": [
         "Rotation"
       ],
-      "rendererLocations": [],
-      "rendererMapping": "unresolved; vocabulary/catalog inventory only",
-      "surfaces": [],
+      "rendererLocations": [
+        "src/components/game/settlement-hold-art.ts:5"
+      ],
+      "rendererMapping": "family consumer; per-ID dispatch unverified",
+      "surfaces": [
+        "src/components/game/settlement-hold-art.ts"
+      ],
       "jsxTags": null,
       "states": [
         {
@@ -271505,9 +272314,13 @@
       "sourceNames": [
         "Rotation"
       ],
-      "rendererLocations": [],
-      "rendererMapping": "unresolved; vocabulary/catalog inventory only",
-      "surfaces": [],
+      "rendererLocations": [
+        "src/components/game/settlement-hold-art.ts:5"
+      ],
+      "rendererMapping": "family consumer; per-ID dispatch unverified",
+      "surfaces": [
+        "src/components/game/settlement-hold-art.ts"
+      ],
       "jsxTags": null,
       "states": [
         {
@@ -271552,8 +272365,8 @@
         "Block"
       ],
       "rendererLocations": [
-        "src/components/game/building-meshes.tsx:27",
-        "src/components/game/placeable-meshes.tsx:14"
+        "src/components/game/building-meshes.tsx:28",
+        "src/components/game/placeable-meshes.tsx:19"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
@@ -271604,8 +272417,8 @@
         "Block"
       ],
       "rendererLocations": [
-        "src/components/game/building-meshes.tsx:27",
-        "src/components/game/placeable-meshes.tsx:14"
+        "src/components/game/building-meshes.tsx:28",
+        "src/components/game/placeable-meshes.tsx:19"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
@@ -271656,8 +272469,8 @@
         "Block"
       ],
       "rendererLocations": [
-        "src/components/game/building-meshes.tsx:27",
-        "src/components/game/placeable-meshes.tsx:14"
+        "src/components/game/building-meshes.tsx:28",
+        "src/components/game/placeable-meshes.tsx:19"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
@@ -271708,8 +272521,8 @@
         "Block"
       ],
       "rendererLocations": [
-        "src/components/game/building-meshes.tsx:27",
-        "src/components/game/placeable-meshes.tsx:14"
+        "src/components/game/building-meshes.tsx:28",
+        "src/components/game/placeable-meshes.tsx:19"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
@@ -271760,8 +272573,8 @@
         "Block"
       ],
       "rendererLocations": [
-        "src/components/game/building-meshes.tsx:27",
-        "src/components/game/placeable-meshes.tsx:14"
+        "src/components/game/building-meshes.tsx:28",
+        "src/components/game/placeable-meshes.tsx:19"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
@@ -271812,8 +272625,8 @@
         "Block"
       ],
       "rendererLocations": [
-        "src/components/game/building-meshes.tsx:27",
-        "src/components/game/placeable-meshes.tsx:14"
+        "src/components/game/building-meshes.tsx:28",
+        "src/components/game/placeable-meshes.tsx:19"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
@@ -271864,8 +272677,8 @@
         "Block"
       ],
       "rendererLocations": [
-        "src/components/game/building-meshes.tsx:27",
-        "src/components/game/placeable-meshes.tsx:14"
+        "src/components/game/building-meshes.tsx:28",
+        "src/components/game/placeable-meshes.tsx:19"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
@@ -271916,8 +272729,8 @@
         "Block"
       ],
       "rendererLocations": [
-        "src/components/game/building-meshes.tsx:27",
-        "src/components/game/placeable-meshes.tsx:14"
+        "src/components/game/building-meshes.tsx:28",
+        "src/components/game/placeable-meshes.tsx:19"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
@@ -271968,8 +272781,8 @@
         "Block"
       ],
       "rendererLocations": [
-        "src/components/game/building-meshes.tsx:27",
-        "src/components/game/placeable-meshes.tsx:14"
+        "src/components/game/building-meshes.tsx:28",
+        "src/components/game/placeable-meshes.tsx:19"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
@@ -272020,8 +272833,8 @@
         "Block"
       ],
       "rendererLocations": [
-        "src/components/game/building-meshes.tsx:27",
-        "src/components/game/placeable-meshes.tsx:14"
+        "src/components/game/building-meshes.tsx:28",
+        "src/components/game/placeable-meshes.tsx:19"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
@@ -272072,8 +272885,8 @@
         "Block"
       ],
       "rendererLocations": [
-        "src/components/game/building-meshes.tsx:27",
-        "src/components/game/placeable-meshes.tsx:14"
+        "src/components/game/building-meshes.tsx:28",
+        "src/components/game/placeable-meshes.tsx:19"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [

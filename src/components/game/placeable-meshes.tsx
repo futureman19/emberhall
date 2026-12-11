@@ -1,6 +1,11 @@
 import { useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import { useBlacksmithScene } from "./blacksmith-kit";
+import {
+  settlementHoldLoomTransform,
+  settlementHoldPreviewEnabled,
+  useSettlementHoldScene,
+} from "./settlement-hold-art";
 import * as THREE from "three";
 import { InstancedMesh, Object3D, type MeshStandardMaterial } from "three";
 import { getChamferedBlockGeometry, getContactShadowTexture, interactivePulse, sampleVoxelTone } from "./stylized-shading";
@@ -111,7 +116,12 @@ function Piece({
     for (const v of voxels) bins[v.t].push(new THREE.Vector3(v.x, v.y, v.z));
     return bins;
   }, [voxels]);
-  const authored = useBlacksmithScene(definitionId, !ghost && !highlight);
+  const blacksmith = useBlacksmithScene(definitionId, !ghost && !highlight);
+  const pilotLoom = useSettlementHoldScene(
+    "loom_workstation",
+    !ghost && !highlight && definitionId === "loom" && settlementHoldPreviewEnabled(),
+  );
+  const loomPose = definitionId === "loom" ? settlementHoldLoomTransform(tx, ty, rotation) : null;
   const tint = ghost ? ghostTint(!getHoldBuild().reason) : null;
   const shadowRect = useMemo(() => {
     if (ghost || definitionId.startsWith("floor_")) return null;
@@ -140,9 +150,18 @@ function Piece({
           <meshBasicMaterial map={getContactShadowTexture()} transparent opacity={0.46} depthWrite={false} polygonOffset polygonOffsetFactor={-1} />
         </mesh>
       )}
-      {authored ? (
+      {blacksmith ? (
         <group name={`blacksmith-${definitionId}`} position={[tx + VOX / 2, y0, ty + VOX / 2]} rotation={[0, rotation * Math.PI / 2, 0]}>
-          <primitive object={authored} position={[-VOX / 2, 0, -VOX / 2]} dispose={null} />
+          <primitive object={blacksmith} position={[-VOX / 2, 0, -VOX / 2]} dispose={null} />
+        </group>
+      ) : pilotLoom && loomPose ? (
+        <group
+          name="settlement-hold-loom"
+          position={[loomPose.x, y0, loomPose.z]}
+          rotation={[0, loomPose.rotationY, 0]}
+          userData={{ definitionId }}
+        >
+          <primitive object={pilotLoom} position={loomPose.offset} scale={loomPose.scale} dispose={null} />
         </group>
       ) : KINDS.map((k) => (
         <Layer

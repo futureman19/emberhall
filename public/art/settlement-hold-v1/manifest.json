@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "pack": "Emberhall Settlement & Hold v1",
+  "status": "Opt-in visual preview; not release acceptance",
+  "previewQuery": "?settlement-hold=v1",
+  "generator": "art/blender/settlement-hold-v1/build_settlement_hold.py",
+  "source": "art/blender/settlement-hold-v1/settlement_hold.blend",
+  "coordinates": "Y-up glTF; source fronts face -Z; pivots baked at authored anchors",
+  "assets": {
+    "wall_lantern": {
+      "url": "/art/settlement-hold-v1/wall_lantern.glb",
+      "bytes": 70052,
+      "sha256": "10144ce215dd12f01d6021c21e95e132a9abc6fac26308ba23bb9375c8b1eeea",
+      "meshes": 5,
+      "triangles": 852,
+      "bounds": {
+        "min": [
+          -0.23999999463558197,
+          0.3100000023841858,
+          -0.7900000214576721
+        ],
+        "max": [
+          0.23999999463558197,
+          1.3200000524520874,
+          0.03999999910593033
+        ]
+      }
+    },
+    "rust_banner": {
+      "url": "/art/settlement-hold-v1/rust_banner.glb",
+      "bytes": 128448,
+      "sha256": "33ce40791da44d117970db21f5d68028f4046de3cf71ad827fa128e85b4f3b3f",
+      "meshes": 5,
+      "triangles": 1732,
+      "bounds": {
+        "min": [
+          -0.699999988079071,
+          -1.8343499898910522,
+          -0.07750000059604645
+        ],
+        "max": [
+          0.6999999284744263,
+          0.13040779531002045,
+          0.5799999833106995
+        ]
+      }
+    },
+    "loom_workstation": {
+      "url": "/art/settlement-hold-v1/loom_workstation.glb",
+      "bytes": 129104,
+      "sha256": "482dfd5008ce074798b5132ed39309a2592491090b4f422eb448a456aa95883a",
+      "meshes": 7,
+      "triangles": 1644,
+      "bounds": {
+        "min": [
+          -0.7649999856948853,
+          0,
+          -0.9199999570846558
+        ],
+        "max": [
+          0.7649999856948853,
+          1.4300000667572021,
+          0.3850000202655792
+        ]
+      }
+    }
+  }
+}

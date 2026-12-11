@@ -18,6 +18,7 @@ import type { Building, BuildingKind } from "@/game/types";
 
 import { LANTERNWOOD_BLOCKS, lanternwoodInfluence } from "./lanternwood-art";
 import { LanternwoodBuilding } from "./lanternwood-dressing";
+import { SettlementHoldBuilding } from "./settlement-hold-building";
 import { useArtistKit, usesBlenderHall } from "./lanternwood-kit";
 import { settlementKitName, retainSettlementInteriorVoxel } from "./settlement-kit";
 import { hospitalityKitName, retainHospitalityInteriorVoxel } from "./hospitality-kit";
@@ -334,6 +335,7 @@ function OneBuilding({ b, inside }: { b: Building; inside: boolean }) {
       }}
     >
       {exterior && authored && <primitive name={`blender-${kitName}-exterior`} object={authored} position={[b.tx, y0, b.ty]} dispose={null} />}
+      {exterior && b.kind === "bank" && <SettlementHoldBuilding x={b.tx} y={y0} z={b.ty} />}
       <BuildingGroundingAndLightPool b={b} y0={y0} />
       {furnishings && <primitive name={`blender-interior-${b.kind}`} object={furnishings} position={[b.tx, y0, b.ty]} dispose={null} />}
       {furnishings && KINDS.map(k => (
