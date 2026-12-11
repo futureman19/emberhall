@@ -1,0 +1,19 @@
+{
+  "pack": "pack10-weapons-v1",
+  "title": "Emberhall Pack 10: 3D Weapons, Shields & Gear",
+  "sourceBlend": "C:/Users/futur/Desktop/emberhall-art-pilots/pack10-weapons-v1/pack10_weapons.blend",
+  "contactSheet": "pack10_day_night_contact_sheet.png",
+  "totalTriangles": 5520,
+  "verification": {
+    "sourceReopen": "SOURCE_VERIFY_OK",
+    "gltfLoader": "GLTF_LOADER_VERIFY_OK"
+  },
+  "assets": [
+    { "id": "iron_longsword", "file": "iron_longsword.glb", "bytes": 72796, "meshes": 4, "triangles": 956, "materials": 4, "size": [0.34, 1.19, 0.05] },
+    { "id": "oak_kite_shield", "file": "oak_kite_shield.glb", "bytes": 86092, "meshes": 6, "triangles": 1020, "materials": 6, "size": [0.65, 1.04, 0.17] },
+    { "id": "steel_war_axe", "file": "steel_war_axe.glb", "bytes": 52372, "meshes": 5, "triangles": 684, "materials": 5, "size": [0.55, 1.15, 0.06] },
+    { "id": "ashwood_longbow", "file": "ashwood_longbow.glb", "bytes": 59356, "meshes": 6, "triangles": 800, "materials": 6, "size": [0.67, 1.59, 0.06] },
+    { "id": "ember_staff", "file": "ember_staff.glb", "bytes": 63872, "meshes": 5, "triangles": 828, "materials": 5, "size": [0.21, 1.71, 0.21] },
+    { "id": "leather_adventurer_pack", "file": "leather_adventurer_pack.glb", "bytes": 91420, "meshes": 5, "triangles": 1232, "materials": 5, "size": [0.66, 0.69, 0.44] }
+  ]
+}
