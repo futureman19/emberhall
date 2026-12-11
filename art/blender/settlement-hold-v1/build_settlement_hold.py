@@ -27,10 +27,10 @@ PALETTE = {
     "ranger": "#6a7a48",
     "gold": "#c9a36a",
     "steel": "#8a8680",
-    "iron": "#45413d",
+    "iron": "#5c554f",
     "pale": "#c9c3b6",
     "ember": "#e8b96a",
-    "lantern_glass": "#f2c879",
+    "lantern_glass": "#e8a24d",
     "ghost": "#ece6d8",
     "shadow": "#211e1c",
 }
@@ -86,7 +86,9 @@ def material(key):
     bsdf.inputs["Metallic"].default_value = 0.0
     if key in {"ember", "lantern_glass"}:
         bsdf.inputs["Emission Color"].default_value = rgba(PALETTE[key])
-        bsdf.inputs["Emission Strength"].default_value = 2.2 if key == "ember" else 1.8
+        bsdf.inputs["Emission Strength"].default_value = 2.2 if key == "ember" else 0.75
+    if key == "lantern_glass":
+        bsdf.inputs["Roughness"].default_value = 0.38
     if key in {"gold", "steel", "iron"}:
         bsdf.inputs["Roughness"].default_value = 0.58
         bsdf.inputs["Metallic"].default_value = 0.18 if key == "gold" else 0.32
@@ -198,6 +200,8 @@ def build_sign(col):
 
 
 def build_banner(col):
+    for x in (-0.42, 0.42):
+        box(col, "wall_standoff", (x, 0.06, 0.29), (0.05, 0.05, 0.58), "steel")
     cylinder(col, "top_rail", (0, 0.06, 0), 0.045, 1.18, "deep_wood", axis="X")
     for x in (-0.64, 0.64):
         cylinder(col, "rail_finial", (x, 0.06, 0), 0.075, 0.12, "gold", axis="X")

@@ -102,7 +102,7 @@ test("polished bank attachments clear the solid wall, roof and each other", asyn
   assert.ok(luminance(cloth.color) > luminance(new THREE.Color("#a85a42")) * 1.35);
   const glass = materials(lanternScene).get("EH_lantern_glass");
   assert.ok(glass, "dedicated warm lantern glass survives GLB export");
-  assert.ok(glass.emissiveIntensity >= 1.5);
+  assert.ok(glass.emissiveIntensity >= 0.5 && glass.emissiveIntensity <= 1.0, "warm glass stays amber without clipping to white");
   assert.ok(glass.emissive.r > glass.emissive.b * 1.5);
 
   const lantern = mounted(lanternScene, SETTLEMENT_HOLD_BANK_MOUNTS.lantern);
@@ -128,6 +128,17 @@ test("polished bank attachments clear the solid wall, roof and each other", asyn
   const lanternBounds = new THREE.Box3().setFromObject(lantern);
   const bannerBounds = new THREE.Box3().setFromObject(banner);
   assert.ok(lanternBounds.max.x < bannerBounds.min.x, "corner lantern and adjacent banner have distinct front-left mounting bays");
+  assert.ok(Math.abs(lanternBounds.min.z - 1.49) < 0.0002, "lantern wall plate meets the real front structural post");
+  const clothBounds = new THREE.Box3();
+  const standoffBounds = new THREE.Box3();
+  banner.traverse((object) => {
+    if (!(object instanceof THREE.Mesh)) return;
+    const material = Array.isArray(object.material) ? object.material[0] : object.material;
+    if (material?.name !== "EH_steel") clothBounds.expandByObject(object);
+    else standoffBounds.expandByObject(object);
+  });
+  assert.ok(!clothBounds.isEmpty() && clothBounds.min.z > 1.67, "banner cloth and rail clear the real window sill's front face");
+  assert.ok(!standoffBounds.isEmpty() && Math.abs(standoffBounds.min.z - 1.49) < 0.001, "scaled banner standoffs meet the front wall");
 });
 
 test("the authored loom stays inside the existing Hold footprint at every rotation", async () => {

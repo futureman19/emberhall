@@ -50,11 +50,15 @@ function SettlementHoldProbe() {
             let meshes = 0;
             let triangles = 0;
             const occlusion: Array<Record<string, unknown>> = [];
+            const materialNames = new Set<string>();
             object.traverse((child) => {
               if (!(child instanceof THREE.Mesh)) return;
               meshes += 1;
               const geometry = child.geometry;
               triangles += (geometry.index?.count ?? geometry.attributes.position.count) / 3;
+              for (const material of Array.isArray(child.material) ? child.material : [child.material]) {
+                if (material) materialNames.add(material.name);
+              }
               const meshCenter = new THREE.Box3().setFromObject(child).getCenter(new THREE.Vector3());
               const targetDistance = camera.position.distanceTo(meshCenter);
               const direction = meshCenter.clone().sub(camera.position).normalize();
@@ -81,6 +85,7 @@ function SettlementHoldProbe() {
               visible,
               meshes,
               triangles,
+              materials: [...materialNames].sort(),
               occlusion,
               worldBounds: { min: bounds.min.toArray(), max: bounds.max.toArray() },
               ndc: ndc.toArray(),

@@ -48614,13 +48614,13 @@
       "canonicalId": "src/components/game/settlement-hold-art.ts#load",
       "family": "renderer-helper",
       "catalogSources": [
-        "src/components/game/settlement-hold-art.ts:40"
+        "src/components/game/settlement-hold-art.ts:47"
       ],
       "sourceNames": [
         "load"
       ],
       "rendererLocations": [
-        "src/components/game/settlement-hold-art.ts:40"
+        "src/components/game/settlement-hold-art.ts:47"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -48688,13 +48688,13 @@
       "canonicalId": "src/components/game/settlement-hold-art.ts#settlementHoldLoomTransform",
       "family": "renderer-helper",
       "catalogSources": [
-        "src/components/game/settlement-hold-art.ts:26"
+        "src/components/game/settlement-hold-art.ts:33"
       ],
       "sourceNames": [
         "settlementHoldLoomTransform"
       ],
       "rendererLocations": [
-        "src/components/game/settlement-hold-art.ts:26"
+        "src/components/game/settlement-hold-art.ts:33"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -48746,13 +48746,13 @@
       "canonicalId": "src/components/game/settlement-hold-art.ts#settlementHoldPreviewEnabled",
       "family": "renderer-helper",
       "catalogSources": [
-        "src/components/game/settlement-hold-art.ts:18"
+        "src/components/game/settlement-hold-art.ts:25"
       ],
       "sourceNames": [
         "settlementHoldPreviewEnabled"
       ],
       "rendererLocations": [
-        "src/components/game/settlement-hold-art.ts:18"
+        "src/components/game/settlement-hold-art.ts:25"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -48804,13 +48804,13 @@
       "canonicalId": "src/components/game/settlement-hold-art.ts#settlementHoldPreviewFromSearch",
       "family": "renderer-helper",
       "catalogSources": [
-        "src/components/game/settlement-hold-art.ts:14"
+        "src/components/game/settlement-hold-art.ts:21"
       ],
       "sourceNames": [
         "settlementHoldPreviewFromSearch"
       ],
       "rendererLocations": [
-        "src/components/game/settlement-hold-art.ts:14"
+        "src/components/game/settlement-hold-art.ts:21"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -48862,13 +48862,13 @@
       "canonicalId": "src/components/game/settlement-hold-art.ts#useSettlementHoldScene",
       "family": "renderer-helper",
       "catalogSources": [
-        "src/components/game/settlement-hold-art.ts:62"
+        "src/components/game/settlement-hold-art.ts:69"
       ],
       "sourceNames": [
         "useSettlementHoldScene"
       ],
       "rendererLocations": [
-        "src/components/game/settlement-hold-art.ts:62"
+        "src/components/game/settlement-hold-art.ts:69"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -54808,13 +54808,13 @@
       "canonicalId": "src/components/game/settlement-hold-building.tsx#settlement-hold-bank",
       "family": "renderer-name",
       "catalogSources": [
-        "src/components/game/settlement-hold-building.tsx:112"
+        "src/components/game/settlement-hold-building.tsx:119"
       ],
       "sourceNames": [
         "SettlementHoldBuilding"
       ],
       "rendererLocations": [
-        "src/components/game/settlement-hold-building.tsx:112"
+        "src/components/game/settlement-hold-building.tsx:119"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -54866,13 +54866,13 @@
       "canonicalId": "src/components/game/settlement-hold-building.tsx#settlement-hold-bank-banner",
       "family": "renderer-name",
       "catalogSources": [
-        "src/components/game/settlement-hold-building.tsx:124"
+        "src/components/game/settlement-hold-building.tsx:132"
       ],
       "sourceNames": [
         "SettlementHoldBuilding"
       ],
       "rendererLocations": [
-        "src/components/game/settlement-hold-building.tsx:124"
+        "src/components/game/settlement-hold-building.tsx:132"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -54924,13 +54924,13 @@
       "canonicalId": "src/components/game/settlement-hold-building.tsx#settlement-hold-bank-lantern",
       "family": "renderer-name",
       "catalogSources": [
-        "src/components/game/settlement-hold-building.tsx:115"
+        "src/components/game/settlement-hold-building.tsx:122"
       ],
       "sourceNames": [
         "SettlementHoldBuilding"
       ],
       "rendererLocations": [
-        "src/components/game/settlement-hold-building.tsx:115"
+        "src/components/game/settlement-hold-building.tsx:122"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -68982,13 +68982,13 @@
       "canonicalId": "src/components/game/settlement-hold-building.tsx#SettlementHoldBuilding",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/settlement-hold-building.tsx:106"
+        "src/components/game/settlement-hold-building.tsx:111"
       ],
       "sourceNames": [
         "SettlementHoldBuilding"
       ],
       "rendererLocations": [
-        "src/components/game/settlement-hold-building.tsx:106"
+        "src/components/game/settlement-hold-building.tsx:111"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -69123,7 +69123,23 @@
           "applicability": "source contract; runtime unverified"
         },
         {
+          "id": "predicate:Array.isArray(child.material)",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/settlement-hold-building.tsx:24"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
           "id": "predicate:blockers.length",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/settlement-hold-building.tsx:24"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:material",
           "status": "inventoried",
           "evidence": [
             "src/components/game/settlement-hold-building.tsx:24"

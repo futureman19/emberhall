@@ -105,9 +105,20 @@ async function runOne(spec) {
   if (spec.fallback) {
     await page.route("**/art/settlement-hold-v1/*.glb", (route) => route.abort());
   }
-  // One deterministic fresh world per case; no existing player save is read or written.
+  // Preserve the constant world RNG, but never collapse Three.js generateUUID calls
+  // onto one UUID: GLTFLoader keys cloned materials by UUID.
   await page.addInitScript(() => {
-    Math.random = () => 0.424242424242;
+    let uuidState = 0x6d2b79f5;
+    Math.random = () => {
+      const stack = new Error().stack ?? "";
+      if (!stack.includes("generateUUID")) return 0.424242424242;
+      uuidState |= 0;
+      uuidState = (uuidState + 0x6d2b79f5) | 0;
+      let value = uuidState;
+      value = Math.imul(value ^ (value >>> 15), value | 1);
+      value ^= value + Math.imul(value ^ (value >>> 7), value | 61);
+      return ((value ^ (value >>> 14)) >>> 0) / 4294967296;
+    };
     window.localStorage.clear();
   });
   try {
@@ -127,15 +138,25 @@ async function runOne(spec) {
       const { useGame, getWorld } = window.__ember;
       useGame.setState({ phase: "playing", panel: "none", openBook: false });
       const world = getWorld();
+      useGame.getState().speed(0);
+      world.tickCount = 0;
       world.hour = 12;
       world.weather = { kind: "clear", cloud: 0, wet: 0, wind: 0.2, untilHour: 20, rolls: 0, douseHour: 0 };
       world.player.ghost = false;
       world.player.pack.board = 100;
-      useGame.getState().speed(0);
       useGame.getState().noteHold();
     });
     await page.waitForSelector("canvas");
     await page.waitForTimeout(1200);
+    row.prePlacement = await page.evaluate(() => {
+      const world = window.__ember.getWorld();
+      return {
+        tickCount: world.tickCount,
+        ids: Object.fromEntries(
+          ["buildings", "people", "fauna", "piles", "placedObjects", "structures"].map((key) => [key, world[key].map((record) => record.id)]),
+        ),
+      };
+    });
 
     // Native Hold -> Work -> Loom -> canvas input, equivalent to the ordinary build flow.
     await page.getByRole("button", { name: "Hold", exact: true }).click();
@@ -171,7 +192,7 @@ async function runOne(spec) {
       const world = getWorld();
       const loom = world.placedObjects.find((piece) => piece.definitionId === "loom");
       if (!loom) throw new Error("native loom missing before inspection");
-      const moveError = commands.moveObject(world, loom.id, 270, 310);
+      const moveError = commands.moveObject(world, loom.id, 271, 310);
       const rotateError = commands.rotateObject(world, loom.id, 2);
       if (moveError || rotateError) throw new Error(JSON.stringify({ moveError, rotateError }));
       useGame.getState().setPanel("none");
@@ -181,7 +202,7 @@ async function runOne(spec) {
         board: world.player.pack.board,
       };
     });
-    assert.equal(row.inspection.object.tx, 270);
+    assert.equal(row.inspection.object.tx, 271);
     assert.equal(row.inspection.object.ty, 310);
     assert.equal(row.inspection.object.rotation, 2);
     assert.equal(row.inspection.board, 94);
@@ -225,7 +246,7 @@ async function runOne(spec) {
     await page.evaluate(() => {
       const { useGame, getWorld } = window.__ember;
       const player = getWorld().people.find((person) => person.isPlayer);
-      player.x = 267.5;
+      player.x = 268.5;
       player.z = 310.5;
       player.path = [];
       useGame.getState().noteHold();
@@ -249,7 +270,7 @@ async function runOne(spec) {
       await page.evaluate(() => {
         const { useGame, getWorld } = window.__ember;
         const player = getWorld().people.find((person) => person.isPlayer);
-        player.x = 269.75;
+        player.x = 270.75;
         player.z = 309.5;
         player.path = [];
         useGame.getState().noteHold();
@@ -269,7 +290,7 @@ async function runOne(spec) {
       await page.evaluate(() => {
         const { useGame, getWorld } = window.__ember;
         const player = getWorld().people.find((person) => person.isPlayer);
-        player.x = 260.5;
+        player.x = 260;
         player.z = 297.5;
         player.path = [];
         useGame.getState().noteHold();
@@ -286,10 +307,18 @@ async function runOne(spec) {
 
     if (!spec.mobile) {
       await page.mouse.move(row.viewport.width / 2, row.viewport.height / 2);
-      for (let step = 0; step < 6; step += 1) {
+      for (let step = 0; step < 18; step += 1) {
         await page.mouse.wheel(0, -600);
         await page.waitForTimeout(100);
       }
+      await page.evaluate(() => {
+        const { useGame, getWorld } = window.__ember;
+        const player = getWorld().people.find((person) => person.isPlayer);
+        player.x = 270.75;
+        player.z = 309.5;
+        player.path = [];
+        useGame.getState().noteHold();
+      });
       await page.waitForTimeout(1200);
       row.loomClose = await page.evaluate(() => ({
         camera: window.__emberCamera?.getCamera(),
@@ -304,7 +333,7 @@ async function runOne(spec) {
       await page.evaluate(() => {
         const { useGame, getWorld } = window.__ember;
         const player = getWorld().people.find((person) => person.isPlayer);
-        player.x = 260.5;
+        player.x = 260;
         player.z = 297.5;
         player.path = [];
         useGame.getState().noteHold();
@@ -337,14 +366,36 @@ async function runOne(spec) {
         assert.ok(object.meshes > 0 && object.triangles > 0, `${spec.name}: ${name} actual mesh geometry`);
         assert.equal(object.occlusion.length, 0, `${spec.name}: ${name} has no occluded material centers at the tactical camera`);
       }
+      const lanternMaterials = bankObjects.find((entry) => entry.name === "settlement-hold-bank-lantern")?.materials ?? [];
+      assert.ok(
+        ["EH_iron", "EH_steel", "EH_lantern_glass"].every((name) => lanternMaterials.includes(name)),
+        `${spec.name}: runtime lantern keeps distinct iron, steel and emissive glass materials`,
+      );
+      const bannerMaterials = bankObjects.find((entry) => entry.name === "settlement-hold-bank-banner")?.materials ?? [];
+      assert.ok(bannerMaterials.includes("EH_banner_rust") && bannerMaterials.includes("EH_steel"), `${spec.name}: runtime banner keeps cloth and standoffs distinct`);
       const loom = loomObjects.find((entry) => entry.name === "settlement-hold-loom");
       assert.ok(loom?.present && loom.visible && loom.onScreen, `${spec.name}: authored loom visible in its clear fixture`);
       assert.ok(loom.meshes > 0 && loom.triangles > 0, `${spec.name}: authored loom actual mesh geometry`);
       const closeLoom = row.loomClose.art?.objects.find((entry) => entry.name === "settlement-hold-loom");
-      assert.ok(closeLoom?.onScreen, `${spec.name}: authored loom remains on screen in the native-zoom close-up`);
+      const assertReadableClose = (object, name) => {
+        assert.ok(object?.present && object.visible, `${spec.name}: ${name} present in the close-up`);
+        assert.ok(object.meshes > 0 && object.triangles > 0, `${spec.name}: ${name} close-up has real geometry`);
+        assert.ok(object.onScreen, `${spec.name}: ${name} remains on screen in the close-up`);
+        assert.equal(object.occlusion.length, 0, `${spec.name}: ${name} close-up has no occluded material centers`);
+        assert.ok(
+          object.screen.x > 30 && object.screen.x < row.viewport.width - 30
+            && object.screen.y > 120 && object.screen.y < row.viewport.height - 100,
+          `${spec.name}: ${name} close-up clears the viewport edges and HUD`,
+        );
+      };
+      assertReadableClose(closeLoom, "authored loom");
+      for (const name of ["settlement-hold-bank-lantern", "settlement-hold-bank-banner"]) {
+        assertReadableClose(row.bankClose.art?.objects.find((entry) => entry.name === name), name);
+      }
       const loadedUrls = new Set(row.assets.filter((asset) => asset.url.includes("/settlement-hold-v1/") && asset.status === 200).map((asset) => asset.url));
       assert.equal(loadedUrls.size, 3);
       row.checks.push("three actual GLBs visible at the tactical camera");
+      row.checks.push("loom and both bank attachments are unobstructed with HUD-safe margins in close-ups");
     }
     assert.equal(row.errors.length, 0, `${spec.name}: no page/console/WebGL errors`);
     row.checks.push("no captured runtime or WebGL errors");
@@ -386,6 +437,7 @@ for (const viewport of ["desktop", "mobile"]) {
   const comparison = { viewport, passed: false };
   try {
     assert.ok(baseline.passed && candidate.passed, `${viewport}: both rows must pass before comparison`);
+    assert.deepEqual(candidate.prePlacement, baseline.prePlacement, `${viewport}: identical paused world and IDs before native placement`);
     const nativeFingerprint = (row) => ({
       definitionId: row.nativePlacement.object.definitionId,
       tx: row.nativePlacement.object.tx,

@@ -9,8 +9,8 @@
   "assets": {
     "wall_lantern": {
       "url": "/art/settlement-hold-v1/wall_lantern.glb",
-      "bytes": 70176,
-      "sha256": "701b8611ff70689d703ed41ec44d887015ca844df28c475a6bc8ef739538bd1f",
+      "bytes": 70052,
+      "sha256": "10144ce215dd12f01d6021c21e95e132a9abc6fac26308ba23bb9375c8b1eeea",
       "meshes": 5,
       "triangles": 852,
       "bounds": {
@@ -28,10 +28,10 @@
     },
     "rust_banner": {
       "url": "/art/settlement-hold-v1/rust_banner.glb",
-      "bytes": 120688,
-      "sha256": "817787a2d9bbb4c2028a3c4245c456eb96d6e7a7f9922a2bd4fcda17d60d2103",
-      "meshes": 4,
-      "triangles": 1644,
+      "bytes": 128448,
+      "sha256": "33ce40791da44d117970db21f5d68028f4046de3cf71ad827fa128e85b4f3b3f",
+      "meshes": 5,
+      "triangles": 1732,
       "bounds": {
         "min": [
           -0.699999988079071,
@@ -41,7 +41,7 @@
         "max": [
           0.6999999284744263,
           0.13040779531002045,
-          0.07040780037641525
+          0.5799999833106995
         ]
       }
     },

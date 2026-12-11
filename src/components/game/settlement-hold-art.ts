@@ -10,10 +10,11 @@ export const SETTLEMENT_HOLD_VERSION = "v1";
 
 export type SettlementHoldAsset = "wall_lantern" | "rust_banner" | "loom_workstation";
 
-/** Measured front-left corner lantern and adjacent banner; separated, with the doorway clear. */
+/** Lantern plate meets the real front-left post; the compact banner clears the doorway. */
 export const SETTLEMENT_HOLD_BANK_MOUNTS = {
-  lantern: { position: [-1.75, 0.62, 1.61] as [number, number, number], rotationY: Math.PI, scale: 1 },
-  banner: { position: [-1.0, 1.55, 1.61] as [number, number, number], rotationY: Math.PI, scale: 0.55 },
+  lantern: { position: [-1.44, 0.62, 1.53] as [number, number, number], rotationY: Math.PI, scale: 1 },
+  // Scaled standoffs meet the front wall; the cloth stays ahead of the sill.
+  banner: { position: [-0.89, 1.55, 1.74] as [number, number, number], rotationY: Math.PI, scale: 0.43 },
 };
 
 /** Explicit, non-persistent opt-in. Ordinary games never request these GLBs. */
