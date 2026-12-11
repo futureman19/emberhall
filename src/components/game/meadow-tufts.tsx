@@ -8,9 +8,9 @@ import { hash2 } from "@/game/rng";
 import { getToonGradientMap } from "./stylized-shading";
 
 const NO_PICK = () => {};
-const RADIUS = 26;
-const MAX_TUFTS = 720;
-const MAX_FLOWERS = 160;
+const RADIUS = 28;
+const MAX_TUFTS = 2400;
+const MAX_FLOWERS = 240;
 
 export function MeadowTufts() {
   const tuftRef = useRef<InstancedMesh>(null);
@@ -70,7 +70,7 @@ export function MeadowTufts() {
         const ty = COURT.ty + dz;
         if (w.tiles[ty]?.[tx]?.kind !== "grass") continue;
         const h = hash2(tx, ty, w.seed + 71);
-        if (h < 0.35) continue;
+        if (h < 0.15) continue;
 
         const ox = (hash2(tx, ty, w.seed + 13) - 0.5) * 0.72;
         const oz = (hash2(tx, ty, w.seed + 29) - 0.5) * 0.72;
@@ -78,14 +78,18 @@ export function MeadowTufts() {
         const pz = ty + oz;
         const py = groundY(w, px, pz);
 
-        if (tCount < MAX_TUFTS) {
-          const s = 0.75 + hash2(tx, ty, w.seed + 43) * 0.65;
-          dummy.position.set(px, py + 0.14 * s, pz);
-          dummy.rotation.set((h - 0.5) * 0.25, h * Math.PI * 2, (h - 0.5) * 0.25);
+        for (let b = 0; b < 3 && tCount < MAX_TUFTS; b++) {
+          const bh = hash2(tx + b * 7, ty - b * 11, w.seed + 43 + b);
+          const bx = px + (bh - 0.5) * 0.45;
+          const bz = pz + (hash2(tx - b * 5, ty + b * 9, w.seed + 59) - 0.5) * 0.45;
+          const by = groundY(w, bx, bz);
+          const s = 0.8 + bh * 0.75;
+          dummy.position.set(bx, by + 0.18 * s, bz);
+          dummy.rotation.set((bh - 0.5) * 0.3, bh * Math.PI * 2, (bh - 0.5) * 0.3);
           dummy.scale.set(s, s, s);
           dummy.updateMatrix();
           tufts.setMatrixAt(tCount, dummy.matrix);
-          col.setHSL(0.28 + (h - 0.5) * 0.04, 0.52, 0.36 + h * 0.14);
+          col.setHSL(0.28 + (bh - 0.5) * 0.04, 0.54, 0.35 + bh * 0.16);
           tufts.setColorAt(tCount, col);
           tCount++;
         }
