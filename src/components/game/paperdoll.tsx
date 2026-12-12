@@ -11,6 +11,7 @@ import { ItemTipContent } from "@/components/game/item-tip";
 import { GlyphIcon, ItemIcon, ResourceIcon } from "@/components/game/item-icon";
 import { GRADE_RING, SLOT_ICON_KIND } from "@/components/game/item-icon-catalog";
 import { PAINTED_SKILL_ICON, RPG_UI_CHROME } from "@/components/game/rpg-icon-map";
+import { HubTabBar } from "@/components/game/chrome/hub-tab-bar";
 import { LivingDoll } from "@/components/game/living-doll";
 import { HOTBAR_SLOTS, dockStorage, loadHotbar, pinItem, saveHotbar, subscribeHotbar, unpinItem } from "@/components/game/chrome/hotbar-dock";
 import { useGraphicsSettings } from "@/game/graphics-settings";
@@ -215,48 +216,7 @@ export function YouDressing() {
   const cellCount = Math.max(PACK_CELLS, Math.ceil(filledCells / PACK_COLUMNS) * PACK_COLUMNS);
   return (
     <div>
-      {/* Zeverland-style Unified Hub Tab Bar */}
-      <div
-        role="tablist"
-        aria-label="Character hub tabs"
-        className="mb-2.5 flex flex-wrap gap-1 rounded-[var(--radius-sm)] border border-amber-900/50 bg-[#181410] p-1"
-      >
-        <button
-          type="button"
-          role="tab"
-          aria-selected
-          className="flex-1 rounded-[var(--radius-xs)] border border-gold/70 bg-[#2d2318] px-2 py-1.5 text-xs font-medium text-gold"
-        >
-          Gear &amp; Pack
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={false}
-          onClick={() => { setPanel("none"); openCraft(); }}
-          className="flex-1 rounded-[var(--radius-xs)] px-2 py-1.5 text-xs text-muted hover:bg-[#241c15] hover:text-fg"
-        >
-          Crafting
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={false}
-          onClick={() => { setPanel("none"); openBook(); }}
-          className="flex-1 rounded-[var(--radius-xs)] px-2 py-1.5 text-xs text-muted hover:bg-[#241c15] hover:text-fg"
-        >
-          Spellbook
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={false}
-          onClick={() => setPanel("build")}
-          className="flex-1 rounded-[var(--radius-xs)] px-2 py-1.5 text-xs text-muted hover:bg-[#241c15] hover:text-fg"
-        >
-          Hold
-        </button>
-      </div>
+      <HubTabBar active="you" />
       <h2 className="font-display text-sm text-fg">{self.name}</h2>
       <p className="mt-0.5 text-xs text-muted tabular-nums">
         <span className="text-gold">{snap.gold} gold</span> · {NOTORIETY_META[snap.player?.notoriety ?? "innocent"].label}
@@ -454,8 +414,11 @@ export function YouDressing() {
                 </span>
                 <span className="text-xs text-fg tabular-nums">{v.toFixed(1)}</span>
               </span>
-              <span className="mt-0.5 block h-1 overflow-hidden rounded-full bg-surface">
-                <span className={cn("block h-full", v >= 100 ? "bg-gold" : "bg-accent/70")} style={{ width: `${Math.min(100, v)}%` }} />
+              <span className="relative mt-1 block h-1.5 overflow-hidden rounded-full bg-surface">
+                <span className={cn("block h-full", v >= 100 ? "bg-gold" : "bg-accent/80")} style={{ width: `${Math.min(100, v)}%` }} />
+                <span className="pointer-events-none absolute inset-y-0 left-1/4 w-px bg-bg/60" aria-hidden />
+                <span className="pointer-events-none absolute inset-y-0 left-1/2 w-px bg-bg/60" aria-hidden />
+                <span className="pointer-events-none absolute inset-y-0 left-3/4 w-px bg-bg/60" aria-hidden />
               </span>
             </li>
           );

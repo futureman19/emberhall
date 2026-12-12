@@ -5,6 +5,7 @@ import { SPELL_CIRCLES, SPELL_META, maxMana } from "@/game/magery";
 import { useGame } from "@/game/store";
 import type { SpellId } from "@/game/types";
 import { cn } from "@/lib/utils";
+import { HubTabBar } from "./chrome/hub-tab-bar";
 
 export function SpellbookGump() {
   const open = useGame((s) => s.openBook);
@@ -24,7 +25,8 @@ export function SpellbookGump() {
   const book = (pack?.spellbook ?? 0) > 0;
 
   return (
-    <div className="parchment-panel pointer-events-auto absolute top-16 right-3 max-h-[min(70vh,36rem,calc(100dvh-4rem-var(--corner-clear)))] w-[min(100%-1.5rem,22rem)] overflow-auto rounded-[var(--radius-lg)] border border-border bg-bg/92 p-4 md:right-[68px]">
+    <div className="parchment-panel pointer-events-auto absolute top-16 right-3 max-h-[min(70vh,36rem,calc(100dvh-4rem-var(--corner-clear)))] w-[min(100%-1.5rem,22rem)] overflow-auto rounded-[var(--radius-lg)] border border-amber-900/60 bg-bg/92 p-4 shadow-[0_12px_32px_rgba(0,0,0,0.55)] md:right-[68px]">
+      <HubTabBar active="book" />
       <p className="font-display text-sm text-fg">Spellbook</p>
       <p className="mt-2 text-pretty text-xs leading-relaxed text-muted">
         Dust from the pack. Mana {Math.floor(mana)}/{max}. The words take or they do not. The moons still hold.

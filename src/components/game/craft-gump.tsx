@@ -21,6 +21,7 @@ import { ForgedWeaponForm } from "./crafting/forged-weapon-form";
 import { cn } from "@/lib/utils";
 
 import { visibleRecipes } from "./recipe-filter";
+import { HubTabBar } from "./chrome/hub-tab-bar";
 
 type Group = Station | "field";
 
@@ -156,8 +157,9 @@ export function CraftGump() {
   const recipes = visibleRecipes(getWorld(), readyOnly);
   const groups: Group[] = ["bench", "forge", "loom", "alchemy", "fire", "field"];
   return (
-    <div className="craft-panel pointer-events-auto absolute top-16 right-3 z-20 flex max-h-[min(70vh,36rem,calc(100dvh-4rem-var(--corner-clear)))] w-[min(100%-1.5rem,22rem)] flex-col overflow-hidden rounded-[var(--radius-lg)] border border-border bg-bg md:right-[68px]">
+    <div className="craft-panel pointer-events-auto absolute top-16 right-3 z-20 flex max-h-[min(70vh,36rem,calc(100dvh-4rem-var(--corner-clear)))] w-[min(100%-1.5rem,22rem)] flex-col overflow-hidden rounded-[var(--radius-lg)] border border-amber-900/60 bg-bg shadow-[0_12px_32px_rgba(0,0,0,0.55)] md:right-[68px]">
       <div role="region" aria-label="Crafting work" tabIndex={0} className="craft-scroll min-h-0 overflow-y-auto overscroll-contain p-4">
+      <HubTabBar active="craft" />
       <p className="font-display text-sm text-fg">Work</p>
       <p className="mt-2 text-pretty text-xs leading-relaxed text-muted">
         Wood at the yard. Iron at a forge. Tailoring now needs a loom; potions an alchemy bench. Build stations from Hold → Work.
