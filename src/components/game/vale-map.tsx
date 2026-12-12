@@ -372,13 +372,12 @@ export function ValeChart({ onClose }: { onClose?: () => void }) {
           </button>
         </div>
 
-        <div className="grid min-h-0 flex-1 grid-cols-1 gap-3 overflow-auto p-3 md:grid-cols-[1fr_15rem]">
-          <div className="relative overflow-hidden rounded-[var(--radius-md)] border-2 border-amber-900/70 bg-[#14110e] shadow-inner">
+        <div className="grid min-h-0 flex-1 grid-cols-1 gap-3 overflow-y-auto p-3 md:grid-cols-[minmax(0,1fr)_15rem] md:items-start">
+          <div className="relative aspect-square w-full max-w-[640px] shrink-0 overflow-hidden rounded-[var(--radius-md)] border-2 border-amber-900/70 bg-[#14110e] shadow-inner md:mx-auto">
             <div
               data-vale-map="chart"
-              className="relative mx-auto w-full max-w-[640px] cursor-pointer overflow-hidden transition-transform duration-200"
+              className="relative size-full cursor-pointer overflow-hidden transition-transform duration-200"
               style={{
-                aspectRatio: "1 / 1",
                 transform: `scale(${zoom})`,
                 transformOrigin: `${(x / MAP) * 100}% ${(z / MAP) * 100}%`,
               }}
