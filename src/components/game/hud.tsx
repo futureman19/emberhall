@@ -342,6 +342,7 @@ function SidePanel() {
 
   if (panel === "none") return null;
   if (panel === "you") return <YouDrawer />;
+  if (panel === "vale") return <ValeChart onClose={closePanel} />;
   const LABELS: Partial<Record<PanelId, string>> = {
     help: "Guide, journal and roster",
     you: "You — pack, paperdoll, skills",
@@ -359,7 +360,6 @@ function SidePanel() {
     >
       {panel === "help" && <GuideTabs />}
       {panel === "journal" && <JournalPanel />}
-      {panel === "vale" && <ValeChart />}
       {panel === "roster" && <RosterPanel />}
       {panel === "build" && (
         <>
