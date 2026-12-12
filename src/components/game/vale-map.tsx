@@ -27,7 +27,8 @@ const KIND_RGB: Record<TileKind, [number, number, number]> = {
 };
 
 const PIX = 512;
-const minimapBiomeAt = createMinimapBiomeCache(MAP, PIX);
+const BIOME_PIX = 256;
+const minimapBiomeAt = createMinimapBiomeCache(MAP, BIOME_PIX);
 const WALK_CAP = 48000;
 const JUNGLE: [number, number, number] = [56, 102, 62];
 const TAIGA: [number, number, number] = [68, 106, 94];
@@ -84,7 +85,7 @@ function paint(canvas: HTMLCanvasElement) {
     for (let px = 0; px < PIX; px++) {
       const tx = Math.min(MAP - 1, Math.floor(px * step));
       const ty = Math.min(MAP - 1, Math.floor(py * step));
-      const [r, g, b] = colorAt(tx, ty, minimapBiomeAt(px, py));
+      const [r, g, b] = colorAt(tx, ty, minimapBiomeAt(px >> 1, py >> 1));
       const i = (py * PIX + px) * 4;
       data[i] = r;
       data[i + 1] = g;
