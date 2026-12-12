@@ -1,4 +1,4 @@
-import { useEffect, useRef, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { MAP, PLACES } from "@/game/atlas";
 import type { BiomeW } from "@/game/biome";
 import { createMinimapBiomeCache } from "./minimap-biome-cache";
@@ -6,29 +6,31 @@ import { getWorld } from "@/game/live";
 import { commandWalk } from "@/game/player";
 import { useGame } from "@/game/store";
 import type { TileKind } from "@/game/types";
+import { cn } from "@/lib/utils";
 
+/** Zeverland-inspired cozy topographic palette: warm sunlit greens, clear waters, readable roads. */
 const KIND_RGB: Record<TileKind, [number, number, number]> = {
-  grass: [74, 90, 50],
-  dirt: [106, 84, 56],
-  cobble: [110, 104, 92],
-  road: [138, 112, 80],
-  tree: [63, 82, 48],
-  rock: [90, 88, 76],
-  water: [58, 74, 88],
-  sand: [196, 180, 138],
-  floor: [90, 74, 58],
-  wall: [74, 70, 64],
-  step: [122, 106, 88],
-  pit: [26, 22, 18],
-  snow: [216, 210, 198],
-  marsh: [58, 74, 54],
+  grass: [106, 138, 76],
+  dirt: [148, 120, 84],
+  cobble: [142, 136, 122],
+  road: [198, 168, 122],
+  tree: [74, 108, 64],
+  rock: [118, 114, 104],
+  water: [76, 128, 162],
+  sand: [216, 198, 154],
+  floor: [122, 100, 78],
+  wall: [96, 88, 78],
+  step: [158, 138, 112],
+  pit: [38, 32, 28],
+  snow: [228, 226, 218],
+  marsh: [82, 106, 78],
 };
 
 const PIX = 256;
 const minimapBiomeAt = createMinimapBiomeCache(MAP, PIX);
 const WALK_CAP = 48000;
-const JUNGLE: [number, number, number] = [42, 66, 40];
-const TAIGA: [number, number, number] = [58, 70, 52];
+const JUNGLE: [number, number, number] = [58, 96, 58];
+const TAIGA: [number, number, number] = [74, 102, 88];
 
 function mix(a: [number, number, number], b: [number, number, number], t: number): [number, number, number] {
   return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
@@ -37,16 +39,27 @@ function mix(a: [number, number, number], b: [number, number, number], t: number
 function colorAt(tx: number, ty: number, wgt: Readonly<BiomeW>): [number, number, number] {
   const w = getWorld();
   const t = w.tiles[ty]?.[tx];
-  if (!t) return [20, 16, 14];
+  if (!t) return [24, 20, 16];
   let c = KIND_RGB[t.kind] ?? KIND_RGB.grass;
   if (t.kind === "grass" || t.kind === "tree" || t.kind === "dirt") {
     c = mix(c, JUNGLE, wgt.jungle * 0.45);
-    c = mix(c, TAIGA, wgt.taiga * 0.4);
-    c = mix(c, [216, 210, 198], wgt.tundra * 0.55);
-    c = mix(c, [196, 180, 138], wgt.desert * 0.5);
-    c = mix(c, [58, 74, 54], wgt.fen * 0.5);
+    c = mix(c, TAIGA, wgt.taiga * 0.42);
+    c = mix(c, [228, 226, 218], wgt.tundra * 0.55);
+    c = mix(c, [216, 198, 154], wgt.desert * 0.5);
+    c = mix(c, [82, 106, 78], wgt.fen * 0.5);
   }
-  return c;
+  // Subtle elevation shading + topographic contour edge whenever height steps
+  const h = t.h ?? 0;
+  const hShade = 0.92 + Math.min(0.18, h * 0.035);
+  const right = w.tiles[ty]?.[Math.min(MAP - 1, tx + 1)]?.h ?? h;
+  const down = w.tiles[Math.min(MAP - 1, ty + 1)]?.[tx]?.h ?? h;
+  const contour = right !== h || down !== h ? 0.82 : 1;
+  const f = hShade * contour;
+  return [
+    Math.max(0, Math.min(255, c[0] * f)),
+    Math.max(0, Math.min(255, c[1] * f)),
+    Math.max(0, Math.min(255, c[2] * f)),
+  ];
 }
 
 function paint(canvas: HTMLCanvasElement) {
@@ -131,22 +144,27 @@ function Marks({ labels }: { labels?: boolean }) {
           className="pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-1/2"
           style={{ left: `${(p.tx / MAP) * 100}%`, top: `${(p.ty / MAP) * 100}%` }}
         >
-          <span className="block size-1.5 rounded-full bg-gold" />
+          <span className="mx-auto block size-2 rounded-full border border-[#1a1410] bg-gold shadow-[0_0_6px_rgba(245,197,99,0.75)]" />
           {labels ? (
-            <span className="mt-0.5 block whitespace-nowrap font-display text-xs leading-none text-fg">{p.name}</span>
+            <span className="mt-0.5 block whitespace-nowrap rounded bg-[#181410]/85 px-1 py-0.5 font-display text-[9px] leading-none text-amber-100 shadow">
+              {p.name}
+            </span>
           ) : null}
         </span>
       ))}
       {corpse ? (
         <span
-          className="pointer-events-none absolute z-10 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-accent"
+          className="pointer-events-none absolute z-10 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-red-400 bg-red-950/80 shadow"
           style={{ left: `${(corpse.tx / MAP) * 100}%`, top: `${(corpse.ty / MAP) * 100}%` }}
         />
       ) : null}
       <span
-        className="pointer-events-none absolute z-20 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent"
+        className="pointer-events-none absolute z-20 -translate-x-1/2 -translate-y-1/2"
         style={{ left: `${(x / MAP) * 100}%`, top: `${(z / MAP) * 100}%` }}
-      />
+      >
+        <span className="absolute -inset-1 rounded-full bg-amber-300/35" />
+        <span className="relative block size-2.5 rounded-full border-2 border-white bg-amber-400 shadow-[0_0_8px_rgba(255,215,100,0.9)]" />
+      </span>
     </>
   );
 }
@@ -161,7 +179,7 @@ export function MiniVale() {
   return (
     <div
       data-vale-map="mini"
-      className="relative size-full cursor-pointer overflow-hidden bg-bg/80"
+      className="relative size-full cursor-pointer overflow-hidden bg-[#181410]"
       title="Tap the land to walk"
       onClick={onChartClick}
     >
@@ -172,22 +190,75 @@ export function MiniVale() {
 }
 
 export function ValeChart() {
+  const x = useGame((s) => s.snap.youX);
+  const z = useGame((s) => s.snap.youZ);
+  const [zoom, setZoom] = useState<1 | 1.5 | 2>(1);
+  const [showLabels, setShowLabels] = useState(true);
   return (
     <div>
-      <h2 className="font-display text-sm text-fg">The vale</h2>
-      <p className="mt-1 text-xs leading-relaxed text-muted">Tap the land or a name. You walk there.</p>
-      <div
-        data-vale-map="chart"
-        className="relative mt-3 w-full cursor-pointer overflow-hidden rounded-[var(--radius-md)] border border-border bg-bg"
-        style={{ aspectRatio: "1 / 1" }}
-        title="Tap the land to walk"
-        onClick={onChartClick}
-      >
-        <ChartCanvas className="pointer-events-none size-full" />
-        <Marks />
+      <div className="flex items-center justify-between gap-2">
+        <h2 className="font-display text-sm text-fg">Chart of the Vale</h2>
+        <span className="rounded bg-[#241d17] px-2 py-0.5 text-[10px] text-amber-200/85 tabular-nums">
+          {Math.round(x)}, {Math.round(z)}
+        </span>
       </div>
-      <div className="mt-3 grid grid-cols-2 gap-1" aria-label="Named destinations">
-        {PLACES.map(p => <button key={p.id} type="button" className="rounded border border-border px-2 py-2 text-left text-xs text-fg hover:bg-gold/10" title={p.blurb} onClick={() => walkTo(p.tx, p.ty)}>{p.name}</button>)}
+      <p className="mt-1 text-xs leading-relaxed text-muted">Tap anywhere on the map or pick a landmark below to walk there.</p>
+      <div className="relative mt-3 overflow-hidden rounded-[var(--radius-md)] border-2 border-amber-900/70 bg-[#181410] shadow-[0_8px_24px_rgba(0,0,0,0.45)]">
+        <div
+          data-vale-map="chart"
+          className="relative w-full cursor-pointer overflow-hidden transition-transform duration-200"
+          style={{ aspectRatio: "1 / 1", transform: `scale(${zoom})`, transformOrigin: `${(x / MAP) * 100}% ${(z / MAP) * 100}%` }}
+          title="Tap the land to walk"
+          onClick={onChartClick}
+        >
+          <ChartCanvas className="pointer-events-none size-full" />
+          <Marks labels={showLabels} />
+        </div>
+        <span className="pointer-events-none absolute top-2 left-2 z-30 grid size-6 place-items-center rounded-full border border-amber-900/70 bg-[#191511]/90 font-display text-[10px] font-bold text-gold shadow">
+          N
+        </span>
+        <div className="absolute right-2 bottom-2 z-30 flex items-center gap-1 rounded-[var(--radius-sm)] border border-amber-900/65 bg-[#191511]/90 p-1 shadow">
+          <button
+            type="button"
+            onClick={() => setShowLabels((v) => !v)}
+            className={cn(
+              "rounded px-1.5 py-0.5 text-[10px] font-medium transition-colors",
+              showLabels ? "bg-[#2d2318] text-gold" : "text-muted hover:text-fg",
+            )}
+          >
+            Pins
+          </button>
+          {([1, 1.5, 2] as const).map((zLevel) => (
+            <button
+              key={zLevel}
+              type="button"
+              onClick={() => setZoom(zLevel)}
+              className={cn(
+                "rounded px-1.5 py-0.5 text-[10px] font-medium tabular-nums transition-colors",
+                zoom === zLevel ? "bg-[#2d2318] text-gold" : "text-muted hover:text-fg",
+              )}
+            >
+              {zLevel}×
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="mt-3 grid grid-cols-2 gap-1.5" aria-label="Named destinations">
+        {PLACES.map((p) => {
+          const dist = Math.round(Math.hypot(p.tx - x, p.ty - z));
+          return (
+            <button
+              key={p.id}
+              type="button"
+              className="flex items-center justify-between gap-1 rounded-[var(--radius-sm)] border border-amber-900/50 bg-[#1f1914] px-2.5 py-2 text-left text-xs text-fg transition-colors hover:border-gold/70 hover:bg-[#2a2118]"
+              title={p.blurb}
+              onClick={() => walkTo(p.tx, p.ty)}
+            >
+              <span className="truncate font-medium">{p.name}</span>
+              <span className="shrink-0 text-[10px] text-amber-200/70 tabular-nums">{dist}m</span>
+            </button>
+          );
+        })}
       </div>
     </div>
   );
