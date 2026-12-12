@@ -1,9 +1,12 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { ItemGlyph } from "@/components/game/paperdoll";
+import { ItemIcon } from "@/components/game/item-icon";
+import { effSkill } from "@/game/player";
+import { successChance } from "@/game/skills";
+import { Check, Search, Sparkles } from "lucide-react";
 import { ItemTipContent } from "@/components/game/item-tip";
 import { Tip } from "@/components/ui/tip";
-import { countTag, hasTag, ITEM_META, tagConsumeOrder } from "@/game/catalog";
+import { countTag, hasTag, ITEM_META, SKILL_META, tagConsumeOrder } from "@/game/catalog";
 import { availableCraftIngredient, canMake, craftBlocker, maxCraftable, stationsHere, type Recipe, type Station } from "@/game/craft";
 import { BOOTS_FORM, BOW_FORM, CHARM_FORM, GAUNTLETS_FORM, GLOVES_FORM, GREAVES_FORM, HELM_FORM, HOOD_FORM, HOSE_FORM, LEATHER_FORM, MAIL_FORM, RING_FORM, SHIELD_FORM, SWORD_FORM } from "@/game/crafting/forms";
 import { listResourceInventory } from "@/game/inventory/resources";
@@ -92,6 +95,8 @@ export function CraftGump() {
   const [hoseBinding, setHoseBinding] = useState<ResourceStackKey | null>(null);
   const [tab, setTab] = useState<WorkTab>("forms");
   const [readyOnly, setReadyOnly] = useState(false);
+  const [recipeQuery, setRecipeQuery] = useState("");
+  const [stationFilter, setStationFilter] = useState<"all" | Group>("all");
   // Subscribe to every snapshot: ghost and nearby fire state also affect readiness.
   useGame((s) => s.snap);
   if (!open) return null;
@@ -156,23 +161,37 @@ export function CraftGump() {
         : null;
   const recipes = visibleRecipes(getWorld(), readyOnly);
   const groups: Group[] = ["bench", "forge", "loom", "alchemy", "fire", "field"];
+  const normalizedQuery = recipeQuery.trim().toLowerCase();
+  const queriedRecipes = normalizedQuery
+    ? recipes.filter((r) => r.label.toLowerCase().includes(normalizedQuery) || r.hint.toLowerCase().includes(normalizedQuery))
+    : recipes;
+  const filteredRecipes = stationFilter === "all" ? queriedRecipes : queriedRecipes.filter((r) => stationFilter === "field" ? r.station === null : r.station === stationFilter);
   return (
-    <div className="craft-panel pointer-events-auto absolute top-16 right-3 z-20 flex max-h-[min(70vh,36rem,calc(100dvh-4rem-var(--corner-clear)))] w-[min(100%-1.5rem,22rem)] flex-col overflow-hidden rounded-[var(--radius-lg)] border border-amber-900/60 bg-bg shadow-[0_12px_32px_rgba(0,0,0,0.55)] md:right-[68px]">
+    <div className="craft-panel pointer-events-auto absolute top-16 right-3 z-20 flex max-h-[min(82dvh,52rem,calc(100dvh-5rem-var(--corner-clear)))] w-[calc(100%-1.5rem)] max-w-[62rem] flex-col overflow-hidden rounded-[var(--radius-lg)] border border-[#8a6a3e]/75 bg-[#1e1915] shadow-[0_18px_48px_rgba(38,33,28,0.72),inset_0_1px_0_rgba(233,199,139,0.16)] md:right-[68px]">
       <div role="region" aria-label="Crafting work" tabIndex={0} className="craft-scroll min-h-0 overflow-y-auto overscroll-contain p-4">
       <HubTabBar active="craft" />
-      <div className="flex items-center justify-between gap-2">
-        <p className="font-display text-sm text-fg">Crafting &amp; Work</p>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-2">
+          <span className="grid size-9 place-items-center rounded-[var(--radius-sm)] border border-[#c9a36a]/55 bg-[#26211c] text-[#e7bd72] shadow-[inset_0_1px_0_rgba(255,225,167,0.12)]" aria-hidden>
+            <Sparkles className="size-4" />
+          </span>
+          <div>
+            <p className="font-display text-base text-[#f0dfbd]">Crafting &amp; Work</p>
+            <p className="text-[10px] tracking-[0.18em] text-[#c9a36a] uppercase">Guild workbench</p>
+          </div>
+        </div>
         <div className="flex flex-wrap gap-1" aria-label="Nearby stations">
           {(["bench", "forge", "loom", "alchemy", "fire"] as const).map((st) => (
             <span
               key={st}
               className={cn(
-                "rounded px-1.5 py-0.5 text-[10px] capitalize",
+                "flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] capitalize",
                 here.includes(st)
-                  ? "border border-gold/60 bg-[#2d2318] font-medium text-gold"
-                  : "border border-border/50 bg-[#1a1612] text-muted/50",
+                  ? "border-[#c9a36a]/70 bg-[#3a2e20] font-medium text-[#efd39d]"
+                  : "border-[#6b5841]/45 bg-[#211c17] text-[#8f8270]",
               )}
             >
+              <span className={cn("size-1.5 rounded-full", here.includes(st) ? "bg-[#e7b85f] shadow-[0_0_7px_#d9a84e]" : "bg-[#62594d]")} aria-hidden />
               {st}
             </span>
           ))}
@@ -190,8 +209,8 @@ export function CraftGump() {
             aria-selected={tab === id}
             onClick={() => setTab(id)}
             className={cn(
-              "min-h-11 flex-1 rounded-[var(--radius-xs)] border px-2 text-xs font-medium",
-              tab === id ? "border-gold/60 bg-gold/10 text-gold" : "border-border bg-surface text-muted",
+              "min-h-11 flex-1 rounded-[var(--radius-sm)] border px-2 text-xs font-medium transition-colors",
+              tab === id ? "border-[#c9a36a]/70 bg-[#3a2e20] text-[#efd39d]" : "border-[#6b5841]/50 bg-[#211c17] text-[#a99b86] hover:text-[#e3d3b4]",
             )}
           >
             {label}
@@ -490,30 +509,70 @@ export function CraftGump() {
         </div>
       )}
       {tab === "recipes" && <>
-        <div role="group" aria-label="Recipe filter" className="mt-3 flex gap-2">
-          <Button variant={readyOnly ? "secondary" : "default"} className="min-h-11 flex-1" aria-pressed={!readyOnly} onClick={() => setReadyOnly(false)}>All recipes</Button>
-          <Button variant={readyOnly ? "default" : "secondary"} className="min-h-11 flex-1" aria-pressed={readyOnly} onClick={() => setReadyOnly(true)}>Ready to craft</Button>
+        <div className="mt-4 rounded-[var(--radius-md)] border border-[#765d3c]/55 bg-[#26211c] p-3">
+          <label className="block text-[11px] font-medium tracking-wider text-[#c9a36a] uppercase" htmlFor="recipe-search">
+            Search the recipe ledger
+          </label>
+          <div className="relative mt-1.5">
+            <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-[#9e8b70]" aria-hidden />
+            <input
+              id="recipe-search"
+              type="search"
+              value={recipeQuery}
+              onChange={(event) => setRecipeQuery(event.target.value)}
+              placeholder="Bow, bread, healing…"
+              className="min-h-11 w-full rounded-[var(--radius-sm)] border border-[#796143]/65 bg-[#1e1915] pr-3 pl-10 text-sm text-[#eee0c4] outline-none placeholder:text-[#847867] focus:border-[#c9a36a] focus:ring-2 focus:ring-[#c9a36a]/20"
+            />
+          </div>
+          <div role="group" aria-label="Recipe filter" className="mt-2 grid grid-cols-2 gap-2">
+            <Button variant={readyOnly ? "secondary" : "default"} className="min-h-11" aria-pressed={!readyOnly} onClick={() => setReadyOnly(false)}>All recipes</Button>
+            <Button variant={readyOnly ? "default" : "secondary"} className="min-h-11" aria-pressed={readyOnly} onClick={() => setReadyOnly(true)}>
+              <Check className="size-3.5" aria-hidden /> Ready to craft
+            </Button>
+          </div>
+          <div role="tablist" aria-label="Recipe stations" className="mt-2 flex gap-1.5 overflow-x-auto pb-1">
+            <button type="button" role="tab" aria-selected={stationFilter === "all"} onClick={() => setStationFilter("all")} className={cn("min-h-11 shrink-0 rounded-[var(--radius-sm)] border px-3 text-xs", stationFilter === "all" ? "border-[#c9a36a]/75 bg-[#3a2e20] text-[#efd39d]" : "border-[#6b5841]/45 bg-[#1e1915] text-[#a99b86]")}>
+              All stations · {filteredRecipes.length}
+            </button>
+            {groups.map((group) => {
+              const count = queriedRecipes.filter((recipe) => group === "field" ? recipe.station === null : recipe.station === group).length;
+              const active = group !== "field" && here.includes(group);
+              return (
+                <button key={group} type="button" role="tab" aria-selected={stationFilter === group} onClick={() => setStationFilter(group)} className={cn("flex min-h-11 shrink-0 items-center gap-1.5 rounded-[var(--radius-sm)] border px-3 text-xs capitalize", stationFilter === group ? "border-[#c9a36a]/75 bg-[#3a2e20] text-[#efd39d]" : "border-[#6b5841]/45 bg-[#1e1915] text-[#a99b86]")}>
+                  {group !== "field" && <span className={cn("size-1.5 rounded-full", active ? "bg-[#e7b85f] shadow-[0_0_7px_#d9a84e]" : "bg-[#62594d]")} aria-hidden />}
+                  {TITLE[group].title.replace("The ", "")} · {count}
+                </button>
+              );
+            })}
+          </div>
         </div>
         {readyOnly && <p className="mt-2 text-xs text-muted">Ready to attempt here. Success still depends on skill.</p>}
-        {readyOnly && recipes.length === 0 && <div className="mt-4 rounded-[var(--radius-xs)] border border-border bg-surface p-3">
-          <p className="text-sm text-fg">No recipes ready here.</p>
-          <p className="mt-1 text-xs leading-relaxed text-muted">Check All recipes for the next requirement: materials, a station, a blade, or returning to life.</p>
-          <Button variant="secondary" className="mt-3 min-h-11 w-full" onClick={() => setReadyOnly(false)}>Show all recipes</Button>
-        </div>}
+        {filteredRecipes.length === 0 && (
+          <div className="mt-4 rounded-[var(--radius-md)] border border-[#765d3c]/55 bg-[#26211c] p-5 text-center">
+            <Sparkles className="mx-auto size-6 text-[#c9a36a]" aria-hidden />
+            <p className="mt-2 font-display text-base text-[#eee0c4]">
+              {readyOnly && stationFilter === "all" && !normalizedQuery ? "No recipes ready here." : "No recipes match these filters."}
+            </p>
+            <p className="mx-auto mt-1 max-w-md text-xs leading-relaxed text-muted">
+              Gather the missing materials, move near a station, or return to the full ledger to find your next project.
+            </p>
+            <Button variant="secondary" className="mt-4 min-h-11" onClick={() => { setReadyOnly(false); setStationFilter("all"); setRecipeQuery(""); }}>
+              Show all recipes
+            </Button>
+          </div>
+        )}
         {groups.map((st) => {
-        const at = st === "field" ? true : here.includes(st);
-        const list = st === "field"
-          ? recipes.filter((r) => r.station === null)
-          : recipes.filter((r) => r.station === st);
-        if (list.length === 0) return null;
-        return (
-          <div key={st} className="mt-4">
-            <p className="font-display text-xs tracking-wider text-muted uppercase">{TITLE[st].title}</p>
-            <p className="mt-1 text-xs leading-relaxed text-muted">{at ? TITLE[st].blurb : st === "forge" ? "Raise a forge, then stand by the fire." : "Stand in the yard, or the hall."}</p>
-            <ul className="mt-2 space-y-1">
-              {list.map((r) => (
-                <li key={r.id}>
+          const at = st === "field" ? true : here.includes(st);
+          const list = filteredRecipes.filter((r) => st === "field" ? r.station === null : r.station === st);
+          if (list.length === 0) return null;
+          return (
+            <div key={st} className="mt-4">
+              <p className="font-display text-xs tracking-wider text-[#c9a36a] uppercase">{TITLE[st].title}</p>
+              <p className="mt-1 text-xs leading-relaxed text-muted">{at ? TITLE[st].blurb : st === "forge" ? "Raise a forge, then stand by the fire." : "Stand in the yard, or the hall."}</p>
+              <ul className="mt-2 grid items-start gap-3 md:grid-cols-2">
+                {list.map((r) => (
                   <RecipeRow
+                    key={r.id}
                     rec={r}
                     at={at}
                     pack={pack}
@@ -523,17 +582,17 @@ export function CraftGump() {
                     onMake={() => make(r.id)}
                     onMakeBatch={(times) => makeBatch(r.id, times)}
                   />
-                </li>
-              ))}
-            </ul>
-          </div>
-        );
-      })}</>}
+                ))}
+              </ul>
+            </div>
+          );
+        })}
+      </>}
       </div>
-      <div className="shrink-0 border-t border-border bg-surface px-4 py-2">
-        {toast && <p role="status" className="mb-2 max-h-20 overflow-y-auto text-center text-sm break-words text-fg">{toast}</p>}
-        <p className="text-center text-xs text-muted">Scroll or swipe to browse work ↕</p>
-        <Button className="mt-2 min-h-11 w-full" variant="secondary" onClick={close}>
+      <div className="shrink-0 border-t border-[#765d3c]/60 bg-[#26211c] px-4 py-2.5">
+        {toast && <p role="status" className="mb-2 max-h-20 overflow-y-auto rounded-[var(--radius-sm)] border border-[#8a6a3e]/45 bg-[#1e1915] px-3 py-2 text-center text-sm break-words text-[#eee0c4]">{toast}</p>}
+        <p className="text-center text-[11px] text-muted">Scroll or swipe to browse work ↕</p>
+        <Button className="mt-2 min-h-11 w-full border-[#8a6a3e]/65 bg-[#30271e] text-[#e7d7b7] hover:bg-[#3a2e20]" variant="secondary" onClick={close}>
           Close
         </Button>
       </div>
@@ -563,77 +622,95 @@ function RecipeRow({
   const blocker = craftBlocker(getWorld(), rec);
   const ready = at && canMake(getWorld(), rec) && (!rec.needsBlade || bladeOk) && !blocker;
   const product = (Object.keys(rec.give) as ItemId[]).find((k) => (rec.give[k] ?? 0) > 0);
+  const chance = Math.round(successChance(effSkill(getWorld(), rec.skill), rec.diff) * 100);
+  const group: Group = rec.station ?? "field";
   return (
-    <div
-      className="craft-recipe flex min-h-11 w-full flex-col items-stretch rounded-[var(--radius-xs)] border border-border bg-surface-2 px-3 py-2 text-left"
-    >
-      <span className="flex flex-wrap items-center justify-between gap-2">
-        <Tip content={product ? <ItemTipContent id={product} /> : null} side="bottom">
-          <span className="text-sm text-fg underline decoration-dotted decoration-border-strong underline-offset-2">{rec.label}</span>
-        </Tip>
-        <span className="flex items-center gap-1">
-          <button
-            type="button"
-            disabled={!ready}
-            onClick={onMake}
-            className="min-h-11 rounded-[var(--radius-xs)] border border-gold/60 bg-bg px-2 text-xs text-fg disabled:cursor-not-allowed disabled:border-dashed disabled:border-border-strong disabled:bg-surface disabled:text-muted"
-          >
-            Make
-          </button>
-          <button
-            type="button"
-            disabled={!ready || max < 5}
-            onClick={() => onMakeBatch(5)}
-            className="min-h-11 rounded-[var(--radius-xs)] border border-gold/60 bg-bg px-2 text-xs text-fg disabled:cursor-not-allowed disabled:border-dashed disabled:border-border-strong disabled:bg-surface disabled:text-muted"
-          >
-            ×5
-          </button>
-          <button
-            type="button"
-            disabled={!ready || max < 2}
-            onClick={() => onMakeBatch(max)}
-            className="min-h-11 rounded-[var(--radius-xs)] border border-gold/60 bg-bg px-2 text-xs text-fg disabled:cursor-not-allowed disabled:border-dashed disabled:border-border-strong disabled:bg-surface disabled:text-muted"
-          >
-            Max{max > 1 ? ` ${max}` : ""}
-          </button>
-          <span className="ml-1 font-display text-xs tracking-wider text-muted uppercase">{Math.round(skill)}</span>
-        </span>
-      </span>
-      <span className="mt-1 flex flex-wrap items-center gap-1">
-        {Object.entries(rec.need).map(([k, n]) => (
-          <Tip key={k} content={<ItemTipContent id={k as ItemId} />} side="bottom">
-            <span className="flex flex-wrap items-center gap-0.5 text-xs text-muted">
-              <ItemGlyph id={k as ItemId} className="size-3.5" />
-              {n} {ITEM_META[k as ItemId].label}
-              <span className="text-muted">({availableCraftIngredient(getWorld(), k as ItemId)})</span>
-              {k === "log" || k === "ore" ? (
-                <span className="text-muted"> · {k === "log" ? "Oak logs" : "Iron ore"} from Pack; lower grades first</span>
-              ) : null}
+    <li className="craft-recipe overflow-hidden rounded-[var(--radius-md)] border border-[#8a6a3e]/65 bg-[#26211c] text-left shadow-[0_12px_26px_rgba(24,19,15,0.28),inset_0_1px_0_rgba(240,205,145,0.09)]">
+      <div className="relative overflow-hidden border-b border-[#765d3c]/50 bg-gradient-to-br from-[#382d21] to-[#26211c] p-3">
+        <div className="pointer-events-none absolute -top-10 -right-6 size-24 rounded-full bg-[#d9a84e]/10 blur-2xl" aria-hidden />
+        <div className="relative flex items-start gap-3">
+          <Tip content={product ? <ItemTipContent id={product} /> : null} side="bottom">
+            <span className="grid size-14 shrink-0 place-items-center rounded-[var(--radius-md)] border border-[#c9a36a]/55 bg-[#1e1915] p-1.5 shadow-[inset_0_1px_0_rgba(255,225,167,0.1)]">
+              <ItemIcon id={product ?? "torch"} className="size-11" />
             </span>
           </Tip>
-        ))}
-        {(rec.needTags ?? []).map((nt) => (
-          <Tip
-            key={nt.tag}
-            side="bottom"
-            content={
-              <span className="block text-[11px] text-muted">
-                anything tagged <span className="italic text-fg">{nt.tag}</span> — {tagConsumeOrder(nt.tag).slice(0, 5).map((id) => ITEM_META[id].label.toLowerCase()).join(", ")}
-                {tagConsumeOrder(nt.tag).length > 5 ? "…" : ""}
-              </span>
-            }
-          >
-            <span className="flex flex-wrap items-center gap-0.5 text-xs text-muted">
-              {nt.n} <span className="italic">{nt.tag}</span>
-              <span className="text-muted">({countTag(pack, nt.tag)})</span>
+          <div className="min-w-0 flex-1">
+            <p className="font-display text-[10px] tracking-[0.2em] text-[#c9a36a] uppercase">{TITLE[group].title}</p>
+            <h3 className="mt-0.5 font-display text-lg text-[#f0dfbd]">{rec.label}</h3>
+            <span className={cn(
+              "mt-1 inline-flex rounded-full border px-2 py-0.5 text-[10px] font-medium tracking-wider uppercase",
+              ready ? "border-[#7f915c]/60 bg-[#303522] text-[#d5e0b7]" : "border-[#9b614d]/55 bg-[#38251f] text-[#e0aa94]",
+            )}>
+              {ready ? "Ready at the bench" : "Requirements outstanding"}
             </span>
-          </Tip>
-        ))}
-        {rec.needsBlade ? <span className={cn("text-xs", bladeOk ? "text-muted" : "text-accent")}>+ a blade in hand</span> : null}
-      </span>
-      <span className="mt-1 text-xs text-muted">{rec.hint}</span>
-      {blocker ? <span className="craft-blocker mt-1 text-xs text-fg">Next requirement: {blocker}</span> : null}
-    </div>
+          </div>
+          <div className="flex shrink-0 flex-col items-end gap-1">
+            <button type="button" disabled={!ready} onClick={onMake} className="min-h-11 rounded-[var(--radius-sm)] border border-[#e0be82] bg-[#c9a36a] px-3 text-xs font-semibold text-[#26211c] shadow-[inset_0_1px_0_rgba(255,240,199,0.45)] transition-colors hover:bg-[#dbba7e] disabled:cursor-not-allowed disabled:border-dashed disabled:border-[#6b5841] disabled:bg-[#302920] disabled:text-[#817565] disabled:shadow-none">
+              Make
+            </button>
+            <div className="flex gap-1">
+              <button type="button" disabled={!ready || max < 5} onClick={() => onMakeBatch(5)} className="min-h-11 rounded-[var(--radius-sm)] border border-[#a88a58]/75 bg-[#352a1f] px-2 text-xs font-medium text-[#efd39d] transition-colors hover:bg-[#413323] disabled:cursor-not-allowed disabled:border-dashed disabled:border-[#5e5141] disabled:bg-[#29231d] disabled:text-[#817565]">
+                ×5
+              </button>
+              <button type="button" disabled={!ready || max < 2} onClick={() => onMakeBatch(max)} className="min-h-11 rounded-[var(--radius-sm)] border border-[#a88a58]/75 bg-[#352a1f] px-2 text-xs font-medium text-[#efd39d] transition-colors hover:bg-[#413323] disabled:cursor-not-allowed disabled:border-dashed disabled:border-[#5e5141] disabled:bg-[#29231d] disabled:text-[#817565]">
+                Max{max > 1 ? ` ${max}` : ""}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="p-3">
+        <div className="flex items-center gap-2" aria-label="Skill and success chance">
+          <span className="font-display text-[10px] tracking-wider text-[#c9a36a] uppercase">{SKILL_META[rec.skill].label}</span>
+          <span className="text-[11px] text-muted tabular-nums">{skill.toFixed(1)}</span>
+          <span className="ml-auto text-[11px] font-medium text-[#e7bd72] tabular-nums">{chance}%</span>
+        </div>
+        <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-[#17130f]" aria-hidden>
+          <div className="h-full rounded-full bg-gradient-to-r from-[#8b6b3d] via-[#c9a36a] to-[#efd39d]" style={{ width: `${chance}%` }} />
+        </div>
+        <div className="mt-2 flex flex-wrap gap-1.5">
+          {Object.entries(rec.need).map(([k, n]) => {
+            const id = k as ItemId;
+            const have = availableCraftIngredient(getWorld(), id);
+            const enough = have >= (n ?? 0);
+            return (
+              <Tip key={k} content={<ItemTipContent id={id} />} side="bottom">
+                <span className={cn(
+                  "flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px]",
+                  enough ? "border-[#71824e]/60 bg-[#2c3221] text-[#d3dfb5]" : "border-[#a85a42]/65 bg-[#3a251f] text-[#e1ab95]",
+                )}>
+                  <ItemIcon id={id} className="size-4" />
+                  {ITEM_META[id].label} ({have})
+                </span>
+              </Tip>
+            );
+          })}
+          {(rec.needTags ?? []).map((nt) => {
+            const have = countTag(pack, nt.tag);
+            const enough = have >= nt.n;
+            return (
+              <Tip key={nt.tag} side="bottom" content={<span className="block max-w-56 text-[11px] leading-relaxed text-muted">Anything tagged {nt.tag}: {tagConsumeOrder(nt.tag).slice(0, 5).map((id) => ITEM_META[id].label.toLowerCase()).join(", ")}{tagConsumeOrder(nt.tag).length > 5 ? "…" : ""}</span>}>
+                <span className={cn(
+                  "flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] capitalize",
+                  enough ? "border-[#71824e]/60 bg-[#2c3221] text-[#d3dfb5]" : "border-[#a85a42]/65 bg-[#3a251f] text-[#e1ab95]",
+                )}>
+                  Any {nt.tag} ({have})
+                </span>
+              </Tip>
+            );
+          })}
+          {rec.needsBlade ? (
+            <span className={cn("flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px]", bladeOk ? "border-[#71824e]/60 bg-[#2c3221] text-[#d3dfb5]" : "border-[#a85a42]/65 bg-[#3a251f] text-[#e1ab95]")}>
+              <ItemIcon id="knife" className="size-4" />
+              {bladeOk ? "Blade in hand" : "Hold a blade"}
+            </span>
+          ) : null}
+        </div>
+        <p className="mt-2 text-xs leading-relaxed text-muted">{rec.hint}</p>
+        {blocker ? <p className="craft-blocker mt-2 rounded-[var(--radius-sm)] border border-[#a85a42]/45 bg-[#35241e] px-2 py-1 text-xs leading-relaxed text-[#e1ab95]">Next requirement: {blocker}</p> : null}
+      </div>
+    </li>
   );
 }
+
 import { BluntForm } from "./crafting/blunt-form";

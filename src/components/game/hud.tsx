@@ -14,6 +14,9 @@ import { YouDrawer } from "@/components/game/chrome/you-drawer";
 import { ContextMenu, PileGump } from "@/components/game/context-menu";
 import { GateGump } from "@/components/game/gate-gump";
 import { NpcGump } from "@/components/game/npc-gump";
+import { HelpPanel } from "./guide-panel";
+import { JournalPanel } from "./journal-panel";
+import { RosterPanel } from "./roster-panel";
 import { CommissionTracker } from "@/components/game/commission-gump";
 import { HouseGump } from "@/components/game/house-gump";
 import { housePanelActive } from "@/components/game/house-panel";
@@ -358,9 +361,9 @@ function SidePanel() {
       role="region"
       aria-label={LABELS[panel] ?? "Panel"}
     >
-      {panel === "help" && <GuideTabs />}
-      {panel === "journal" && <JournalPanel />}
-      {panel === "roster" && <RosterPanel />}
+      {(panel === "help" || panel === "journal" || panel === "roster") && (
+        <GuideTabs initial={panel === "help" ? "guide" : panel} close={closePanel} />
+      )}
       {panel === "build" && (
         <>
           <HubTabBar active="build" />
@@ -372,8 +375,9 @@ function SidePanel() {
 }
 
 /** One reading lamp, three pages — the Guide, the Journal, and the Roster. */
-function GuideTabs() {
-  const [tab, setTab] = useState<"guide" | "journal" | "roster">("guide");
+type ReadingPage = "guide" | "journal" | "roster";
+function GuideTabs({ initial, close }: { initial: ReadingPage; close: () => void }) {
+  const [tab, setTab] = useState<ReadingPage>(initial);
   const tabs = [
     { id: "guide" as const, label: "Guide" },
     { id: "journal" as const, label: "Journal" },
@@ -388,7 +392,9 @@ function GuideTabs() {
     document.getElementById(`reading-tab-${next.id}`)?.focus();
   };
   return (
-    <div>
+    <div className="-m-4 min-h-[calc(100%+2rem)] bg-linear-to-b from-[#392b21] via-[#26211c] to-[#1e1915] p-4">
+      <button type="button" aria-label="Close handbook" onClick={close}
+        className="float-right mt-1 ml-1 size-11 rounded-md border border-[#856441] bg-[#26211c] text-xl text-gold hover:border-gold">×</button>
       <div
         className="flex gap-1 rounded-[var(--radius-sm)] border border-amber-900/55 bg-[#181410] p-1 shadow-[inset_0_1px_0_rgba(255,215,150,0.08)]"
         role="tablist"
@@ -406,9 +412,9 @@ function GuideTabs() {
             tabIndex={tab === t.id ? 0 : -1}
             onClick={() => setTab(t.id)}
             className={cn(
-              "min-h-9 flex-1 rounded-[var(--radius-xs)] px-2 text-xs transition-colors",
+              "min-h-11 flex-1 rounded-[var(--radius-xs)] px-1 font-display text-sm transition-colors",
               tab === t.id
-                ? "border border-gold/70 bg-[#2d2318] font-medium text-gold"
+                ? "border border-[#c9a36a] bg-linear-to-b from-[#95513e] to-[#703827] text-[#fff0ce]"
                 : "text-muted hover:bg-[#241c15] hover:text-fg",
             )}
           >
@@ -421,157 +427,6 @@ function GuideTabs() {
         {tab === "journal" && <JournalPanel />}
         {tab === "roster" && <RosterPanel />}
       </div>
-    </div>
-  );
-}
-
-const GUIDE_SECTIONS = [
-  {
-    title: "Movement & Tools",
-    body: "Click ground to walk; click trees to chop, stone to mine, beasts to hunt. Right-click or touch-and-hold opens context actions (Fish, Tame, Care, Plant). Equip hatchet, pick, hoe, or sword from Pack to use them.",
-  },
-  {
-    title: "Forestry & Regions",
-    body: "Plant acorns with Forestry: Oak (everywhere), Pine (Wolfhollow), Willow (Hearthfen), Birch (Ridgewatch), Ash (Cairn of Ash), Redwood (Southmere), Yew & Ghostwood (Greybarrow — Ghostwood requires 80 Lumberjacking as a ghost).",
-  },
-  {
-    title: "Magic & Moongates",
-    body: "Open your Spellbook to cast with reagents. Mark binds a rune to the dirt; Recall folds you back. Step into the eight stone moongate rings to travel across the Vale.",
-  },
-  {
-    title: "Towns, Bank & Hold",
-    body: "Visit Old Pell or Odo to bank gold & goods safely across death. Ione at the hall resurrects ghosts. Open Hold to raise a dorm, kitchen, forge, loom, alchemy bench, or farm plots.",
-  },
-] as const;
-
-function HelpPanel() {
-  const objectives = useGame((s) => s.snap.objectives);
-  const doneCount = objectives.filter((o) => o.done).length;
-  return (
-    <div className="space-y-3">
-      <section className="rounded-[var(--radius-sm)] border border-amber-900/55 bg-[#1b1612]/95 p-3">
-        <div className="flex items-center justify-between gap-2">
-          <h2 className="font-display text-xs tracking-wider text-gold uppercase">Objectives</h2>
-          <span className="rounded bg-amber-950/80 px-1.5 py-0.5 text-[10px] font-medium text-gold tabular-nums">
-            {doneCount}/{objectives.length}
-          </span>
-        </div>
-        <ul className="mt-2 space-y-1.5">
-          {objectives.map((o) => (
-            <li key={o.id} className="flex items-start gap-2 text-xs">
-              <span
-                className={cn(
-                  "mt-1 size-2 shrink-0 rounded-full",
-                  o.done ? "bg-gold" : "border border-amber-700/80",
-                )}
-              />
-              <span className={cn("leading-relaxed text-fg", o.done && "text-muted line-through")}>{o.text}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <div className="space-y-2">
-        {GUIDE_SECTIONS.map((sec) => (
-          <section
-            key={sec.title}
-            className="rounded-[var(--radius-sm)] border border-amber-900/40 bg-[#191511]/90 p-2.5"
-          >
-            <h3 className="font-display text-xs text-amber-200/95">{sec.title}</h3>
-            <p className="mt-1 text-pretty text-[11px] leading-relaxed text-muted">{sec.body}</p>
-          </section>
-        ))}
-      </div>
-
-      <p className="text-pretty text-[11px] leading-relaxed text-muted/75">
-        Music: RandomMind. Toggle sound or lute anytime from the HUD.
-      </p>
-    </div>
-  );
-}
-
-function JournalPanel() {
-  const log = useGame((s) => s.snap.log);
-  return (
-    <div>
-      <div className="flex items-center justify-between gap-2">
-        <h2 className="font-display text-sm text-fg">Vale Chronicle</h2>
-        <span className="rounded bg-[#241d17] px-2 py-0.5 text-[10px] text-muted tabular-nums">
-          {log.length} {log.length === 1 ? "entry" : "entries"}
-        </span>
-      </div>
-      {log.length === 0 ? (
-        <p className="mt-3 rounded-[var(--radius-sm)] border border-amber-900/40 bg-[#191511]/80 p-3 text-xs text-muted">
-          No chronicle entries yet. Walk the Vale and your deeds will be recorded here.
-        </p>
-      ) : (
-        <ul className="mt-2.5 space-y-1.5">
-          {log.map((l, i) => (
-            <li
-              key={i}
-              className={cn(
-                "rounded-[var(--radius-xs)] border px-2.5 py-2 text-pretty text-xs leading-relaxed",
-                i === 0
-                  ? "border-gold/50 bg-[#261f17] text-fg"
-                  : "border-amber-900/35 bg-[#191511]/85 text-muted",
-              )}
-            >
-              {l.text}
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
-  );
-}
-
-function RosterPanel() {
-  const people = useGame((s) => s.snap.people);
-  const recruit = useGame((s) => s.recruit);
-  const select = useGame((s) => s.select);
-  const folk = people.filter((p) => !p.role);
-  const members = folk.filter((p) => p.member || p.isPlayer).length;
-  return (
-    <div>
-      <div className="flex items-center justify-between gap-2">
-        <h2 className="font-display text-sm text-fg">Guild Roster</h2>
-        <span className="rounded bg-amber-950/80 px-2 py-0.5 text-[10px] font-medium text-gold tabular-nums">
-          {members} in hall
-        </span>
-      </div>
-      <ul className="mt-2.5 space-y-1.5">
-        {folk.map((p) => {
-          const isJoined = p.member || p.isPlayer;
-          return (
-            <li key={p.id}>
-              <button
-                type="button"
-                onClick={() => (isJoined ? select(p.id) : recruit(p.id))}
-                className={cn(
-                  "flex min-h-11 w-full items-center justify-between gap-2 rounded-[var(--radius-sm)] border px-3 py-2 text-left transition-colors",
-                  isJoined
-                    ? "border-amber-900/50 bg-[#221b15] hover:border-gold/60"
-                    : "border-amber-800/60 bg-[#1a1511] hover:border-gold",
-                )}
-              >
-                <span className="truncate text-sm font-medium text-fg">{p.name}</span>
-                <span
-                  className={cn(
-                    "shrink-0 rounded px-2 py-0.5 text-[11px] font-medium",
-                    p.isPlayer
-                      ? "bg-amber-950/90 text-gold"
-                      : p.member
-                        ? "bg-[#2c241c] text-amber-200/90"
-                        : "border border-gold/60 bg-gold/10 text-gold",
-                  )}
-                >
-                  {p.isPlayer ? "You" : p.member ? CLASS_META[p.cls].label : "Recruit"}
-                </span>
-              </button>
-            </li>
-          );
-        })}
-      </ul>
     </div>
   );
 }

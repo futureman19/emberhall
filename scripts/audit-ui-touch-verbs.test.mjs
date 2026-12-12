@@ -4,7 +4,8 @@ import { readFileSync } from "node:fs";
 
 const terrain = readFileSync(new URL("../src/components/game/terrain.tsx", import.meta.url), "utf8");
 const worldTouch = readFileSync(new URL("../src/components/game/use-world-touch.ts", import.meta.url), "utf8");
-const hud = readFileSync(new URL("../src/components/game/hud.tsx", import.meta.url), "utf8");
+// Guide copy lives in guide-panel.tsx since the reading-lamp extraction (t_43c156d6).
+const guide = readFileSync(new URL("../src/components/game/guide-panel.tsx", import.meta.url), "utf8");
 
 test("general touch hold reuses the cancellable hold contract", () => {
   assert.ok(worldTouch.includes("createTouchHold"));
@@ -38,7 +39,7 @@ test("terrain tries specialized hooks first, then the general touch path", () =>
 });
 
 test("the guide teaches the touch gesture instead of right-click only", () => {
-  assert.ok(hud.includes("touch-and-hold opens the same menu a right-click does"));
-  assert.ok(!/Hold the fishing rod and right-click\n/.test(hud));
-  assert.ok(!hud.includes("Right-click a live beast and Tame"));
+  assert.ok(guide.includes("touch-and-hold opens the same menu a right-click does"));
+  assert.ok(!/Hold the fishing rod and right-click\n/.test(guide));
+  assert.ok(!guide.includes("Right-click a live beast and Tame"));
 });

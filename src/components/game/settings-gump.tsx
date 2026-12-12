@@ -1,4 +1,4 @@
-import { AudioLines, Eye, Gem, Music2, Sparkles, SunMedium, Trees } from "lucide-react";
+import { AudioLines, Eye, Gem, Music2, Save, Sparkles, SunMedium, Trees, Volume2 } from "lucide-react";
 import { useWallet } from "@1sat/react";
 import { Button } from "@/components/ui/button";
 import {
@@ -12,7 +12,115 @@ import { sfxMuted, toggleSfx } from "@/game/vale-sfx";
 import { useGame } from "@/game/store";
 import { usePanelA11y } from "@/components/game/use-panel-a11y";
 import { cn } from "@/lib/utils";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
+
+function SettingsSection({ id, title, icon, children }: { id: string; title: string; icon: ReactNode; children: ReactNode }) {
+  return (
+    <section className="rounded-[var(--radius-md)] border border-[#725433]/65 bg-[#211a14]/65 p-2.5 shadow-[inset_0_1px_0_rgba(255,225,173,0.06)]" aria-labelledby={id}>
+      <div className="mb-2 flex items-center gap-2 px-0.5">
+        <span className="grid size-7 shrink-0 place-items-center rounded-[var(--radius-xs)] border border-[#8b683d]/60 bg-[#19140f] text-[#c9a36a] shadow-[inset_0_1px_3px_rgba(0,0,0,0.4)]">
+          {icon}
+        </span>
+        <h2 id={id} className="font-display text-[11px] tracking-[0.16em] text-[#dec08a] uppercase">{title}</h2>
+        <span className="h-px min-w-3 flex-1 bg-[linear-gradient(90deg,#8b683d80,transparent)]" aria-hidden />
+      </div>
+      <div className="space-y-2">{children}</div>
+    </section>
+  );
+}
+
+function BrassToggle({ checked, onToggle, label, hint, ariaLabel, icon }: {
+  checked: boolean;
+  onToggle: () => void;
+  label: string;
+  hint: string;
+  ariaLabel: string;
+  icon: ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onToggle}
+      className="flex min-h-[52px] w-full items-center justify-between gap-3 rounded-[var(--radius-sm)] border border-[#684d30]/75 bg-[linear-gradient(180deg,#2b231b_0%,#241d17_100%)] px-3 py-2 text-left shadow-[inset_0_1px_0_rgba(255,225,173,0.08)] transition-[border-color,background-color,transform] hover:border-[#ad834d] hover:bg-[#30251b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#efc57d] focus-visible:ring-offset-2 focus-visible:ring-offset-[#1e1915] active:translate-y-px"
+      aria-pressed={checked}
+      aria-label={ariaLabel}
+    >
+      <span className="flex min-w-0 items-center gap-2.5">
+        <span className={cn("grid size-8 shrink-0 place-items-center rounded-[var(--radius-xs)] border", checked ? "border-[#a47d49]/65 bg-[#3a2c1b] text-[#e0b775]" : "border-[#5f4931]/70 bg-[#19140f] text-[#8f816d]")}>
+          {icon}
+        </span>
+        <span className="min-w-0">
+          <span className="block text-sm text-[#eee2cd]">{label}</span>
+          <span className="mt-0.5 block text-[10px] leading-snug text-[#a99a82]">{hint}</span>
+        </span>
+      </span>
+      <span className="flex shrink-0 items-center gap-2">
+        <span className={cn("relative h-6 w-11 rounded-full border transition-colors", checked ? "border-[#d0a464] bg-[linear-gradient(180deg,#7b5a31_0%,#4d3820_100%)] shadow-[inset_0_1px_2px_rgba(0,0,0,0.4),0_0_8px_rgba(201,163,106,0.2)]" : "border-[#6a5844] bg-[#17130f] shadow-[inset_0_1px_3px_rgba(0,0,0,0.5)]")}>
+          <span className={cn("absolute top-0.5 size-[18px] rounded-full border border-[#e8c78f]/70 bg-[linear-gradient(180deg,#e4c183_0%,#a47d49_100%)] shadow-[0_2px_4px_rgba(0,0,0,0.5)] transition-transform duration-150", checked ? "translate-x-[22px]" : "translate-x-0.5")} />
+        </span>
+        <span className={cn("w-6 text-[10px] font-medium", checked ? "text-[#e4c183]" : "text-[#8f816d]")}>{checked ? "On" : "Off"}</span>
+      </span>
+    </button>
+  );
+}
+
+function TreeDensityControl({ value }: { value: HorizonTreeReduction }) {
+  const index = Math.max(0, HORIZON_TREE_REDUCTIONS.indexOf(value));
+  const label = value === 0 ? "Full canopy" : `${value}% fewer`;
+  return (
+    <div className="rounded-[var(--radius-sm)] border border-[#684d30]/75 bg-[linear-gradient(180deg,#2b231b_0%,#241d17_100%)] p-3 shadow-[inset_0_1px_0_rgba(255,225,173,0.08)]" role="group" aria-label="Distant tree density">
+      <div className="flex items-center gap-2.5">
+        <span className="grid size-8 shrink-0 place-items-center rounded-[var(--radius-xs)] border border-[#a47d49]/65 bg-[#3a2c1b] text-[#e0b775]">
+          <Trees className="size-4" aria-hidden />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block text-sm text-[#eee2cd]">Distant trees</span>
+          <span className="mt-0.5 block text-[10px] text-[#a99a82]">Changes only the trees on the horizon.</span>
+        </span>
+        <span className="shrink-0 rounded-[var(--radius-xs)] border border-[#8c6a3d]/65 bg-[#1a140f] px-2 py-1 font-display text-[10px] text-[#e4c183]">
+          {label}
+        </span>
+      </div>
+      <input
+        type="range"
+        min={0}
+        max={HORIZON_TREE_REDUCTIONS.length - 1}
+        step={1}
+        value={index}
+        aria-label="Distant tree density slider"
+        aria-valuetext={label}
+        onChange={(event) => updateGraphicsSettings({ horizonTreeReduction: HORIZON_TREE_REDUCTIONS[Number(event.target.value)] })}
+        className="mt-3 h-6 w-full cursor-pointer accent-[#c9a36a]"
+        style={{ accentColor: "#c9a36a" }}
+      />
+      <div className="grid grid-cols-3 gap-1">
+        {HORIZON_TREE_REDUCTIONS.map((reduction) => (
+          <TreeDensityButton key={reduction} reduction={reduction} selected={value === reduction} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function TreeDensityButton({ reduction, selected }: { reduction: HorizonTreeReduction; selected: boolean }) {
+  const label = reduction === 0 ? "Full" : `${reduction}% fewer`;
+  return (
+    <button
+      type="button"
+      className={cn(
+        "min-h-10 rounded-[var(--radius-xs)] border px-1 text-[10px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e1b973]",
+        selected
+          ? "border-[#c9a36a]/80 bg-[#4a3822] text-[#f0d29a] shadow-[inset_0_1px_0_rgba(255,231,184,0.2)]"
+          : "border-[#5e472e]/75 bg-[#19140f]/75 text-[#a99a82] hover:border-[#967143] hover:text-[#ead9bd]",
+      )}
+      aria-pressed={selected}
+      aria-label={`Distant trees: ${reduction === 0 ? "full" : `${reduction}% fewer`}`}
+      onClick={() => updateGraphicsSettings({ horizonTreeReduction: reduction })}
+    >
+      {label}
+    </button>
+  );
+}
 
 /** The little room of levers — sound, graphics and the chain wallet, off the dock. */
 export function SettingsGump() {
@@ -24,18 +132,23 @@ export function SettingsGump() {
     <div
       ref={dialog}
       tabIndex={-1}
-      className="pointer-events-auto absolute top-3 left-16 z-10 max-h-[calc(100dvh-1.5rem)] w-72 max-w-[calc(100vw-5rem)] overflow-y-auto overscroll-contain rounded-[var(--radius-lg)] border border-border bg-bg p-4 shadow-2xl outline-none"
+      className="pointer-events-auto absolute top-3 left-16 z-10 flex max-h-[calc(100dvh-1.5rem)] w-[min(calc(100vw-5rem),24rem)] flex-col overflow-hidden rounded-[var(--radius-lg)] border border-[#967143]/75 bg-[linear-gradient(165deg,#2a221a_0%,#1e1915_60%,#19140f_100%)] shadow-[inset_0_1px_0_rgba(255,226,174,0.17),0_14px_34px_rgba(0,0,0,0.58)] outline-none"
       role="dialog"
       aria-label="Settings — sound, graphics and the Vault"
     >
-      <p className="font-display text-xs tracking-wider text-muted uppercase">The little room of levers</p>
-      <div className="mt-3 space-y-1">
-        <SoundRow kind="music" />
-        <SoundRow kind="sfx" />
+      <div className="shrink-0 border-b border-[#795a36]/65 bg-[#2c231a]/75 px-4 py-3">
+        <p className="font-display text-[10px] tracking-[0.18em] text-[#b7a489] uppercase">The little room of levers</p>
+        <p className="mt-0.5 font-display text-base text-[#edcf98]">Vale settings</p>
       </div>
-      <GraphicsSection />
-      <VaultRow />
-      <CloseRow />
+      <div className="min-h-0 space-y-2.5 overflow-y-auto overscroll-contain p-3 [scrollbar-color:#a47d49_#211a14] [scrollbar-width:thin]">
+        <GraphicsSection />
+        <AudioSection />
+        <ControlsSection />
+        <WorldSection />
+      </div>
+      <div className="shrink-0 border-t border-[#715231]/65 bg-[#211a14]/85 px-3 py-2.5">
+        <CloseRow />
+      </div>
     </div>
   );
 }
@@ -44,137 +157,99 @@ function SoundRow({ kind }: { kind: "music" | "sfx" }) {
   const [mute, setMute] = useState(kind === "music" ? musicMuted : sfxMuted);
   const Icon = kind === "music" ? Music2 : AudioLines;
   const label = kind === "music" ? "The lute" : "The work";
-  const hint = kind === "music" ? "RandomMind, given to the dirt" : "chop, mine, spell";
+  const hint = kind === "music" ? "RandomMind, given to the dirt" : "Chop, mine, spell";
   return (
-    <button
-      type="button"
-      onClick={() => setMute(kind === "music" ? toggleValeMusic() : toggleSfx())}
-      className="flex min-h-11 w-full items-center justify-between rounded-[var(--radius-xs)] border border-border bg-surface-2 px-3 text-left"
-      aria-pressed={!mute}
-      aria-label={`${label}: ${mute ? "off" : "on"}`}
-    >
-      <span className="flex min-w-0 items-center gap-2">
-        <Icon className={cn("size-4 shrink-0", mute ? "text-muted/50" : "text-accent")} />
-        <span className="min-w-0">
-          <span className="block text-sm text-fg">{label}</span>
-          <span className="block truncate text-[11px] text-muted">{hint}</span>
-        </span>
-      </span>
-      <span className={cn("text-xs", mute ? "text-muted" : "text-gold")}>{mute ? "Still" : "On"}</span>
-    </button>
+    <BrassToggle
+      checked={!mute}
+      onToggle={() => setMute(kind === "music" ? toggleValeMusic() : toggleSfx())}
+      label={label}
+      hint={hint}
+      ariaLabel={`${label}: ${mute ? "off" : "on"}`}
+      icon={<Icon className="size-4" aria-hidden />}
+    />
+  );
+}
+
+function AudioSection() {
+  return (
+    <SettingsSection id="audio-heading" title="Audio" icon={<Volume2 className="size-4" aria-hidden />}>
+      <SoundRow kind="music" />
+      <SoundRow kind="sfx" />
+    </SettingsSection>
   );
 }
 
 function GraphicsSection() {
   const graphics = useGraphicsSettings();
   return (
-    <section className="mt-3 border-t border-border pt-3" aria-labelledby="graphics-heading">
-      <p id="graphics-heading" className="mb-1 font-display text-xs tracking-wider text-gold uppercase">
-        Graphics
-      </p>
-      <button
-        type="button"
-        onClick={() => updateGraphicsSettings({ shadows: !graphics.shadows })}
-        className="flex min-h-11 w-full items-center justify-between rounded-[var(--radius-xs)] border border-border bg-surface-2 px-3 text-left"
-        aria-pressed={graphics.shadows}
-        aria-label={`Dynamic shadows: ${graphics.shadows ? "on" : "off"}`}
-      >
-        <span className="flex items-center gap-2">
-          <SunMedium className={cn("size-4", graphics.shadows ? "text-accent" : "text-muted/50")} />
-          <span>
-            <span className="block text-sm text-fg">Dynamic shadows</span>
-            <span className="block text-[11px] text-muted">largest GPU cost</span>
-          </span>
-        </span>
-        <span className="flex items-center gap-2">
-          <span className={cn("relative h-5 w-9 rounded-full border transition-colors", graphics.shadows ? "border-accent bg-accent/35" : "border-border-strong bg-bg")}>
-            <span className={cn("absolute top-0.5 size-3.5 rounded-full bg-fg transition-transform", graphics.shadows ? "translate-x-4" : "translate-x-0.5")} />
-          </span>
-          <span className={cn("text-xs", graphics.shadows ? "text-gold" : "text-muted")}>{graphics.shadows ? "On" : "Off"}</span>
-        </span>
-      </button>
-
-      <div className="mt-1 rounded-[var(--radius-xs)] border border-border bg-surface-2 p-2" role="group" aria-label="Distant tree density">
-        <span className="flex items-center gap-2 px-1">
-          <Trees className="size-4 text-accent" />
-          <span>
-            <span className="block text-sm text-fg">Distant trees</span>
-            <span className="block text-[11px] text-muted">fewer horizon instances</span>
-          </span>
-        </span>
-        <div className="mt-2 grid grid-cols-3 gap-1">
-          {HORIZON_TREE_REDUCTIONS.map((reduction) => (
-            <TreeDensityButton
-              key={reduction}
-              reduction={reduction}
-              selected={graphics.horizonTreeReduction === reduction}
-            />
-          ))}
-        </div>
-      </div>
-
-      <button
-        type="button"
-        onClick={() => updateGraphicsSettings({ firstPerson: !graphics.firstPerson })}
-        className="mt-1 flex min-h-11 w-full items-center justify-between rounded-[var(--radius-xs)] border border-border bg-surface-2 px-3 text-left"
-        aria-pressed={graphics.firstPerson}
-        aria-label={`First-person: ${graphics.firstPerson ? "on" : "off"}`}
-      >
-        <span className="flex items-center gap-2">
-          <Eye className={cn("size-4", graphics.firstPerson ? "text-accent" : "text-muted/50")} />
-          <span>
-            <span className="block text-sm text-fg">Eyes</span>
-            <span className="block text-[11px] text-muted">look from the body — V</span>
-          </span>
-        </span>
-        <span className="flex items-center gap-2">
-          <span className={cn("relative h-5 w-9 rounded-full border transition-colors", graphics.firstPerson ? "border-accent bg-accent/35" : "border-border-strong bg-bg")}>
-            <span className={cn("absolute top-0.5 size-3.5 rounded-full bg-fg transition-transform", graphics.firstPerson ? "translate-x-4" : "translate-x-0.5")} />
-          </span>
-          <span className={cn("text-xs", graphics.firstPerson ? "text-gold" : "text-muted")}>{graphics.firstPerson ? "On" : "Off"}</span>
-        </span>
-      </button>
-
-      <button
-        type="button"
-        onClick={() => updateGraphicsSettings({ reducedEffects: !graphics.reducedEffects })}
-        className="mt-1 flex min-h-11 w-full items-center justify-between rounded-[var(--radius-xs)] border border-border bg-surface-2 px-3 text-left"
-        aria-pressed={graphics.reducedEffects}
-        aria-label={`Reduced effects: ${graphics.reducedEffects ? "on" : "off"}`}
-      >
-        <span className="flex items-center gap-2">
-          <Sparkles className={cn("size-4", graphics.reducedEffects ? "text-muted/50" : "text-accent")} />
-          <span>
-            <span className="block text-sm text-fg">Reduced effects</span>
-            <span className="block text-[11px] text-muted">calm the flashes, keep the results</span>
-          </span>
-        </span>
-        <span className="flex items-center gap-2">
-          <span className={cn("relative h-5 w-9 rounded-full border transition-colors", graphics.reducedEffects ? "border-accent bg-accent/35" : "border-border-strong bg-bg")}>
-            <span className={cn("absolute top-0.5 size-3.5 rounded-full bg-fg transition-transform", graphics.reducedEffects ? "translate-x-4" : "translate-x-0.5")} />
-          </span>
-          <span className={cn("text-xs", graphics.reducedEffects ? "text-gold" : "text-muted")}>{graphics.reducedEffects ? "On" : "Off"}</span>
-        </span>
-      </button>
-    </section>
+    <SettingsSection id="graphics-heading" title="Graphics" icon={<SunMedium className="size-4" aria-hidden />}>
+      <BrassToggle
+        checked={graphics.shadows}
+        onToggle={() => updateGraphicsSettings({ shadows: !graphics.shadows })}
+        label="Dynamic shadows"
+        hint="The largest GPU cost"
+        ariaLabel={`Dynamic shadows: ${graphics.shadows ? "on" : "off"}`}
+        icon={<SunMedium className="size-4" aria-hidden />}
+      />
+      <TreeDensityControl value={graphics.horizonTreeReduction} />
+      <BrassToggle
+        checked={graphics.reducedEffects}
+        onToggle={() => updateGraphicsSettings({ reducedEffects: !graphics.reducedEffects })}
+        label="Reduced effects"
+        hint="Calm the flashes; keep the results"
+        ariaLabel={`Reduced effects: ${graphics.reducedEffects ? "on" : "off"}`}
+        icon={<Sparkles className="size-4" aria-hidden />}
+      />
+    </SettingsSection>
   );
 }
 
-function TreeDensityButton({ reduction, selected }: { reduction: HorizonTreeReduction; selected: boolean }) {
-  const label = reduction === 0 ? "Full" : `${reduction}% fewer`;
+function ControlsSection() {
+  const graphics = useGraphicsSettings();
   return (
-    <button
-      type="button"
-      className={cn(
-        "h-11 rounded-[var(--radius-xs)] border text-[10px]",
-        selected ? "border-accent bg-accent/15 text-gold" : "border-border bg-bg/55 text-muted hover:text-fg",
-      )}
-      aria-pressed={selected}
-      aria-label={`Distant trees: ${reduction === 0 ? "full" : `${reduction}% fewer`}`}
-      onClick={() => updateGraphicsSettings({ horizonTreeReduction: reduction })}
-    >
-      {label}
-    </button>
+    <SettingsSection id="controls-heading" title="Controls / Eyes" icon={<Eye className="size-4" aria-hidden />}>
+      <BrassToggle
+        checked={graphics.firstPerson}
+        onToggle={() => updateGraphicsSettings({ firstPerson: !graphics.firstPerson })}
+        label="Eyes"
+        hint="Look from the body — click-to-walk stays"
+        ariaLabel={`First-person: ${graphics.firstPerson ? "on" : "off"}`}
+        icon={<Eye className="size-4" aria-hidden />}
+      />
+      <div className="flex items-center gap-2.5 rounded-[var(--radius-sm)] border border-[#60482e]/65 bg-[#1b150f]/75 px-3 py-2 text-[11px] text-[#af9e85]">
+        <kbd className="grid min-h-7 min-w-7 shrink-0 place-items-center rounded-[var(--radius-xs)] border border-[#a47d49]/65 bg-[#332619] px-1.5 font-display text-xs text-[#e4c183] shadow-[inset_0_1px_0_rgba(255,231,184,0.16)]">V</kbd>
+        <span>Toggle first-person eyes without changing the world’s controls.</span>
+      </div>
+    </SettingsSection>
+  );
+}
+
+function SaveRow() {
+  const saveNow = useGame((s) => s.saveNow);
+  const saveError = useGame((s) => s.saveError);
+  const [note, setNote] = useState("Autosaves while you play, and on demand.");
+  return (
+    <div className="rounded-[var(--radius-sm)] border border-[#684d30]/75 bg-[linear-gradient(180deg,#2b231b_0%,#241d17_100%)] p-3 shadow-[inset_0_1px_0_rgba(255,225,173,0.08)]">
+      <div className="flex items-center gap-2.5">
+        <span className="grid size-8 shrink-0 place-items-center rounded-[var(--radius-xs)] border border-[#a47d49]/65 bg-[#3a2c1b] text-[#e0b775]">
+          <Save className="size-4" aria-hidden />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block text-sm text-[#eee2cd]">Local hall save</span>
+          <span className="mt-0.5 block text-[10px] leading-snug text-[#a99a82]" aria-live="polite">{saveError ?? note}</span>
+        </span>
+        <Button
+          className="min-h-10 shrink-0 border border-[#c9a36a]/65 bg-[#4a3822] px-3 text-xs text-[#f0d29a] hover:border-[#e0ba78]"
+          variant="secondary"
+          onClick={() => {
+            const saved = saveNow();
+            setNote(saved ? "Hall saved in this browser." : "Save failed — keep this tab open.");
+          }}
+        >
+          Save now
+        </Button>
+      </div>
+    </div>
   );
 }
 
@@ -184,27 +259,39 @@ function VaultRow() {
   const { status } = useWallet();
   const linked = status === "connected";
   return (
-    <div className="mt-3 border-t border-border pt-3">
-      <button
-        type="button"
-        onClick={() => {
-          closeSettings();
-          openVault();
-        }}
-        className="flex min-h-11 w-full items-center justify-between rounded-[var(--radius-xs)] border border-border bg-surface-2 px-3 text-left"
-      >
-        <span className="flex min-w-0 items-center gap-2">
-          <Gem className="size-4 shrink-0 text-accent" />
-          <span className="min-w-0">
-            <span className="block text-sm text-fg">The Vault</span>
-            <span className="block truncate text-[11px] text-muted">
-              {linked ? "wallet linked — mint, list, redeem" : "link your BSV wallet inside"}
-            </span>
+    <button
+      type="button"
+      onClick={() => {
+        closeSettings();
+        openVault();
+      }}
+      className="flex min-h-[52px] w-full items-center justify-between gap-3 rounded-[var(--radius-sm)] border border-[#684d30]/75 bg-[linear-gradient(180deg,#2b231b_0%,#241d17_100%)] px-3 py-2 text-left shadow-[inset_0_1px_0_rgba(255,225,173,0.08)] transition-[border-color,background-color] hover:border-[#ad834d] hover:bg-[#30251b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#efc57d] focus-visible:ring-offset-2 focus-visible:ring-offset-[#1e1915]"
+    >
+      <span className="flex min-w-0 items-center gap-2.5">
+        <span className="grid size-8 shrink-0 place-items-center rounded-[var(--radius-xs)] border border-[#a47d49]/65 bg-[#3a2c1b] text-[#e0b775]">
+          <Gem className="size-4" aria-hidden />
+        </span>
+        <span className="min-w-0">
+          <span className="block text-sm text-[#eee2cd]">The Chain Vault</span>
+          <span className="mt-0.5 block text-[10px] leading-snug text-[#a99a82]">
+            {linked ? "Wallet linked — mint, list, redeem" : "Link your BSV wallet inside"}
           </span>
         </span>
-        <span className={cn("text-xs", linked ? "text-gold" : "text-muted")}>{linked ? "Linked" : "Open"}</span>
-      </button>
-    </div>
+      </span>
+      <span className={cn("shrink-0 text-[10px] font-medium", linked ? "text-[#e4c183]" : "text-[#a99a82]")}>{linked ? "Linked" : "Open"}</span>
+    </button>
+  );
+}
+
+function WorldSection() {
+  return (
+    <SettingsSection id="world-heading" title="Save / World" icon={<Save className="size-4" aria-hidden />}>
+      <SaveRow />
+      <VaultRow />
+      <p className="px-1 text-[10px] leading-relaxed text-[#8f816d]">
+        The Chain Vault handles ordinal items. The UO bank and house chests are separate stores.
+      </p>
+    </SettingsSection>
   );
 }
 

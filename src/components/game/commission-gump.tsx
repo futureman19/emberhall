@@ -35,36 +35,77 @@ export function CommissionDialog({ npcId, close }: { npcId: string; close: boole
 }
 
 export function CommissionTracker() {
-  const state = useGame((s) => s.snap.player?.commission);
+  const obscured = useGame((s) =>
+    Boolean(s.selectedId || s.panel !== "none" || s.openCraft || s.openBook || s.ctx),
+  );
+  return obscured ? null : <CommissionProgress floating />;
+}
+
+export function CommissionProgress({ floating = false }: { floating?: boolean }) {
   const snap = useGame((s) => s.snap);
-  const obscured = useGame((s) => Boolean(s.selectedId || s.panel !== "none" || s.openCraft || s.openBook || s.ctx));
-  const t = COMMISSIONS.find((t) => t.id === state?.templateId);
-  if (obscured || state?.status !== "active" || !t) return null;
+  const state = snap.player?.commission;
+  const t = COMMISSIONS.find((order) => order.id === state?.templateId);
+  if (state?.status !== "active" || !t) return null;
   const keeper = snap.people.find((p) => p.id === state.npcId);
   const held = Math.min(snap.player?.pack[t.item] ?? 0, t.quantity);
-  const pct = Math.min(100, Math.round((held / Math.max(1, t.quantity)) * 100));
+  const ready = held === t.quantity;
   return (
     <aside
-      data-testid="commission-tracker"
-      className="pointer-events-auto absolute bottom-24 left-3 max-w-64 rounded-[var(--radius-md)] border border-amber-900/60 bg-[#191511]/92 px-3 py-2.5 text-xs shadow-[inset_0_1px_0_rgba(255,215,150,0.12),0_8px_20px_rgba(0,0,0,0.45)] backdrop-blur-sm sm:top-20 sm:bottom-auto"
+      aria-label="Active commission"
+      data-testid={floating ? "commission-tracker" : undefined}
+      className={`rounded-lg border border-[#c9a36a] bg-linear-to-br from-[#443222] via-[#26211c] to-[#1e1915] p-2.5 text-xs text-[#f7e8cb] shadow-[inset_0_0_0_2px_#211913,0_4px_12px_#20150d77] ${floating ? "pointer-events-none absolute bottom-28 left-3 w-[min(14rem,100%-1.5rem)] md:top-24 md:bottom-auto" : ""}`}
     >
-      <div className="flex items-center justify-between gap-2">
-        <span className="font-display text-gold">Journal · {remaining(state.expiresAt, snap.hour)}</span>
-        <span className="rounded bg-amber-950/80 px-1.5 py-0.5 text-[10px] font-medium text-gold tabular-nums">{t.reward}g</span>
-      </div>
-      <div className="mt-1.5 flex items-center gap-2">
-        <span className="grid size-8 shrink-0 place-items-center rounded-[var(--radius-xs)] border border-amber-900/50 bg-[#241d17]">
-          <ItemIcon id={t.item} className="size-6" />
+      <div className="flex items-center justify-between gap-1 text-[#ffd690]">
+        <span className="font-display">{floating ? "Journal" : t.label}</span>
+        <span className="flex shrink-0 items-center gap-1 font-semibold">
+          <img alt="" src="/art/rpg-icons/items/gold_pouch.png" className="size-5" />
+          {t.reward} gold
         </span>
+      </div>
+      <div className="my-1.5 flex items-center gap-2">
+        <div className="grid size-10 shrink-0 place-items-center rounded-md border border-[#906941] bg-[#1e1915] text-[#f3ce8d]">
+          {t.item === "board" || t.item === "bandage" ? (
+            <img
+              alt=""
+              className="size-9"
+              src={
+                t.item === "board"
+                  ? "/art/rpg-icons/items/oak_logs.png"
+                  : "/art/rpg-icons/skills/skill_healing.png"
+              }
+            />
+          ) : (
+            <ItemIcon id={t.item} className="size-9" />
+          )}
+        </div>
         <div className="min-w-0 flex-1">
-          <p className="truncate font-medium text-fg">{ITEM_META[t.item].label}</p>
-          <p className="text-[11px] text-muted tabular-nums">
-            {held}/{t.quantity} → {keeper?.name ?? "Keeper"}
-          </p>
+          <div className="flex justify-between gap-1 font-medium">
+            <span>{ITEM_META[t.item].label}</span>
+            <span className="tabular-nums">
+              {held}/{t.quantity}
+            </span>
+          </div>
+          <div
+            role="progressbar"
+            aria-label={ITEM_META[t.item].label}
+            aria-valuenow={held}
+            aria-valuemin={0}
+            aria-valuemax={t.quantity}
+            className="mt-1.5 h-2 overflow-hidden rounded-full border border-[#816341] bg-[#191511]"
+          >
+            <div
+              className={`h-full ${ready ? "bg-[#afc678]" : "bg-[#ecab4a]"}`}
+              style={{ width: `${(held / t.quantity) * 100}%` }}
+            />
+          </div>
         </div>
       </div>
-      <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#2a221b]">
-        <div className="h-full bg-gold transition-all duration-200" style={{ width: `${pct}%` }} />
+      <div className="flex flex-wrap justify-between gap-1">
+        <span className={ready ? "text-[#cde397]" : "text-[#e7d2b2]"}>
+          {ready ? "Deliver to " : "For "}
+          {keeper?.name ?? "Keeper"}
+        </span>
+        <span className="tabular-nums text-[#ffce8a]">{remaining(state.expiresAt, snap.hour)}</span>
       </div>
     </aside>
   );
