@@ -23,6 +23,44 @@ export const MEADOW_STREAM_RADIUS = 32;
 export const MEADOW_CELL_STEP = 4;
 export const MAX_TUFT_CLUSTERS = 2600;
 export const MAX_MEADOW_FLOWERS = 300;
+export const GRASS_SPECIES_COUNT = 15;
+export const MAX_SPECIES_INSTANCES = 420;
+
+export type GrassSpeciesDef = {
+  readonly id: string;
+  readonly label: string;
+  readonly blades: number;
+  readonly height: number;
+  readonly width: number;
+  readonly lean: number;
+  readonly spread: number;
+  readonly tipFlare: number;
+  readonly rootHex: string;
+  readonly tipHex: string;
+  readonly biomeBias: "vale" | "fen" | "taiga" | "woodland" | "any";
+};
+
+/** 15 distinct botanical grass varieties across Emberhall's biomes. */
+export const GRASS_SPECIES: readonly GrassSpeciesDef[] = [
+  { id: "meadow_fescue", label: "Meadow Fescue", blades: 3, height: 0.78, width: 0.095, lean: 0.20, spread: 0.055, tipFlare: 0.0, rootHex: "#3c5628", tipHex: "#8bd450", biomeBias: "vale" },
+  { id: "tall_ryegrass", label: "Tall Ryegrass", blades: 4, height: 1.04, width: 0.072, lean: 0.28, spread: 0.065, tipFlare: 0.0, rootHex: "#375a26", tipHex: "#9be05a", biomeBias: "vale" },
+  { id: "clover_clump", label: "Clover Clump", blades: 5, height: 0.44, width: 0.135, lean: 0.14, spread: 0.085, tipFlare: 0.05, rootHex: "#2e5425", tipHex: "#6ec44a", biomeBias: "vale" },
+  { id: "golden_oatgrass", label: "Golden Oatgrass", blades: 4, height: 0.98, width: 0.078, lean: 0.30, spread: 0.060, tipFlare: 0.03, rootHex: "#555a27", tipHex: "#d9c25b", biomeBias: "vale" },
+  { id: "bluegrass_bunch", label: "Bluegrass Bunch", blades: 4, height: 0.68, width: 0.082, lean: 0.16, spread: 0.058, tipFlare: 0.0, rootHex: "#2d4b3f", tipHex: "#66b88e", biomeBias: "taiga" },
+  { id: "foxtail_plume", label: "Foxtail Plume", blades: 3, height: 0.92, width: 0.086, lean: 0.12, spread: 0.048, tipFlare: 0.06, rootHex: "#495a2a", tipHex: "#c9d468", biomeBias: "vale" },
+  { id: "broadleaf_sedge", label: "Broadleaf Sedge", blades: 3, height: 0.86, width: 0.135, lean: 0.24, spread: 0.070, tipFlare: 0.0, rootHex: "#27472a", tipHex: "#64ad54", biomeBias: "fen" },
+  { id: "bentgrass_curl", label: "Bentgrass Curl", blades: 4, height: 0.56, width: 0.080, lean: 0.36, spread: 0.072, tipFlare: 0.0, rootHex: "#3d5531", tipHex: "#94c96b", biomeBias: "any" },
+  { id: "redtop_tuft", label: "Redtop Tuft", blades: 4, height: 0.84, width: 0.076, lean: 0.22, spread: 0.055, tipFlare: 0.02, rootHex: "#4a4824", tipHex: "#c9854c", biomeBias: "woodland" },
+  { id: "feather_reed", label: "Feather Reed", blades: 3, height: 1.18, width: 0.068, lean: 0.26, spread: 0.045, tipFlare: 0.04, rootHex: "#3d4f2c", tipHex: "#d8cc7c", biomeBias: "fen" },
+  { id: "tufted_hairgrass", label: "Tufted Hairgrass", blades: 5, height: 0.72, width: 0.058, lean: 0.32, spread: 0.080, tipFlare: 0.0, rootHex: "#3b5928", tipHex: "#a8e667", biomeBias: "any" },
+  { id: "woodland_brome", label: "Woodland Brome", blades: 3, height: 0.76, width: 0.120, lean: 0.34, spread: 0.065, tipFlare: 0.0, rootHex: "#264222", tipHex: "#5da346", biomeBias: "woodland" },
+  { id: "silver_tussock", label: "Silver Tussock", blades: 5, height: 0.66, width: 0.070, lean: 0.27, spread: 0.076, tipFlare: 0.0, rootHex: "#384b3e", tipHex: "#9fc4a8", biomeBias: "taiga" },
+  { id: "sweet_vernal", label: "Sweet Vernal", blades: 4, height: 0.82, width: 0.088, lean: 0.19, spread: 0.060, tipFlare: 0.01, rootHex: "#415e24", tipHex: "#b5e655", biomeBias: "vale" },
+  { id: "rush_spike", label: "Rush Spike", blades: 4, height: 0.96, width: 0.062, lean: 0.07, spread: 0.042, tipFlare: 0.0, rootHex: "#244332", tipHex: "#559c6c", biomeBias: "fen" },
+] as const;
+
+const SPECIES_ROOT_COLORS = GRASS_SPECIES.map((s) => new Color(s.rootHex));
+const SPECIES_TIP_COLORS = GRASS_SPECIES.map((s) => new Color(s.tipHex));
 
 const ROOT_VALE = new Color("#3c5628");
 const ROOT_LW = new Color("#384d22");
@@ -33,37 +71,39 @@ const TIP_SUNLIT = new Color("#8bd450");
 const TIP_WARM = new Color("#a2db5c");
 
 /**
- * Builds a single multi-blade curved cluster geometry (3 crossed curved blades
- * with tapered widths, vertex-height attribute in position.y [0..0.78], and warm
- * root-to-tip shading). Keeps draw call = 1 while rendering ~7,800 curved blades.
+ * Builds a multi-blade curved cluster geometry for one of the 15 grass species.
  */
-export function createCurvedTuftClusterGeometry(): BufferGeometry {
+export function createGrassSpeciesGeometry(speciesIndex: number): BufferGeometry {
+  const sp = GRASS_SPECIES[((speciesIndex % GRASS_SPECIES.length) + GRASS_SPECIES.length) % GRASS_SPECIES.length]!;
   const geo = new BufferGeometry();
   const positions: number[] = [];
   const colors: number[] = [];
   const indices: number[] = [];
   const levels = [0, 0.32, 0.68, 1.0];
-  const bladeSpecs = [
-    { yaw: 0.0, lean: 0.18, offsetX: 0.0, offsetZ: 0.0, heightScale: 1.0, shade: 1.0 },
-    { yaw: 2.12, lean: 0.22, offsetX: 0.055, offsetZ: -0.035, heightScale: 0.88, shade: 0.94 },
-    { yaw: 4.25, lean: 0.2, offsetX: -0.048, offsetZ: 0.045, heightScale: 0.93, shade: 0.97 },
-  ];
 
   let vBase = 0;
-  for (const spec of bladeSpecs) {
-    const cos = Math.cos(spec.yaw);
-    const sin = Math.sin(spec.yaw);
+  for (let b = 0; b < sp.blades; b++) {
+    const yaw = (b * Math.PI * 2) / sp.blades + (b % 2) * 0.28;
+    const heightScale = 0.84 + ((b * 37 + speciesIndex * 13) % 17) / 100;
+    const shade = 0.91 + (b % 3) * 0.045;
+    const radius = b === 0 ? 0.0 : sp.spread * (0.65 + (b % 2) * 0.4);
+    const offsetX = Math.cos(yaw) * radius;
+    const offsetZ = Math.sin(yaw) * radius;
+    const cos = Math.cos(yaw);
+    const sin = Math.sin(yaw);
+
     for (const h of levels) {
-      const halfW = 0.095 * (1 - h * 0.82) + 0.022 * Math.sin(h * Math.PI);
-      const curve = spec.lean * h * h;
-      const y = h * 0.78 * spec.heightScale;
+      const flare = sp.tipFlare * Math.pow(h, 2.2);
+      const halfW = sp.width * (1 - h * 0.82) + 0.022 * Math.sin(h * Math.PI) + flare;
+      const curve = sp.lean * h * h;
+      const y = h * sp.height * heightScale;
       const tipMix = Math.pow(h, 0.85);
-      const baseFactor = (0.72 + tipMix * 0.56) * spec.shade;
+      const baseFactor = (0.72 + tipMix * 0.56) * shade;
       for (let edge = -1; edge <= 1; edge++) {
         const lx = edge * halfW;
         const lz = curve + (edge === 0 ? 0.024 * Math.sin(h * Math.PI) : 0);
-        const wx = spec.offsetX + lx * cos - lz * sin;
-        const wz = spec.offsetZ + lx * sin + lz * cos;
+        const wx = offsetX + lx * cos - lz * sin;
+        const wz = offsetZ + lx * sin + lz * cos;
         positions.push(wx, y, wz);
         const edgeShade = edge === 0 ? 1.04 : 0.95;
         colors.push(
@@ -76,10 +116,10 @@ export function createCurvedTuftClusterGeometry(): BufferGeometry {
     for (let row = 0; row < levels.length - 1; row++) {
       for (let side = 0; side < 2; side++) {
         const a = vBase + row * 3 + side;
-        const b = a + 1;
+        const bIdx = a + 1;
         const c = a + 3;
         const d = c + 1;
-        indices.push(a, b, c, b, d, c);
+        indices.push(a, bIdx, c, bIdx, d, c);
       }
     }
     vBase += levels.length * 3;
@@ -92,8 +132,9 @@ export function createCurvedTuftClusterGeometry(): BufferGeometry {
   // Tilt normals upward at the base so grass roots match terrain normals (Ghibli/Zeverland trick)
   const normAttr = geo.getAttribute("normal");
   const posAttr = geo.getAttribute("position");
+  const maxH = Math.max(0.4, sp.height);
   for (let i = 0; i < normAttr.count; i++) {
-    const h = Math.max(0, Math.min(1, posAttr.getY(i) / 0.78));
+    const h = Math.max(0, Math.min(1, posAttr.getY(i) / maxH));
     const upBlend = 1 - h * 0.55;
     const nx = normAttr.getX(i) * (1 - upBlend);
     const ny = normAttr.getY(i) * (1 - upBlend) + upBlend;
@@ -101,9 +142,36 @@ export function createCurvedTuftClusterGeometry(): BufferGeometry {
     const len = Math.hypot(nx, ny, nz) || 1;
     normAttr.setXYZ(i, nx / len, ny / len, nz / len);
   }
-  geo.boundingBox = new Box3(new Vector3(-0.55, 0, -0.55), new Vector3(0.55, 1.05, 0.55));
-  geo.boundingSphere = new Sphere(new Vector3(0, 0.5, 0), 0.95);
+  geo.boundingBox = new Box3(new Vector3(-0.65, 0, -0.65), new Vector3(0.65, maxH * 1.35, 0.65));
+  geo.boundingSphere = new Sphere(new Vector3(0, maxH * 0.65, 0), 1.15);
   return geo;
+}
+
+/** Backwards-compatible alias for species 0 (Meadow Fescue). */
+export function createCurvedTuftClusterGeometry(): BufferGeometry {
+  return createGrassSpeciesGeometry(0);
+}
+
+/** Deterministically selects one of the 15 grass species using patch noise + biome weights. */
+export function pickGrassSpecies(w: World, x: number, z: number, bh: number): number {
+  const weights = biomeWeights(x, z);
+  const lw = lanternwoodInfluence(x, z);
+  const patchHash = hash2(Math.floor(x * 0.28), Math.floor(z * 0.28), w.seed + 311);
+  const localMix = (patchHash * 0.68 + bh * 0.32) % 1;
+
+  if (weights.fen > 0.35 && localMix < 0.62) {
+    const fenPool = [6, 9, 14, 7, 10]; // broadleaf_sedge, feather_reed, rush_spike, bentgrass_curl, tufted_hairgrass
+    return fenPool[Math.floor(bh * fenPool.length) % fenPool.length]!;
+  }
+  if (weights.taiga > 0.35 && localMix < 0.6) {
+    const taigaPool = [4, 12, 7, 10, 0]; // bluegrass_bunch, silver_tussock, bentgrass_curl, tufted_hairgrass, meadow_fescue
+    return taigaPool[Math.floor(bh * taigaPool.length) % taigaPool.length]!;
+  }
+  if (lw > 0.22 && localMix < 0.58) {
+    const woodPool = [8, 11, 2, 10, 7]; // redtop_tuft, woodland_brome, clover_clump, tufted_hairgrass, bentgrass_curl
+    return woodPool[Math.floor(bh * woodPool.length) % woodPool.length]!;
+  }
+  return Math.floor(localMix * GRASS_SPECIES_COUNT) % GRASS_SPECIES_COUNT;
 }
 
 type RectBox = { x0: number; z0: number; x1: number; z1: number };
@@ -269,4 +337,113 @@ export function populateMeadowAroundPlayer(
   if (flowers.instanceColor) flowers.instanceColor.needsUpdate = true;
 
   return { tuftCount: tCount, flowerCount: fCount, cellX, cellZ };
+}
+
+/** Populates all 15 instanced grass species buckets + wildflowers around the player. */
+export function populateMeadowSpeciesAroundPlayer(
+  w: World,
+  centerX: number,
+  centerZ: number,
+  speciesMeshes: readonly (InstancedMesh | null)[],
+  speciesPhases: readonly InstancedBufferAttribute[],
+  flowers: InstancedMesh,
+): StreamedMeadowResult {
+  const cellX = Math.round(centerX / MEADOW_CELL_STEP) * MEADOW_CELL_STEP;
+  const cellZ = Math.round(centerZ / MEADOW_CELL_STEP) * MEADOW_CELL_STEP;
+  const minX = cellX - MEADOW_STREAM_RADIUS;
+  const maxX = cellX + MEADOW_STREAM_RADIUS;
+  const minZ = cellZ - MEADOW_STREAM_RADIUS;
+  const maxZ = cellZ + MEADOW_STREAM_RADIUS;
+  const occupied = collectOccupiedBoxes(w, minX - 2, maxX + 2, minZ - 2, maxZ + 2);
+
+  const dummy = new Object3D();
+  const col = new Color();
+  const counts = new Int32Array(GRASS_SPECIES_COUNT);
+  let totalTufts = 0;
+  let fCount = 0;
+  const r2 = MEADOW_STREAM_RADIUS * MEADOW_STREAM_RADIUS;
+
+  const candidates: { tx: number; ty: number; d2: number }[] = [];
+  for (let ty = minZ; ty <= maxZ; ty++) {
+    for (let tx = minX; tx <= maxX; tx++) {
+      const dx = tx - cellX;
+      const dz = ty - cellZ;
+      const d2 = dx * dx + dz * dz;
+      if (d2 > r2) continue;
+      if (w.tiles[ty]?.[tx]?.kind !== "grass") continue;
+      candidates.push({ tx, ty, d2 });
+    }
+  }
+  candidates.sort((a, b) => a.d2 - b.d2);
+
+  for (let i = 0; i < candidates.length && totalTufts < MAX_TUFT_CLUSTERS; i++) {
+    const { tx, ty } = candidates[i]!;
+    const h = hash2(tx, ty, w.seed + 71);
+    if (h < 0.14) continue;
+    const weights = biomeWeights(tx, ty);
+    if (weights.desert > 0.55 || weights.tundra > 0.65) continue;
+
+    const clumps = h > 0.58 ? 3 : 2;
+    for (let c = 0; c < clumps && totalTufts < MAX_TUFT_CLUSTERS; c++) {
+      const bh = hash2(tx * 13 + c * 7, ty * 17 - c * 11, w.seed + 43 + c);
+      const bx = tx + (bh - 0.5) * 0.82;
+      const bz = ty + (hash2(tx * 7 - c * 5, ty * 11 + c * 9, w.seed + 59 + c) - 0.5) * 0.82;
+      if (!isDryGrassSpot(w, bx, bz, occupied)) continue;
+      const spIdx = pickGrassSpecies(w, bx, bz, bh);
+      const mesh = speciesMeshes[spIdx];
+      const phaseAttr = speciesPhases[spIdx];
+      const slot = counts[spIdx]!;
+      if (!mesh || !phaseAttr || slot >= MAX_SPECIES_INSTANCES) continue;
+
+      const by = groundY(w, bx, bz);
+      const s = 0.72 + bh * 0.44;
+      dummy.position.set(bx, by - 0.015, bz);
+      dummy.rotation.set(0, bh * Math.PI * 2, 0);
+      dummy.scale.setScalar(s);
+      dummy.updateMatrix();
+      mesh.setMatrixAt(slot, dummy.matrix);
+
+      // Blend biome root color with species-specific palette so each variety reads distinctly
+      sampleGrassRootColor(w, bx, bz, bh, col);
+      col.lerp(SPECIES_ROOT_COLORS[spIdx]!, 0.35);
+      col.lerp(SPECIES_TIP_COLORS[spIdx]!, 0.38 + bh * 0.18);
+      mesh.setColorAt(slot, col);
+      phaseAttr.setX(slot, bh * Math.PI * 2 + (tx * 0.37 + ty * 0.53));
+
+      counts[spIdx] = slot + 1;
+      totalTufts++;
+    }
+
+    if (h > 0.80 && fCount < MAX_MEADOW_FLOWERS) {
+      const fx = tx + (hash2(tx, ty, w.seed + 13) - 0.5) * 0.65;
+      const fz = ty + (hash2(tx, ty, w.seed + 29) - 0.5) * 0.65;
+      if (isDryGrassSpot(w, fx, fz, occupied)) {
+        const fy = groundY(w, fx, fz);
+        dummy.position.set(fx, fy + 0.08, fz);
+        dummy.rotation.set(0, h * 6.283, 0);
+        dummy.scale.setScalar(1.05 + (h - 0.8) * 1.2);
+        dummy.updateMatrix();
+        flowers.setMatrixAt(fCount, dummy.matrix);
+        col.set(h > 0.93 ? "#f6dc65" : h > 0.87 ? "#fff4d8" : h > 0.83 ? "#c79aff" : "#a8d8ff");
+        flowers.setColorAt(fCount, col);
+        fCount++;
+      }
+    }
+  }
+
+  for (let s = 0; s < GRASS_SPECIES_COUNT; s++) {
+    const mesh = speciesMeshes[s];
+    const phaseAttr = speciesPhases[s];
+    if (!mesh || !phaseAttr) continue;
+    mesh.count = counts[s]!;
+    mesh.instanceMatrix.needsUpdate = true;
+    if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+    phaseAttr.needsUpdate = true;
+  }
+
+  flowers.count = fCount;
+  flowers.instanceMatrix.needsUpdate = true;
+  if (flowers.instanceColor) flowers.instanceColor.needsUpdate = true;
+
+  return { tuftCount: totalTufts, flowerCount: fCount, cellX, cellZ };
 }

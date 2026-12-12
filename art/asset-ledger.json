@@ -44908,13 +44908,13 @@
       "canonicalId": "src/components/game/meadow-tufts-data.ts#collectOccupiedBoxes",
       "family": "renderer-helper",
       "catalogSources": [
-        "src/components/game/meadow-tufts-data.ts:111"
+        "src/components/game/meadow-tufts-data.ts:179"
       ],
       "sourceNames": [
         "collectOccupiedBoxes"
       ],
       "rendererLocations": [
-        "src/components/game/meadow-tufts-data.ts:111"
+        "src/components/game/meadow-tufts-data.ts:179"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -45014,13 +45014,13 @@
       "canonicalId": "src/components/game/meadow-tufts-data.ts#createCurvedTuftClusterGeometry",
       "family": "renderer-helper",
       "catalogSources": [
-        "src/components/game/meadow-tufts-data.ts:40"
+        "src/components/game/meadow-tufts-data.ts:151"
       ],
       "sourceNames": [
         "createCurvedTuftClusterGeometry"
       ],
       "rendererLocations": [
-        "src/components/game/meadow-tufts-data.ts:40"
+        "src/components/game/meadow-tufts-data.ts:151"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -45030,14 +45030,6 @@
       "states": [
         {
           "id": "catalog-or-current-presentation",
-          "status": "inventoried",
-          "evidence": [
-            "src/components/game/meadow-tufts-data.ts:40"
-          ],
-          "applicability": "source contract; runtime unverified"
-        },
-        {
-          "id": "predicate:edge === 0",
           "status": "inventoried",
           "evidence": [
             "src/components/game/meadow-tufts-data.ts:40"
@@ -45076,17 +45068,91 @@
       "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
     },
     {
+      "id": "renderer-helper:src/components/game/meadow-tufts-data.ts#createGrassSpeciesGeometry",
+      "canonicalId": "src/components/game/meadow-tufts-data.ts#createGrassSpeciesGeometry",
+      "family": "renderer-helper",
+      "catalogSources": [
+        "src/components/game/meadow-tufts-data.ts:76"
+      ],
+      "sourceNames": [
+        "createGrassSpeciesGeometry"
+      ],
+      "rendererLocations": [
+        "src/components/game/meadow-tufts-data.ts:76"
+      ],
+      "rendererMapping": "direct AST declaration/name",
+      "surfaces": [
+        "src/components/game/meadow-tufts-data.ts"
+      ],
+      "jsxTags": [],
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/meadow-tufts-data.ts:76"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:b === 0",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/meadow-tufts-data.ts:76"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:edge === 0",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/meadow-tufts-data.ts:76"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "present",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/meadow-tufts-data.ts:76"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/components/game/meadow-tufts-data.ts:76"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
       "id": "renderer-helper:src/components/game/meadow-tufts-data.ts#isDryGrassSpot",
       "canonicalId": "src/components/game/meadow-tufts-data.ts#isDryGrassSpot",
       "family": "renderer-helper",
       "catalogSources": [
-        "src/components/game/meadow-tufts-data.ts:142"
+        "src/components/game/meadow-tufts-data.ts:210"
       ],
       "sourceNames": [
         "isDryGrassSpot"
       ],
       "rendererLocations": [
-        "src/components/game/meadow-tufts-data.ts:142"
+        "src/components/game/meadow-tufts-data.ts:210"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -45174,17 +45240,99 @@
       "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
     },
     {
+      "id": "renderer-helper:src/components/game/meadow-tufts-data.ts#pickGrassSpecies",
+      "canonicalId": "src/components/game/meadow-tufts-data.ts#pickGrassSpecies",
+      "family": "renderer-helper",
+      "catalogSources": [
+        "src/components/game/meadow-tufts-data.ts:156"
+      ],
+      "sourceNames": [
+        "pickGrassSpecies"
+      ],
+      "rendererLocations": [
+        "src/components/game/meadow-tufts-data.ts:156"
+      ],
+      "rendererMapping": "direct AST declaration/name",
+      "surfaces": [
+        "src/components/game/meadow-tufts-data.ts"
+      ],
+      "jsxTags": [],
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/meadow-tufts-data.ts:156"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:lw > 0.22 && localMix < 0.58",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/meadow-tufts-data.ts:156"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:weights.fen > 0.35 && localMix < 0.62",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/meadow-tufts-data.ts:156"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:weights.taiga > 0.35 && localMix < 0.6",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/meadow-tufts-data.ts:156"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "present",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/meadow-tufts-data.ts:156"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/components/game/meadow-tufts-data.ts:156"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
       "id": "renderer-helper:src/components/game/meadow-tufts-data.ts#populateMeadowAroundPlayer",
       "canonicalId": "src/components/game/meadow-tufts-data.ts#populateMeadowAroundPlayer",
       "family": "renderer-helper",
       "catalogSources": [
-        "src/components/game/meadow-tufts-data.ts:184"
+        "src/components/game/meadow-tufts-data.ts:252"
       ],
       "sourceNames": [
         "populateMeadowAroundPlayer"
       ],
       "rendererLocations": [
-        "src/components/game/meadow-tufts-data.ts:184"
+        "src/components/game/meadow-tufts-data.ts:252"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -45336,17 +45484,195 @@
       "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
     },
     {
+      "id": "renderer-helper:src/components/game/meadow-tufts-data.ts#populateMeadowSpeciesAroundPlayer",
+      "canonicalId": "src/components/game/meadow-tufts-data.ts#populateMeadowSpeciesAroundPlayer",
+      "family": "renderer-helper",
+      "catalogSources": [
+        "src/components/game/meadow-tufts-data.ts:343"
+      ],
+      "sourceNames": [
+        "populateMeadowSpeciesAroundPlayer"
+      ],
+      "rendererLocations": [
+        "src/components/game/meadow-tufts-data.ts:343"
+      ],
+      "rendererMapping": "direct AST declaration/name",
+      "surfaces": [
+        "src/components/game/meadow-tufts-data.ts"
+      ],
+      "jsxTags": [],
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/meadow-tufts-data.ts:343"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:!isDryGrassSpot(w, bx, bz, occupied)",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/meadow-tufts-data.ts:343"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:!mesh || !phaseAttr",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/meadow-tufts-data.ts:343"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:!mesh || !phaseAttr || slot >= MAX_SPECIES_INSTANCES",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/meadow-tufts-data.ts:343"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:d2 > r2",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/meadow-tufts-data.ts:343"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:flowers.instanceColor",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/meadow-tufts-data.ts:343"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:h < 0.14",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/meadow-tufts-data.ts:343"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:h > 0.58",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/meadow-tufts-data.ts:343"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:h > 0.80 && fCount < MAX_MEADOW_FLOWERS",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/meadow-tufts-data.ts:343"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:h > 0.83",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/meadow-tufts-data.ts:343"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:h > 0.87",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/meadow-tufts-data.ts:343"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:h > 0.93",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/meadow-tufts-data.ts:343"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:isDryGrassSpot(w, fx, fz, occupied)",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/meadow-tufts-data.ts:343"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:mesh.instanceColor",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/meadow-tufts-data.ts:343"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:w.tiles[ty]?.[tx]?.kind !== \"grass\"",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/meadow-tufts-data.ts:343"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:weights.desert > 0.55 || weights.tundra > 0.65",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/meadow-tufts-data.ts:343"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "present",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/meadow-tufts-data.ts:343"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/components/game/meadow-tufts-data.ts:343"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
       "id": "renderer-helper:src/components/game/meadow-tufts-data.ts#sampleGrassRootColor",
       "canonicalId": "src/components/game/meadow-tufts-data.ts#sampleGrassRootColor",
       "family": "renderer-helper",
       "catalogSources": [
-        "src/components/game/meadow-tufts-data.ts:164"
+        "src/components/game/meadow-tufts-data.ts:232"
       ],
       "sourceNames": [
         "sampleGrassRootColor"
       ],
       "rendererLocations": [
-        "src/components/game/meadow-tufts-data.ts:164"
+        "src/components/game/meadow-tufts-data.ts:232"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -45438,13 +45764,13 @@
       "canonicalId": "src/components/game/meadow-tufts.tsx#NO_PICK",
       "family": "renderer-helper",
       "catalogSources": [
-        "src/components/game/meadow-tufts.tsx:23"
+        "src/components/game/meadow-tufts.tsx:25"
       ],
       "sourceNames": [
         "NO_PICK"
       ],
       "rendererLocations": [
-        "src/components/game/meadow-tufts.tsx:23"
+        "src/components/game/meadow-tufts.tsx:25"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -55962,13 +56288,13 @@
       "canonicalId": "src/components/game/meadow-tufts.tsx#world-meadow-curved-grass",
       "family": "renderer-name",
       "catalogSources": [
-        "src/components/game/meadow-tufts.tsx:181"
+        "src/components/game/meadow-tufts.tsx:191"
       ],
       "sourceNames": [
         "MeadowTufts"
       ],
       "rendererLocations": [
-        "src/components/game/meadow-tufts.tsx:181"
+        "src/components/game/meadow-tufts.tsx:191"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -56020,13 +56346,13 @@
       "canonicalId": "src/components/game/meadow-tufts.tsx#world-meadow-wildflowers",
       "family": "renderer-name",
       "catalogSources": [
-        "src/components/game/meadow-tufts.tsx:190"
+        "src/components/game/meadow-tufts.tsx:207"
       ],
       "sourceNames": [
         "MeadowTufts"
       ],
       "rendererLocations": [
-        "src/components/game/meadow-tufts.tsx:190"
+        "src/components/game/meadow-tufts.tsx:207"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -66608,13 +66934,13 @@
       "canonicalId": "src/components/game/meadow-tufts.tsx#MeadowTufts",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/meadow-tufts.tsx:25"
+        "src/components/game/meadow-tufts.tsx:27"
       ],
       "sourceNames": [
         "MeadowTufts"
       ],
       "rendererLocations": [
-        "src/components/game/meadow-tufts.tsx:25"
+        "src/components/game/meadow-tufts.tsx:27"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -66634,10 +66960,10 @@
           "applicability": "source contract; runtime unverified"
         },
         {
-          "id": "predicate:!tufts || !flowers",
+          "id": "predicate:!flowers || !speciesRefs.current[0]",
           "status": "inventoried",
           "evidence": [
-            "src/components/game/meadow-tufts.tsx:25"
+            "src/components/game/meadow-tufts.tsx:27"
           ],
           "applicability": "source contract; runtime unverified"
         },

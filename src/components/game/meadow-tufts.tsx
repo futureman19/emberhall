@@ -12,25 +12,31 @@ import { COURT } from "@/game/atlas";
 import { getWorld } from "@/game/live";
 import type { World } from "@/game/types";
 import {
-  createCurvedTuftClusterGeometry,
+  createGrassSpeciesGeometry,
+  GRASS_SPECIES,
+  GRASS_SPECIES_COUNT,
   MAX_MEADOW_FLOWERS,
-  MAX_TUFT_CLUSTERS,
+  MAX_SPECIES_INSTANCES,
   MEADOW_CELL_STEP,
   MEADOW_STREAM_RADIUS,
-  populateMeadowAroundPlayer,
+  populateMeadowSpeciesAroundPlayer,
 } from "./meadow-tufts-data";
 
 const NO_PICK = () => {};
 
 export function MeadowTufts() {
-  const tuftRef = useRef<InstancedMesh>(null);
+  const speciesRefs = useRef<(InstancedMesh | null)[]>(new Array(GRASS_SPECIES_COUNT).fill(null));
   const flowerRef = useRef<InstancedMesh>(null);
-  const { tuftGeo, phases } = useMemo(() => {
-    const geo = createCurvedTuftClusterGeometry();
-    const ph = new InstancedBufferAttribute(new Float32Array(MAX_TUFT_CLUSTERS), 1);
-    geo.setAttribute("meadowPhase", ph);
-    return { tuftGeo: geo, phases: ph };
-  }, []);
+  const speciesResources = useMemo(
+    () =>
+      GRASS_SPECIES.map((sp, idx) => {
+        const geo = createGrassSpeciesGeometry(idx);
+        const ph = new InstancedBufferAttribute(new Float32Array(MAX_SPECIES_INSTANCES), 1);
+        geo.setAttribute("meadowPhase", ph);
+        return { id: sp.id, geo, phases: ph };
+      }),
+    [],
+  );
   const flowerGeo = useMemo(() => new ConeGeometry(0.085, 0.2, 5), []);
 
   const uniforms = useMemo(
@@ -119,17 +125,16 @@ transformed *= ringVis;`,
 
   useEffect(() => {
     return () => {
-      tuftGeo.dispose();
+      for (const r of speciesResources) r.geo.dispose();
       flowerGeo.dispose();
       tuftMat.dispose();
       flowerMat.dispose();
     };
-  }, [tuftGeo, flowerGeo, tuftMat, flowerMat]);
+  }, [speciesResources, flowerGeo, tuftMat, flowerMat]);
 
   useFrame((_, delta) => {
-    const tufts = tuftRef.current;
     const flowers = flowerRef.current;
-    if (!tufts || !flowers) return;
+    if (!flowers || !speciesRefs.current[0]) return;
     const w = getWorld();
     const you = w.people.find((p) => p.isPlayer);
     const px = you?.x ?? COURT.tx;
@@ -164,7 +169,14 @@ transformed *= ringVis;`,
       st.cellZ !== cellZ ||
       st.occHash !== occHash
     ) {
-      populateMeadowAroundPlayer(w, px, pz, tufts, phases, flowers);
+      populateMeadowSpeciesAroundPlayer(
+        w,
+        px,
+        pz,
+        speciesRefs.current,
+        speciesResources.map((r) => r.phases),
+        flowers,
+      );
       st.world = w;
       st.tiles = w.tiles;
       st.seed = w.seed;
@@ -176,16 +188,21 @@ transformed *= ringVis;`,
   });
 
   return (
-    <group>
-      <instancedMesh
-        name="world-meadow-curved-grass"
-        ref={tuftRef}
-        args={[tuftGeo, tuftMat, MAX_TUFT_CLUSTERS]}
-        count={0}
-        frustumCulled={false}
-        raycast={NO_PICK}
-        receiveShadow
-      />
+    <group name="world-meadow-curved-grass">
+      {speciesResources.map((r, idx) => (
+        <instancedMesh
+          key={r.id}
+          name={`world-meadow-grass-${r.id}`}
+          ref={(el) => {
+            speciesRefs.current[idx] = el;
+          }}
+          args={[r.geo, tuftMat, MAX_SPECIES_INSTANCES]}
+          count={0}
+          frustumCulled={false}
+          raycast={NO_PICK}
+          receiveShadow
+        />
+      ))}
       <instancedMesh
         name="world-meadow-wildflowers"
         ref={flowerRef}
