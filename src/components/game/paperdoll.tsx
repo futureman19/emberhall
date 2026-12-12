@@ -17,7 +17,7 @@ import { HOTBAR_SLOTS, dockStorage, loadHotbar, pinItem, saveHotbar, subscribeHo
 import { useGraphicsSettings } from "@/game/graphics-settings";
 import { Tip } from "@/components/ui/tip";
 import { ArrowUpDown, Backpack, Bandage, Coins, Droplet, Drumstick, Eye, Hand, Heart, Pin, PinOff, Search, Shield, Sparkles, Trash2, Zap } from "lucide-react";
-import { useEffect, useRef, useState, type DragEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type DragEvent } from "react";
 import { cn } from "@/lib/utils";
 
 /** Slot order — the left flank and the right flank of the living doll. */
@@ -260,8 +260,8 @@ export function YouDressing() {
   const self = snap.people.find((p) => p.isPlayer);
   const pack = snap.player?.pack;
   const wear = snap.player?.wear ?? {};
-  const wearRare = snap.player?.wearRare ?? {};
-  const rares = snap.player?.rares ?? [];
+  const wearRare = useMemo(() => snap.player?.wearRare ?? {}, [snap.player?.wearRare]);
+  const rares = useMemo(() => snap.player?.rares ?? [], [snap.player?.rares]);
   const skills = snap.player?.skills;
 
   // Clear selections that no longer exist (dropped, equipped, or worn).
