@@ -42,6 +42,7 @@
     "src/components/game/colab-prop-clone.ts",
     "src/components/game/colab-wave2-props-data.ts",
     "src/components/game/colab-wave2-props.tsx",
+    "src/components/game/combat-juice-fx.tsx",
     "src/components/game/commission-gump.tsx",
     "src/components/game/commons-kit.ts",
     "src/components/game/context-menu.tsx",
@@ -56,6 +57,7 @@
     "src/components/game/crafting/workmanship-preview.tsx",
     "src/components/game/crop-meshes.tsx",
     "src/components/game/death-geometry.ts",
+    "src/components/game/discovery-banner.tsx",
     "src/components/game/effects-preference.ts",
     "src/components/game/embercrawler-beast.tsx",
     "src/components/game/emberdeep-beast.tsx",
@@ -100,7 +102,9 @@
     "src/components/game/lanternwood-ground.ts",
     "src/components/game/lanternwood-kit.ts",
     "src/components/game/lighting.tsx",
+    "src/components/game/living-atmosphere.tsx",
     "src/components/game/living-doll.tsx",
+    "src/components/game/living-townfolk.tsx",
     "src/components/game/look-gump.tsx",
     "src/components/game/look-preview.tsx",
     "src/components/game/meadow-fireflies.tsx",
@@ -219,6 +223,7 @@
     "src/game/crafting/types.ts",
     "src/game/debug.ts",
     "src/game/digging.ts",
+    "src/game/discovery.ts",
     "src/game/ecology.ts",
     "src/game/embercrawler.ts",
     "src/game/emberdeep-audio.ts",
@@ -299,6 +304,7 @@
     "src/game/save.ts",
     "src/game/sim.ts",
     "src/game/skills.ts",
+    "src/game/soundscape.ts",
     "src/game/spell-effects.ts",
     "src/game/store.ts",
     "src/game/survival.ts",
@@ -731,7 +737,7 @@
         "src/components/game/house-gump.tsx:1",
         "src/components/game/house-gump.tsx:5",
         "src/components/game/hud.tsx:1",
-        "src/components/game/hud.tsx:33",
+        "src/components/game/hud.tsx:34",
         "src/components/game/lanternwood-art.ts:2",
         "src/components/game/lanternwood-dressing.tsx:1",
         "src/components/game/lanternwood-dressing.tsx:12",
@@ -849,7 +855,7 @@
         "src/components/game/house-gump.tsx:1",
         "src/components/game/house-gump.tsx:5",
         "src/components/game/hud.tsx:1",
-        "src/components/game/hud.tsx:33",
+        "src/components/game/hud.tsx:34",
         "src/components/game/lanternwood-art.ts:2",
         "src/components/game/lanternwood-dressing.tsx:1",
         "src/components/game/lanternwood-dressing.tsx:12",
@@ -1212,7 +1218,7 @@
         "src/components/game/house-gump.tsx:1",
         "src/components/game/house-gump.tsx:5",
         "src/components/game/hud.tsx:1",
-        "src/components/game/hud.tsx:33",
+        "src/components/game/hud.tsx:34",
         "src/components/game/lanternwood-art.ts:2",
         "src/components/game/lanternwood-dressing.tsx:1",
         "src/components/game/lanternwood-dressing.tsx:12",
@@ -1388,7 +1394,7 @@
         "src/components/game/house-gump.tsx:1",
         "src/components/game/house-gump.tsx:5",
         "src/components/game/hud.tsx:1",
-        "src/components/game/hud.tsx:33",
+        "src/components/game/hud.tsx:34",
         "src/components/game/lanternwood-art.ts:2",
         "src/components/game/lanternwood-dressing.tsx:1",
         "src/components/game/lanternwood-dressing.tsx:12",
@@ -1506,7 +1512,7 @@
         "src/components/game/house-gump.tsx:1",
         "src/components/game/house-gump.tsx:5",
         "src/components/game/hud.tsx:1",
-        "src/components/game/hud.tsx:33",
+        "src/components/game/hud.tsx:34",
         "src/components/game/lanternwood-art.ts:2",
         "src/components/game/lanternwood-dressing.tsx:1",
         "src/components/game/lanternwood-dressing.tsx:12",
@@ -1851,7 +1857,7 @@
         "src/components/game/house-gump.tsx:1",
         "src/components/game/house-gump.tsx:5",
         "src/components/game/hud.tsx:1",
-        "src/components/game/hud.tsx:33",
+        "src/components/game/hud.tsx:34",
         "src/components/game/lanternwood-art.ts:2",
         "src/components/game/lanternwood-dressing.tsx:1",
         "src/components/game/lanternwood-dressing.tsx:12",
@@ -2181,7 +2187,7 @@
         "src/components/game/house-gump.tsx:1",
         "src/components/game/house-gump.tsx:5",
         "src/components/game/hud.tsx:1",
-        "src/components/game/hud.tsx:33",
+        "src/components/game/hud.tsx:34",
         "src/components/game/lanternwood-art.ts:2",
         "src/components/game/lanternwood-dressing.tsx:1",
         "src/components/game/lanternwood-dressing.tsx:12",
@@ -2537,7 +2543,7 @@
         "src/components/game/house-gump.tsx:1",
         "src/components/game/house-gump.tsx:5",
         "src/components/game/hud.tsx:1",
-        "src/components/game/hud.tsx:33",
+        "src/components/game/hud.tsx:34",
         "src/components/game/lanternwood-art.ts:2",
         "src/components/game/lanternwood-dressing.tsx:1",
         "src/components/game/lanternwood-dressing.tsx:12",
@@ -2655,7 +2661,7 @@
         "src/components/game/house-gump.tsx:1",
         "src/components/game/house-gump.tsx:5",
         "src/components/game/hud.tsx:1",
-        "src/components/game/hud.tsx:33",
+        "src/components/game/hud.tsx:34",
         "src/components/game/lanternwood-art.ts:2",
         "src/components/game/lanternwood-dressing.tsx:1",
         "src/components/game/lanternwood-dressing.tsx:12",
@@ -2845,7 +2851,7 @@
         "src/components/game/house-gump.tsx:1",
         "src/components/game/house-gump.tsx:5",
         "src/components/game/hud.tsx:1",
-        "src/components/game/hud.tsx:33",
+        "src/components/game/hud.tsx:34",
         "src/components/game/lanternwood-art.ts:2",
         "src/components/game/lanternwood-dressing.tsx:1",
         "src/components/game/lanternwood-dressing.tsx:12",
@@ -2963,7 +2969,7 @@
         "src/components/game/house-gump.tsx:1",
         "src/components/game/house-gump.tsx:5",
         "src/components/game/hud.tsx:1",
-        "src/components/game/hud.tsx:33",
+        "src/components/game/hud.tsx:34",
         "src/components/game/lanternwood-art.ts:2",
         "src/components/game/lanternwood-dressing.tsx:1",
         "src/components/game/lanternwood-dressing.tsx:12",
@@ -3081,7 +3087,7 @@
         "src/components/game/house-gump.tsx:1",
         "src/components/game/house-gump.tsx:5",
         "src/components/game/hud.tsx:1",
-        "src/components/game/hud.tsx:33",
+        "src/components/game/hud.tsx:34",
         "src/components/game/lanternwood-art.ts:2",
         "src/components/game/lanternwood-dressing.tsx:1",
         "src/components/game/lanternwood-dressing.tsx:12",
@@ -3199,7 +3205,7 @@
         "src/components/game/house-gump.tsx:1",
         "src/components/game/house-gump.tsx:5",
         "src/components/game/hud.tsx:1",
-        "src/components/game/hud.tsx:33",
+        "src/components/game/hud.tsx:34",
         "src/components/game/lanternwood-art.ts:2",
         "src/components/game/lanternwood-dressing.tsx:1",
         "src/components/game/lanternwood-dressing.tsx:12",
@@ -3549,7 +3555,7 @@
         "src/components/game/house-gump.tsx:1",
         "src/components/game/house-gump.tsx:5",
         "src/components/game/hud.tsx:1",
-        "src/components/game/hud.tsx:33",
+        "src/components/game/hud.tsx:34",
         "src/components/game/lanternwood-art.ts:2",
         "src/components/game/lanternwood-dressing.tsx:1",
         "src/components/game/lanternwood-dressing.tsx:12",
@@ -3819,7 +3825,7 @@
         "src/components/game/house-gump.tsx:1",
         "src/components/game/house-gump.tsx:5",
         "src/components/game/hud.tsx:1",
-        "src/components/game/hud.tsx:33",
+        "src/components/game/hud.tsx:34",
         "src/components/game/lanternwood-art.ts:2",
         "src/components/game/lanternwood-dressing.tsx:1",
         "src/components/game/lanternwood-dressing.tsx:12",
@@ -3995,7 +4001,7 @@
         "src/components/game/house-gump.tsx:1",
         "src/components/game/house-gump.tsx:5",
         "src/components/game/hud.tsx:1",
-        "src/components/game/hud.tsx:33",
+        "src/components/game/hud.tsx:34",
         "src/components/game/lanternwood-art.ts:2",
         "src/components/game/lanternwood-dressing.tsx:1",
         "src/components/game/lanternwood-dressing.tsx:12",
@@ -4113,7 +4119,7 @@
         "src/components/game/house-gump.tsx:1",
         "src/components/game/house-gump.tsx:5",
         "src/components/game/hud.tsx:1",
-        "src/components/game/hud.tsx:33",
+        "src/components/game/hud.tsx:34",
         "src/components/game/lanternwood-art.ts:2",
         "src/components/game/lanternwood-dressing.tsx:1",
         "src/components/game/lanternwood-dressing.tsx:12",
@@ -4231,7 +4237,7 @@
         "src/components/game/house-gump.tsx:1",
         "src/components/game/house-gump.tsx:5",
         "src/components/game/hud.tsx:1",
-        "src/components/game/hud.tsx:33",
+        "src/components/game/hud.tsx:34",
         "src/components/game/lanternwood-art.ts:2",
         "src/components/game/lanternwood-dressing.tsx:1",
         "src/components/game/lanternwood-dressing.tsx:12",
@@ -4349,7 +4355,7 @@
         "src/components/game/house-gump.tsx:1",
         "src/components/game/house-gump.tsx:5",
         "src/components/game/hud.tsx:1",
-        "src/components/game/hud.tsx:33",
+        "src/components/game/hud.tsx:34",
         "src/components/game/lanternwood-art.ts:2",
         "src/components/game/lanternwood-dressing.tsx:1",
         "src/components/game/lanternwood-dressing.tsx:12",
@@ -4467,7 +4473,7 @@
         "src/components/game/house-gump.tsx:1",
         "src/components/game/house-gump.tsx:5",
         "src/components/game/hud.tsx:1",
-        "src/components/game/hud.tsx:33",
+        "src/components/game/hud.tsx:34",
         "src/components/game/lanternwood-art.ts:2",
         "src/components/game/lanternwood-dressing.tsx:1",
         "src/components/game/lanternwood-dressing.tsx:12",
@@ -4820,7 +4826,7 @@
         "src/components/game/house-gump.tsx:1",
         "src/components/game/house-gump.tsx:5",
         "src/components/game/hud.tsx:1",
-        "src/components/game/hud.tsx:33",
+        "src/components/game/hud.tsx:34",
         "src/components/game/lanternwood-art.ts:2",
         "src/components/game/lanternwood-dressing.tsx:1",
         "src/components/game/lanternwood-dressing.tsx:12",
@@ -4938,7 +4944,7 @@
         "src/components/game/house-gump.tsx:1",
         "src/components/game/house-gump.tsx:5",
         "src/components/game/hud.tsx:1",
-        "src/components/game/hud.tsx:33",
+        "src/components/game/hud.tsx:34",
         "src/components/game/lanternwood-art.ts:2",
         "src/components/game/lanternwood-dressing.tsx:1",
         "src/components/game/lanternwood-dressing.tsx:12",
@@ -5056,7 +5062,7 @@
         "src/components/game/house-gump.tsx:1",
         "src/components/game/house-gump.tsx:5",
         "src/components/game/hud.tsx:1",
-        "src/components/game/hud.tsx:33",
+        "src/components/game/hud.tsx:34",
         "src/components/game/lanternwood-art.ts:2",
         "src/components/game/lanternwood-dressing.tsx:1",
         "src/components/game/lanternwood-dressing.tsx:12",
@@ -5174,7 +5180,7 @@
         "src/components/game/house-gump.tsx:1",
         "src/components/game/house-gump.tsx:5",
         "src/components/game/hud.tsx:1",
-        "src/components/game/hud.tsx:33",
+        "src/components/game/hud.tsx:34",
         "src/components/game/lanternwood-art.ts:2",
         "src/components/game/lanternwood-dressing.tsx:1",
         "src/components/game/lanternwood-dressing.tsx:12",
@@ -8477,7 +8483,7 @@
         "SPELL_META"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:35",
+        "src/components/game/hud.tsx:36",
         "src/components/game/spell-gump.tsx:6",
         "src/components/game/world-scene.tsx:44"
       ],
@@ -8531,7 +8537,7 @@
         "SPELL_META"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:35",
+        "src/components/game/hud.tsx:36",
         "src/components/game/spell-gump.tsx:6",
         "src/components/game/world-scene.tsx:44"
       ],
@@ -8585,7 +8591,7 @@
         "SPELL_META"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:35",
+        "src/components/game/hud.tsx:36",
         "src/components/game/spell-gump.tsx:6",
         "src/components/game/world-scene.tsx:44"
       ],
@@ -8639,7 +8645,7 @@
         "SPELL_META"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:35",
+        "src/components/game/hud.tsx:36",
         "src/components/game/spell-gump.tsx:6",
         "src/components/game/world-scene.tsx:44"
       ],
@@ -8693,7 +8699,7 @@
         "SPELL_META"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:35",
+        "src/components/game/hud.tsx:36",
         "src/components/game/spell-gump.tsx:6",
         "src/components/game/world-scene.tsx:44"
       ],
@@ -8747,7 +8753,7 @@
         "SPELL_META"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:35",
+        "src/components/game/hud.tsx:36",
         "src/components/game/spell-gump.tsx:6",
         "src/components/game/world-scene.tsx:44"
       ],
@@ -8801,7 +8807,7 @@
         "SPELL_META"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:35",
+        "src/components/game/hud.tsx:36",
         "src/components/game/spell-gump.tsx:6",
         "src/components/game/world-scene.tsx:44"
       ],
@@ -8855,7 +8861,7 @@
         "SPELL_META"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:35",
+        "src/components/game/hud.tsx:36",
         "src/components/game/spell-gump.tsx:6",
         "src/components/game/world-scene.tsx:44"
       ],
@@ -8909,7 +8915,7 @@
         "SPELL_META"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:35",
+        "src/components/game/hud.tsx:36",
         "src/components/game/spell-gump.tsx:6",
         "src/components/game/world-scene.tsx:44"
       ],
@@ -8963,7 +8969,7 @@
         "SPELL_META"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:35",
+        "src/components/game/hud.tsx:36",
         "src/components/game/spell-gump.tsx:6",
         "src/components/game/world-scene.tsx:44"
       ],
@@ -9017,7 +9023,7 @@
         "SPELL_META"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:35",
+        "src/components/game/hud.tsx:36",
         "src/components/game/spell-gump.tsx:6",
         "src/components/game/world-scene.tsx:44"
       ],
@@ -9071,7 +9077,7 @@
         "SPELL_META"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:35",
+        "src/components/game/hud.tsx:36",
         "src/components/game/spell-gump.tsx:6",
         "src/components/game/world-scene.tsx:44"
       ],
@@ -9125,7 +9131,7 @@
         "SPELL_META"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:35",
+        "src/components/game/hud.tsx:36",
         "src/components/game/spell-gump.tsx:6",
         "src/components/game/world-scene.tsx:44"
       ],
@@ -9179,7 +9185,7 @@
         "SPELL_META"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:35",
+        "src/components/game/hud.tsx:36",
         "src/components/game/spell-gump.tsx:6",
         "src/components/game/world-scene.tsx:44"
       ],
@@ -9233,7 +9239,7 @@
         "SPELL_META"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:35",
+        "src/components/game/hud.tsx:36",
         "src/components/game/spell-gump.tsx:6",
         "src/components/game/world-scene.tsx:44"
       ],
@@ -9287,7 +9293,7 @@
         "SPELL_META"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:35",
+        "src/components/game/hud.tsx:36",
         "src/components/game/spell-gump.tsx:6",
         "src/components/game/world-scene.tsx:44"
       ],
@@ -9341,7 +9347,7 @@
         "SPELL_META"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:35",
+        "src/components/game/hud.tsx:36",
         "src/components/game/spell-gump.tsx:6",
         "src/components/game/world-scene.tsx:44"
       ],
@@ -9395,7 +9401,7 @@
         "SPELL_META"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:35",
+        "src/components/game/hud.tsx:36",
         "src/components/game/spell-gump.tsx:6",
         "src/components/game/world-scene.tsx:44"
       ],
@@ -9449,7 +9455,7 @@
         "SPELL_META"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:35",
+        "src/components/game/hud.tsx:36",
         "src/components/game/spell-gump.tsx:6",
         "src/components/game/world-scene.tsx:44"
       ],
@@ -9503,7 +9509,7 @@
         "SPELL_META"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:35",
+        "src/components/game/hud.tsx:36",
         "src/components/game/spell-gump.tsx:6",
         "src/components/game/world-scene.tsx:44"
       ],
@@ -9557,7 +9563,7 @@
         "SPELL_META"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:35",
+        "src/components/game/hud.tsx:36",
         "src/components/game/spell-gump.tsx:6",
         "src/components/game/world-scene.tsx:44"
       ],
@@ -9611,7 +9617,7 @@
         "SPELL_META"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:35",
+        "src/components/game/hud.tsx:36",
         "src/components/game/spell-gump.tsx:6",
         "src/components/game/world-scene.tsx:44"
       ],
@@ -9665,7 +9671,7 @@
         "SPELL_META"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:35",
+        "src/components/game/hud.tsx:36",
         "src/components/game/spell-gump.tsx:6",
         "src/components/game/world-scene.tsx:44"
       ],
@@ -9719,7 +9725,7 @@
         "SPELL_META"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:35",
+        "src/components/game/hud.tsx:36",
         "src/components/game/spell-gump.tsx:6",
         "src/components/game/world-scene.tsx:44"
       ],
@@ -9773,7 +9779,7 @@
         "SPELL_META"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:35",
+        "src/components/game/hud.tsx:36",
         "src/components/game/spell-gump.tsx:6",
         "src/components/game/world-scene.tsx:44"
       ],
@@ -9827,7 +9833,7 @@
         "SPELL_META"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:35",
+        "src/components/game/hud.tsx:36",
         "src/components/game/spell-gump.tsx:6",
         "src/components/game/world-scene.tsx:44"
       ],
@@ -9881,7 +9887,7 @@
         "SPELL_META"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:35",
+        "src/components/game/hud.tsx:36",
         "src/components/game/spell-gump.tsx:6",
         "src/components/game/world-scene.tsx:44"
       ],
@@ -9935,7 +9941,7 @@
         "SPELL_META"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:35",
+        "src/components/game/hud.tsx:36",
         "src/components/game/spell-gump.tsx:6",
         "src/components/game/world-scene.tsx:44"
       ],
@@ -9989,7 +9995,7 @@
         "SPELL_META"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:35",
+        "src/components/game/hud.tsx:36",
         "src/components/game/spell-gump.tsx:6",
         "src/components/game/world-scene.tsx:44"
       ],
@@ -10043,7 +10049,7 @@
         "SPELL_META"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:35",
+        "src/components/game/hud.tsx:36",
         "src/components/game/spell-gump.tsx:6",
         "src/components/game/world-scene.tsx:44"
       ],
@@ -10097,7 +10103,7 @@
         "SPELL_META"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:35",
+        "src/components/game/hud.tsx:36",
         "src/components/game/spell-gump.tsx:6",
         "src/components/game/world-scene.tsx:44"
       ],
@@ -10151,7 +10157,7 @@
         "SPELL_META"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:35",
+        "src/components/game/hud.tsx:36",
         "src/components/game/spell-gump.tsx:6",
         "src/components/game/world-scene.tsx:44"
       ],
@@ -10205,7 +10211,7 @@
         "SPELL_META"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:35",
+        "src/components/game/hud.tsx:36",
         "src/components/game/spell-gump.tsx:6",
         "src/components/game/world-scene.tsx:44"
       ],
@@ -10259,7 +10265,7 @@
         "SPELL_META"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:35",
+        "src/components/game/hud.tsx:36",
         "src/components/game/spell-gump.tsx:6",
         "src/components/game/world-scene.tsx:44"
       ],
@@ -10313,7 +10319,7 @@
         "SPELL_META"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:35",
+        "src/components/game/hud.tsx:36",
         "src/components/game/spell-gump.tsx:6",
         "src/components/game/world-scene.tsx:44"
       ],
@@ -10367,7 +10373,7 @@
         "SPELL_META"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:35",
+        "src/components/game/hud.tsx:36",
         "src/components/game/spell-gump.tsx:6",
         "src/components/game/world-scene.tsx:44"
       ],
@@ -10421,7 +10427,7 @@
         "SPELL_META"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:35",
+        "src/components/game/hud.tsx:36",
         "src/components/game/spell-gump.tsx:6",
         "src/components/game/world-scene.tsx:44"
       ],
@@ -10475,7 +10481,7 @@
         "SPELL_META"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:35",
+        "src/components/game/hud.tsx:36",
         "src/components/game/spell-gump.tsx:6",
         "src/components/game/world-scene.tsx:44"
       ],
@@ -10531,7 +10537,7 @@
         "ClassId"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:33",
+        "src/components/game/hud.tsx:34",
         "src/components/game/look-gump.tsx:1",
         "src/components/game/look-gump.tsx:12",
         "src/components/game/look-gump.tsx:6",
@@ -10596,7 +10602,7 @@
         "ClassId"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:33",
+        "src/components/game/hud.tsx:34",
         "src/components/game/look-gump.tsx:1",
         "src/components/game/look-gump.tsx:12",
         "src/components/game/look-gump.tsx:6",
@@ -10661,7 +10667,7 @@
         "ClassId"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:33",
+        "src/components/game/hud.tsx:34",
         "src/components/game/look-gump.tsx:1",
         "src/components/game/look-gump.tsx:12",
         "src/components/game/look-gump.tsx:6",
@@ -10726,7 +10732,7 @@
         "ClassId"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:33",
+        "src/components/game/hud.tsx:34",
         "src/components/game/look-gump.tsx:1",
         "src/components/game/look-gump.tsx:12",
         "src/components/game/look-gump.tsx:6",
@@ -10791,7 +10797,7 @@
         "ClassId"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:33",
+        "src/components/game/hud.tsx:34",
         "src/components/game/look-gump.tsx:1",
         "src/components/game/look-gump.tsx:12",
         "src/components/game/look-gump.tsx:6",
@@ -15011,20 +15017,24 @@
         "FaunaKind"
       ],
       "rendererLocations": [
+        "src/components/game/combat-juice-fx.tsx:12",
         "src/components/game/fauna-art-catalog.ts:1",
         "src/components/game/fauna-art-data.ts:3",
         "src/components/game/fauna-art.tsx:3",
         "src/components/game/fauna-meshes.tsx:1",
         "src/components/game/fauna-meshes.tsx:12",
+        "src/components/game/journal-panel.tsx:3",
         "src/components/game/pets-gump.tsx:1",
         "src/components/game/pets-gump.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
+        "src/components/game/combat-juice-fx.tsx",
         "src/components/game/fauna-art-catalog.ts",
         "src/components/game/fauna-art-data.ts",
         "src/components/game/fauna-art.tsx",
         "src/components/game/fauna-meshes.tsx",
+        "src/components/game/journal-panel.tsx",
         "src/components/game/pets-gump.tsx"
       ],
       "jsxTags": null,
@@ -15120,20 +15130,24 @@
         "FaunaKind"
       ],
       "rendererLocations": [
+        "src/components/game/combat-juice-fx.tsx:12",
         "src/components/game/fauna-art-catalog.ts:1",
         "src/components/game/fauna-art-data.ts:3",
         "src/components/game/fauna-art.tsx:3",
         "src/components/game/fauna-meshes.tsx:1",
         "src/components/game/fauna-meshes.tsx:12",
+        "src/components/game/journal-panel.tsx:3",
         "src/components/game/pets-gump.tsx:1",
         "src/components/game/pets-gump.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
+        "src/components/game/combat-juice-fx.tsx",
         "src/components/game/fauna-art-catalog.ts",
         "src/components/game/fauna-art-data.ts",
         "src/components/game/fauna-art.tsx",
         "src/components/game/fauna-meshes.tsx",
+        "src/components/game/journal-panel.tsx",
         "src/components/game/pets-gump.tsx"
       ],
       "jsxTags": null,
@@ -15229,20 +15243,24 @@
         "FaunaKind"
       ],
       "rendererLocations": [
+        "src/components/game/combat-juice-fx.tsx:12",
         "src/components/game/fauna-art-catalog.ts:1",
         "src/components/game/fauna-art-data.ts:3",
         "src/components/game/fauna-art.tsx:3",
         "src/components/game/fauna-meshes.tsx:1",
         "src/components/game/fauna-meshes.tsx:12",
+        "src/components/game/journal-panel.tsx:3",
         "src/components/game/pets-gump.tsx:1",
         "src/components/game/pets-gump.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
+        "src/components/game/combat-juice-fx.tsx",
         "src/components/game/fauna-art-catalog.ts",
         "src/components/game/fauna-art-data.ts",
         "src/components/game/fauna-art.tsx",
         "src/components/game/fauna-meshes.tsx",
+        "src/components/game/journal-panel.tsx",
         "src/components/game/pets-gump.tsx"
       ],
       "jsxTags": null,
@@ -15338,20 +15356,24 @@
         "FaunaKind"
       ],
       "rendererLocations": [
+        "src/components/game/combat-juice-fx.tsx:12",
         "src/components/game/fauna-art-catalog.ts:1",
         "src/components/game/fauna-art-data.ts:3",
         "src/components/game/fauna-art.tsx:3",
         "src/components/game/fauna-meshes.tsx:1",
         "src/components/game/fauna-meshes.tsx:12",
+        "src/components/game/journal-panel.tsx:3",
         "src/components/game/pets-gump.tsx:1",
         "src/components/game/pets-gump.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
+        "src/components/game/combat-juice-fx.tsx",
         "src/components/game/fauna-art-catalog.ts",
         "src/components/game/fauna-art-data.ts",
         "src/components/game/fauna-art.tsx",
         "src/components/game/fauna-meshes.tsx",
+        "src/components/game/journal-panel.tsx",
         "src/components/game/pets-gump.tsx"
       ],
       "jsxTags": null,
@@ -15447,20 +15469,24 @@
         "FaunaKind"
       ],
       "rendererLocations": [
+        "src/components/game/combat-juice-fx.tsx:12",
         "src/components/game/fauna-art-catalog.ts:1",
         "src/components/game/fauna-art-data.ts:3",
         "src/components/game/fauna-art.tsx:3",
         "src/components/game/fauna-meshes.tsx:1",
         "src/components/game/fauna-meshes.tsx:12",
+        "src/components/game/journal-panel.tsx:3",
         "src/components/game/pets-gump.tsx:1",
         "src/components/game/pets-gump.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
+        "src/components/game/combat-juice-fx.tsx",
         "src/components/game/fauna-art-catalog.ts",
         "src/components/game/fauna-art-data.ts",
         "src/components/game/fauna-art.tsx",
         "src/components/game/fauna-meshes.tsx",
+        "src/components/game/journal-panel.tsx",
         "src/components/game/pets-gump.tsx"
       ],
       "jsxTags": null,
@@ -15556,20 +15582,24 @@
         "FaunaKind"
       ],
       "rendererLocations": [
+        "src/components/game/combat-juice-fx.tsx:12",
         "src/components/game/fauna-art-catalog.ts:1",
         "src/components/game/fauna-art-data.ts:3",
         "src/components/game/fauna-art.tsx:3",
         "src/components/game/fauna-meshes.tsx:1",
         "src/components/game/fauna-meshes.tsx:12",
+        "src/components/game/journal-panel.tsx:3",
         "src/components/game/pets-gump.tsx:1",
         "src/components/game/pets-gump.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
+        "src/components/game/combat-juice-fx.tsx",
         "src/components/game/fauna-art-catalog.ts",
         "src/components/game/fauna-art-data.ts",
         "src/components/game/fauna-art.tsx",
         "src/components/game/fauna-meshes.tsx",
+        "src/components/game/journal-panel.tsx",
         "src/components/game/pets-gump.tsx"
       ],
       "jsxTags": null,
@@ -15665,20 +15695,24 @@
         "FaunaKind"
       ],
       "rendererLocations": [
+        "src/components/game/combat-juice-fx.tsx:12",
         "src/components/game/fauna-art-catalog.ts:1",
         "src/components/game/fauna-art-data.ts:3",
         "src/components/game/fauna-art.tsx:3",
         "src/components/game/fauna-meshes.tsx:1",
         "src/components/game/fauna-meshes.tsx:12",
+        "src/components/game/journal-panel.tsx:3",
         "src/components/game/pets-gump.tsx:1",
         "src/components/game/pets-gump.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
+        "src/components/game/combat-juice-fx.tsx",
         "src/components/game/fauna-art-catalog.ts",
         "src/components/game/fauna-art-data.ts",
         "src/components/game/fauna-art.tsx",
         "src/components/game/fauna-meshes.tsx",
+        "src/components/game/journal-panel.tsx",
         "src/components/game/pets-gump.tsx"
       ],
       "jsxTags": null,
@@ -15774,20 +15808,24 @@
         "FaunaKind"
       ],
       "rendererLocations": [
+        "src/components/game/combat-juice-fx.tsx:12",
         "src/components/game/fauna-art-catalog.ts:1",
         "src/components/game/fauna-art-data.ts:3",
         "src/components/game/fauna-art.tsx:3",
         "src/components/game/fauna-meshes.tsx:1",
         "src/components/game/fauna-meshes.tsx:12",
+        "src/components/game/journal-panel.tsx:3",
         "src/components/game/pets-gump.tsx:1",
         "src/components/game/pets-gump.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
+        "src/components/game/combat-juice-fx.tsx",
         "src/components/game/fauna-art-catalog.ts",
         "src/components/game/fauna-art-data.ts",
         "src/components/game/fauna-art.tsx",
         "src/components/game/fauna-meshes.tsx",
+        "src/components/game/journal-panel.tsx",
         "src/components/game/pets-gump.tsx"
       ],
       "jsxTags": null,
@@ -15883,20 +15921,24 @@
         "FaunaKind"
       ],
       "rendererLocations": [
+        "src/components/game/combat-juice-fx.tsx:12",
         "src/components/game/fauna-art-catalog.ts:1",
         "src/components/game/fauna-art-data.ts:3",
         "src/components/game/fauna-art.tsx:3",
         "src/components/game/fauna-meshes.tsx:1",
         "src/components/game/fauna-meshes.tsx:12",
+        "src/components/game/journal-panel.tsx:3",
         "src/components/game/pets-gump.tsx:1",
         "src/components/game/pets-gump.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
+        "src/components/game/combat-juice-fx.tsx",
         "src/components/game/fauna-art-catalog.ts",
         "src/components/game/fauna-art-data.ts",
         "src/components/game/fauna-art.tsx",
         "src/components/game/fauna-meshes.tsx",
+        "src/components/game/journal-panel.tsx",
         "src/components/game/pets-gump.tsx"
       ],
       "jsxTags": null,
@@ -15992,20 +16034,24 @@
         "FaunaKind"
       ],
       "rendererLocations": [
+        "src/components/game/combat-juice-fx.tsx:12",
         "src/components/game/fauna-art-catalog.ts:1",
         "src/components/game/fauna-art-data.ts:3",
         "src/components/game/fauna-art.tsx:3",
         "src/components/game/fauna-meshes.tsx:1",
         "src/components/game/fauna-meshes.tsx:12",
+        "src/components/game/journal-panel.tsx:3",
         "src/components/game/pets-gump.tsx:1",
         "src/components/game/pets-gump.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
+        "src/components/game/combat-juice-fx.tsx",
         "src/components/game/fauna-art-catalog.ts",
         "src/components/game/fauna-art-data.ts",
         "src/components/game/fauna-art.tsx",
         "src/components/game/fauna-meshes.tsx",
+        "src/components/game/journal-panel.tsx",
         "src/components/game/pets-gump.tsx"
       ],
       "jsxTags": null,
@@ -16101,20 +16147,24 @@
         "FaunaKind"
       ],
       "rendererLocations": [
+        "src/components/game/combat-juice-fx.tsx:12",
         "src/components/game/fauna-art-catalog.ts:1",
         "src/components/game/fauna-art-data.ts:3",
         "src/components/game/fauna-art.tsx:3",
         "src/components/game/fauna-meshes.tsx:1",
         "src/components/game/fauna-meshes.tsx:12",
+        "src/components/game/journal-panel.tsx:3",
         "src/components/game/pets-gump.tsx:1",
         "src/components/game/pets-gump.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
+        "src/components/game/combat-juice-fx.tsx",
         "src/components/game/fauna-art-catalog.ts",
         "src/components/game/fauna-art-data.ts",
         "src/components/game/fauna-art.tsx",
         "src/components/game/fauna-meshes.tsx",
+        "src/components/game/journal-panel.tsx",
         "src/components/game/pets-gump.tsx"
       ],
       "jsxTags": null,
@@ -16210,20 +16260,24 @@
         "FaunaKind"
       ],
       "rendererLocations": [
+        "src/components/game/combat-juice-fx.tsx:12",
         "src/components/game/fauna-art-catalog.ts:1",
         "src/components/game/fauna-art-data.ts:3",
         "src/components/game/fauna-art.tsx:3",
         "src/components/game/fauna-meshes.tsx:1",
         "src/components/game/fauna-meshes.tsx:12",
+        "src/components/game/journal-panel.tsx:3",
         "src/components/game/pets-gump.tsx:1",
         "src/components/game/pets-gump.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
+        "src/components/game/combat-juice-fx.tsx",
         "src/components/game/fauna-art-catalog.ts",
         "src/components/game/fauna-art-data.ts",
         "src/components/game/fauna-art.tsx",
         "src/components/game/fauna-meshes.tsx",
+        "src/components/game/journal-panel.tsx",
         "src/components/game/pets-gump.tsx"
       ],
       "jsxTags": null,
@@ -16319,20 +16373,24 @@
         "FaunaKind"
       ],
       "rendererLocations": [
+        "src/components/game/combat-juice-fx.tsx:12",
         "src/components/game/fauna-art-catalog.ts:1",
         "src/components/game/fauna-art-data.ts:3",
         "src/components/game/fauna-art.tsx:3",
         "src/components/game/fauna-meshes.tsx:1",
         "src/components/game/fauna-meshes.tsx:12",
+        "src/components/game/journal-panel.tsx:3",
         "src/components/game/pets-gump.tsx:1",
         "src/components/game/pets-gump.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
+        "src/components/game/combat-juice-fx.tsx",
         "src/components/game/fauna-art-catalog.ts",
         "src/components/game/fauna-art-data.ts",
         "src/components/game/fauna-art.tsx",
         "src/components/game/fauna-meshes.tsx",
+        "src/components/game/journal-panel.tsx",
         "src/components/game/pets-gump.tsx"
       ],
       "jsxTags": null,
@@ -16428,20 +16486,24 @@
         "FaunaKind"
       ],
       "rendererLocations": [
+        "src/components/game/combat-juice-fx.tsx:12",
         "src/components/game/fauna-art-catalog.ts:1",
         "src/components/game/fauna-art-data.ts:3",
         "src/components/game/fauna-art.tsx:3",
         "src/components/game/fauna-meshes.tsx:1",
         "src/components/game/fauna-meshes.tsx:12",
+        "src/components/game/journal-panel.tsx:3",
         "src/components/game/pets-gump.tsx:1",
         "src/components/game/pets-gump.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
+        "src/components/game/combat-juice-fx.tsx",
         "src/components/game/fauna-art-catalog.ts",
         "src/components/game/fauna-art-data.ts",
         "src/components/game/fauna-art.tsx",
         "src/components/game/fauna-meshes.tsx",
+        "src/components/game/journal-panel.tsx",
         "src/components/game/pets-gump.tsx"
       ],
       "jsxTags": null,
@@ -16537,20 +16599,24 @@
         "FaunaKind"
       ],
       "rendererLocations": [
+        "src/components/game/combat-juice-fx.tsx:12",
         "src/components/game/fauna-art-catalog.ts:1",
         "src/components/game/fauna-art-data.ts:3",
         "src/components/game/fauna-art.tsx:3",
         "src/components/game/fauna-meshes.tsx:1",
         "src/components/game/fauna-meshes.tsx:12",
+        "src/components/game/journal-panel.tsx:3",
         "src/components/game/pets-gump.tsx:1",
         "src/components/game/pets-gump.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
+        "src/components/game/combat-juice-fx.tsx",
         "src/components/game/fauna-art-catalog.ts",
         "src/components/game/fauna-art-data.ts",
         "src/components/game/fauna-art.tsx",
         "src/components/game/fauna-meshes.tsx",
+        "src/components/game/journal-panel.tsx",
         "src/components/game/pets-gump.tsx"
       ],
       "jsxTags": null,
@@ -16646,20 +16712,24 @@
         "FaunaKind"
       ],
       "rendererLocations": [
+        "src/components/game/combat-juice-fx.tsx:12",
         "src/components/game/fauna-art-catalog.ts:1",
         "src/components/game/fauna-art-data.ts:3",
         "src/components/game/fauna-art.tsx:3",
         "src/components/game/fauna-meshes.tsx:1",
         "src/components/game/fauna-meshes.tsx:12",
+        "src/components/game/journal-panel.tsx:3",
         "src/components/game/pets-gump.tsx:1",
         "src/components/game/pets-gump.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
+        "src/components/game/combat-juice-fx.tsx",
         "src/components/game/fauna-art-catalog.ts",
         "src/components/game/fauna-art-data.ts",
         "src/components/game/fauna-art.tsx",
         "src/components/game/fauna-meshes.tsx",
+        "src/components/game/journal-panel.tsx",
         "src/components/game/pets-gump.tsx"
       ],
       "jsxTags": null,
@@ -16755,20 +16825,24 @@
         "FaunaKind"
       ],
       "rendererLocations": [
+        "src/components/game/combat-juice-fx.tsx:12",
         "src/components/game/fauna-art-catalog.ts:1",
         "src/components/game/fauna-art-data.ts:3",
         "src/components/game/fauna-art.tsx:3",
         "src/components/game/fauna-meshes.tsx:1",
         "src/components/game/fauna-meshes.tsx:12",
+        "src/components/game/journal-panel.tsx:3",
         "src/components/game/pets-gump.tsx:1",
         "src/components/game/pets-gump.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
+        "src/components/game/combat-juice-fx.tsx",
         "src/components/game/fauna-art-catalog.ts",
         "src/components/game/fauna-art-data.ts",
         "src/components/game/fauna-art.tsx",
         "src/components/game/fauna-meshes.tsx",
+        "src/components/game/journal-panel.tsx",
         "src/components/game/pets-gump.tsx"
       ],
       "jsxTags": null,
@@ -16864,20 +16938,24 @@
         "FaunaKind"
       ],
       "rendererLocations": [
+        "src/components/game/combat-juice-fx.tsx:12",
         "src/components/game/fauna-art-catalog.ts:1",
         "src/components/game/fauna-art-data.ts:3",
         "src/components/game/fauna-art.tsx:3",
         "src/components/game/fauna-meshes.tsx:1",
         "src/components/game/fauna-meshes.tsx:12",
+        "src/components/game/journal-panel.tsx:3",
         "src/components/game/pets-gump.tsx:1",
         "src/components/game/pets-gump.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
+        "src/components/game/combat-juice-fx.tsx",
         "src/components/game/fauna-art-catalog.ts",
         "src/components/game/fauna-art-data.ts",
         "src/components/game/fauna-art.tsx",
         "src/components/game/fauna-meshes.tsx",
+        "src/components/game/journal-panel.tsx",
         "src/components/game/pets-gump.tsx"
       ],
       "jsxTags": null,
@@ -16973,20 +17051,24 @@
         "FaunaKind"
       ],
       "rendererLocations": [
+        "src/components/game/combat-juice-fx.tsx:12",
         "src/components/game/fauna-art-catalog.ts:1",
         "src/components/game/fauna-art-data.ts:3",
         "src/components/game/fauna-art.tsx:3",
         "src/components/game/fauna-meshes.tsx:1",
         "src/components/game/fauna-meshes.tsx:12",
+        "src/components/game/journal-panel.tsx:3",
         "src/components/game/pets-gump.tsx:1",
         "src/components/game/pets-gump.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
+        "src/components/game/combat-juice-fx.tsx",
         "src/components/game/fauna-art-catalog.ts",
         "src/components/game/fauna-art-data.ts",
         "src/components/game/fauna-art.tsx",
         "src/components/game/fauna-meshes.tsx",
+        "src/components/game/journal-panel.tsx",
         "src/components/game/pets-gump.tsx"
       ],
       "jsxTags": null,
@@ -17082,20 +17164,24 @@
         "FaunaKind"
       ],
       "rendererLocations": [
+        "src/components/game/combat-juice-fx.tsx:12",
         "src/components/game/fauna-art-catalog.ts:1",
         "src/components/game/fauna-art-data.ts:3",
         "src/components/game/fauna-art.tsx:3",
         "src/components/game/fauna-meshes.tsx:1",
         "src/components/game/fauna-meshes.tsx:12",
+        "src/components/game/journal-panel.tsx:3",
         "src/components/game/pets-gump.tsx:1",
         "src/components/game/pets-gump.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
+        "src/components/game/combat-juice-fx.tsx",
         "src/components/game/fauna-art-catalog.ts",
         "src/components/game/fauna-art-data.ts",
         "src/components/game/fauna-art.tsx",
         "src/components/game/fauna-meshes.tsx",
+        "src/components/game/journal-panel.tsx",
         "src/components/game/pets-gump.tsx"
       ],
       "jsxTags": null,
@@ -17191,20 +17277,24 @@
         "FaunaKind"
       ],
       "rendererLocations": [
+        "src/components/game/combat-juice-fx.tsx:12",
         "src/components/game/fauna-art-catalog.ts:1",
         "src/components/game/fauna-art-data.ts:3",
         "src/components/game/fauna-art.tsx:3",
         "src/components/game/fauna-meshes.tsx:1",
         "src/components/game/fauna-meshes.tsx:12",
+        "src/components/game/journal-panel.tsx:3",
         "src/components/game/pets-gump.tsx:1",
         "src/components/game/pets-gump.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
+        "src/components/game/combat-juice-fx.tsx",
         "src/components/game/fauna-art-catalog.ts",
         "src/components/game/fauna-art-data.ts",
         "src/components/game/fauna-art.tsx",
         "src/components/game/fauna-meshes.tsx",
+        "src/components/game/journal-panel.tsx",
         "src/components/game/pets-gump.tsx"
       ],
       "jsxTags": null,
@@ -17300,20 +17390,24 @@
         "FaunaKind"
       ],
       "rendererLocations": [
+        "src/components/game/combat-juice-fx.tsx:12",
         "src/components/game/fauna-art-catalog.ts:1",
         "src/components/game/fauna-art-data.ts:3",
         "src/components/game/fauna-art.tsx:3",
         "src/components/game/fauna-meshes.tsx:1",
         "src/components/game/fauna-meshes.tsx:12",
+        "src/components/game/journal-panel.tsx:3",
         "src/components/game/pets-gump.tsx:1",
         "src/components/game/pets-gump.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
+        "src/components/game/combat-juice-fx.tsx",
         "src/components/game/fauna-art-catalog.ts",
         "src/components/game/fauna-art-data.ts",
         "src/components/game/fauna-art.tsx",
         "src/components/game/fauna-meshes.tsx",
+        "src/components/game/journal-panel.tsx",
         "src/components/game/pets-gump.tsx"
       ],
       "jsxTags": null,
@@ -17409,20 +17503,24 @@
         "FaunaKind"
       ],
       "rendererLocations": [
+        "src/components/game/combat-juice-fx.tsx:12",
         "src/components/game/fauna-art-catalog.ts:1",
         "src/components/game/fauna-art-data.ts:3",
         "src/components/game/fauna-art.tsx:3",
         "src/components/game/fauna-meshes.tsx:1",
         "src/components/game/fauna-meshes.tsx:12",
+        "src/components/game/journal-panel.tsx:3",
         "src/components/game/pets-gump.tsx:1",
         "src/components/game/pets-gump.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
+        "src/components/game/combat-juice-fx.tsx",
         "src/components/game/fauna-art-catalog.ts",
         "src/components/game/fauna-art-data.ts",
         "src/components/game/fauna-art.tsx",
         "src/components/game/fauna-meshes.tsx",
+        "src/components/game/journal-panel.tsx",
         "src/components/game/pets-gump.tsx"
       ],
       "jsxTags": null,
@@ -17518,20 +17616,24 @@
         "FaunaKind"
       ],
       "rendererLocations": [
+        "src/components/game/combat-juice-fx.tsx:12",
         "src/components/game/fauna-art-catalog.ts:1",
         "src/components/game/fauna-art-data.ts:3",
         "src/components/game/fauna-art.tsx:3",
         "src/components/game/fauna-meshes.tsx:1",
         "src/components/game/fauna-meshes.tsx:12",
+        "src/components/game/journal-panel.tsx:3",
         "src/components/game/pets-gump.tsx:1",
         "src/components/game/pets-gump.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
+        "src/components/game/combat-juice-fx.tsx",
         "src/components/game/fauna-art-catalog.ts",
         "src/components/game/fauna-art-data.ts",
         "src/components/game/fauna-art.tsx",
         "src/components/game/fauna-meshes.tsx",
+        "src/components/game/journal-panel.tsx",
         "src/components/game/pets-gump.tsx"
       ],
       "jsxTags": null,
@@ -17627,20 +17729,24 @@
         "FaunaKind"
       ],
       "rendererLocations": [
+        "src/components/game/combat-juice-fx.tsx:12",
         "src/components/game/fauna-art-catalog.ts:1",
         "src/components/game/fauna-art-data.ts:3",
         "src/components/game/fauna-art.tsx:3",
         "src/components/game/fauna-meshes.tsx:1",
         "src/components/game/fauna-meshes.tsx:12",
+        "src/components/game/journal-panel.tsx:3",
         "src/components/game/pets-gump.tsx:1",
         "src/components/game/pets-gump.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
+        "src/components/game/combat-juice-fx.tsx",
         "src/components/game/fauna-art-catalog.ts",
         "src/components/game/fauna-art-data.ts",
         "src/components/game/fauna-art.tsx",
         "src/components/game/fauna-meshes.tsx",
+        "src/components/game/journal-panel.tsx",
         "src/components/game/pets-gump.tsx"
       ],
       "jsxTags": null,
@@ -17736,20 +17842,24 @@
         "FaunaKind"
       ],
       "rendererLocations": [
+        "src/components/game/combat-juice-fx.tsx:12",
         "src/components/game/fauna-art-catalog.ts:1",
         "src/components/game/fauna-art-data.ts:3",
         "src/components/game/fauna-art.tsx:3",
         "src/components/game/fauna-meshes.tsx:1",
         "src/components/game/fauna-meshes.tsx:12",
+        "src/components/game/journal-panel.tsx:3",
         "src/components/game/pets-gump.tsx:1",
         "src/components/game/pets-gump.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
+        "src/components/game/combat-juice-fx.tsx",
         "src/components/game/fauna-art-catalog.ts",
         "src/components/game/fauna-art-data.ts",
         "src/components/game/fauna-art.tsx",
         "src/components/game/fauna-meshes.tsx",
+        "src/components/game/journal-panel.tsx",
         "src/components/game/pets-gump.tsx"
       ],
       "jsxTags": null,
@@ -17845,20 +17955,24 @@
         "FaunaKind"
       ],
       "rendererLocations": [
+        "src/components/game/combat-juice-fx.tsx:12",
         "src/components/game/fauna-art-catalog.ts:1",
         "src/components/game/fauna-art-data.ts:3",
         "src/components/game/fauna-art.tsx:3",
         "src/components/game/fauna-meshes.tsx:1",
         "src/components/game/fauna-meshes.tsx:12",
+        "src/components/game/journal-panel.tsx:3",
         "src/components/game/pets-gump.tsx:1",
         "src/components/game/pets-gump.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
+        "src/components/game/combat-juice-fx.tsx",
         "src/components/game/fauna-art-catalog.ts",
         "src/components/game/fauna-art-data.ts",
         "src/components/game/fauna-art.tsx",
         "src/components/game/fauna-meshes.tsx",
+        "src/components/game/journal-panel.tsx",
         "src/components/game/pets-gump.tsx"
       ],
       "jsxTags": null,
@@ -17954,20 +18068,24 @@
         "FaunaKind"
       ],
       "rendererLocations": [
+        "src/components/game/combat-juice-fx.tsx:12",
         "src/components/game/fauna-art-catalog.ts:1",
         "src/components/game/fauna-art-data.ts:3",
         "src/components/game/fauna-art.tsx:3",
         "src/components/game/fauna-meshes.tsx:1",
         "src/components/game/fauna-meshes.tsx:12",
+        "src/components/game/journal-panel.tsx:3",
         "src/components/game/pets-gump.tsx:1",
         "src/components/game/pets-gump.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
+        "src/components/game/combat-juice-fx.tsx",
         "src/components/game/fauna-art-catalog.ts",
         "src/components/game/fauna-art-data.ts",
         "src/components/game/fauna-art.tsx",
         "src/components/game/fauna-meshes.tsx",
+        "src/components/game/journal-panel.tsx",
         "src/components/game/pets-gump.tsx"
       ],
       "jsxTags": null,
@@ -18063,20 +18181,24 @@
         "FaunaKind"
       ],
       "rendererLocations": [
+        "src/components/game/combat-juice-fx.tsx:12",
         "src/components/game/fauna-art-catalog.ts:1",
         "src/components/game/fauna-art-data.ts:3",
         "src/components/game/fauna-art.tsx:3",
         "src/components/game/fauna-meshes.tsx:1",
         "src/components/game/fauna-meshes.tsx:12",
+        "src/components/game/journal-panel.tsx:3",
         "src/components/game/pets-gump.tsx:1",
         "src/components/game/pets-gump.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
+        "src/components/game/combat-juice-fx.tsx",
         "src/components/game/fauna-art-catalog.ts",
         "src/components/game/fauna-art-data.ts",
         "src/components/game/fauna-art.tsx",
         "src/components/game/fauna-meshes.tsx",
+        "src/components/game/journal-panel.tsx",
         "src/components/game/pets-gump.tsx"
       ],
       "jsxTags": null,
@@ -18172,20 +18294,24 @@
         "FaunaKind"
       ],
       "rendererLocations": [
+        "src/components/game/combat-juice-fx.tsx:12",
         "src/components/game/fauna-art-catalog.ts:1",
         "src/components/game/fauna-art-data.ts:3",
         "src/components/game/fauna-art.tsx:3",
         "src/components/game/fauna-meshes.tsx:1",
         "src/components/game/fauna-meshes.tsx:12",
+        "src/components/game/journal-panel.tsx:3",
         "src/components/game/pets-gump.tsx:1",
         "src/components/game/pets-gump.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
+        "src/components/game/combat-juice-fx.tsx",
         "src/components/game/fauna-art-catalog.ts",
         "src/components/game/fauna-art-data.ts",
         "src/components/game/fauna-art.tsx",
         "src/components/game/fauna-meshes.tsx",
+        "src/components/game/journal-panel.tsx",
         "src/components/game/pets-gump.tsx"
       ],
       "jsxTags": null,
@@ -18281,20 +18407,24 @@
         "FaunaKind"
       ],
       "rendererLocations": [
+        "src/components/game/combat-juice-fx.tsx:12",
         "src/components/game/fauna-art-catalog.ts:1",
         "src/components/game/fauna-art-data.ts:3",
         "src/components/game/fauna-art.tsx:3",
         "src/components/game/fauna-meshes.tsx:1",
         "src/components/game/fauna-meshes.tsx:12",
+        "src/components/game/journal-panel.tsx:3",
         "src/components/game/pets-gump.tsx:1",
         "src/components/game/pets-gump.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
+        "src/components/game/combat-juice-fx.tsx",
         "src/components/game/fauna-art-catalog.ts",
         "src/components/game/fauna-art-data.ts",
         "src/components/game/fauna-art.tsx",
         "src/components/game/fauna-meshes.tsx",
+        "src/components/game/journal-panel.tsx",
         "src/components/game/pets-gump.tsx"
       ],
       "jsxTags": null,
@@ -18390,20 +18520,24 @@
         "FaunaKind"
       ],
       "rendererLocations": [
+        "src/components/game/combat-juice-fx.tsx:12",
         "src/components/game/fauna-art-catalog.ts:1",
         "src/components/game/fauna-art-data.ts:3",
         "src/components/game/fauna-art.tsx:3",
         "src/components/game/fauna-meshes.tsx:1",
         "src/components/game/fauna-meshes.tsx:12",
+        "src/components/game/journal-panel.tsx:3",
         "src/components/game/pets-gump.tsx:1",
         "src/components/game/pets-gump.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
+        "src/components/game/combat-juice-fx.tsx",
         "src/components/game/fauna-art-catalog.ts",
         "src/components/game/fauna-art-data.ts",
         "src/components/game/fauna-art.tsx",
         "src/components/game/fauna-meshes.tsx",
+        "src/components/game/journal-panel.tsx",
         "src/components/game/pets-gump.tsx"
       ],
       "jsxTags": null,
@@ -18499,20 +18633,24 @@
         "FaunaKind"
       ],
       "rendererLocations": [
+        "src/components/game/combat-juice-fx.tsx:12",
         "src/components/game/fauna-art-catalog.ts:1",
         "src/components/game/fauna-art-data.ts:3",
         "src/components/game/fauna-art.tsx:3",
         "src/components/game/fauna-meshes.tsx:1",
         "src/components/game/fauna-meshes.tsx:12",
+        "src/components/game/journal-panel.tsx:3",
         "src/components/game/pets-gump.tsx:1",
         "src/components/game/pets-gump.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
+        "src/components/game/combat-juice-fx.tsx",
         "src/components/game/fauna-art-catalog.ts",
         "src/components/game/fauna-art-data.ts",
         "src/components/game/fauna-art.tsx",
         "src/components/game/fauna-meshes.tsx",
+        "src/components/game/journal-panel.tsx",
         "src/components/game/pets-gump.tsx"
       ],
       "jsxTags": null,
@@ -18608,20 +18746,24 @@
         "FaunaKind"
       ],
       "rendererLocations": [
+        "src/components/game/combat-juice-fx.tsx:12",
         "src/components/game/fauna-art-catalog.ts:1",
         "src/components/game/fauna-art-data.ts:3",
         "src/components/game/fauna-art.tsx:3",
         "src/components/game/fauna-meshes.tsx:1",
         "src/components/game/fauna-meshes.tsx:12",
+        "src/components/game/journal-panel.tsx:3",
         "src/components/game/pets-gump.tsx:1",
         "src/components/game/pets-gump.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
+        "src/components/game/combat-juice-fx.tsx",
         "src/components/game/fauna-art-catalog.ts",
         "src/components/game/fauna-art-data.ts",
         "src/components/game/fauna-art.tsx",
         "src/components/game/fauna-meshes.tsx",
+        "src/components/game/journal-panel.tsx",
         "src/components/game/pets-gump.tsx"
       ],
       "jsxTags": null,
@@ -18717,20 +18859,24 @@
         "FaunaKind"
       ],
       "rendererLocations": [
+        "src/components/game/combat-juice-fx.tsx:12",
         "src/components/game/fauna-art-catalog.ts:1",
         "src/components/game/fauna-art-data.ts:3",
         "src/components/game/fauna-art.tsx:3",
         "src/components/game/fauna-meshes.tsx:1",
         "src/components/game/fauna-meshes.tsx:12",
+        "src/components/game/journal-panel.tsx:3",
         "src/components/game/pets-gump.tsx:1",
         "src/components/game/pets-gump.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
+        "src/components/game/combat-juice-fx.tsx",
         "src/components/game/fauna-art-catalog.ts",
         "src/components/game/fauna-art-data.ts",
         "src/components/game/fauna-art.tsx",
         "src/components/game/fauna-meshes.tsx",
+        "src/components/game/journal-panel.tsx",
         "src/components/game/pets-gump.tsx"
       ],
       "jsxTags": null,
@@ -18826,20 +18972,24 @@
         "FaunaKind"
       ],
       "rendererLocations": [
+        "src/components/game/combat-juice-fx.tsx:12",
         "src/components/game/fauna-art-catalog.ts:1",
         "src/components/game/fauna-art-data.ts:3",
         "src/components/game/fauna-art.tsx:3",
         "src/components/game/fauna-meshes.tsx:1",
         "src/components/game/fauna-meshes.tsx:12",
+        "src/components/game/journal-panel.tsx:3",
         "src/components/game/pets-gump.tsx:1",
         "src/components/game/pets-gump.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
+        "src/components/game/combat-juice-fx.tsx",
         "src/components/game/fauna-art-catalog.ts",
         "src/components/game/fauna-art-data.ts",
         "src/components/game/fauna-art.tsx",
         "src/components/game/fauna-meshes.tsx",
+        "src/components/game/journal-panel.tsx",
         "src/components/game/pets-gump.tsx"
       ],
       "jsxTags": null,
@@ -18935,20 +19085,24 @@
         "FaunaKind"
       ],
       "rendererLocations": [
+        "src/components/game/combat-juice-fx.tsx:12",
         "src/components/game/fauna-art-catalog.ts:1",
         "src/components/game/fauna-art-data.ts:3",
         "src/components/game/fauna-art.tsx:3",
         "src/components/game/fauna-meshes.tsx:1",
         "src/components/game/fauna-meshes.tsx:12",
+        "src/components/game/journal-panel.tsx:3",
         "src/components/game/pets-gump.tsx:1",
         "src/components/game/pets-gump.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
+        "src/components/game/combat-juice-fx.tsx",
         "src/components/game/fauna-art-catalog.ts",
         "src/components/game/fauna-art-data.ts",
         "src/components/game/fauna-art.tsx",
         "src/components/game/fauna-meshes.tsx",
+        "src/components/game/journal-panel.tsx",
         "src/components/game/pets-gump.tsx"
       ],
       "jsxTags": null,
@@ -19044,20 +19198,24 @@
         "FaunaKind"
       ],
       "rendererLocations": [
+        "src/components/game/combat-juice-fx.tsx:12",
         "src/components/game/fauna-art-catalog.ts:1",
         "src/components/game/fauna-art-data.ts:3",
         "src/components/game/fauna-art.tsx:3",
         "src/components/game/fauna-meshes.tsx:1",
         "src/components/game/fauna-meshes.tsx:12",
+        "src/components/game/journal-panel.tsx:3",
         "src/components/game/pets-gump.tsx:1",
         "src/components/game/pets-gump.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
+        "src/components/game/combat-juice-fx.tsx",
         "src/components/game/fauna-art-catalog.ts",
         "src/components/game/fauna-art-data.ts",
         "src/components/game/fauna-art.tsx",
         "src/components/game/fauna-meshes.tsx",
+        "src/components/game/journal-panel.tsx",
         "src/components/game/pets-gump.tsx"
       ],
       "jsxTags": null,
@@ -19153,20 +19311,24 @@
         "FaunaKind"
       ],
       "rendererLocations": [
+        "src/components/game/combat-juice-fx.tsx:12",
         "src/components/game/fauna-art-catalog.ts:1",
         "src/components/game/fauna-art-data.ts:3",
         "src/components/game/fauna-art.tsx:3",
         "src/components/game/fauna-meshes.tsx:1",
         "src/components/game/fauna-meshes.tsx:12",
+        "src/components/game/journal-panel.tsx:3",
         "src/components/game/pets-gump.tsx:1",
         "src/components/game/pets-gump.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
+        "src/components/game/combat-juice-fx.tsx",
         "src/components/game/fauna-art-catalog.ts",
         "src/components/game/fauna-art-data.ts",
         "src/components/game/fauna-art.tsx",
         "src/components/game/fauna-meshes.tsx",
+        "src/components/game/journal-panel.tsx",
         "src/components/game/pets-gump.tsx"
       ],
       "jsxTags": null,
@@ -19262,20 +19424,24 @@
         "FaunaKind"
       ],
       "rendererLocations": [
+        "src/components/game/combat-juice-fx.tsx:12",
         "src/components/game/fauna-art-catalog.ts:1",
         "src/components/game/fauna-art-data.ts:3",
         "src/components/game/fauna-art.tsx:3",
         "src/components/game/fauna-meshes.tsx:1",
         "src/components/game/fauna-meshes.tsx:12",
+        "src/components/game/journal-panel.tsx:3",
         "src/components/game/pets-gump.tsx:1",
         "src/components/game/pets-gump.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
+        "src/components/game/combat-juice-fx.tsx",
         "src/components/game/fauna-art-catalog.ts",
         "src/components/game/fauna-art-data.ts",
         "src/components/game/fauna-art.tsx",
         "src/components/game/fauna-meshes.tsx",
+        "src/components/game/journal-panel.tsx",
         "src/components/game/pets-gump.tsx"
       ],
       "jsxTags": null,
@@ -19371,20 +19537,24 @@
         "FaunaKind"
       ],
       "rendererLocations": [
+        "src/components/game/combat-juice-fx.tsx:12",
         "src/components/game/fauna-art-catalog.ts:1",
         "src/components/game/fauna-art-data.ts:3",
         "src/components/game/fauna-art.tsx:3",
         "src/components/game/fauna-meshes.tsx:1",
         "src/components/game/fauna-meshes.tsx:12",
+        "src/components/game/journal-panel.tsx:3",
         "src/components/game/pets-gump.tsx:1",
         "src/components/game/pets-gump.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
+        "src/components/game/combat-juice-fx.tsx",
         "src/components/game/fauna-art-catalog.ts",
         "src/components/game/fauna-art-data.ts",
         "src/components/game/fauna-art.tsx",
         "src/components/game/fauna-meshes.tsx",
+        "src/components/game/journal-panel.tsx",
         "src/components/game/pets-gump.tsx"
       ],
       "jsxTags": null,
@@ -19480,20 +19650,24 @@
         "FaunaKind"
       ],
       "rendererLocations": [
+        "src/components/game/combat-juice-fx.tsx:12",
         "src/components/game/fauna-art-catalog.ts:1",
         "src/components/game/fauna-art-data.ts:3",
         "src/components/game/fauna-art.tsx:3",
         "src/components/game/fauna-meshes.tsx:1",
         "src/components/game/fauna-meshes.tsx:12",
+        "src/components/game/journal-panel.tsx:3",
         "src/components/game/pets-gump.tsx:1",
         "src/components/game/pets-gump.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
+        "src/components/game/combat-juice-fx.tsx",
         "src/components/game/fauna-art-catalog.ts",
         "src/components/game/fauna-art-data.ts",
         "src/components/game/fauna-art.tsx",
         "src/components/game/fauna-meshes.tsx",
+        "src/components/game/journal-panel.tsx",
         "src/components/game/pets-gump.tsx"
       ],
       "jsxTags": null,
@@ -19589,20 +19763,24 @@
         "FaunaKind"
       ],
       "rendererLocations": [
+        "src/components/game/combat-juice-fx.tsx:12",
         "src/components/game/fauna-art-catalog.ts:1",
         "src/components/game/fauna-art-data.ts:3",
         "src/components/game/fauna-art.tsx:3",
         "src/components/game/fauna-meshes.tsx:1",
         "src/components/game/fauna-meshes.tsx:12",
+        "src/components/game/journal-panel.tsx:3",
         "src/components/game/pets-gump.tsx:1",
         "src/components/game/pets-gump.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
+        "src/components/game/combat-juice-fx.tsx",
         "src/components/game/fauna-art-catalog.ts",
         "src/components/game/fauna-art-data.ts",
         "src/components/game/fauna-art.tsx",
         "src/components/game/fauna-meshes.tsx",
+        "src/components/game/journal-panel.tsx",
         "src/components/game/pets-gump.tsx"
       ],
       "jsxTags": null,
@@ -19698,20 +19876,24 @@
         "FaunaKind"
       ],
       "rendererLocations": [
+        "src/components/game/combat-juice-fx.tsx:12",
         "src/components/game/fauna-art-catalog.ts:1",
         "src/components/game/fauna-art-data.ts:3",
         "src/components/game/fauna-art.tsx:3",
         "src/components/game/fauna-meshes.tsx:1",
         "src/components/game/fauna-meshes.tsx:12",
+        "src/components/game/journal-panel.tsx:3",
         "src/components/game/pets-gump.tsx:1",
         "src/components/game/pets-gump.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
+        "src/components/game/combat-juice-fx.tsx",
         "src/components/game/fauna-art-catalog.ts",
         "src/components/game/fauna-art-data.ts",
         "src/components/game/fauna-art.tsx",
         "src/components/game/fauna-meshes.tsx",
+        "src/components/game/journal-panel.tsx",
         "src/components/game/pets-gump.tsx"
       ],
       "jsxTags": null,
@@ -19807,20 +19989,24 @@
         "FaunaKind"
       ],
       "rendererLocations": [
+        "src/components/game/combat-juice-fx.tsx:12",
         "src/components/game/fauna-art-catalog.ts:1",
         "src/components/game/fauna-art-data.ts:3",
         "src/components/game/fauna-art.tsx:3",
         "src/components/game/fauna-meshes.tsx:1",
         "src/components/game/fauna-meshes.tsx:12",
+        "src/components/game/journal-panel.tsx:3",
         "src/components/game/pets-gump.tsx:1",
         "src/components/game/pets-gump.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
+        "src/components/game/combat-juice-fx.tsx",
         "src/components/game/fauna-art-catalog.ts",
         "src/components/game/fauna-art-data.ts",
         "src/components/game/fauna-art.tsx",
         "src/components/game/fauna-meshes.tsx",
+        "src/components/game/journal-panel.tsx",
         "src/components/game/pets-gump.tsx"
       ],
       "jsxTags": null,
@@ -19916,20 +20102,24 @@
         "FaunaKind"
       ],
       "rendererLocations": [
+        "src/components/game/combat-juice-fx.tsx:12",
         "src/components/game/fauna-art-catalog.ts:1",
         "src/components/game/fauna-art-data.ts:3",
         "src/components/game/fauna-art.tsx:3",
         "src/components/game/fauna-meshes.tsx:1",
         "src/components/game/fauna-meshes.tsx:12",
+        "src/components/game/journal-panel.tsx:3",
         "src/components/game/pets-gump.tsx:1",
         "src/components/game/pets-gump.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
+        "src/components/game/combat-juice-fx.tsx",
         "src/components/game/fauna-art-catalog.ts",
         "src/components/game/fauna-art-data.ts",
         "src/components/game/fauna-art.tsx",
         "src/components/game/fauna-meshes.tsx",
+        "src/components/game/journal-panel.tsx",
         "src/components/game/pets-gump.tsx"
       ],
       "jsxTags": null,
@@ -20025,20 +20215,24 @@
         "FaunaKind"
       ],
       "rendererLocations": [
+        "src/components/game/combat-juice-fx.tsx:12",
         "src/components/game/fauna-art-catalog.ts:1",
         "src/components/game/fauna-art-data.ts:3",
         "src/components/game/fauna-art.tsx:3",
         "src/components/game/fauna-meshes.tsx:1",
         "src/components/game/fauna-meshes.tsx:12",
+        "src/components/game/journal-panel.tsx:3",
         "src/components/game/pets-gump.tsx:1",
         "src/components/game/pets-gump.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
+        "src/components/game/combat-juice-fx.tsx",
         "src/components/game/fauna-art-catalog.ts",
         "src/components/game/fauna-art-data.ts",
         "src/components/game/fauna-art.tsx",
         "src/components/game/fauna-meshes.tsx",
+        "src/components/game/journal-panel.tsx",
         "src/components/game/pets-gump.tsx"
       ],
       "jsxTags": null,
@@ -20134,20 +20328,24 @@
         "FaunaKind"
       ],
       "rendererLocations": [
+        "src/components/game/combat-juice-fx.tsx:12",
         "src/components/game/fauna-art-catalog.ts:1",
         "src/components/game/fauna-art-data.ts:3",
         "src/components/game/fauna-art.tsx:3",
         "src/components/game/fauna-meshes.tsx:1",
         "src/components/game/fauna-meshes.tsx:12",
+        "src/components/game/journal-panel.tsx:3",
         "src/components/game/pets-gump.tsx:1",
         "src/components/game/pets-gump.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
+        "src/components/game/combat-juice-fx.tsx",
         "src/components/game/fauna-art-catalog.ts",
         "src/components/game/fauna-art-data.ts",
         "src/components/game/fauna-art.tsx",
         "src/components/game/fauna-meshes.tsx",
+        "src/components/game/journal-panel.tsx",
         "src/components/game/pets-gump.tsx"
       ],
       "jsxTags": null,
@@ -20243,20 +20441,24 @@
         "FaunaKind"
       ],
       "rendererLocations": [
+        "src/components/game/combat-juice-fx.tsx:12",
         "src/components/game/fauna-art-catalog.ts:1",
         "src/components/game/fauna-art-data.ts:3",
         "src/components/game/fauna-art.tsx:3",
         "src/components/game/fauna-meshes.tsx:1",
         "src/components/game/fauna-meshes.tsx:12",
+        "src/components/game/journal-panel.tsx:3",
         "src/components/game/pets-gump.tsx:1",
         "src/components/game/pets-gump.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
+        "src/components/game/combat-juice-fx.tsx",
         "src/components/game/fauna-art-catalog.ts",
         "src/components/game/fauna-art-data.ts",
         "src/components/game/fauna-art.tsx",
         "src/components/game/fauna-meshes.tsx",
+        "src/components/game/journal-panel.tsx",
         "src/components/game/pets-gump.tsx"
       ],
       "jsxTags": null,
@@ -20352,20 +20554,24 @@
         "FaunaKind"
       ],
       "rendererLocations": [
+        "src/components/game/combat-juice-fx.tsx:12",
         "src/components/game/fauna-art-catalog.ts:1",
         "src/components/game/fauna-art-data.ts:3",
         "src/components/game/fauna-art.tsx:3",
         "src/components/game/fauna-meshes.tsx:1",
         "src/components/game/fauna-meshes.tsx:12",
+        "src/components/game/journal-panel.tsx:3",
         "src/components/game/pets-gump.tsx:1",
         "src/components/game/pets-gump.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
+        "src/components/game/combat-juice-fx.tsx",
         "src/components/game/fauna-art-catalog.ts",
         "src/components/game/fauna-art-data.ts",
         "src/components/game/fauna-art.tsx",
         "src/components/game/fauna-meshes.tsx",
+        "src/components/game/journal-panel.tsx",
         "src/components/game/pets-gump.tsx"
       ],
       "jsxTags": null,
@@ -20461,20 +20667,24 @@
         "FaunaKind"
       ],
       "rendererLocations": [
+        "src/components/game/combat-juice-fx.tsx:12",
         "src/components/game/fauna-art-catalog.ts:1",
         "src/components/game/fauna-art-data.ts:3",
         "src/components/game/fauna-art.tsx:3",
         "src/components/game/fauna-meshes.tsx:1",
         "src/components/game/fauna-meshes.tsx:12",
+        "src/components/game/journal-panel.tsx:3",
         "src/components/game/pets-gump.tsx:1",
         "src/components/game/pets-gump.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
+        "src/components/game/combat-juice-fx.tsx",
         "src/components/game/fauna-art-catalog.ts",
         "src/components/game/fauna-art-data.ts",
         "src/components/game/fauna-art.tsx",
         "src/components/game/fauna-meshes.tsx",
+        "src/components/game/journal-panel.tsx",
         "src/components/game/pets-gump.tsx"
       ],
       "jsxTags": null,
@@ -20570,20 +20780,24 @@
         "FaunaKind"
       ],
       "rendererLocations": [
+        "src/components/game/combat-juice-fx.tsx:12",
         "src/components/game/fauna-art-catalog.ts:1",
         "src/components/game/fauna-art-data.ts:3",
         "src/components/game/fauna-art.tsx:3",
         "src/components/game/fauna-meshes.tsx:1",
         "src/components/game/fauna-meshes.tsx:12",
+        "src/components/game/journal-panel.tsx:3",
         "src/components/game/pets-gump.tsx:1",
         "src/components/game/pets-gump.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
+        "src/components/game/combat-juice-fx.tsx",
         "src/components/game/fauna-art-catalog.ts",
         "src/components/game/fauna-art-data.ts",
         "src/components/game/fauna-art.tsx",
         "src/components/game/fauna-meshes.tsx",
+        "src/components/game/journal-panel.tsx",
         "src/components/game/pets-gump.tsx"
       ],
       "jsxTags": null,
@@ -20679,20 +20893,24 @@
         "FaunaKind"
       ],
       "rendererLocations": [
+        "src/components/game/combat-juice-fx.tsx:12",
         "src/components/game/fauna-art-catalog.ts:1",
         "src/components/game/fauna-art-data.ts:3",
         "src/components/game/fauna-art.tsx:3",
         "src/components/game/fauna-meshes.tsx:1",
         "src/components/game/fauna-meshes.tsx:12",
+        "src/components/game/journal-panel.tsx:3",
         "src/components/game/pets-gump.tsx:1",
         "src/components/game/pets-gump.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
+        "src/components/game/combat-juice-fx.tsx",
         "src/components/game/fauna-art-catalog.ts",
         "src/components/game/fauna-art-data.ts",
         "src/components/game/fauna-art.tsx",
         "src/components/game/fauna-meshes.tsx",
+        "src/components/game/journal-panel.tsx",
         "src/components/game/pets-gump.tsx"
       ],
       "jsxTags": null,
@@ -20788,20 +21006,24 @@
         "FaunaKind"
       ],
       "rendererLocations": [
+        "src/components/game/combat-juice-fx.tsx:12",
         "src/components/game/fauna-art-catalog.ts:1",
         "src/components/game/fauna-art-data.ts:3",
         "src/components/game/fauna-art.tsx:3",
         "src/components/game/fauna-meshes.tsx:1",
         "src/components/game/fauna-meshes.tsx:12",
+        "src/components/game/journal-panel.tsx:3",
         "src/components/game/pets-gump.tsx:1",
         "src/components/game/pets-gump.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
+        "src/components/game/combat-juice-fx.tsx",
         "src/components/game/fauna-art-catalog.ts",
         "src/components/game/fauna-art-data.ts",
         "src/components/game/fauna-art.tsx",
         "src/components/game/fauna-meshes.tsx",
+        "src/components/game/journal-panel.tsx",
         "src/components/game/pets-gump.tsx"
       ],
       "jsxTags": null,
@@ -20897,20 +21119,24 @@
         "FaunaKind"
       ],
       "rendererLocations": [
+        "src/components/game/combat-juice-fx.tsx:12",
         "src/components/game/fauna-art-catalog.ts:1",
         "src/components/game/fauna-art-data.ts:3",
         "src/components/game/fauna-art.tsx:3",
         "src/components/game/fauna-meshes.tsx:1",
         "src/components/game/fauna-meshes.tsx:12",
+        "src/components/game/journal-panel.tsx:3",
         "src/components/game/pets-gump.tsx:1",
         "src/components/game/pets-gump.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
+        "src/components/game/combat-juice-fx.tsx",
         "src/components/game/fauna-art-catalog.ts",
         "src/components/game/fauna-art-data.ts",
         "src/components/game/fauna-art.tsx",
         "src/components/game/fauna-meshes.tsx",
+        "src/components/game/journal-panel.tsx",
         "src/components/game/pets-gump.tsx"
       ],
       "jsxTags": null,
@@ -21006,20 +21232,24 @@
         "FaunaKind"
       ],
       "rendererLocations": [
+        "src/components/game/combat-juice-fx.tsx:12",
         "src/components/game/fauna-art-catalog.ts:1",
         "src/components/game/fauna-art-data.ts:3",
         "src/components/game/fauna-art.tsx:3",
         "src/components/game/fauna-meshes.tsx:1",
         "src/components/game/fauna-meshes.tsx:12",
+        "src/components/game/journal-panel.tsx:3",
         "src/components/game/pets-gump.tsx:1",
         "src/components/game/pets-gump.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
+        "src/components/game/combat-juice-fx.tsx",
         "src/components/game/fauna-art-catalog.ts",
         "src/components/game/fauna-art-data.ts",
         "src/components/game/fauna-art.tsx",
         "src/components/game/fauna-meshes.tsx",
+        "src/components/game/journal-panel.tsx",
         "src/components/game/pets-gump.tsx"
       ],
       "jsxTags": null,
@@ -39852,6 +40082,64 @@
       "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
     },
     {
+      "id": "renderer-helper:src/components/game/combat-juice-fx.tsx#NO_PICK",
+      "canonicalId": "src/components/game/combat-juice-fx.tsx#NO_PICK",
+      "family": "renderer-helper",
+      "catalogSources": [
+        "src/components/game/combat-juice-fx.tsx:40"
+      ],
+      "sourceNames": [
+        "NO_PICK"
+      ],
+      "rendererLocations": [
+        "src/components/game/combat-juice-fx.tsx:40"
+      ],
+      "rendererMapping": "direct AST declaration/name",
+      "surfaces": [
+        "src/components/game/combat-juice-fx.tsx"
+      ],
+      "jsxTags": [],
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/combat-juice-fx.tsx:40"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "present",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/combat-juice-fx.tsx:40"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/components/game/combat-juice-fx.tsx:40"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
       "id": "renderer-helper:src/components/game/commission-gump.tsx#remaining",
       "canonicalId": "src/components/game/commission-gump.tsx#remaining",
       "family": "renderer-helper",
@@ -42842,13 +43130,13 @@
       "canonicalId": "src/components/game/hud.tsx#startHall",
       "family": "renderer-helper",
       "catalogSources": [
-        "src/components/game/hud.tsx:152"
+        "src/components/game/hud.tsx:154"
       ],
       "sourceNames": [
         "startHall"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:152"
+        "src/components/game/hud.tsx:154"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -43464,14 +43752,14 @@
       "canonicalId": "src/components/game/journal-panel.tsx#category",
       "family": "renderer-helper",
       "catalogSources": [
-        "src/components/game/journal-panel.tsx:13"
+        "src/components/game/journal-panel.tsx:16"
       ],
       "sourceNames": [
         "category"
       ],
       "rendererLocations": [
         "src/components/game/hold-panel.tsx:75",
-        "src/components/game/journal-panel.tsx:13"
+        "src/components/game/journal-panel.tsx:16"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -43548,13 +43836,13 @@
       "canonicalId": "src/components/game/journal-panel.tsx#stamp",
       "family": "renderer-helper",
       "catalogSources": [
-        "src/components/game/journal-panel.tsx:29"
+        "src/components/game/journal-panel.tsx:32"
       ],
       "sourceNames": [
         "stamp"
       ],
       "rendererLocations": [
-        "src/components/game/journal-panel.tsx:29"
+        "src/components/game/journal-panel.tsx:32"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -44841,6 +45129,64 @@
       "status": "inventoried",
       "evidence": [
         "src/components/game/lanternwood-kit.ts:37"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
+      "id": "renderer-helper:src/components/game/living-atmosphere.tsx#NO_PICK",
+      "canonicalId": "src/components/game/living-atmosphere.tsx#NO_PICK",
+      "family": "renderer-helper",
+      "catalogSources": [
+        "src/components/game/living-atmosphere.tsx:22"
+      ],
+      "sourceNames": [
+        "NO_PICK"
+      ],
+      "rendererLocations": [
+        "src/components/game/living-atmosphere.tsx:22"
+      ],
+      "rendererMapping": "direct AST declaration/name",
+      "surfaces": [
+        "src/components/game/living-atmosphere.tsx"
+      ],
+      "jsxTags": [],
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/living-atmosphere.tsx:22"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "present",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/living-atmosphere.tsx:22"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/components/game/living-atmosphere.tsx:22"
       ],
       "batchOwner": "phase-0-inventory; future-authoring-unassigned",
       "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
@@ -53364,7 +53710,7 @@
       "rendererLocations": [
         "src/components/game/context-menu.tsx:50",
         "src/components/game/use-house-touch.ts:8",
-        "src/components/game/world-scene.tsx:302"
+        "src/components/game/world-scene.tsx:305"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -54385,7 +54731,7 @@
       ],
       "rendererLocations": [
         "src/components/game/vale-map.tsx:342",
-        "src/components/game/world-scene.tsx:285"
+        "src/components/game/world-scene.tsx:288"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -54922,13 +55268,13 @@
       "canonicalId": "src/components/game/world-scene.tsx#GraphicsProbe",
       "family": "renderer-helper",
       "catalogSources": [
-        "src/components/game/world-scene.tsx:92"
+        "src/components/game/world-scene.tsx:95"
       ],
       "sourceNames": [
         "GraphicsProbe"
       ],
       "rendererLocations": [
-        "src/components/game/world-scene.tsx:92"
+        "src/components/game/world-scene.tsx:95"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -55028,7 +55374,7 @@
       "canonicalId": "src/components/game/world-scene.tsx#groundY",
       "family": "renderer-helper",
       "catalogSources": [
-        "src/components/game/world-scene.tsx:130"
+        "src/components/game/world-scene.tsx:133"
       ],
       "sourceNames": [
         "groundY"
@@ -55039,6 +55385,7 @@
         "src/components/game/campfire-meshes.tsx:6",
         "src/components/game/cemetery-mist.tsx:5",
         "src/components/game/colab-wave2-props.tsx:4",
+        "src/components/game/combat-juice-fx.tsx:13",
         "src/components/game/crop-meshes.tsx:3",
         "src/components/game/emberdeep-beast.tsx:6",
         "src/components/game/emberdeep-scene.tsx:7",
@@ -55050,6 +55397,8 @@
         "src/components/game/horizon-water.ts:1",
         "src/components/game/lanternwood-dressing.tsx:9",
         "src/components/game/lighting.tsx:8",
+        "src/components/game/living-atmosphere.tsx:14",
+        "src/components/game/living-townfolk.tsx:4",
         "src/components/game/meadow-fireflies.tsx:5",
         "src/components/game/meadow-tufts-data.ts:15",
         "src/components/game/mirrors-mesh.tsx:5",
@@ -55062,7 +55411,7 @@
         "src/components/game/sky.tsx:7",
         "src/components/game/spell-effects-mesh.tsx:5",
         "src/components/game/terrain.tsx:25",
-        "src/components/game/world-scene.tsx:130",
+        "src/components/game/world-scene.tsx:133",
         "src/components/game/world-scene.tsx:35"
       ],
       "rendererMapping": "direct AST declaration/name",
@@ -55072,6 +55421,7 @@
         "src/components/game/campfire-meshes.tsx",
         "src/components/game/cemetery-mist.tsx",
         "src/components/game/colab-wave2-props.tsx",
+        "src/components/game/combat-juice-fx.tsx",
         "src/components/game/crop-meshes.tsx",
         "src/components/game/emberdeep-beast.tsx",
         "src/components/game/emberdeep-scene.tsx",
@@ -55083,6 +55433,8 @@
         "src/components/game/horizon-water.ts",
         "src/components/game/lanternwood-dressing.tsx",
         "src/components/game/lighting.tsx",
+        "src/components/game/living-atmosphere.tsx",
+        "src/components/game/living-townfolk.tsx",
         "src/components/game/meadow-fireflies.tsx",
         "src/components/game/meadow-tufts-data.ts",
         "src/components/game/mirrors-mesh.tsx",
@@ -55425,6 +55777,64 @@
       "status": "inventoried",
       "evidence": [
         "src/components/game/colab-wave2-props.tsx:88"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
+      "id": "renderer-name:src/components/game/combat-juice-fx.tsx#combat-juice-fx",
+      "canonicalId": "src/components/game/combat-juice-fx.tsx#combat-juice-fx",
+      "family": "renderer-name",
+      "catalogSources": [
+        "src/components/game/combat-juice-fx.tsx:195"
+      ],
+      "sourceNames": [
+        "CombatJuiceFx"
+      ],
+      "rendererLocations": [
+        "src/components/game/combat-juice-fx.tsx:195"
+      ],
+      "rendererMapping": "direct AST declaration/name",
+      "surfaces": [
+        "src/components/game/combat-juice-fx.tsx"
+      ],
+      "jsxTags": null,
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/combat-juice-fx.tsx:195"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "present",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/combat-juice-fx.tsx:195"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/components/game/combat-juice-fx.tsx:195"
       ],
       "batchOwner": "phase-0-inventory; future-authoring-unassigned",
       "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
@@ -56295,6 +56705,64 @@
       "status": "inventoried",
       "evidence": [
         "src/components/game/lanternwood-dressing.tsx:140"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
+      "id": "renderer-name:src/components/game/living-atmosphere.tsx#living-world-atmosphere",
+      "canonicalId": "src/components/game/living-atmosphere.tsx#living-world-atmosphere",
+      "family": "renderer-name",
+      "catalogSources": [
+        "src/components/game/living-atmosphere.tsx:233"
+      ],
+      "sourceNames": [
+        "LivingAtmosphere"
+      ],
+      "rendererLocations": [
+        "src/components/game/living-atmosphere.tsx:233"
+      ],
+      "rendererMapping": "direct AST declaration/name",
+      "surfaces": [
+        "src/components/game/living-atmosphere.tsx"
+      ],
+      "jsxTags": null,
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/living-atmosphere.tsx:233"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "present",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/living-atmosphere.tsx:233"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/components/game/living-atmosphere.tsx:233"
       ],
       "batchOwner": "phase-0-inventory; future-authoring-unassigned",
       "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
@@ -57580,13 +58048,13 @@
       "canonicalId": "src/components/game/world-scene.tsx#transient-action-fx",
       "family": "renderer-name",
       "catalogSources": [
-        "src/components/game/world-scene.tsx:2000"
+        "src/components/game/world-scene.tsx:2006"
       ],
       "sourceNames": [
         "WorldScene"
       ],
       "rendererLocations": [
-        "src/components/game/world-scene.tsx:2000"
+        "src/components/game/world-scene.tsx:2006"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -61267,6 +61735,213 @@
       "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
     },
     {
+      "id": "renderer:src/components/game/combat-juice-fx.tsx#CombatJuiceFx",
+      "canonicalId": "src/components/game/combat-juice-fx.tsx#CombatJuiceFx",
+      "family": "renderer",
+      "catalogSources": [
+        "src/components/game/combat-juice-fx.tsx:48"
+      ],
+      "sourceNames": [
+        "CombatJuiceFx"
+      ],
+      "rendererLocations": [
+        "src/components/game/combat-juice-fx.tsx:48"
+      ],
+      "rendererMapping": "direct AST declaration/name",
+      "surfaces": [
+        "src/components/game/combat-juice-fx.tsx"
+      ],
+      "jsxTags": [
+        "Html",
+        "div",
+        "group",
+        "instancedMesh"
+      ],
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/combat-juice-fx.tsx:48"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:Number.isFinite(rawDelta)",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/combat-juice-fx.tsx:48"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:count >= MAX_RINGS",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/combat-juice-fx.tsx:48"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:diff === 0",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/combat-juice-fx.tsx:48"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:dist > 14",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/combat-juice-fx.tsx:48"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:f.hp <= 0 || (FAUNA_META[f.kind]?.dmg ?? 0) <= 0",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/combat-juice-fx.tsx:48"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:floats.length > 0 && floats.some((n) => now - n.born >= 1.15)",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/combat-juice-fx.tsx:48"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:isCrit",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/combat-juice-fx.tsx:48"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:isHeal",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/combat-juice-fx.tsx:48"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:n.kind === \"crit\"",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/combat-juice-fx.tsx:48"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:n.kind === \"heal\"",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/combat-juice-fx.tsx:48"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:newFloats.length > 0",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/combat-juice-fx.tsx:48"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:prev === undefined || prev === hp",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/combat-juice-fx.tsx:48"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:rm",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/combat-juice-fx.tsx:48"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:s.life <= 0",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/combat-juice-fx.tsx:48"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:sm",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/combat-juice-fx.tsx:48"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:sm.instanceColor",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/combat-juice-fx.tsx:48"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:sparks.current.length >= MAX_SPARKS",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/combat-juice-fx.tsx:48"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:you",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/combat-juice-fx.tsx:48"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "present",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/combat-juice-fx.tsx:48"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/components/game/combat-juice-fx.tsx:48"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
       "id": "renderer:src/components/game/crafting/blunt-form.tsx#BluntForm",
       "canonicalId": "src/components/game/crafting/blunt-form.tsx#BluntForm",
       "family": "renderer",
@@ -62480,6 +63155,99 @@
       "status": "inventoried",
       "evidence": [
         "src/components/game/crop-meshes.tsx:132"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
+      "id": "renderer:src/components/game/discovery-banner.tsx#DiscoveryBanner",
+      "canonicalId": "src/components/game/discovery-banner.tsx#DiscoveryBanner",
+      "family": "renderer",
+      "catalogSources": [
+        "src/components/game/discovery-banner.tsx:12"
+      ],
+      "sourceNames": [
+        "DiscoveryBanner"
+      ],
+      "rendererLocations": [
+        "src/components/game/discovery-banner.tsx:12"
+      ],
+      "rendererMapping": "direct AST declaration/name",
+      "surfaces": [
+        "src/components/game/discovery-banner.tsx"
+      ],
+      "jsxTags": [
+        "div",
+        "img"
+      ],
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/discovery-banner.tsx:38"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:!banner",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/discovery-banner.tsx:38"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:!region",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/discovery-banner.tsx:38"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:!seenRef.current",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/discovery-banner.tsx:38"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:seen.has(region)",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/discovery-banner.tsx:38"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "present",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/discovery-banner.tsx:38"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/components/game/discovery-banner.tsx:38"
       ],
       "batchOwner": "phase-0-inventory; future-authoring-unassigned",
       "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
@@ -65641,13 +66409,13 @@
       "canonicalId": "src/components/game/journal-panel.tsx#JournalPanel",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/journal-panel.tsx:34"
+        "src/components/game/journal-panel.tsx:37"
       ],
       "sourceNames": [
         "JournalPanel"
       ],
       "rendererLocations": [
-        "src/components/game/journal-panel.tsx:34"
+        "src/components/game/journal-panel.tsx:37"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -65658,10 +66426,12 @@
         "button",
         "div",
         "h2",
+        "h3",
         "li",
         "ol",
         "p",
-        "span"
+        "span",
+        "ul"
       ],
       "states": [
         {
@@ -65677,6 +66447,14 @@
           "status": "inventoried",
           "evidence": [
             "src/components/game/journal-panel.tsx:34"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:cat === \"Codex\"",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/journal-panel.tsx:37"
           ],
           "applicability": "source contract; runtime unverified"
         },
@@ -65701,6 +66479,30 @@
           "status": "inventoried",
           "evidence": [
             "src/components/game/journal-panel.tsx:34"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:filter === \"Codex\"",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/journal-panel.tsx:37"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:found",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/journal-panel.tsx:37"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:meta.dmg > 0",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/journal-panel.tsx:37"
           ],
           "applicability": "source contract; runtime unverified"
         },
@@ -66608,6 +67410,179 @@
       "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
     },
     {
+      "id": "renderer:src/components/game/living-atmosphere.tsx#LivingAtmosphere",
+      "canonicalId": "src/components/game/living-atmosphere.tsx#LivingAtmosphere",
+      "family": "renderer",
+      "catalogSources": [
+        "src/components/game/living-atmosphere.tsx:32"
+      ],
+      "sourceNames": [
+        "LivingAtmosphere"
+      ],
+      "rendererLocations": [
+        "src/components/game/living-atmosphere.tsx:32"
+      ],
+      "rendererMapping": "direct AST declaration/name",
+      "surfaces": [
+        "src/components/game/living-atmosphere.tsx"
+      ],
+      "jsxTags": [
+        "group",
+        "instancedMesh"
+      ],
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/living-atmosphere.tsx:32"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:Number.isFinite(rawDelta)",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/living-atmosphere.tsx:32"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:fireflies",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/living-atmosphere.tsx:32"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:fireflies.visible",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/living-atmosphere.tsx:32"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:hour < 7.5 || hour >= 18",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/living-atmosphere.tsx:32"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:isNight",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/living-atmosphere.tsx:32"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:moved > 0.001 && moved < 3.0",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/living-atmosphere.tsx:32"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:nearby.length === 0",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/living-atmosphere.tsx:32"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:pm",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/living-atmosphere.tsx:32"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:pm.instanceColor",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/living-atmosphere.tsx:32"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:pollen",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/living-atmosphere.tsx:32"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:smoke",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/living-atmosphere.tsx:32"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:st.ambientTimer <= 0",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/living-atmosphere.tsx:32"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:st.dist >= 0.92",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/living-atmosphere.tsx:32"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:wind",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/living-atmosphere.tsx:32"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "present",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/living-atmosphere.tsx:32"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/components/game/living-atmosphere.tsx:32"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
       "id": "renderer:src/components/game/living-doll.tsx#DollBody",
       "canonicalId": "src/components/game/living-doll.tsx#DollBody",
       "family": "renderer",
@@ -66865,6 +67840,123 @@
       "status": "inventoried",
       "evidence": [
         "src/components/game/living-doll.tsx:26"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
+      "id": "renderer:src/components/game/living-townfolk.tsx#LivingTownfolk",
+      "canonicalId": "src/components/game/living-townfolk.tsx#LivingTownfolk",
+      "family": "renderer",
+      "catalogSources": [
+        "src/components/game/living-townfolk.tsx:51"
+      ],
+      "sourceNames": [
+        "LivingTownfolk"
+      ],
+      "rendererLocations": [
+        "src/components/game/living-townfolk.tsx:51"
+      ],
+      "rendererMapping": "direct AST declaration/name",
+      "surfaces": [
+        "src/components/game/living-townfolk.tsx"
+      ],
+      "jsxTags": [
+        "Html",
+        "div"
+      ],
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/living-townfolk.tsx:51"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:!bubble",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/living-townfolk.tsx:51"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:!you",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/living-townfolk.tsx:51"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:Number.isFinite(rawDelta)",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/living-townfolk.tsx:51"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:bubble && tr.t >= bubble.until",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/living-townfolk.tsx:51"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:bubble || tr.t < tr.nextAt",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/living-townfolk.tsx:51"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:nearby.length === 0",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/living-townfolk.tsx:51"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:speaker.role && AMBIENT_LINES[speaker.role]",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/living-townfolk.tsx:51"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "present",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/living-townfolk.tsx:51"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/components/game/living-townfolk.tsx:51"
       ],
       "batchOwner": "phase-0-inventory; future-authoring-unassigned",
       "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
@@ -75919,13 +77011,13 @@
       "canonicalId": "src/components/game/world-scene.tsx#CastFxMesh",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/world-scene.tsx:413"
+        "src/components/game/world-scene.tsx:416"
       ],
       "sourceNames": [
         "CastFxMesh"
       ],
       "rendererLocations": [
-        "src/components/game/world-scene.tsx:413"
+        "src/components/game/world-scene.tsx:416"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -76156,13 +77248,13 @@
       "canonicalId": "src/components/game/world-scene.tsx#ChipBits",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/world-scene.tsx:1895"
+        "src/components/game/world-scene.tsx:1898"
       ],
       "sourceNames": [
         "ChipBits"
       ],
       "rendererLocations": [
-        "src/components/game/world-scene.tsx:1895"
+        "src/components/game/world-scene.tsx:1898"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -76242,13 +77334,13 @@
       "canonicalId": "src/components/game/world-scene.tsx#CombatFxMesh",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/world-scene.tsx:1761"
+        "src/components/game/world-scene.tsx:1764"
       ],
       "sourceNames": [
         "CombatFxMesh"
       ],
       "rendererLocations": [
-        "src/components/game/world-scene.tsx:1761"
+        "src/components/game/world-scene.tsx:1764"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -76358,13 +77450,13 @@
       "canonicalId": "src/components/game/world-scene.tsx#CompanionFxMesh",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/world-scene.tsx:1377"
+        "src/components/game/world-scene.tsx:1380"
       ],
       "sourceNames": [
         "CompanionFxMesh"
       ],
       "rendererLocations": [
-        "src/components/game/world-scene.tsx:1377"
+        "src/components/game/world-scene.tsx:1380"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -76539,13 +77631,13 @@
       "canonicalId": "src/components/game/world-scene.tsx#ConstructionFxMesh",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/world-scene.tsx:1443"
+        "src/components/game/world-scene.tsx:1446"
       ],
       "sourceNames": [
         "ConstructionFxMesh"
       ],
       "rendererLocations": [
-        "src/components/game/world-scene.tsx:1443"
+        "src/components/game/world-scene.tsx:1446"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -76685,13 +77777,13 @@
       "canonicalId": "src/components/game/world-scene.tsx#CorpseFxMesh",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/world-scene.tsx:1622"
+        "src/components/game/world-scene.tsx:1625"
       ],
       "sourceNames": [
         "CorpseFxMesh"
       ],
       "rendererLocations": [
-        "src/components/game/world-scene.tsx:1622"
+        "src/components/game/world-scene.tsx:1625"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -76826,13 +77918,13 @@
       "canonicalId": "src/components/game/world-scene.tsx#CraftFxMesh",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/world-scene.tsx:1239"
+        "src/components/game/world-scene.tsx:1242"
       ],
       "sourceNames": [
         "CraftFxMesh"
       ],
       "rendererLocations": [
-        "src/components/game/world-scene.tsx:1239"
+        "src/components/game/world-scene.tsx:1242"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -76950,13 +78042,13 @@
       "canonicalId": "src/components/game/world-scene.tsx#DeathFxMesh",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/world-scene.tsx:1865"
+        "src/components/game/world-scene.tsx:1868"
       ],
       "sourceNames": [
         "DeathFxMesh"
       ],
       "rendererLocations": [
-        "src/components/game/world-scene.tsx:1865"
+        "src/components/game/world-scene.tsx:1868"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -77036,13 +78128,13 @@
       "canonicalId": "src/components/game/world-scene.tsx#ExtractionFxMesh",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/world-scene.tsx:1526"
+        "src/components/game/world-scene.tsx:1529"
       ],
       "sourceNames": [
         "ExtractionFxMesh"
       ],
       "rendererLocations": [
-        "src/components/game/world-scene.tsx:1526"
+        "src/components/game/world-scene.tsx:1529"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -77182,13 +78274,13 @@
       "canonicalId": "src/components/game/world-scene.tsx#FizzleFxMesh",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/world-scene.tsx:994"
+        "src/components/game/world-scene.tsx:997"
       ],
       "sourceNames": [
         "FizzleFxMesh"
       ],
       "rendererLocations": [
-        "src/components/game/world-scene.tsx:994"
+        "src/components/game/world-scene.tsx:997"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -77287,13 +78379,13 @@
       "canonicalId": "src/components/game/world-scene.tsx#GatheringFxMesh",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/world-scene.tsx:1707"
+        "src/components/game/world-scene.tsx:1710"
       ],
       "sourceNames": [
         "GatheringFxMesh"
       ],
       "rendererLocations": [
-        "src/components/game/world-scene.tsx:1707"
+        "src/components/game/world-scene.tsx:1710"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -77418,13 +78510,13 @@
       "canonicalId": "src/components/game/world-scene.tsx#HealingFxMesh",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/world-scene.tsx:1057"
+        "src/components/game/world-scene.tsx:1060"
       ],
       "sourceNames": [
         "HealingFxMesh"
       ],
       "rendererLocations": [
-        "src/components/game/world-scene.tsx:1057"
+        "src/components/game/world-scene.tsx:1060"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -77515,13 +78607,13 @@
       "canonicalId": "src/components/game/world-scene.tsx#MarkStones",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/world-scene.tsx:358"
+        "src/components/game/world-scene.tsx:361"
       ],
       "sourceNames": [
         "MarkStones"
       ],
       "rendererLocations": [
-        "src/components/game/world-scene.tsx:358"
+        "src/components/game/world-scene.tsx:361"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -77588,13 +78680,13 @@
       "canonicalId": "src/components/game/world-scene.tsx#MoongateTravelFxMesh",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/world-scene.tsx:844"
+        "src/components/game/world-scene.tsx:847"
       ],
       "sourceNames": [
         "MoongateTravelFxMesh"
       ],
       "rendererLocations": [
-        "src/components/game/world-scene.tsx:844"
+        "src/components/game/world-scene.tsx:847"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -77743,13 +78835,13 @@
       "canonicalId": "src/components/game/world-scene.tsx#NpcInteractionFxMesh",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/world-scene.tsx:1308"
+        "src/components/game/world-scene.tsx:1311"
       ],
       "sourceNames": [
         "NpcInteractionFxMesh"
       ],
       "rendererLocations": [
-        "src/components/game/world-scene.tsx:1308"
+        "src/components/game/world-scene.tsx:1311"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -77919,13 +79011,13 @@
       "canonicalId": "src/components/game/world-scene.tsx#PersonalActionFxMesh",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/world-scene.tsx:746"
+        "src/components/game/world-scene.tsx:749"
       ],
       "sourceNames": [
         "PersonalActionFxMesh"
       ],
       "rendererLocations": [
-        "src/components/game/world-scene.tsx:746"
+        "src/components/game/world-scene.tsx:749"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -78165,13 +79257,13 @@
       "canonicalId": "src/components/game/world-scene.tsx#PlacePointer",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/world-scene.tsx:134"
+        "src/components/game/world-scene.tsx:137"
       ],
       "sourceNames": [
         "PlacePointer"
       ],
       "rendererLocations": [
-        "src/components/game/world-scene.tsx:134"
+        "src/components/game/world-scene.tsx:137"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -78327,13 +79419,13 @@
       "canonicalId": "src/components/game/world-scene.tsx#Rig",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/world-scene.tsx:240"
+        "src/components/game/world-scene.tsx:243"
       ],
       "sourceNames": [
         "Rig"
       ],
       "rendererLocations": [
-        "src/components/game/world-scene.tsx:240"
+        "src/components/game/world-scene.tsx:243"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -78475,13 +79567,13 @@
       "canonicalId": "src/components/game/world-scene.tsx#SimClock",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/world-scene.tsx:123"
+        "src/components/game/world-scene.tsx:126"
       ],
       "sourceNames": [
         "SimClock"
       ],
       "rendererLocations": [
-        "src/components/game/world-scene.tsx:123"
+        "src/components/game/world-scene.tsx:126"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -78533,13 +79625,13 @@
       "canonicalId": "src/components/game/world-scene.tsx#TamingFxMesh",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/world-scene.tsx:1119"
+        "src/components/game/world-scene.tsx:1122"
       ],
       "sourceNames": [
         "TamingFxMesh"
       ],
       "rendererLocations": [
-        "src/components/game/world-scene.tsx:1119"
+        "src/components/game/world-scene.tsx:1122"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -78694,13 +79786,13 @@
       "canonicalId": "src/components/game/world-scene.tsx#TravelFxMesh",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/world-scene.tsx:913"
+        "src/components/game/world-scene.tsx:916"
       ],
       "sourceNames": [
         "TravelFxMesh"
       ],
       "rendererLocations": [
-        "src/components/game/world-scene.tsx:913"
+        "src/components/game/world-scene.tsx:916"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -78798,13 +79890,13 @@
       "canonicalId": "src/components/game/world-scene.tsx#WalkMarker",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/world-scene.tsx:386"
+        "src/components/game/world-scene.tsx:389"
       ],
       "sourceNames": [
         "WalkMarker"
       ],
       "rendererLocations": [
-        "src/components/game/world-scene.tsx:386"
+        "src/components/game/world-scene.tsx:389"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -78884,13 +79976,13 @@
       "canonicalId": "src/components/game/world-scene.tsx#WorldScene",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/world-scene.tsx:1939"
+        "src/components/game/world-scene.tsx:1942"
       ],
       "sourceNames": [
         "WorldScene"
       ],
       "rendererLocations": [
-        "src/components/game/world-scene.tsx:1939"
+        "src/components/game/world-scene.tsx:1942"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -78904,6 +79996,7 @@
         "CemeteryMist",
         "ChipBits",
         "CombatFxMesh",
+        "CombatJuiceFx",
         "CompanionFxMesh",
         "ConstructionFxMesh",
         "CorpseFxMesh",
@@ -78925,6 +80018,8 @@
         "Horizon",
         "LanternwoodDressing",
         "Lighting",
+        "LivingAtmosphere",
+        "LivingTownfolk",
         "MarkStones",
         "MirrorImages",
         "MoongateTravelFxMesh",
@@ -262869,13 +263964,13 @@
       "canonicalId": "src/components/game/hud.tsx#BuildRibbon",
       "family": "ui",
       "catalogSources": [
-        "src/components/game/hud.tsx:547"
+        "src/components/game/hud.tsx:549"
       ],
       "sourceNames": [
         "BuildRibbon"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:547"
+        "src/components/game/hud.tsx:549"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -262955,13 +264050,13 @@
       "canonicalId": "src/components/game/hud.tsx#GhostBanner",
       "family": "ui",
       "catalogSources": [
-        "src/components/game/hud.tsx:490"
+        "src/components/game/hud.tsx:492"
       ],
       "sourceNames": [
         "GhostBanner"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:490"
+        "src/components/game/hud.tsx:492"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -263049,13 +264144,13 @@
       "canonicalId": "src/components/game/hud.tsx#GuideTabs",
       "family": "ui",
       "catalogSources": [
-        "src/components/game/hud.tsx:419"
+        "src/components/game/hud.tsx:421"
       ],
       "sourceNames": [
         "GuideTabs"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:419"
+        "src/components/game/hud.tsx:421"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -263137,13 +264232,13 @@
       "canonicalId": "src/components/game/hud.tsx#Hud",
       "family": "ui",
       "catalogSources": [
-        "src/components/game/hud.tsx:50"
+        "src/components/game/hud.tsx:51"
       ],
       "sourceNames": [
         "Hud"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:50"
+        "src/components/game/hud.tsx:51"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -263241,13 +264336,13 @@
       "canonicalId": "src/components/game/hud.tsx#PlayingChrome",
       "family": "ui",
       "catalogSources": [
-        "src/components/game/hud.tsx:64"
+        "src/components/game/hud.tsx:65"
       ],
       "sourceNames": [
         "PlayingChrome"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:64"
+        "src/components/game/hud.tsx:65"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -263261,6 +264356,7 @@
         "ContextMenu",
         "CornerCluster",
         "CraftGump",
+        "DiscoveryBanner",
         "DockedMinimap",
         "EmberdeepTravel",
         "GateGump",
@@ -263367,13 +264463,13 @@
       "canonicalId": "src/components/game/hud.tsx#RaisingOverlay",
       "family": "ui",
       "catalogSources": [
-        "src/components/game/hud.tsx:360"
+        "src/components/game/hud.tsx:362"
       ],
       "sourceNames": [
         "RaisingOverlay"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:360"
+        "src/components/game/hud.tsx:362"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -263429,13 +264525,13 @@
       "canonicalId": "src/components/game/hud.tsx#SaveFailureBanner",
       "family": "ui",
       "catalogSources": [
-        "src/components/game/hud.tsx:139"
+        "src/components/game/hud.tsx:141"
       ],
       "sourceNames": [
         "SaveFailureBanner"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:139"
+        "src/components/game/hud.tsx:141"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -263499,13 +264595,13 @@
       "canonicalId": "src/components/game/hud.tsx#SelectedCard",
       "family": "ui",
       "catalogSources": [
-        "src/components/game/hud.tsx:474"
+        "src/components/game/hud.tsx:476"
       ],
       "sourceNames": [
         "SelectedCard"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:474"
+        "src/components/game/hud.tsx:476"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -263584,13 +264680,13 @@
       "canonicalId": "src/components/game/hud.tsx#SidePanel",
       "family": "ui",
       "catalogSources": [
-        "src/components/game/hud.tsx:382"
+        "src/components/game/hud.tsx:384"
       ],
       "sourceNames": [
         "SidePanel"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:382"
+        "src/components/game/hud.tsx:384"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -263681,13 +264777,13 @@
       "canonicalId": "src/components/game/hud.tsx#TitleOverlay",
       "family": "ui",
       "catalogSources": [
-        "src/components/game/hud.tsx:161"
+        "src/components/game/hud.tsx:163"
       ],
       "sourceNames": [
         "TitleOverlay"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:161"
+        "src/components/game/hud.tsx:163"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -263843,13 +264939,13 @@
       "canonicalId": "src/components/game/hud.tsx#Toast",
       "family": "ui",
       "catalogSources": [
-        "src/components/game/hud.tsx:528"
+        "src/components/game/hud.tsx:530"
       ],
       "sourceNames": [
         "Toast"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:528"
+        "src/components/game/hud.tsx:530"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -263935,13 +265031,13 @@
       "canonicalId": "src/components/game/hud.tsx#TravelRibbon",
       "family": "ui",
       "catalogSources": [
-        "src/components/game/hud.tsx:574"
+        "src/components/game/hud.tsx:576"
       ],
       "sourceNames": [
         "TravelRibbon"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:574"
+        "src/components/game/hud.tsx:576"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -289198,7 +290294,7 @@
         "PanelId"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:46"
+        "src/components/game/hud.tsx:47"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
@@ -289248,7 +290344,7 @@
         "PanelId"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:46"
+        "src/components/game/hud.tsx:47"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
@@ -289298,7 +290394,7 @@
         "PanelId"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:46"
+        "src/components/game/hud.tsx:47"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
@@ -289348,7 +290444,7 @@
         "PanelId"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:46"
+        "src/components/game/hud.tsx:47"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
@@ -289398,7 +290494,7 @@
         "PanelId"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:46"
+        "src/components/game/hud.tsx:47"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
@@ -289448,7 +290544,7 @@
         "PanelId"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:46"
+        "src/components/game/hud.tsx:47"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
@@ -289498,7 +290594,7 @@
         "PanelId"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:46"
+        "src/components/game/hud.tsx:47"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [

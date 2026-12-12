@@ -17,6 +17,7 @@ import { NpcGump } from "@/components/game/npc-gump";
 import { HelpPanel } from "./guide-panel";
 import { JournalPanel } from "./journal-panel";
 import { RosterPanel } from "./roster-panel";
+import { DiscoveryBanner } from "./discovery-banner";
 import { CommissionTracker } from "@/components/game/commission-gump";
 import { HouseGump } from "@/components/game/house-gump";
 import { housePanelActive } from "@/components/game/house-panel";
@@ -125,6 +126,7 @@ function PlayingChrome() {
       <SettingsGump />
       <PetsGump />
       <Toast />
+      <DiscoveryBanner />
       <SaveFailureBanner />
       <GhostBanner />
       <BuildRibbon />

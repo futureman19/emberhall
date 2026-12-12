@@ -62,6 +62,9 @@ import { inEmberdeep } from "@/game/emberdeep";
 import { Sky } from "./sky";
 import { WeatherFx } from "./weather-fx";
 import { People } from "./people-meshes";
+import { LivingAtmosphere } from "./living-atmosphere";
+import { CombatJuiceFx } from "./combat-juice-fx";
+import { LivingTownfolk } from "./living-townfolk";
 import { FirstPersonWeapon } from "./first-person-weapon";
 import { Piles } from "./pile-meshes";
 import { Herbs } from "./herb-meshes";
@@ -1985,6 +1988,9 @@ export function WorldScene() {
       <Crops />
       <People />
       <Fauna />
+      <LivingAtmosphere />
+      <CombatJuiceFx />
+      <LivingTownfolk />
       <Piles />
       <Campfires />
       <Herbs />
