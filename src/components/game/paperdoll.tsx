@@ -10,6 +10,7 @@ import type { ItemId, RareItem, SkillId, WearSlot } from "@/game/types";
 import { ItemTipContent } from "@/components/game/item-tip";
 import { GlyphIcon, ItemIcon, ResourceIcon } from "@/components/game/item-icon";
 import { GRADE_RING, SLOT_ICON_KIND } from "@/components/game/item-icon-catalog";
+import { PAINTED_SKILL_ICON, RPG_UI_CHROME } from "@/components/game/rpg-icon-map";
 import { LivingDoll } from "@/components/game/living-doll";
 import { HOTBAR_SLOTS, dockStorage, loadHotbar, pinItem, saveHotbar, subscribeHotbar, unpinItem } from "@/components/game/chrome/hotbar-dock";
 import { useGraphicsSettings } from "@/game/graphics-settings";
@@ -239,7 +240,12 @@ export function YouDressing() {
       {/* The Direland block: the living doll with its gear cells, wired
           straight into the dark backpack grid beneath — one connected surface. */}
       <div data-testid="doll-pack" className="mt-3 overflow-hidden rounded-[var(--radius-md)] border border-border bg-surface">
-        <div className="flex items-center justify-center gap-2 px-2 py-2">
+        <div
+          className="flex items-center justify-center gap-2 bg-cover bg-center px-2 py-2"
+          style={{
+            backgroundImage: `linear-gradient(rgba(20, 17, 14, 0.72), rgba(20, 17, 14, 0.82)), url(${RPG_UI_CHROME.paperdollBackdrop})`,
+          }}
+        >
           <div className="flex flex-col gap-1">
             {LEFT_SLOTS.map((s) => (
               <SlotCell key={s.id} slot={s.id} label={s.label} id={wear[s.id]} rare={rareByUid(wearRare[s.id])} onUnequip={unequip} />
@@ -357,13 +363,24 @@ export function YouDressing() {
       </div>
 
       <p className="mt-4 font-display text-xs tracking-wider text-muted uppercase">Skills</p>
-      <ul className="mt-1 grid grid-cols-2 gap-1">
+      <ul
+        className="mt-1 grid grid-cols-2 gap-1 rounded-[var(--radius-sm)] border border-border bg-cover bg-center p-1.5"
+        style={{
+          backgroundImage: `linear-gradient(rgba(20, 17, 14, 0.82), rgba(20, 17, 14, 0.88)), url(${RPG_UI_CHROME.skilltreeBackdrop})`,
+        }}
+      >
         {LIVE_SKILLS.map((id) => {
           const v = skills?.[id] ?? 0;
+          const skillIcon = PAINTED_SKILL_ICON[id];
           return (
-            <li key={id} className="rounded-[var(--radius-xs)] border border-border bg-surface-2 px-2 py-1">
-              <span className="flex items-baseline justify-between">
-                <span className="truncate text-xs text-muted">{SKILL_META[id].label}</span>
+            <li key={id} className="rounded-[var(--radius-xs)] border border-border/80 bg-surface-2/90 px-2 py-1">
+              <span className="flex items-center justify-between gap-1.5">
+                <span className="flex min-w-0 items-center gap-1.5">
+                  {skillIcon ? (
+                    <img src={skillIcon} alt="" aria-hidden draggable={false} className="size-4 shrink-0 object-contain" />
+                  ) : null}
+                  <span className="truncate text-xs text-muted">{SKILL_META[id].label}</span>
+                </span>
                 <span className="text-xs text-fg tabular-nums">{v.toFixed(1)}</span>
               </span>
               <span className="mt-0.5 block h-1 overflow-hidden rounded-full bg-surface">
