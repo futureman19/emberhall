@@ -1175,7 +1175,7 @@ function Figure({
   const firstPerson = useGraphicsSettings().firstPerson;
 
   return (
-    <RowanCharacterProvider enabled={p.isPlayer && authored} skin={look.skin} hair={look.hairColor} ghost={ghost}>
+    <RowanCharacterProvider enabled={authored} skin={look.skin} hair={look.hairColor} ghost={ghost}>
     <group name={p.isPlayer ? "emberhall-player-figure" : "emberhall-npc-figure"} ref={root} visible={!(p.isPlayer && firstPerson)} position={[p.x, groundAt(p.x, p.z, p.story) + (p.isPlayer ? keepPlayerOffset(p.x, p.z) : 0) + hover, p.z]} rotation={[0, civicVisualYaw(p.facing, authored), 0]}>
       {!ghost && (
         <mesh name="character-contact-shadow" rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.018, 0]} raycast={() => {}}>

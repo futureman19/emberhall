@@ -193,16 +193,15 @@ def make_faceted_sphere(
 
 
 def make_faceted_cape() -> List[Tri]:
-    """Bold geometric terracotta wool cape draping down the back (+Z)."""
-    # Build a crisp multi-panel faceted sheet with angled hem and slight volume
+    """Tailored geometric terracotta wool cape draping naturally down the back (+Z)."""
     rows = [
         # (y, half_width, z_outer, z_inner, arch_drop)
-        (0.65, 0.25, 0.14, 0.10, 0.00),
-        (0.54, 0.29, 0.18, 0.14, 0.02),
-        (0.39, 0.33, 0.22, 0.18, 0.04),
-        (0.24, 0.36, 0.25, 0.21, 0.06),
+        (0.65, 0.215, 0.135, 0.105, 0.00),
+        (0.54, 0.235, 0.165, 0.135, 0.015),
+        (0.41, 0.255, 0.190, 0.160, 0.03),
+        (0.27, 0.275, 0.210, 0.180, 0.05),
     ]
-    cols = 5  # 4 panels across back for crisp folded facets
+    cols = 5  # 4 panels across back for crisp draped folds
     outer: List[List[Vec3]] = []
     inner: List[List[Vec3]] = []
     for y, hw, zo, zi, drop in rows:
@@ -211,12 +210,12 @@ def make_faceted_cape() -> List[Tri]:
         for c in range(cols):
             u = -1.0 + 2.0 * (c / (cols - 1))  # -1..1
             x = u * hw
-            # Curve slightly around shoulders and add subtle chevron fold at center
-            curve = (1.0 - u * u) * 0.05
-            fold = 0.015 if c % 2 == 0 else -0.01
+            # Wrap gently around the back torso + subtle center ridge fold
+            curve = (1.0 - u * u) * 0.045
+            fold = 0.014 if c == 2 else (-0.008 if c in (1, 3) else 0.0)
             yy = y - (1.0 - abs(u)) * drop
             o_row.append((x, yy, zo + curve + fold))
-            i_row.append((x * 0.96, yy + 0.005, zi + curve + fold))
+            i_row.append((x * 0.95, yy + 0.005, zi + curve + fold))
         outer.append(o_row)
         inner.append(i_row)
 
@@ -251,20 +250,21 @@ def build_character_meshes() -> Dict[str, Tuple[List[Tri], str, str | None]]:
     """Return {node_name: (tris, hex_color, parent_name_or_None)}."""
     meshes: Dict[str, Tuple[List[Tri], str, str | None]] = {}
 
-    # Palette (warm Guild Maker storybook craft)
+    # Palette (warm Guild Maker storybook craft — high readability against ground shadows)
     SKIN = "#e6be9a"
-    TUNIC = "#5f7447"        # ranger green (overridden by player tunic color)
-    TROUSER = "#4b4138"      # dark earth wool (overridden by player leg color)
-    BOOT = "#4e3422"         # warm oak leather (overridden by boot/leg)
-    SOLE = "#2c1e16"
-    CAPE = "#a84c38"         # terracotta-red wool
-    CAPE_TRIM = "#8a3a29"    # deeper terracotta fold/hood
-    BRASS = "#d4a84f"        # hammered brass
-    LEATHER = "#5a3a24"      # oak leather belt/satchel/cuffs
-    IRON = "#7c858d"         # slate iron hatchet head
-    OAK = "#755134"          # wood haft
+    TUNIC = "#5f7447"        # ranger green (overridden by player/NPC tunic color)
+    TROUSER = "#5c5045"      # warm earth wool (overridden by player/NPC leg color)
+    BOOT = "#7a5032"         # warm saddle leather (pops against ground shadow)
+    BOOT_CUFF = "#966640"    # lighter tan folded boot cuff
+    SOLE = "#38261a"         # dark oak sole
+    CAPE = "#b4523c"         # warm terracotta-red wool
+    CAPE_TRIM = "#913d2b"    # deeper terracotta hood fold
+    BRASS = "#e5b85c"        # bright hammered brass
+    LEATHER = "#6e462a"      # warm oak leather belt/satchel/cuffs
+    IRON = "#8c97a0"         # bright slate-iron hatchet head
+    OAK = "#855b3a"          # warm oak haft
     EYE = "#251d1a"          # warm charcoal eye
-    HAIR = "#5c3b24"         # chestnut (overridden by player hair)
+    HAIR = "#5c3b24"         # chestnut (overridden by player/NPC hair)
 
     # ---------------- HEAD (children of rowan_head) ----------------
     # Head centered at (0, 0.88, 0) in world space
@@ -286,6 +286,11 @@ def build_character_meshes() -> Dict[str, Tuple[List[Tri], str, str | None]]:
     for side in (-1, 1):
         meshes[f"rowan_ear_{side}"] = (
             make_beveled_box(side * 0.22, 0.87, 0.0, 0.045, 0.075, 0.05, rot_z=side * -0.15, taper_top=0.8),
+            SKIN,
+            "rowan_head",
+        )
+        meshes[f"rowan_ear_inner_{side}"] = (
+            make_beveled_box(side * 0.228, 0.868, -0.01, 0.022, 0.042, 0.024, rot_z=side * -0.15, taper_top=0.8),
             SKIN,
             "rowan_head",
         )
@@ -346,40 +351,40 @@ def build_character_meshes() -> Dict[str, Tuple[List[Tri], str, str | None]]:
     )
     # Hammered brass shoulder clasp (front right collarbone)
     meshes["rowan_brass_clasp"] = (
-        make_beveled_box(0.11, 0.61, -0.17, 0.068, 0.068, 0.032, rot_z=math.pi / 4, taper_top=0.75),
+        make_beveled_box(0.115, 0.615, -0.175, 0.08, 0.08, 0.036, rot_z=math.pi / 4, taper_top=0.75),
         BRASS,
         None,
     )
     # Oak leather waist belt + brass buckle
     belt_rings = [
-        (0.385, 0.222, 0.155, 0.0, 0.0),
-        (0.445, 0.220, 0.153, 0.0, 0.0),
+        (0.385, 0.224, 0.156, 0.0, 0.0),
+        (0.448, 0.222, 0.154, 0.0, 0.0),
     ]
     meshes["rowan_belt_strap"] = (make_loft(belt_rings, sides=8, phase=math.pi / 8), LEATHER, None)
     meshes["rowan_belt_buckle"] = (
-        make_beveled_box(0.0, 0.415, -0.158, 0.082, 0.072, 0.032, taper_top=0.9),
+        make_beveled_box(0.0, 0.416, -0.162, 0.095, 0.08, 0.036, taper_top=0.9),
         BRASS,
         None,
     )
     # Leather satchel at left hip (-X)
     meshes["rowan_satchel"] = (
-        make_beveled_box(-0.245, 0.36, 0.03, 0.095, 0.13, 0.13, rot_z=0.12, taper_top=0.88),
+        make_beveled_box(-0.255, 0.36, 0.025, 0.105, 0.14, 0.14, rot_z=0.12, taper_top=0.88),
         LEATHER,
         None,
     )
     meshes["rowan_satchel_clasp"] = (
-        make_beveled_box(-0.295, 0.355, 0.03, 0.025, 0.035, 0.035),
+        make_beveled_box(-0.31, 0.355, 0.025, 0.028, 0.04, 0.04),
         BRASS,
         None,
     )
     # Woodcutter hatchet tucked at right hip (+X)
     meshes["rowan_hatchet_handle"] = (
-        make_beveled_box(0.245, 0.35, -0.02, 0.032, 0.22, 0.032, rot_x=-0.35, rot_z=-0.12),
+        make_beveled_box(0.255, 0.35, -0.025, 0.036, 0.25, 0.036, rot_x=-0.38, rot_z=-0.14),
         OAK,
         None,
     )
     meshes["rowan_hatchet_head"] = (
-        make_beveled_box(0.255, 0.43, -0.065, 0.028, 0.075, 0.095, rot_x=-0.35, rot_z=-0.12, taper_top=0.7),
+        make_beveled_box(0.268, 0.44, -0.075, 0.032, 0.085, 0.11, rot_x=-0.38, rot_z=-0.14, taper_top=0.68),
         IRON,
         None,
     )
@@ -390,8 +395,8 @@ def build_character_meshes() -> Dict[str, Tuple[List[Tri], str, str | None]]:
         ax = side * 0.31
         sleeve_rings = [
             (0.30, 0.056, 0.056, ax, 0.0),
-            (0.44, 0.066, 0.066, ax, 0.0),
-            (0.56, 0.076, 0.076, ax, 0.0),
+            (0.45, 0.068, 0.068, ax, 0.0),
+            (0.605, 0.080, 0.080, ax, 0.0),
         ]
         meshes[f"rowan_sleeve_{side}"] = (make_loft(sleeve_rings, sides=6), TUNIC, None)
         cuff_rings = [
@@ -427,13 +432,13 @@ def build_character_meshes() -> Dict[str, Tuple[List[Tri], str, str | None]]:
             None,
         )
         meshes[f"rowan_sole_{side}"] = (
-            make_beveled_box(lx, 0.015, -0.025, 0.155, 0.032, 0.225, taper_top=0.95),
+            make_beveled_box(lx, 0.016, -0.025, 0.155, 0.032, 0.225, taper_top=0.95),
             SOLE,
             None,
         )
         meshes[f"rowan_boot_cuff_{side}"] = (
-            make_loft([(0.105, 0.088, 0.095, lx, 0.0), (0.155, 0.096, 0.102, lx, 0.0)], sides=6),
-            LEATHER,
+            make_loft([(0.105, 0.092, 0.098, lx, 0.0), (0.16, 0.10, 0.106, lx, 0.0)], sides=6),
+            BOOT_CUFF,
             None,
         )
 

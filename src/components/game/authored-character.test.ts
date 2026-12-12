@@ -38,7 +38,7 @@ test("Rowan real GLB adapts into both existing shoulders with independent recolo
   assert.throws(() => extractRowanGeometry(new Group()), /Missing Rowan/);
 });
 test("Rowan is explicitly player-only and shared with the mirror, not a root replacement", () => {
-  assert.match(source("src/components/game/people-meshes.tsx"), /<RowanCharacterProvider enabled=\{p.isPlayer && authored\}/);
+  assert.match(source("src/components/game/people-meshes.tsx"), /<RowanCharacterProvider enabled=\{authored\}/);
   assert.match(source("src/components/game/look-preview.tsx"), /<RowanCharacterProvider/);
 });
 const source = (path: string) => readFileSync(new URL(path, root), "utf8");
