@@ -1,43 +1,70 @@
-import { Minimize2 } from "lucide-react";
+import { Minimize2, Maximize2 } from "lucide-react";
+import { useGame } from "@/game/store";
 import { MiniVale } from "@/components/game/vale-map";
-import { HUD_ACTION_ICON } from "@/components/game/rpg-icon-map";
 import { MINIMAP_CORNER } from "./frame";
 
-/**
- * Zeverland-inspired Guild Maker mini-map: warm oak-and-brass corner bezel
- * with a clean Vale badge and tactile minimize control.
- */
+// Mobile combat controls already sit above --corner-clear on this HUD.
+const MINIMAP_BOTTOM_CHROME = 80;
+function clampMinimapLayout() {
+  return {
+    width: MINIMAP_CORNER,
+    height: MINIMAP_CORNER,
+    "--map-bottom": `min(calc(100dvh - ${MINIMAP_CORNER}px), calc(var(--corner-clear) + ${MINIMAP_BOTTOM_CHROME}px + env(safe-area-inset-bottom)))`,
+  };
+}
+const bezelButton =
+  "absolute bottom-0 z-30 grid size-7 min-w-0! min-h-0! place-items-center rounded-md border border-[#dbb575] bg-gradient-to-b from-[#674832] to-[#26211c] text-amber-100 shadow-md hover:text-amber-300";
 export function DockedMinimap({ open, onHide }: { open: boolean; onHide: () => void }) {
   if (!open) return null;
   return (
     <section
       aria-label="Mini-map"
       data-testid="docked-minimap"
-      className="pointer-events-auto absolute right-0 bottom-0 overflow-hidden rounded-tl-[var(--radius-lg)] border-t-2 border-l-2 border-amber-900/70 bg-[#181410]/95 shadow-[-6px_-6px_24px_rgba(0,0,0,0.55)]"
-      style={{
-        width: MINIMAP_CORNER,
-        height: `calc(${MINIMAP_CORNER}px + env(safe-area-inset-bottom))`,
-        paddingBottom: "env(safe-area-inset-bottom)",
-      }}
+      style={clampMinimapLayout()}
+      className="pointer-events-auto absolute right-0 bottom-[var(--map-bottom)] rounded-lg border-2 border-[#c9a36a] bg-[repeating-linear-gradient(8deg,#39271c_0px,#714b2d_4px,#362418_6px)] p-[5px] shadow-xl md:bottom-[env(safe-area-inset-bottom)]"
     >
-      <div className="size-full touch-none select-none" title="Tap to walk">
+      <div className="size-full touch-none overflow-hidden rounded border border-[#ebc487] select-none">
         <MiniVale />
       </div>
-      <div className="pointer-events-none absolute top-1.5 right-1.5 z-20 flex items-center gap-1 rounded-full border border-amber-900/60 bg-[#191511]/90 px-2 py-0.5 text-[10px] font-medium text-amber-200/90 shadow">
-        <img src={HUD_ACTION_ICON.worldmap} alt="" aria-hidden draggable={false} className="size-3.5 object-contain" />
-        <span>Vale</span>
-      </div>
+      {(
+        [
+          ["N", "left-1/2 top-0 -translate-x-1/2"],
+          ["S", "left-1/2 bottom-0 -translate-x-1/2"],
+          ["W", "left-0 top-1/2 -translate-y-1/2"],
+          ["E", "right-0 top-1/2 -translate-y-1/2"],
+        ] as const
+      ).map(([letter, pos]) => (
+        <span
+          key={letter}
+          aria-hidden
+          className={`pointer-events-none absolute z-20 grid size-4 place-items-center rounded-full border border-[#c9a36a] bg-[#26211c] font-display text-[10px] leading-none text-[#ffe2a0] ${pos}`}
+        >
+          {letter}
+        </span>
+      ))}
       <button
         type="button"
         aria-label="Hide mini-map"
         title="Hide mini-map"
-        className="absolute top-1.5 left-1.5 z-30 grid size-8 place-items-center rounded-[var(--radius-xs)] border border-amber-900/60 bg-[#191511]/90 text-amber-100/90 shadow transition-colors hover:border-gold/70 hover:text-gold"
-        onClick={(event) => {
-          event.stopPropagation();
+        className={`${bezelButton} left-0`}
+        onClick={(e) => {
+          e.stopPropagation();
           onHide();
         }}
       >
-        <Minimize2 className="size-3.5" aria-hidden />
+        <Minimize2 size={15} />
+      </button>
+      <button
+        type="button"
+        aria-label="Open world map"
+        title="Open world map"
+        className={`${bezelButton} right-0`}
+        onClick={(e) => {
+          e.stopPropagation();
+          useGame.getState().setPanel("vale");
+        }}
+      >
+        <Maximize2 size={16} />
       </button>
     </section>
   );
