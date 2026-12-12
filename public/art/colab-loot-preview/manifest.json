@@ -1,0 +1,72 @@
+{
+  "pack": "pack11-loot-v1",
+  "title": "Emberhall Pack 11: 3D Potions, Armor & Relic Loot",
+  "source_blend": "C:/Users/futur/Desktop/emberhall-art-pilots/pack11-loot-v1/pack11_loot.blend",
+  "contact_sheet": "pack11_day_night_contact_sheet.png",
+  "verification": {
+    "source_verify": "SOURCE_VERIFY_OK total_tris=6204",
+    "gltf_loader_verify": "GLTF_LOADER_VERIFY_OK"
+  },
+  "assets": [
+    {
+      "id": "crimson_health_flask",
+      "file": "crimson_health_flask.glb",
+      "bytes": 62340,
+      "meshes": 7,
+      "triangles": 1080,
+      "materials": 7,
+      "size": [0.30, 0.46, 0.30],
+      "minY": 0.0
+    },
+    {
+      "id": "azure_mana_vial",
+      "file": "azure_mana_vial.glb",
+      "bytes": 45852,
+      "meshes": 6,
+      "triangles": 720,
+      "materials": 6,
+      "size": [0.19, 0.50, 0.19],
+      "minY": 0.0
+    },
+    {
+      "id": "cut_ember_gem",
+      "file": "cut_ember_gem.glb",
+      "bytes": 34544,
+      "meshes": 4,
+      "triangles": 544,
+      "materials": 4,
+      "size": [0.28, 0.35, 0.28],
+      "minY": 0.0
+    },
+    {
+      "id": "gilded_treasure_chest",
+      "file": "gilded_treasure_chest.glb",
+      "bytes": 76824,
+      "meshes": 5,
+      "triangles": 1320,
+      "materials": 5,
+      "size": [0.81, 0.59, 0.52],
+      "minY": 0.0
+    },
+    {
+      "id": "iron_helm",
+      "file": "iron_helm.glb",
+      "bytes": 89488,
+      "meshes": 6,
+      "triangles": 1548,
+      "materials": 6,
+      "size": [0.33, 0.43, 0.33],
+      "minY": 0.0
+    },
+    {
+      "id": "traveler_boots",
+      "file": "traveler_boots.glb",
+      "bytes": 56108,
+      "meshes": 5,
+      "triangles": 992,
+      "materials": 5,
+      "size": [0.38, 0.33, 0.31],
+      "minY": 0.0
+    }
+  ]
+}
