@@ -176,7 +176,11 @@ export function YouDressing() {
   const craft = useGame((s) => s.makeRecipe);
   const toast = useGame((s) => s.toast);
   const equipRare = useGame((s) => s.equipRare);
+  const setPanel = useGame((s) => s.setPanel);
+  const openCraft = useGame((s) => s.openCraftGump);
+  const openBook = useGame((s) => s.openBookGump);
   const [selected, setSelected] = useState<ItemId | null>(null);
+  const [packFilter, setPackFilter] = useState<"all" | "gear" | "food" | "craft">("all");
   const reducedEffects = useGraphicsSettings().reducedEffects;
   const self = snap.people.find((p) => p.isPlayer);
   const pack = snap.player?.pack;
@@ -187,7 +191,14 @@ export function YouDressing() {
   if (!self || !pack) return null;
   const resourceRows = listResourceInventory(snap.player?.resources ?? { stacks: {} });
   const ghost = Boolean(self.ghost);
-  const held = (Object.keys(pack) as ItemId[]).filter((id) => (pack[id] ?? 0) > 0);
+  const allHeld = (Object.keys(pack) as ItemId[]).filter((id) => (pack[id] ?? 0) > 0);
+  const held = allHeld.filter((id) => {
+    if (packFilter === "all") return true;
+    const meta = ITEM_META[id];
+    if (packFilter === "gear") return Boolean(meta.slot);
+    if (packFilter === "food") return meta.tags.includes("food") || id.startsWith("potion_");
+    return !meta.slot && !meta.tags.includes("food") && !id.startsWith("potion_");
+  });
   // Dressed first, then food, then the rest — the pack answers "what can I use?" before "what do I carry?".
   held.sort((a, b) => {
     const sa = ITEM_META[a].slot ? 0 : ITEM_META[a].tags.includes("food") ? 1 : 2;
@@ -204,6 +215,48 @@ export function YouDressing() {
   const cellCount = Math.max(PACK_CELLS, Math.ceil(filledCells / PACK_COLUMNS) * PACK_COLUMNS);
   return (
     <div>
+      {/* Zeverland-style Unified Hub Tab Bar */}
+      <div
+        role="tablist"
+        aria-label="Character hub tabs"
+        className="mb-2.5 flex flex-wrap gap-1 rounded-[var(--radius-sm)] border border-amber-900/50 bg-[#181410] p-1"
+      >
+        <button
+          type="button"
+          role="tab"
+          aria-selected
+          className="flex-1 rounded-[var(--radius-xs)] border border-gold/70 bg-[#2d2318] px-2 py-1.5 text-xs font-medium text-gold"
+        >
+          Gear &amp; Pack
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={false}
+          onClick={() => { setPanel("none"); openCraft(); }}
+          className="flex-1 rounded-[var(--radius-xs)] px-2 py-1.5 text-xs text-muted hover:bg-[#241c15] hover:text-fg"
+        >
+          Crafting
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={false}
+          onClick={() => { setPanel("none"); openBook(); }}
+          className="flex-1 rounded-[var(--radius-xs)] px-2 py-1.5 text-xs text-muted hover:bg-[#241c15] hover:text-fg"
+        >
+          Spellbook
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={false}
+          onClick={() => setPanel("build")}
+          className="flex-1 rounded-[var(--radius-xs)] px-2 py-1.5 text-xs text-muted hover:bg-[#241c15] hover:text-fg"
+        >
+          Hold
+        </button>
+      </div>
       <h2 className="font-display text-sm text-fg">{self.name}</h2>
       <p className="mt-0.5 text-xs text-muted tabular-nums">
         <span className="text-gold">{snap.gold} gold</span> · {NOTORIETY_META[snap.player?.notoriety ?? "innocent"].label}
@@ -263,6 +316,24 @@ export function YouDressing() {
               <SlotCell key={s.id} slot={s.id} label={s.label} id={wear[s.id]} rare={rareByUid(wearRare[s.id])} onUnequip={unequip} />
             ))}
           </div>
+        </div>
+        <div className="flex items-center gap-1 border-t border-amber-900/45 bg-[#1b1612] px-1.5 py-1" role="group" aria-label="Filter backpack">
+          {(["all", "gear", "food", "craft"] as const).map((tab) => (
+            <button
+              key={tab}
+              type="button"
+              onClick={() => setPackFilter(tab)}
+              aria-pressed={packFilter === tab}
+              className={cn(
+                "flex-1 rounded-[var(--radius-xs)] px-2 py-1 text-[11px] capitalize transition-colors",
+                packFilter === tab
+                  ? "border border-gold/60 bg-[#2d2318] font-medium text-gold"
+                  : "text-muted hover:bg-[#241d17] hover:text-fg",
+              )}
+            >
+              {tab}
+            </button>
+          ))}
         </div>
         <ul className="grid grid-cols-5 gap-1 border-t border-border bg-bg p-1.5" data-testid="pack-grid">
           {rares.map((r) => (

@@ -33,7 +33,7 @@ export function Hotbar() {
     },
     [],
   );
-  if (phase !== "playing" || ids.length === 0) return null;
+  if (phase !== "playing") return null;
   const pack = snap.player?.pack ?? {};
   const wear = snap.player?.wear ?? {};
   const unpin = (id: ItemId) => {
