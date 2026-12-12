@@ -386,11 +386,11 @@ export function populateMeadowSpeciesAroundPlayer(
   for (let i = 0; i < candidates.length && totalTufts < MAX_TUFT_CLUSTERS; i++) {
     const { tx, ty } = candidates[i]!;
     const h = hash2(tx, ty, w.seed + 71);
-    if (h < 0.14) continue;
+    if (h < 0.72) continue;
     const weights = biomeWeights(tx, ty);
     if (weights.desert > 0.55 || weights.tundra > 0.65) continue;
 
-    const clumps = h > 0.58 ? 3 : 2;
+    const clumps = h > 0.90 ? 2 : 1;
     for (let c = 0; c < clumps && totalTufts < MAX_TUFT_CLUSTERS; c++) {
       const bh = hash2(tx * 13 + c * 7, ty * 17 - c * 11, w.seed + 43 + c);
       const bx = tx + (bh - 0.5) * 0.82;

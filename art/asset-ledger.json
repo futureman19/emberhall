@@ -45567,18 +45567,10 @@
           "applicability": "source contract; runtime unverified"
         },
         {
-          "id": "predicate:h < 0.14",
+          "id": "predicate:h < 0.72",
           "status": "inventoried",
           "evidence": [
-            "src/components/game/meadow-tufts-data.ts:343"
-          ],
-          "applicability": "source contract; runtime unverified"
-        },
-        {
-          "id": "predicate:h > 0.58",
-          "status": "inventoried",
-          "evidence": [
-            "src/components/game/meadow-tufts-data.ts:343"
+            "src/components/game/meadow-tufts-data.ts:350"
           ],
           "applicability": "source contract; runtime unverified"
         },
@@ -45603,6 +45595,14 @@
           "status": "inventoried",
           "evidence": [
             "src/components/game/meadow-tufts-data.ts:343"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:h > 0.90",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/meadow-tufts-data.ts:350"
           ],
           "applicability": "source contract; runtime unverified"
         },
