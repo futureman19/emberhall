@@ -19,9 +19,9 @@ const TABS: { id: HubTabId; label: string; icon: string }[] = [
 export function HubTabBar({ active }: { active: HubTabId }) {
   const setPanel = useGame((s) => s.setPanel);
   const openCraft = useGame((s) => s.openCraftGump);
-  const closeCraft = useGame((s) => s.closeCraftGump);
+  const closeCraft = useGame((s) => s.closeCraft);
   const openBook = useGame((s) => s.openBookGump);
-  const closeBook = useGame((s) => s.closeBookGump);
+  const closeBook = useGame((s) => s.closeBook);
 
   function go(id: HubTabId) {
     if (id === active) return;

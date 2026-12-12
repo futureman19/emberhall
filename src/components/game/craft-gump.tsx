@@ -168,7 +168,7 @@ export function CraftGump() {
               key={st}
               className={cn(
                 "rounded px-1.5 py-0.5 text-[10px] capitalize",
-                here.has(st)
+                here.includes(st)
                   ? "border border-gold/60 bg-[#2d2318] font-medium text-gold"
                   : "border border-border/50 bg-[#1a1612] text-muted/50",
               )}
