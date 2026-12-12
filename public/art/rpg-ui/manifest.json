@@ -1,0 +1,15 @@
+{
+  "paperdoll_backdrop": "/art/rpg-ui/paperdoll_backdrop.png",
+  "frames": {
+    "slot_empty": "/art/rpg-ui/frames/slot_empty.png",
+    "slot_selected": "/art/rpg-ui/frames/slot_selected.png",
+    "slot_locked": "/art/rpg-ui/frames/slot_locked.png",
+    "rarity_common": "/art/rpg-ui/frames/rarity_common.png",
+    "rarity_uncommon": "/art/rpg-ui/frames/rarity_uncommon.png",
+    "rarity_rare": "/art/rpg-ui/frames/rarity_rare.png",
+    "rarity_masterwork": "/art/rpg-ui/frames/rarity_masterwork.png",
+    "rarity_relic": "/art/rpg-ui/frames/rarity_relic.png",
+    "stat_bar_frame": "/art/rpg-ui/frames/stat_bar_frame.png"
+  },
+  "skilltree_backdrop": "/art/rpg-ui/skilltree_backdrop.png"
+}
