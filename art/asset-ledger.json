@@ -262527,13 +262527,13 @@
       "canonicalId": "src/components/game/hud.tsx#BuildRibbon",
       "family": "ui",
       "catalogSources": [
-        "src/components/game/hud.tsx:507"
+        "src/components/game/hud.tsx:547"
       ],
       "sourceNames": [
         "BuildRibbon"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:507"
+        "src/components/game/hud.tsx:547"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -262613,13 +262613,13 @@
       "canonicalId": "src/components/game/hud.tsx#GhostBanner",
       "family": "ui",
       "catalogSources": [
-        "src/components/game/hud.tsx:450"
+        "src/components/game/hud.tsx:490"
       ],
       "sourceNames": [
         "GhostBanner"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:450"
+        "src/components/game/hud.tsx:490"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -262707,13 +262707,13 @@
       "canonicalId": "src/components/game/hud.tsx#GuideTabs",
       "family": "ui",
       "catalogSources": [
-        "src/components/game/hud.tsx:379"
+        "src/components/game/hud.tsx:419"
       ],
       "sourceNames": [
         "GuideTabs"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:379"
+        "src/components/game/hud.tsx:419"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -263025,13 +263025,13 @@
       "canonicalId": "src/components/game/hud.tsx#RaisingOverlay",
       "family": "ui",
       "catalogSources": [
-        "src/components/game/hud.tsx:320"
+        "src/components/game/hud.tsx:360"
       ],
       "sourceNames": [
         "RaisingOverlay"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:320"
+        "src/components/game/hud.tsx:360"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -263157,13 +263157,13 @@
       "canonicalId": "src/components/game/hud.tsx#SelectedCard",
       "family": "ui",
       "catalogSources": [
-        "src/components/game/hud.tsx:434"
+        "src/components/game/hud.tsx:474"
       ],
       "sourceNames": [
         "SelectedCard"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:434"
+        "src/components/game/hud.tsx:474"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -263242,13 +263242,13 @@
       "canonicalId": "src/components/game/hud.tsx#SidePanel",
       "family": "ui",
       "catalogSources": [
-        "src/components/game/hud.tsx:342"
+        "src/components/game/hud.tsx:382"
       ],
       "sourceNames": [
         "SidePanel"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:342"
+        "src/components/game/hud.tsx:382"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -263356,7 +263356,9 @@
         "button",
         "div",
         "h1",
-        "p"
+        "img",
+        "p",
+        "span"
       ],
       "states": [
         {
@@ -263499,13 +263501,13 @@
       "canonicalId": "src/components/game/hud.tsx#Toast",
       "family": "ui",
       "catalogSources": [
-        "src/components/game/hud.tsx:488"
+        "src/components/game/hud.tsx:528"
       ],
       "sourceNames": [
         "Toast"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:488"
+        "src/components/game/hud.tsx:528"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -263591,13 +263593,13 @@
       "canonicalId": "src/components/game/hud.tsx#TravelRibbon",
       "family": "ui",
       "catalogSources": [
-        "src/components/game/hud.tsx:534"
+        "src/components/game/hud.tsx:574"
       ],
       "sourceNames": [
         "TravelRibbon"
       ],
       "rendererLocations": [
-        "src/components/game/hud.tsx:534"
+        "src/components/game/hud.tsx:574"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -263782,6 +263784,14 @@
           "status": "inventoried",
           "evidence": [
             "src/components/game/intro-cinematic.tsx:53"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:i < index",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/intro-cinematic.tsx:79"
           ],
           "applicability": "source contract; runtime unverified"
         },
@@ -263986,13 +263996,13 @@
       "canonicalId": "src/components/game/look-gump.tsx#LookGump",
       "family": "ui",
       "catalogSources": [
-        "src/components/game/look-gump.tsx:68"
+        "src/components/game/look-gump.tsx:76"
       ],
       "sourceNames": [
         "LookGump"
       ],
       "rendererLocations": [
-        "src/components/game/look-gump.tsx:68"
+        "src/components/game/look-gump.tsx:76"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -264004,6 +264014,8 @@
         "SwatchRow",
         "button",
         "div",
+        "h2",
+        "img",
         "input",
         "p",
         "span"
@@ -264011,14 +264023,6 @@
       "states": [
         {
           "id": "catalog-or-current-presentation",
-          "status": "inventoried",
-          "evidence": [
-            "src/components/game/look-gump.tsx:68"
-          ],
-          "applicability": "source contract; runtime unverified"
-        },
-        {
-          "id": "predicate:cls === c",
           "status": "inventoried",
           "evidence": [
             "src/components/game/look-gump.tsx:68"
@@ -264034,10 +264038,26 @@
           "applicability": "source contract; runtime unverified"
         },
         {
+          "id": "predicate:i < step",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/look-gump.tsx:76"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
           "id": "predicate:i <= step",
           "status": "inventoried",
           "evidence": [
             "src/components/game/look-gump.tsx:68"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:i === step",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/look-gump.tsx:76"
           ],
           "applicability": "source contract; runtime unverified"
         },
@@ -264062,6 +264082,14 @@
           "status": "inventoried",
           "evidence": [
             "src/components/game/look-gump.tsx:68"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:selected",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/look-gump.tsx:76"
           ],
           "applicability": "source contract; runtime unverified"
         },
@@ -264101,13 +264129,13 @@
       "canonicalId": "src/components/game/look-gump.tsx#SwatchRow",
       "family": "ui",
       "catalogSources": [
-        "src/components/game/look-gump.tsx:29"
+        "src/components/game/look-gump.tsx:37"
       ],
       "sourceNames": [
         "SwatchRow"
       ],
       "rendererLocations": [
-        "src/components/game/look-gump.tsx:29"
+        "src/components/game/look-gump.tsx:37"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [

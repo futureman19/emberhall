@@ -229,39 +229,77 @@ function TitleOverlay() {
     };
   }, []);
   return (
-    <div className="absolute inset-0 z-50 flex items-center justify-center bg-gradient-to-t from-bg via-bg/55 to-bg/15 p-4 pb-28">
-      <div className="w-full max-w-md rounded-[var(--radius-xl)] border border-border bg-bg/92 p-6 shadow-[0_24px_80px_rgba(0,0,0,0.45)]">
-        <p className="font-display text-xs tracking-[0.28em] text-muted uppercase">The vale remembers</p>
-        <h1 className="mt-2 font-display text-4xl font-medium tracking-[0.08em] text-balance text-fg">Emberhall</h1>
-        <p className="mt-3 text-pretty text-sm leading-relaxed text-muted">
-          You walk a country, not a yard. Dirt from Ridgewatch to Brinegate. Click the ground — or a name on the map —
-          and walk. Skills rise by using them. The woods do not wait.
-        </p>
+    <div className="absolute inset-0 z-50 flex items-center justify-center bg-[radial-gradient(ellipse_at_center,rgba(38,28,18,0.38)_0%,rgba(15,12,9,0.88)_100%)] p-4 pb-16 md:pb-24">
+      <div className="relative w-full max-w-lg overflow-hidden rounded-2xl border-2 border-[#c9a36a]/75 bg-gradient-to-b from-[#26201a]/95 via-[#1d1814]/96 to-[#15110e]/98 p-7 shadow-[0_28px_90px_rgba(0,0,0,0.72),inset_0_1px_0_rgba(255,228,176,0.2)] backdrop-blur-md">
+        {/* warm hearth glow + corner brass rivets */}
+        <div className="pointer-events-none absolute -top-24 left-1/2 h-48 w-80 -translate-x-1/2 rounded-full bg-[#e8b96a]/15 blur-3xl" />
+        <span className="pointer-events-none absolute top-2.5 left-2.5 size-2 rounded-full border border-[#e8b96a]/80 bg-[#7a5a2c]" />
+        <span className="pointer-events-none absolute top-2.5 right-2.5 size-2 rounded-full border border-[#e8b96a]/80 bg-[#7a5a2c]" />
+        <span className="pointer-events-none absolute bottom-2.5 left-2.5 size-2 rounded-full border border-[#e8b96a]/80 bg-[#7a5a2c]" />
+        <span className="pointer-events-none absolute right-2.5 bottom-2.5 size-2 rounded-full border border-[#e8b96a]/80 bg-[#7a5a2c]" />
+
+        <div className="relative text-center">
+          <div className="mx-auto mb-3 grid size-14 place-items-center rounded-xl border border-[#c9a36a]/65 bg-gradient-to-b from-[#33291f] to-[#1e1812] shadow-[0_0_24px_rgba(232,185,106,0.2),inset_0_1px_0_rgba(255,228,176,0.2)]">
+            <img
+              src="/art/rpg-icons/skills/hud_worldmap.png"
+              alt=""
+              aria-hidden
+              draggable={false}
+              className="size-9 object-contain"
+            />
+          </div>
+          <div className="flex items-center justify-center gap-3">
+            <span className="h-px w-8 bg-gradient-to-r from-transparent to-[#c9a36a]/75" />
+            <p className="font-display text-[11px] tracking-[0.32em] text-[#e8b96a] uppercase">The vale remembers</p>
+            <span className="h-px w-8 bg-gradient-to-l from-transparent to-[#c9a36a]/75" />
+          </div>
+          <h1 className="mt-2 font-display text-4xl font-semibold tracking-[0.1em] text-balance text-[#f7eedc] drop-shadow-[0_3px_12px_rgba(0,0,0,0.8)] md:text-5xl">
+            Emberhall
+          </h1>
+          <p className="mx-auto mt-3 max-w-md text-pretty text-sm leading-relaxed text-[#cfc6b4]">
+            You walk a country, not a yard. Dirt from Ridgewatch to Brinegate. Click the ground — or a name on the map —
+            and walk. Skills rise by using them. The woods do not wait.
+          </p>
+
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-1.5 text-[11px] font-medium text-[#e6d8bd]">
+            <span className="rounded-full border border-[#c9a36a]/35 bg-[#2a221b]/80 px-2.5 py-1">Open Vale</span>
+            <span className="rounded-full border border-[#c9a36a]/35 bg-[#2a221b]/80 px-2.5 py-1">Craft &amp; Build</span>
+            <span className="rounded-full border border-[#c9a36a]/35 bg-[#2a221b]/80 px-2.5 py-1">19 Living Skills</span>
+          </div>
+        </div>
+
         {startError && (
           <p
             role="alert"
-            className="mt-4 rounded-[var(--radius-md)] border border-accent/60 bg-accent/15 px-3 py-2 text-pretty text-sm leading-relaxed text-fg"
+            className="mt-4 rounded-lg border border-accent/60 bg-accent/15 px-3.5 py-2.5 text-pretty text-sm leading-relaxed text-fg"
           >
             {startError} Please try again.
           </p>
         )}
-        <div className="mt-6 flex flex-col gap-2">
+
+        <div className="relative mt-6 flex flex-col gap-2.5">
           {confirmNew ? (
-            <div role="alertdialog" aria-labelledby="replace-hall-title" aria-describedby="replace-hall-desc" onKeyDown={(e) => {
-              if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); cancelNew(); }
-            }}>
-              <p id="replace-hall-title" className="font-display text-sm text-fg">
+            <div
+              role="alertdialog"
+              aria-labelledby="replace-hall-title"
+              aria-describedby="replace-hall-desc"
+              className="rounded-xl border border-[#c9a36a]/45 bg-[#191410]/90 p-4"
+              onKeyDown={(e) => {
+                if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); cancelNew(); }
+              }}
+            >
+              <p id="replace-hall-title" className="font-display text-sm tracking-wide text-[#f4e8d1]">
                 Replace the saved hall?
               </p>
-              <p id="replace-hall-desc" className="mt-1 text-pretty text-xs leading-relaxed text-muted">
+              <p id="replace-hall-desc" className="mt-1 text-pretty text-xs leading-relaxed text-[#bfb6a4]">
                 Starting a new hall erases the vale you already saved — its people, goods and gold. This cannot be
                 undone.
               </p>
-              <div className="mt-3 flex flex-col gap-2">
+              <div className="mt-3.5 flex flex-col gap-2">
                 <button
                   ref={keepButton}
                   type="button"
-                  className="h-14 w-full rounded-[var(--radius-md)] bg-accent text-base font-medium text-accent-fg"
+                  className="h-12 w-full rounded-lg border border-[#e8b96a] bg-gradient-to-b from-[#d8ad66] to-[#a97c38] text-sm font-semibold tracking-wide text-[#1c150e] shadow-[inset_0_1px_0_rgba(255,244,214,0.5)] transition-transform hover:brightness-105 active:scale-[0.99]"
                   onClick={cancelNew}
                 >
                   Keep my hall
@@ -269,7 +307,7 @@ function TitleOverlay() {
                 <button
                   type="button"
                   disabled={busy}
-                  className="h-14 w-full rounded-[var(--radius-md)] border border-border-strong bg-surface-2 text-base font-medium text-fg"
+                  className="h-12 w-full rounded-lg border border-[#a85a42]/70 bg-[#2a1c17] text-sm font-medium text-[#f2d6cc] transition-colors hover:bg-[#38231c]"
                   onClick={() => {
                     if (busy) return;
                     setConfirmNew(false);
@@ -288,7 +326,7 @@ function TitleOverlay() {
                   type="button"
                   data-start="continue"
                   disabled={busy}
-                  className="h-14 w-full rounded-[var(--radius-md)] bg-accent text-base font-medium text-accent-fg"
+                  className="h-14 w-full rounded-lg border-2 border-[#e8b96a] bg-gradient-to-b from-[#d9ae68] to-[#a87b37] font-display text-base font-semibold tracking-[0.1em] text-[#1c150e] uppercase shadow-[0_6px_22px_rgba(232,185,106,0.28),inset_0_1px_0_rgba(255,244,214,0.6)] transition-transform hover:brightness-105 active:scale-[0.99] disabled:opacity-60"
                   onClick={() => requestStart(false)}
                 >
                   {busy ? "Opening…" : "Continue"}
@@ -301,8 +339,8 @@ function TitleOverlay() {
                 disabled={busy}
                 className={
                   hasSave
-                    ? "h-14 w-full rounded-[var(--radius-md)] border border-border-strong bg-surface-2 text-base font-medium text-fg"
-                    : "h-14 w-full rounded-[var(--radius-md)] bg-accent text-base font-medium text-accent-fg"
+                    ? "h-12 w-full rounded-lg border border-[#c9a36a]/45 bg-[#251e18] font-display text-sm font-medium tracking-[0.1em] text-[#efe5d2] uppercase transition-colors hover:border-[#e8b96a]/80 hover:bg-[#2f261e] disabled:opacity-60"
+                    : "h-14 w-full rounded-lg border-2 border-[#e8b96a] bg-gradient-to-b from-[#d9ae68] to-[#a87b37] font-display text-base font-semibold tracking-[0.1em] text-[#1c150e] uppercase shadow-[0_6px_22px_rgba(232,185,106,0.28),inset_0_1px_0_rgba(255,244,214,0.6)] transition-transform hover:brightness-105 active:scale-[0.99] disabled:opacity-60"
                 }
                 onClick={() => requestStart(true)}
               >
@@ -310,7 +348,9 @@ function TitleOverlay() {
               </button>
             </>
           )}
-          <SoundToggles className="mt-3 justify-center" />
+          <div className="mt-2 border-t border-[#c9a36a]/20 pt-3">
+            <SoundToggles className="justify-center" />
+          </div>
         </div>
       </div>
     </div>
@@ -322,17 +362,17 @@ function RaisingOverlay() {
   const note = useGame((s) => s.loadNote);
   const progress = useGame((s) => s.loadProgress);
   return (
-    <div className="absolute inset-0 z-50 flex items-center justify-center bg-bg p-4" role="status" aria-live="polite" aria-busy="true">
-      <div className="w-full max-w-md rounded-[var(--radius-xl)] border border-border bg-surface p-6">
-        <p className="font-display text-xs tracking-[0.28em] text-muted uppercase">The dirt remembers</p>
-        <h1 className="mt-2 font-display text-3xl font-medium tracking-[0.08em] text-fg">{title}</h1>
-        <p className="mt-3 text-pretty text-sm leading-relaxed text-muted">{note}</p>
-        <div className="relative mt-6 h-1.5 overflow-hidden rounded-full bg-surface-2">
+    <div className="absolute inset-0 z-50 flex items-center justify-center bg-[radial-gradient(ellipse_at_center,#251d16_0%,#120e0b_100%)] p-4" role="status" aria-live="polite" aria-busy="true">
+      <div className="relative w-full max-w-md rounded-2xl border-2 border-[#c9a36a]/65 bg-gradient-to-b from-[#26201a] to-[#171310] p-7 text-center shadow-[0_24px_80px_rgba(0,0,0,0.7),inset_0_1px_0_rgba(255,228,176,0.16)]">
+        <p className="font-display text-[11px] tracking-[0.3em] text-[#e8b96a] uppercase">The dirt remembers</p>
+        <h1 className="mt-2 font-display text-3xl font-medium tracking-[0.08em] text-[#f6ecd8]">{title}</h1>
+        <p className="mt-3 text-pretty text-sm leading-relaxed text-[#c9c0ae]">{note}</p>
+        <div className="relative mt-6 h-2 overflow-hidden rounded-full border border-[#c9a36a]/35 bg-[#120f0c]">
           <div
-            className="h-full origin-left bg-accent transition-transform duration-500 ease-out"
+            className="h-full origin-left bg-gradient-to-r from-[#a87b37] via-[#e8b96a] to-[#f4d492] transition-transform duration-500 ease-out"
             style={{ transform: `scaleX(${Math.max(0.08, Math.min(1, progress))})` }}
           />
-          <div className="ember-shimmer pointer-events-none absolute inset-y-0 w-1/3 bg-fg/20" />
+          <div className="ember-shimmer pointer-events-none absolute inset-y-0 w-1/3 bg-white/25" />
         </div>
       </div>
     </div>

@@ -156,53 +156,82 @@ export function IntroCinematic({ onDone, beats = INTRO_BEATS }: Props) {
         className="intro-art in absolute inset-0 h-full w-full object-cover"
       />
 
-      {/* legibility scrims: top for title, bottom for text */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-2/5 bg-gradient-to-b from-black/70 via-black/30 to-transparent" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
+      {/* legibility scrims + warm vignette */}
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_42%,rgba(14,10,7,0.72)_100%)]" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-2/5 bg-gradient-to-b from-[#140f0b]/85 via-[#140f0b]/35 to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#140f0b]/92 via-[#140f0b]/45 to-transparent" />
 
-      {/* story text */}
-      <div className="pointer-events-none absolute inset-x-0 top-[8%] flex flex-col items-center px-6 text-center">
+      {/* ornate brass corner frame */}
+      <div className="pointer-events-none absolute inset-3 rounded-lg border border-[#c9a36a]/30 md:inset-6">
+        <span className="absolute -top-px -left-px h-4 w-4 rounded-tl-md border-t-2 border-l-2 border-[#e8b96a]/80" />
+        <span className="absolute -top-px -right-px h-4 w-4 rounded-tr-md border-t-2 border-r-2 border-[#e8b96a]/80" />
+        <span className="absolute -bottom-px -left-px h-4 w-4 rounded-bl-md border-b-2 border-l-2 border-[#e8b96a]/80" />
+        <span className="absolute -bottom-px -right-px h-4 w-4 rounded-br-md border-b-2 border-r-2 border-[#e8b96a]/80" />
+      </div>
+
+      {/* chapter header */}
+      <div className="pointer-events-none absolute inset-x-0 top-[7%] flex flex-col items-center px-6 text-center md:top-[9%]">
+        <div className="mb-2 flex items-center gap-3">
+          <span className="h-px w-8 bg-gradient-to-r from-transparent to-[#c9a36a]/80" />
+          <span className="font-display text-[11px] tracking-[0.32em] text-[#e8b96a] uppercase">
+            Chronicle {index + 1} of {beats.length}
+          </span>
+          <span className="h-px w-8 bg-gradient-to-l from-transparent to-[#c9a36a]/80" />
+        </div>
         <h2
           key={`t-${index}`}
-          className="font-serif text-3xl tracking-wide text-[#ece6d8] drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] md:text-5xl"
+          className="font-display text-3xl font-medium tracking-[0.06em] text-[#f5ebd6] drop-shadow-[0_3px_14px_rgba(0,0,0,0.95)] md:text-5xl"
         >
           {beat.title}
         </h2>
       </div>
-      <div className="pointer-events-none absolute inset-x-0 bottom-[12%] flex justify-center px-6">
-        <p
-          key={`x-${index}`}
-          className="max-w-xl text-center font-serif text-base leading-relaxed text-[#ece6d8] drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)] md:text-lg"
-        >
-          {beat.text}
-        </p>
-      </div>
 
-      {/* progress dots */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-[6%] flex justify-center gap-2">
-        {beats.map((b, i) => (
-          <span
-            key={b.id}
-            className={`h-1.5 w-1.5 rounded-full ${i === index ? "bg-[#e8b96a]" : "bg-[#ece6d8]/40"}`}
-          />
-        ))}
-      </div>
-
-      {/* final call to action */}
-      {last && beat.cta && (
-        <div className="absolute inset-x-0 bottom-[20%] flex justify-center">
+      {/* oak-and-brass story plaque */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-[13%] flex flex-col items-center gap-4 px-5 md:bottom-[12%]">
+        {last && beat.cta && (
           <button
             data-testid="intro-cta"
             onClick={(e) => {
               e.stopPropagation();
               advance();
             }}
-            className="pointer-events-auto rounded border border-[#e8b96a]/70 bg-black/50 px-6 py-2 font-serif text-lg text-[#e8b96a] shadow-[0_0_24px_rgba(232,185,106,0.25)] transition-colors hover:bg-[#e8b96a]/20"
+            className="pointer-events-auto rounded-md border-2 border-[#e8b96a] bg-gradient-to-b from-[#d8ad66] to-[#a97c38] px-8 py-3 font-display text-base font-semibold tracking-[0.12em] text-[#1c150e] uppercase shadow-[0_0_28px_rgba(232,185,106,0.42),inset_0_1px_0_rgba(255,244,214,0.6)] transition-transform hover:scale-[1.02] hover:brightness-105 active:scale-[0.99]"
           >
             {beat.cta}
           </button>
+        )}
+        <div className="w-full max-w-2xl rounded-lg border border-[#c9a36a]/45 bg-[#1b1612]/82 px-6 py-4 shadow-[0_14px_40px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,224,168,0.12)] backdrop-blur-sm">
+          <p
+            key={`x-${index}`}
+            className="text-center font-serif text-base leading-relaxed text-[#f2ead9] md:text-lg"
+          >
+            {beat.text}
+          </p>
         </div>
-      )}
+      </div>
+
+      {/* progress pips + advance hint */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-[4.5%] flex flex-col items-center gap-1.5">
+        <div className="flex items-center gap-2">
+          {beats.map((b, i) => (
+            <span
+              key={b.id}
+              className={`h-1.5 rounded-full transition-all duration-300 ${
+                i === index
+                  ? "w-7 bg-[#e8b96a] shadow-[0_0_10px_rgba(232,185,106,0.65)]"
+                  : i < index
+                    ? "w-2 bg-[#c9a36a]/70"
+                    : "w-2 bg-[#ece6d8]/30"
+              }`}
+            />
+          ))}
+        </div>
+        {!last && (
+          <span className="text-[11px] tracking-[0.18em] text-[#d6ccb8]/70 uppercase">
+            Click or press Space to continue
+          </span>
+        )}
+      </div>
 
       {/* skip */}
       <button
@@ -211,7 +240,7 @@ export function IntroCinematic({ onDone, beats = INTRO_BEATS }: Props) {
           e.stopPropagation();
           skip();
         }}
-        className="absolute right-4 top-4 rounded bg-black/40 px-3 py-1 text-sm text-[#ece6d8]/70 transition-colors hover:text-[#ece6d8]"
+        className="absolute top-6 right-6 rounded-md border border-[#c9a36a]/45 bg-[#1b1612]/78 px-4 py-1.5 font-display text-xs tracking-[0.2em] text-[#e7dcc6] uppercase backdrop-blur-sm transition-colors hover:border-[#e8b96a] hover:bg-[#2a221b]/90 hover:text-[#fff6e3] md:top-9 md:right-9"
       >
         Skip
       </button>
