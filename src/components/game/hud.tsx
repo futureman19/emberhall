@@ -391,7 +391,12 @@ function GuideTabs() {
   };
   return (
     <div>
-      <div className="flex gap-1" role="tablist" aria-label="Reading pages" onKeyDown={onTabKeys}>
+      <div
+        className="flex gap-1 rounded-[var(--radius-sm)] border border-amber-900/55 bg-[#181410] p-1 shadow-[inset_0_1px_0_rgba(255,215,150,0.08)]"
+        role="tablist"
+        aria-label="Reading pages"
+        onKeyDown={onTabKeys}
+      >
         {tabs.map((t) => (
           <button
             key={t.id}
@@ -403,8 +408,10 @@ function GuideTabs() {
             tabIndex={tab === t.id ? 0 : -1}
             onClick={() => setTab(t.id)}
             className={cn(
-              "min-h-9 flex-1 rounded-[var(--radius-xs)] border px-2 text-xs",
-              tab === t.id ? "border-border-strong bg-surface-2 text-fg" : "border-border bg-surface text-muted",
+              "min-h-9 flex-1 rounded-[var(--radius-xs)] px-2 text-xs transition-colors",
+              tab === t.id
+                ? "border border-gold/70 bg-[#2d2318] font-medium text-gold"
+                : "text-muted hover:bg-[#241c15] hover:text-fg",
             )}
           >
             {t.label}
@@ -420,51 +427,67 @@ function GuideTabs() {
   );
 }
 
+const GUIDE_SECTIONS = [
+  {
+    title: "Movement & Tools",
+    body: "Click ground to walk; click trees to chop, stone to mine, beasts to hunt. Right-click or touch-and-hold opens context actions (Fish, Tame, Care, Plant). Equip hatchet, pick, hoe, or sword from Pack to use them.",
+  },
+  {
+    title: "Forestry & Regions",
+    body: "Plant acorns with Forestry: Oak (everywhere), Pine (Wolfhollow), Willow (Hearthfen), Birch (Ridgewatch), Ash (Cairn of Ash), Redwood (Southmere), Yew & Ghostwood (Greybarrow — Ghostwood requires 80 Lumberjacking as a ghost).",
+  },
+  {
+    title: "Magic & Moongates",
+    body: "Open your Spellbook to cast with reagents. Mark binds a rune to the dirt; Recall folds you back. Step into the eight stone moongate rings to travel across the Vale.",
+  },
+  {
+    title: "Towns, Bank & Hold",
+    body: "Visit Old Pell or Odo to bank gold & goods safely across death. Ione at the hall resurrects ghosts. Open Hold to raise a dorm, kitchen, forge, loom, alchemy bench, or farm plots.",
+  },
+] as const;
+
 function HelpPanel() {
   const objectives = useGame((s) => s.snap.objectives);
+  const doneCount = objectives.filter((o) => o.done).length;
   return (
-    <div>
-      <h2 className="font-display text-sm text-fg">The vale is a country</h2>
-      <p className="mt-2 text-pretty text-xs leading-relaxed text-muted">
-        Click the ground to walk. Click a tree to chop, stone to mine, a beast to hunt. On touch, tap does the same and
-        touch-and-hold opens the same menu a right-click does — nothing starts until you pick from it. Hold the fishing
-        rod and right-click or touch-and-hold
-        water to cast a line; roast the catch at a hearth or campfire. Right-click or touch-and-hold a live beast and Tame
-        — hares yield, wolves rarely do. Open You for the paperdoll. Tap a hatchet, pick, hoe, or sword in the pack — it
-        sits in your Hand. Tap the Hand to put it away. Chop needs the hatchet held. Mine needs the pick. Farm needs the
-        hoe. The book in the pack is magery. Open it. Right-click or touch-and-hold a tamed beast and Care opens its
-        loyalty and whereabouts.
-        Mark writes this dirt on a rune. Walk off. Tap the mark — Recall folds you back. The moons still hold. Towns keep
-        a banker, a healer, a stall. Click Old Pell or Odo — the box is your bank. Gold and goods in the box stay when you
-        die. Die and you walk pale — Ione at the hall can return you. Your corpse keeps what it
-        took until you come back living. Right-click or touch-and-hold the hall to read the roster — who has joined, who
-        might. Open
-        Hold to raise timber on the dirt — dorm, kitchen, forge, tavern. Walk
-        through a door and the roof goes thin so you can see the room. The yard saws logs into boards. Raise a forge —
-        Hold, then the dirt — to smelt ore and beat iron. Raise a farm the same way — eight beds inside a fence. Or open
-        Hold and Till a plot on grass. Walk a bed. Click it to sow a seed — cabbage, wheat, garlic. Wait. Click ripe
-        green to take the crop and more seed. Farming is a skill. Eat cabbage from You.
-        Acorns in the pack — right-click or touch-and-hold grass or dirt and plant. Forestry starts at oak, then pine, willow, birch, ash,
-        redwood, yew, and at 80 ghostwood. Chopping grades the log from rough to hardened. Ghostwood is only for the
-        dead — a ghost with 80 lumberjacking can cut it. Living eyes do not see it. Wild oak stands the whole map.
-        Pine is Wolfhollow. Willow is Hearthfen. Birch is Ridgewatch. Ash is the Cairn of Ash. Redwood is Southmere.
-        Yew and ghostwood keep to Greybarrow. Plant any of them with forestry and they grow where you set them.
-        Eight stone rings hold the moons. Walk into the
-        swirl east of the steps. North of Oakstand the height goes to snow. Wolfhollow is pine and wolf. Hearthfen is peat
-        marsh. Southmere is warm thick green. Brinegate is salt and sand. The hall stays green. Tap your region's name up
-        top for the chart — or a town — and you walk there.
-      </p>
-      <p className="mt-3 text-pretty text-xs leading-relaxed text-muted">
-        A lute in the air — RandomMind, given to the dirt. The note stills the lute. The lines still the chop, the mine, the spell.
-      </p>
-      <ul className="mt-4 space-y-2">
-        {objectives.map((o) => (
-          <li key={o.id} className="flex items-start gap-2 text-sm">
-            <span className={cn("mt-1 size-2 shrink-0 rounded-full", o.done ? "bg-accent" : "border border-border-strong")} />
-            <span className={cn("text-fg", o.done && "text-muted line-through")}>{o.text}</span>
-          </li>
+    <div className="space-y-3">
+      <section className="rounded-[var(--radius-sm)] border border-amber-900/55 bg-[#1b1612]/95 p-3">
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="font-display text-xs tracking-wider text-gold uppercase">Objectives</h2>
+          <span className="rounded bg-amber-950/80 px-1.5 py-0.5 text-[10px] font-medium text-gold tabular-nums">
+            {doneCount}/{objectives.length}
+          </span>
+        </div>
+        <ul className="mt-2 space-y-1.5">
+          {objectives.map((o) => (
+            <li key={o.id} className="flex items-start gap-2 text-xs">
+              <span
+                className={cn(
+                  "mt-1 size-2 shrink-0 rounded-full",
+                  o.done ? "bg-gold" : "border border-amber-700/80",
+                )}
+              />
+              <span className={cn("leading-relaxed text-fg", o.done && "text-muted line-through")}>{o.text}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <div className="space-y-2">
+        {GUIDE_SECTIONS.map((sec) => (
+          <section
+            key={sec.title}
+            className="rounded-[var(--radius-sm)] border border-amber-900/40 bg-[#191511]/90 p-2.5"
+          >
+            <h3 className="font-display text-xs text-amber-200/95">{sec.title}</h3>
+            <p className="mt-1 text-pretty text-[11px] leading-relaxed text-muted">{sec.body}</p>
+          </section>
         ))}
-      </ul>
+      </div>
+
+      <p className="text-pretty text-[11px] leading-relaxed text-muted/75">
+        Music: RandomMind. Toggle sound or lute anytime from the HUD.
+      </p>
     </div>
   );
 }
@@ -473,14 +496,33 @@ function JournalPanel() {
   const log = useGame((s) => s.snap.log);
   return (
     <div>
-      <h2 className="font-display text-sm text-fg">Journal</h2>
-      <ul className="mt-3 space-y-2">
-        {log.map((l, i) => (
-          <li key={i} className="text-pretty text-sm leading-relaxed text-muted">
-            {l.text}
-          </li>
-        ))}
-      </ul>
+      <div className="flex items-center justify-between gap-2">
+        <h2 className="font-display text-sm text-fg">Vale Chronicle</h2>
+        <span className="rounded bg-[#241d17] px-2 py-0.5 text-[10px] text-muted tabular-nums">
+          {log.length} {log.length === 1 ? "entry" : "entries"}
+        </span>
+      </div>
+      {log.length === 0 ? (
+        <p className="mt-3 rounded-[var(--radius-sm)] border border-amber-900/40 bg-[#191511]/80 p-3 text-xs text-muted">
+          No chronicle entries yet. Walk the Vale and your deeds will be recorded here.
+        </p>
+      ) : (
+        <ul className="mt-2.5 space-y-1.5">
+          {log.map((l, i) => (
+            <li
+              key={i}
+              className={cn(
+                "rounded-[var(--radius-xs)] border px-2.5 py-2 text-pretty text-xs leading-relaxed",
+                i === 0
+                  ? "border-gold/50 bg-[#261f17] text-fg"
+                  : "border-amber-900/35 bg-[#191511]/85 text-muted",
+              )}
+            >
+              {l.text}
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }
@@ -489,24 +531,48 @@ function RosterPanel() {
   const people = useGame((s) => s.snap.people);
   const recruit = useGame((s) => s.recruit);
   const select = useGame((s) => s.select);
+  const folk = people.filter((p) => !p.role);
+  const members = folk.filter((p) => p.member || p.isPlayer).length;
   return (
     <div>
-      <h2 className="font-display text-sm text-fg">Roster</h2>
-      <ul className="mt-3 space-y-1">
-        {people
-          .filter((p) => !p.role)
-          .map((p) => (
+      <div className="flex items-center justify-between gap-2">
+        <h2 className="font-display text-sm text-fg">Guild Roster</h2>
+        <span className="rounded bg-amber-950/80 px-2 py-0.5 text-[10px] font-medium text-gold tabular-nums">
+          {members} in hall
+        </span>
+      </div>
+      <ul className="mt-2.5 space-y-1.5">
+        {folk.map((p) => {
+          const isJoined = p.member || p.isPlayer;
+          return (
             <li key={p.id}>
               <button
                 type="button"
-                onClick={() => (p.member || p.isPlayer ? select(p.id) : recruit(p.id))}
-                className="flex min-h-11 w-full items-center justify-between rounded-[var(--radius-xs)] border border-border bg-surface-2 px-3 text-left"
+                onClick={() => (isJoined ? select(p.id) : recruit(p.id))}
+                className={cn(
+                  "flex min-h-11 w-full items-center justify-between gap-2 rounded-[var(--radius-sm)] border px-3 py-2 text-left transition-colors",
+                  isJoined
+                    ? "border-amber-900/50 bg-[#221b15] hover:border-gold/60"
+                    : "border-amber-800/60 bg-[#1a1511] hover:border-gold",
+                )}
               >
-                <span className="text-sm text-fg">{p.name}</span>
-                <span className="text-xs text-muted">{p.isPlayer ? "You" : p.member ? CLASS_META[p.cls].label : "Recruit"}</span>
+                <span className="truncate text-sm font-medium text-fg">{p.name}</span>
+                <span
+                  className={cn(
+                    "shrink-0 rounded px-2 py-0.5 text-[11px] font-medium",
+                    p.isPlayer
+                      ? "bg-amber-950/90 text-gold"
+                      : p.member
+                        ? "bg-[#2c241c] text-amber-200/90"
+                        : "border border-gold/60 bg-gold/10 text-gold",
+                  )}
+                >
+                  {p.isPlayer ? "You" : p.member ? CLASS_META[p.cls].label : "Recruit"}
+                </span>
               </button>
             </li>
-          ))}
+          );
+        })}
       </ul>
     </div>
   );
