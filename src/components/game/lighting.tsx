@@ -32,7 +32,7 @@ export function Lighting({ shadows }: { shadows: boolean }) {
   useLayoutEffect(() => {
     gl.shadowMap.type = THREE.PCFShadowMap;
     gl.toneMapping = THREE.ACESFilmicToneMapping;
-    gl.toneMappingExposure = 1.36;
+    gl.toneMappingExposure = 1.58;
     gl.setClearColor("#1a1c18", 1);
     const light = dir.current;
     if (!light) return;
@@ -84,16 +84,16 @@ export function Lighting({ shadows }: { shadows: boolean }) {
     const flash = skyFlash.v * skyFlash.v;
 
     const ambI =
-      pit ? 0.28 : night ? 0.16 : dusk ? 0.46 : climate === "taiga" ? 0.42 : climate === "jungle" ? 0.52 : 0.58;
+      pit ? 0.44 : night ? 0.36 : dusk ? 0.66 : climate === "taiga" ? 0.62 : climate === "jungle" ? 0.72 : 0.80;
     const dirI =
-      pit ? 0.6 : night ? 0.22 : dusk ? 1.21 : climate === "taiga" ? 1.35 : climate === "jungle" ? 1.7 : 1.94;
+      pit ? 0.85 : night ? 0.48 : dusk ? 1.55 : climate === "taiga" ? 1.75 : climate === "jungle" ? 2.05 : 2.30;
     const local = lanternwoodInfluence(px, pz);
     const woodlandFill = !pit && w.hour >= 7 && w.hour <= 18 ? local : 0;
     if (dir.current) dir.current.shadow.radius = 1 + local * 1.5;
-    const cloudDim = 1 - cloud * 0.55;
-    if (amb.current) amb.current.intensity = ambI * (1 - cloud * 0.22) + flash * 0.9 + woodlandFill * 0.24;
+    const cloudDim = 1 - cloud * 0.30;
+    if (amb.current) amb.current.intensity = ambI * (1 - cloud * 0.14) + flash * 0.9 + woodlandFill * 0.24;
     if (hemi.current)
-      hemi.current.intensity = (pit ? 0.16 : night ? 0.08 : dusk ? 0.23 : climate === "taiga" ? 0.16 : 0.29) + woodlandFill * 0.15;
+      hemi.current.intensity = (pit ? 0.28 : night ? 0.24 : dusk ? 0.38 : climate === "taiga" ? 0.32 : 0.48) + woodlandFill * 0.18;
 
     const lx = px + sunDir.x * 48;
     const ly = py + sunDir.y * 48;
