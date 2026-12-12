@@ -44,11 +44,19 @@ export function Hotbar() {
   return (
     <div
       data-testid="hotbar"
-      className="hud-glass pointer-events-auto flex gap-1 rounded-[var(--radius-sm)] p-1"
+      className="pointer-events-auto flex gap-1.5 rounded-[var(--radius-md)] border border-amber-900/60 bg-[#191511]/92 p-1.5 shadow-[inset_0_1px_0_rgba(255,215,150,0.12),0_8px_22px_rgba(0,0,0,0.5)] backdrop-blur-sm"
     >
       {slots.map((id, i) => {
         if (!id) {
-          return <span key={`empty-${i}`} className="size-11 rounded-[var(--radius-xs)] border border-dashed border-border/60 bg-surface/40" aria-hidden />;
+          return (
+            <span
+              key={`empty-${i}`}
+              className="relative size-11 rounded-[var(--radius-xs)] border border-dashed border-amber-900/50 bg-[#231c16]/60"
+              aria-hidden
+            >
+              <span className="absolute top-0.5 left-1 text-[9px] text-amber-200/35 tabular-nums">{i + 1}</span>
+            </span>
+          );
         }
         const count = pack[id] ?? 0;
         const inHand = wear.main === id || wear.off === id;
@@ -62,7 +70,7 @@ export function Hotbar() {
             type="button"
             aria-label={`${ITEM_META[id].label} (quick slot)`}
             aria-disabled={!usable}
-            title="Tap to use — hold to unpin"
+            title={`${ITEM_META[id].label} — tap to use, hold to unpin`}
             onClick={() => {
               if (usable) equip(id);
             }}
@@ -80,13 +88,20 @@ export function Hotbar() {
               if (holdTimer.current) clearTimeout(holdTimer.current);
             }}
             className={cn(
-              "relative grid size-11 place-items-center rounded-[var(--radius-xs)] border bg-surface-2 text-fg",
-              inHand ? "border-gold" : "border-border",
+              "relative grid size-11 place-items-center rounded-[var(--radius-xs)] border bg-[#241d17] text-fg shadow-[inset_0_1px_0_rgba(255,215,150,0.1)] transition-all duration-150 hover:border-amber-500/60 active:scale-95",
+              inHand
+                ? "border-gold shadow-[inset_0_1px_0_rgba(255,220,140,0.3),0_0_10px_rgba(217,165,75,0.3)]"
+                : "border-amber-900/55",
               !usable && "opacity-40",
             )}
           >
-            <ItemIcon id={id} className="size-7" />
-            <span className="absolute right-0.5 bottom-0 text-[10px] text-muted tabular-nums">{count}</span>
+            <span className="pointer-events-none absolute top-0.5 left-1 text-[9px] font-medium text-amber-200/60 tabular-nums">
+              {i + 1}
+            </span>
+            <ItemIcon id={id} className="size-8" />
+            <span className="absolute right-0.5 bottom-0 rounded bg-[#14100d]/85 px-1 text-[10px] font-medium text-amber-100/90 tabular-nums">
+              {count}
+            </span>
           </button>
         );
       })}

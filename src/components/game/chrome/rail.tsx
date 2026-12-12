@@ -1,9 +1,15 @@
-import { Backpack, Eye, Map as MapIcon, Settings } from "lucide-react";
+import { Eye, Settings } from "lucide-react";
 import { toggleFirstPerson } from "@/game/first-person-view";
 import { getGraphicsSettings, updateGraphicsSettings, useGraphicsSettings } from "@/game/graphics-settings";
 import { useGame } from "@/game/store";
 import { cn } from "@/lib/utils";
+import { HUD_ACTION_ICON } from "@/components/game/rpg-icon-map";
 import { MusicToggle, SfxToggle } from "./sound-toggles";
+
+const QUICK_BTN_BASE =
+  "pointer-events-auto relative grid size-11 place-items-center rounded-[var(--radius-md)] border border-amber-900/50 bg-[#1d1814]/90 text-muted shadow-[inset_0_1px_0_rgba(255,215,150,0.12),0_4px_12px_rgba(0,0,0,0.4)] transition-all duration-150 hover:border-amber-500/60 hover:bg-[#2a221b] hover:text-fg active:scale-95";
+const QUICK_BTN_ACTIVE =
+  "border-gold/80 bg-[#2e2418] text-fg shadow-[inset_0_1px_0_rgba(255,220,140,0.28),0_0_12px_rgba(217,165,75,0.25)]";
 
 export function YouButton() {
   const panel = useGame((s) => s.panel);
@@ -12,13 +18,11 @@ export function YouButton() {
     <button
       type="button"
       onClick={() => setPanel("you")}
-      className={cn(
-        "hud-glass pointer-events-auto relative grid size-11 place-items-center rounded-[var(--radius-md)] text-muted",
-        panel === "you" && "bg-surface-2 text-fg",
-      )}
+      className={cn(QUICK_BTN_BASE, panel === "you" && QUICK_BTN_ACTIVE)}
       aria-label="You — pack, paperdoll, skills"
+      title="Pack, Paperdoll & Skills"
     >
-      <Backpack className="size-4" />
+      <img src={HUD_ACTION_ICON.backpack} alt="" aria-hidden draggable={false} className="size-7 object-contain" />
     </button>
   );
 }
@@ -30,12 +34,10 @@ export function SettingsButton() {
     <button
       type="button"
       onClick={toggleSettings}
-      className={cn(
-        "hud-glass pointer-events-auto relative grid size-11 place-items-center rounded-[var(--radius-md)] text-muted",
-        open && "bg-surface-2 text-fg",
-      )}
+      className={cn(QUICK_BTN_BASE, open && QUICK_BTN_ACTIVE)}
       aria-label="Settings — sound, graphics and the Vault"
       aria-expanded={open}
+      title="Settings"
     >
       <Settings className="size-4" />
     </button>
@@ -48,10 +50,7 @@ export function FirstPersonChip() {
     <button
       type="button"
       onClick={() => updateGraphicsSettings({ firstPerson: toggleFirstPerson(getGraphicsSettings().firstPerson) })}
-      className={cn(
-        "hud-glass pointer-events-auto grid size-11 place-items-center rounded-[var(--radius-md)] text-muted",
-        firstPerson && "bg-surface-2 text-fg",
-      )}
+      className={cn(QUICK_BTN_BASE, firstPerson && QUICK_BTN_ACTIVE)}
       aria-pressed={firstPerson}
       aria-label={firstPerson ? "First-person: on" : "First-person: off"}
       title="Eyes (V)"
@@ -66,15 +65,12 @@ export function MapToggle({ collapsed, onToggle }: { collapsed: boolean; onToggl
     <button
       type="button"
       onClick={onToggle}
-      className={cn(
-        "hud-glass pointer-events-auto grid size-11 place-items-center rounded-[var(--radius-md)] text-muted",
-        !collapsed && "bg-surface-2 text-fg",
-      )}
+      className={cn(QUICK_BTN_BASE, !collapsed && QUICK_BTN_ACTIVE)}
       aria-label={collapsed ? "Show mini-map" : "Hide mini-map"}
       aria-expanded={!collapsed}
       title="Mini-map"
     >
-      <MapIcon className="size-4" />
+      <img src={HUD_ACTION_ICON.worldmap} alt="" aria-hidden draggable={false} className="size-7 object-contain" />
     </button>
   );
 }

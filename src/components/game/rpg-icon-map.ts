@@ -73,3 +73,14 @@ export const RPG_UI_CHROME = {
   rarityRelic: "/art/rpg-ui/frames/rarity_relic.png",
   statBarFrame: "/art/rpg-ui/frames/stat_bar_frame.png",
 } as const;
+
+export const HUD_ACTION_ICON = {
+  backpack: "/art/rpg-icons/skills/hud_backpack.png",
+  paperdoll: "/art/rpg-icons/skills/hud_paperdoll.png",
+  skilltree: "/art/rpg-icons/skills/hud_skilltree.png",
+  worldmap: "/art/rpg-icons/skills/hud_worldmap.png",
+  interact: "/art/rpg-icons/skills/action_interact.png",
+  craft: "/art/rpg-icons/skills/skill_blacksmithing.png",
+  spellbook: "/art/rpg-icons/skills/skill_spellbook.png",
+  hold: "/art/rpg-icons/skills/skill_homesteading.png",
+} as const;
