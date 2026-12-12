@@ -44908,13 +44908,13 @@
       "canonicalId": "src/components/game/meadow-tufts-data.ts#collectOccupiedBoxes",
       "family": "renderer-helper",
       "catalogSources": [
-        "src/components/game/meadow-tufts-data.ts:179"
+        "src/components/game/meadow-tufts-data.ts:186"
       ],
       "sourceNames": [
         "collectOccupiedBoxes"
       ],
       "rendererLocations": [
-        "src/components/game/meadow-tufts-data.ts:179"
+        "src/components/game/meadow-tufts-data.ts:186"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -45014,13 +45014,13 @@
       "canonicalId": "src/components/game/meadow-tufts-data.ts#createCurvedTuftClusterGeometry",
       "family": "renderer-helper",
       "catalogSources": [
-        "src/components/game/meadow-tufts-data.ts:151"
+        "src/components/game/meadow-tufts-data.ts:154"
       ],
       "sourceNames": [
         "createCurvedTuftClusterGeometry"
       ],
       "rendererLocations": [
-        "src/components/game/meadow-tufts-data.ts:151"
+        "src/components/game/meadow-tufts-data.ts:154"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -45072,13 +45072,13 @@
       "canonicalId": "src/components/game/meadow-tufts-data.ts#createGrassSpeciesGeometry",
       "family": "renderer-helper",
       "catalogSources": [
-        "src/components/game/meadow-tufts-data.ts:76"
+        "src/components/game/meadow-tufts-data.ts:79"
       ],
       "sourceNames": [
         "createGrassSpeciesGeometry"
       ],
       "rendererLocations": [
-        "src/components/game/meadow-tufts-data.ts:76"
+        "src/components/game/meadow-tufts-data.ts:79"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -45146,13 +45146,13 @@
       "canonicalId": "src/components/game/meadow-tufts-data.ts#isDryGrassSpot",
       "family": "renderer-helper",
       "catalogSources": [
-        "src/components/game/meadow-tufts-data.ts:210"
+        "src/components/game/meadow-tufts-data.ts:217"
       ],
       "sourceNames": [
         "isDryGrassSpot"
       ],
       "rendererLocations": [
-        "src/components/game/meadow-tufts-data.ts:210"
+        "src/components/game/meadow-tufts-data.ts:217"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -45244,13 +45244,13 @@
       "canonicalId": "src/components/game/meadow-tufts-data.ts#pickGrassSpecies",
       "family": "renderer-helper",
       "catalogSources": [
-        "src/components/game/meadow-tufts-data.ts:156"
+        "src/components/game/meadow-tufts-data.ts:160"
       ],
       "sourceNames": [
         "pickGrassSpecies"
       ],
       "rendererLocations": [
-        "src/components/game/meadow-tufts-data.ts:156"
+        "src/components/game/meadow-tufts-data.ts:160"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -45263,6 +45263,22 @@
           "status": "inventoried",
           "evidence": [
             "src/components/game/meadow-tufts-data.ts:156"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:localMix < 0.55",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/meadow-tufts-data.ts:160"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:localMix < 0.85",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/meadow-tufts-data.ts:160"
           ],
           "applicability": "source contract; runtime unverified"
         },
@@ -45326,13 +45342,13 @@
       "canonicalId": "src/components/game/meadow-tufts-data.ts#populateMeadowAroundPlayer",
       "family": "renderer-helper",
       "catalogSources": [
-        "src/components/game/meadow-tufts-data.ts:252"
+        "src/components/game/meadow-tufts-data.ts:259"
       ],
       "sourceNames": [
         "populateMeadowAroundPlayer"
       ],
       "rendererLocations": [
-        "src/components/game/meadow-tufts-data.ts:252"
+        "src/components/game/meadow-tufts-data.ts:259"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -45488,13 +45504,13 @@
       "canonicalId": "src/components/game/meadow-tufts-data.ts#populateMeadowSpeciesAroundPlayer",
       "family": "renderer-helper",
       "catalogSources": [
-        "src/components/game/meadow-tufts-data.ts:343"
+        "src/components/game/meadow-tufts-data.ts:350"
       ],
       "sourceNames": [
         "populateMeadowSpeciesAroundPlayer"
       ],
       "rendererLocations": [
-        "src/components/game/meadow-tufts-data.ts:343"
+        "src/components/game/meadow-tufts-data.ts:350"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -45666,13 +45682,13 @@
       "canonicalId": "src/components/game/meadow-tufts-data.ts#sampleGrassRootColor",
       "family": "renderer-helper",
       "catalogSources": [
-        "src/components/game/meadow-tufts-data.ts:232"
+        "src/components/game/meadow-tufts-data.ts:239"
       ],
       "sourceNames": [
         "sampleGrassRootColor"
       ],
       "rendererLocations": [
-        "src/components/game/meadow-tufts-data.ts:232"
+        "src/components/game/meadow-tufts-data.ts:239"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -56288,13 +56304,13 @@
       "canonicalId": "src/components/game/meadow-tufts.tsx#world-meadow-curved-grass",
       "family": "renderer-name",
       "catalogSources": [
-        "src/components/game/meadow-tufts.tsx:191"
+        "src/components/game/meadow-tufts.tsx:198"
       ],
       "sourceNames": [
         "MeadowTufts"
       ],
       "rendererLocations": [
-        "src/components/game/meadow-tufts.tsx:191"
+        "src/components/game/meadow-tufts.tsx:198"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -56346,13 +56362,13 @@
       "canonicalId": "src/components/game/meadow-tufts.tsx#world-meadow-wildflowers",
       "family": "renderer-name",
       "catalogSources": [
-        "src/components/game/meadow-tufts.tsx:207"
+        "src/components/game/meadow-tufts.tsx:214"
       ],
       "sourceNames": [
         "MeadowTufts"
       ],
       "rendererLocations": [
-        "src/components/game/meadow-tufts.tsx:207"
+        "src/components/game/meadow-tufts.tsx:214"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [

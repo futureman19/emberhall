@@ -40,23 +40,26 @@ export type GrassSpeciesDef = {
   readonly biomeBias: "vale" | "fen" | "taiga" | "woodland" | "any";
 };
 
-/** 15 distinct botanical grass varieties across Emberhall's biomes. */
+/** 15 distinct botanical grass varieties across Emberhall's biomes (short turf to tall reed accents). */
 export const GRASS_SPECIES: readonly GrassSpeciesDef[] = [
-  { id: "meadow_fescue", label: "Meadow Fescue", blades: 3, height: 0.78, width: 0.095, lean: 0.20, spread: 0.055, tipFlare: 0.0, rootHex: "#3c5628", tipHex: "#8bd450", biomeBias: "vale" },
-  { id: "tall_ryegrass", label: "Tall Ryegrass", blades: 4, height: 1.04, width: 0.072, lean: 0.28, spread: 0.065, tipFlare: 0.0, rootHex: "#375a26", tipHex: "#9be05a", biomeBias: "vale" },
-  { id: "clover_clump", label: "Clover Clump", blades: 5, height: 0.44, width: 0.135, lean: 0.14, spread: 0.085, tipFlare: 0.05, rootHex: "#2e5425", tipHex: "#6ec44a", biomeBias: "vale" },
-  { id: "golden_oatgrass", label: "Golden Oatgrass", blades: 4, height: 0.98, width: 0.078, lean: 0.30, spread: 0.060, tipFlare: 0.03, rootHex: "#555a27", tipHex: "#d9c25b", biomeBias: "vale" },
-  { id: "bluegrass_bunch", label: "Bluegrass Bunch", blades: 4, height: 0.68, width: 0.082, lean: 0.16, spread: 0.058, tipFlare: 0.0, rootHex: "#2d4b3f", tipHex: "#66b88e", biomeBias: "taiga" },
-  { id: "foxtail_plume", label: "Foxtail Plume", blades: 3, height: 0.92, width: 0.086, lean: 0.12, spread: 0.048, tipFlare: 0.06, rootHex: "#495a2a", tipHex: "#c9d468", biomeBias: "vale" },
-  { id: "broadleaf_sedge", label: "Broadleaf Sedge", blades: 3, height: 0.86, width: 0.135, lean: 0.24, spread: 0.070, tipFlare: 0.0, rootHex: "#27472a", tipHex: "#64ad54", biomeBias: "fen" },
-  { id: "bentgrass_curl", label: "Bentgrass Curl", blades: 4, height: 0.56, width: 0.080, lean: 0.36, spread: 0.072, tipFlare: 0.0, rootHex: "#3d5531", tipHex: "#94c96b", biomeBias: "any" },
-  { id: "redtop_tuft", label: "Redtop Tuft", blades: 4, height: 0.84, width: 0.076, lean: 0.22, spread: 0.055, tipFlare: 0.02, rootHex: "#4a4824", tipHex: "#c9854c", biomeBias: "woodland" },
-  { id: "feather_reed", label: "Feather Reed", blades: 3, height: 1.18, width: 0.068, lean: 0.26, spread: 0.045, tipFlare: 0.04, rootHex: "#3d4f2c", tipHex: "#d8cc7c", biomeBias: "fen" },
-  { id: "tufted_hairgrass", label: "Tufted Hairgrass", blades: 5, height: 0.72, width: 0.058, lean: 0.32, spread: 0.080, tipFlare: 0.0, rootHex: "#3b5928", tipHex: "#a8e667", biomeBias: "any" },
-  { id: "woodland_brome", label: "Woodland Brome", blades: 3, height: 0.76, width: 0.120, lean: 0.34, spread: 0.065, tipFlare: 0.0, rootHex: "#264222", tipHex: "#5da346", biomeBias: "woodland" },
-  { id: "silver_tussock", label: "Silver Tussock", blades: 5, height: 0.66, width: 0.070, lean: 0.27, spread: 0.076, tipFlare: 0.0, rootHex: "#384b3e", tipHex: "#9fc4a8", biomeBias: "taiga" },
-  { id: "sweet_vernal", label: "Sweet Vernal", blades: 4, height: 0.82, width: 0.088, lean: 0.19, spread: 0.060, tipFlare: 0.01, rootHex: "#415e24", tipHex: "#b5e655", biomeBias: "vale" },
-  { id: "rush_spike", label: "Rush Spike", blades: 4, height: 0.96, width: 0.062, lean: 0.07, spread: 0.042, tipFlare: 0.0, rootHex: "#244332", tipHex: "#559c6c", biomeBias: "fen" },
+  // Really short groundcover & turf (0.18–0.34)
+  { id: "meadow_fescue", label: "Short Meadow Turf", blades: 4, height: 0.24, width: 0.088, lean: 0.14, spread: 0.068, tipFlare: 0.0, rootHex: "#3c5628", tipHex: "#8bd450", biomeBias: "vale" },
+  { id: "clover_clump", label: "Clover Clump", blades: 5, height: 0.20, width: 0.125, lean: 0.12, spread: 0.085, tipFlare: 0.04, rootHex: "#2e5425", tipHex: "#6ec44a", biomeBias: "vale" },
+  { id: "bentgrass_curl", label: "Short Bentgrass", blades: 5, height: 0.28, width: 0.076, lean: 0.22, spread: 0.072, tipFlare: 0.0, rootHex: "#3d5531", tipHex: "#94c96b", biomeBias: "any" },
+  { id: "bluegrass_bunch", label: "Low Bluegrass", blades: 4, height: 0.32, width: 0.080, lean: 0.14, spread: 0.060, tipFlare: 0.0, rootHex: "#2d4b3f", tipHex: "#66b88e", biomeBias: "taiga" },
+  { id: "sweet_vernal", label: "Cropped Sweetgrass", blades: 5, height: 0.26, width: 0.082, lean: 0.16, spread: 0.066, tipFlare: 0.01, rootHex: "#415e24", tipHex: "#b5e655", biomeBias: "vale" },
+  { id: "tufted_hairgrass", label: "Fine Moss-Tuft", blades: 5, height: 0.34, width: 0.056, lean: 0.24, spread: 0.078, tipFlare: 0.0, rootHex: "#3b5928", tipHex: "#a8e667", biomeBias: "any" },
+  // Medium meadow & woodland grass (0.44–0.64)
+  { id: "silver_tussock", label: "Silver Tussock", blades: 5, height: 0.48, width: 0.068, lean: 0.24, spread: 0.074, tipFlare: 0.0, rootHex: "#384b3e", tipHex: "#9fc4a8", biomeBias: "taiga" },
+  { id: "woodland_brome", label: "Woodland Brome", blades: 3, height: 0.54, width: 0.112, lean: 0.28, spread: 0.064, tipFlare: 0.0, rootHex: "#264222", tipHex: "#5da346", biomeBias: "woodland" },
+  { id: "redtop_tuft", label: "Redtop Tuft", blades: 4, height: 0.58, width: 0.074, lean: 0.20, spread: 0.055, tipFlare: 0.02, rootHex: "#4a4824", tipHex: "#c9854c", biomeBias: "woodland" },
+  { id: "broadleaf_sedge", label: "Broadleaf Sedge", blades: 3, height: 0.62, width: 0.128, lean: 0.22, spread: 0.068, tipFlare: 0.0, rootHex: "#27472a", tipHex: "#64ad54", biomeBias: "fen" },
+  { id: "foxtail_plume", label: "Foxtail Plume", blades: 3, height: 0.66, width: 0.082, lean: 0.12, spread: 0.048, tipFlare: 0.05, rootHex: "#495a2a", tipHex: "#c9d468", biomeBias: "vale" },
+  // Tall accent grasses & reeds (0.78–1.05)
+  { id: "tall_ryegrass", label: "Tall Ryegrass", blades: 4, height: 0.84, width: 0.070, lean: 0.26, spread: 0.062, tipFlare: 0.0, rootHex: "#375a26", tipHex: "#9be05a", biomeBias: "vale" },
+  { id: "golden_oatgrass", label: "Golden Oatgrass", blades: 4, height: 0.88, width: 0.074, lean: 0.28, spread: 0.058, tipFlare: 0.03, rootHex: "#555a27", tipHex: "#d9c25b", biomeBias: "vale" },
+  { id: "rush_spike", label: "Rush Spike", blades: 4, height: 0.82, width: 0.060, lean: 0.07, spread: 0.042, tipFlare: 0.0, rootHex: "#244332", tipHex: "#559c6c", biomeBias: "fen" },
+  { id: "feather_reed", label: "Feather Reed", blades: 3, height: 1.04, width: 0.066, lean: 0.24, spread: 0.045, tipFlare: 0.04, rootHex: "#3d4f2c", tipHex: "#d8cc7c", biomeBias: "fen" },
 ] as const;
 
 const SPECIES_ROOT_COLORS = GRASS_SPECIES.map((s) => new Color(s.rootHex));
@@ -152,7 +155,8 @@ export function createCurvedTuftClusterGeometry(): BufferGeometry {
   return createGrassSpeciesGeometry(0);
 }
 
-/** Deterministically selects one of the 15 grass species using patch noise + biome weights. */
+/** Deterministically selects one of the 15 grass species using patch noise + biome weights.
+ *  Weighted toward short turf (0..5) and medium grass (6..10) with tall accents (11..14). */
 export function pickGrassSpecies(w: World, x: number, z: number, bh: number): number {
   const weights = biomeWeights(x, z);
   const lw = lanternwoodInfluence(x, z);
@@ -160,18 +164,21 @@ export function pickGrassSpecies(w: World, x: number, z: number, bh: number): nu
   const localMix = (patchHash * 0.68 + bh * 0.32) % 1;
 
   if (weights.fen > 0.35 && localMix < 0.62) {
-    const fenPool = [6, 9, 14, 7, 10]; // broadleaf_sedge, feather_reed, rush_spike, bentgrass_curl, tufted_hairgrass
+    const fenPool = [2, 5, 9, 13, 14]; // bentgrass, moss-tuft, broadleaf_sedge, rush_spike, feather_reed
     return fenPool[Math.floor(bh * fenPool.length) % fenPool.length]!;
   }
   if (weights.taiga > 0.35 && localMix < 0.6) {
-    const taigaPool = [4, 12, 7, 10, 0]; // bluegrass_bunch, silver_tussock, bentgrass_curl, tufted_hairgrass, meadow_fescue
+    const taigaPool = [2, 3, 5, 6, 0]; // bentgrass, low_bluegrass, moss-tuft, silver_tussock, short_meadow
     return taigaPool[Math.floor(bh * taigaPool.length) % taigaPool.length]!;
   }
   if (lw > 0.22 && localMix < 0.58) {
-    const woodPool = [8, 11, 2, 10, 7]; // redtop_tuft, woodland_brome, clover_clump, tufted_hairgrass, bentgrass_curl
+    const woodPool = [1, 2, 5, 7, 8]; // clover, bentgrass, moss-tuft, woodland_brome, redtop_tuft
     return woodPool[Math.floor(bh * woodPool.length) % woodPool.length]!;
   }
-  return Math.floor(localMix * GRASS_SPECIES_COUNT) % GRASS_SPECIES_COUNT;
+  // Vale / general meadow: 55% really short (0..5), 30% medium (6..10), 15% tall accents (11..14)
+  if (localMix < 0.55) return Math.floor((localMix / 0.55) * 6) % 6;
+  if (localMix < 0.85) return 6 + (Math.floor(((localMix - 0.55) / 0.30) * 5) % 5);
+  return 11 + (Math.floor(((localMix - 0.85) / 0.15) * 4) % 4);
 }
 
 type RectBox = { x0: number; z0: number; x1: number; z1: number };

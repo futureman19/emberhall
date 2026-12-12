@@ -59,7 +59,7 @@ export function MeadowTufts() {
     });
     mat.name = "emberhall-world-meadow-grass";
     mat.userData.meadowWind = uniforms;
-    mat.customProgramCacheKey = () => "emberhall-meadow-curved-grass-v2";
+    mat.customProgramCacheKey = () => "emberhall-meadow-curved-grass-v3";
     mat.onBeforeCompile = (shader) => {
       shader.uniforms.uWindTime = uniforms.uWindTime;
       shader.uniforms.uPlayerCenter = uniforms.uPlayerCenter;
@@ -79,7 +79,8 @@ attribute float meadowPhase;`,
           "#include <begin_vertex>",
           `#include <begin_vertex>
 vec2 rootXZ = instanceMatrix[3].xz;
-float distToPlayer = length(rootXZ - uPlayerCenter);
+vec2 fromPlayer = rootXZ - uPlayerCenter;
+float distToPlayer = length(fromPlayer);
 float ringVis = 1.0 - smoothstep(uFadeStart, uFadeEnd, distToPlayer);
 float tip = clamp(position.y / 0.78, 0.0, 1.0);
 float gust = 0.55 + 0.45 * sin(uWindTime * 0.85 - rootXZ.x * 0.38 - rootXZ.y * 0.29);
@@ -87,11 +88,17 @@ vec2 worldWind = vec2(
   0.06 + 0.14 * gust + 0.045 * sin(uWindTime * 2.1 + meadowPhase),
   0.025 + 0.055 * cos(uWindTime * 1.55 - rootXZ.x * 0.24 + rootXZ.y * 0.33 + meadowPhase)
 );
+// Player walk-through bend: radially part and gently flatten blades underfoot
+float walkZone = 1.0 - smoothstep(0.18, 1.18, distToPlayer);
+vec2 pushDir = distToPlayer > 0.001 ? (fromPlayer / distToPlayer) : vec2(1.0, 0.0);
+vec2 worldPush = pushDir * (walkZone * 0.58);
+vec2 totalWorldBend = worldWind + worldPush;
 vec2 localBend = vec2(
-  dot(worldWind, normalize(instanceMatrix[0].xz)),
-  dot(worldWind, normalize(instanceMatrix[2].xz))
+  dot(totalWorldBend, normalize(instanceMatrix[0].xz)),
+  dot(totalWorldBend, normalize(instanceMatrix[2].xz))
 );
 transformed.xz += localBend * (tip * tip);
+transformed.y *= (1.0 - walkZone * 0.42 * tip);
 transformed *= ringVis;`,
         );
     };
