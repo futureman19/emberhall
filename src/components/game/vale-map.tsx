@@ -26,14 +26,19 @@ const KIND_RGB: Record<TileKind, [number, number, number]> = {
   marsh: [82, 106, 78],
 };
 
-const PIX = 256;
+const PIX = 512;
 const minimapBiomeAt = createMinimapBiomeCache(MAP, PIX);
 const WALK_CAP = 48000;
-const JUNGLE: [number, number, number] = [58, 96, 58];
-const TAIGA: [number, number, number] = [74, 102, 88];
+const JUNGLE: [number, number, number] = [56, 102, 62];
+const TAIGA: [number, number, number] = [68, 106, 94];
 
 function mix(a: [number, number, number], b: [number, number, number], t: number): [number, number, number] {
   return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+}
+
+function hash2d(x: number, y: number): number {
+  const n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453123;
+  return n - Math.floor(n);
 }
 
 function colorAt(tx: number, ty: number, wgt: Readonly<BiomeW>): [number, number, number] {
@@ -42,18 +47,23 @@ function colorAt(tx: number, ty: number, wgt: Readonly<BiomeW>): [number, number
   if (!t) return [24, 20, 16];
   let c = KIND_RGB[t.kind] ?? KIND_RGB.grass;
   if (t.kind === "grass" || t.kind === "tree" || t.kind === "dirt") {
-    c = mix(c, JUNGLE, wgt.jungle * 0.45);
-    c = mix(c, TAIGA, wgt.taiga * 0.42);
-    c = mix(c, [228, 226, 218], wgt.tundra * 0.55);
-    c = mix(c, [216, 198, 154], wgt.desert * 0.5);
-    c = mix(c, [82, 106, 78], wgt.fen * 0.5);
+    c = mix(c, JUNGLE, wgt.jungle * 0.48);
+    c = mix(c, TAIGA, wgt.taiga * 0.45);
+    c = mix(c, [232, 230, 222], wgt.tundra * 0.6);
+    c = mix(c, [224, 206, 162], wgt.desert * 0.55);
+    c = mix(c, [84, 112, 82], wgt.fen * 0.55);
   }
-  // Subtle elevation shading + topographic contour edge whenever height steps
   const h = t.h ?? 0;
-  const hShade = 0.92 + Math.min(0.18, h * 0.035);
-  const right = w.tiles[ty]?.[Math.min(MAP - 1, tx + 1)]?.h ?? h;
-  const down = w.tiles[Math.min(MAP - 1, ty + 1)]?.[tx]?.h ?? h;
-  const contour = right !== h || down !== h ? 0.82 : 1;
+  // Soft topographic elevation bands
+  const hShade = 0.9 + Math.min(0.22, h * 0.045);
+  const right = w.tiles[ty]?.[Math.min(MAP - 1, tx + 1)];
+  const down = w.tiles[Math.min(MAP - 1, ty + 1)]?.[tx];
+  const isWater = t.kind === "water";
+  const nearWater = !isWater && (right?.kind === "water" || down?.kind === "water");
+  const nearLand = isWater && ((right && right.kind !== "water") || (down && down.kind !== "water"));
+  if (nearWater) return [184, 170, 134]; // warm sandy shoreline rim
+  if (nearLand) return [108, 164, 194]; // bright shallow water edge
+  const contour = (right?.h ?? h) !== h || (down?.h ?? h) !== h ? 0.78 : 1;
   const f = hShade * contour;
   return [
     Math.max(0, Math.min(255, c[0] * f)),
@@ -83,6 +93,46 @@ function paint(canvas: HTMLCanvasElement) {
     }
   }
   ctx.putImageData(img, 0, 0);
+
+  // Stylized Zeverland vector overlay: miniature trees, mountain peaks, and road highlights
+  const w = getWorld();
+  const cell = 8;
+  for (let py = cell; py < PIX - cell; py += cell) {
+    for (let px = cell; px < PIX - cell; px += cell) {
+      const tx = Math.min(MAP - 1, Math.floor(px * step));
+      const ty = Math.min(MAP - 1, Math.floor(py * step));
+      const t = w.tiles[ty]?.[tx];
+      if (!t) continue;
+      const j = hash2d(tx, ty);
+      if (t.kind === "tree" && j > 0.35) {
+        const ox = px + (j - 0.5) * 4;
+        const oy = py + (hash2d(ty, tx) - 0.5) * 4;
+        ctx.fillStyle = "rgba(38, 66, 36, 0.72)";
+        ctx.beginPath();
+        ctx.arc(ox, oy, 2.6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "rgba(128, 174, 92, 0.75)";
+        ctx.beginPath();
+        ctx.arc(ox - 0.7, oy - 0.8, 1.5, 0, Math.PI * 2);
+        ctx.fill();
+      } else if ((t.kind === "rock" || t.kind === "snow") && (t.h ?? 0) >= 3 && j > 0.5) {
+        ctx.strokeStyle = t.kind === "snow" ? "rgba(255,255,255,0.85)" : "rgba(65, 58, 50, 0.7)";
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(px - 3, py + 2);
+        ctx.lineTo(px, py - 2.5);
+        ctx.lineTo(px + 3, py + 2);
+        ctx.stroke();
+      }
+    }
+  }
+
+  // Subtle warm vignette around edges for cozy storybook depth
+  const grad = ctx.createRadialGradient(PIX / 2, PIX / 2, PIX * 0.34, PIX / 2, PIX / 2, PIX * 0.72);
+  grad.addColorStop(0, "rgba(0,0,0,0)");
+  grad.addColorStop(1, "rgba(22,16,10,0.28)");
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, PIX, PIX);
 }
 
 function tileFromEvent(el: HTMLElement, clientX: number, clientY: number) {
