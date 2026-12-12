@@ -2,7 +2,9 @@ import { useEffect, useMemo, useState } from "react";
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { groundY } from "../../game/height.ts";
+import { getWorld } from "../../game/live.ts";
 import { useGame } from "../../game/store.ts";
+import { cloneDecorativeGroup, noArtRaycast } from "./colab-prop-clone.ts";
 import {
   WAVE2_ASSET_IDS,
   WAVE2_PLACEMENTS,
@@ -11,7 +13,6 @@ import {
 } from "./colab-wave2-props-data.ts";
 
 const templateCache = new Map<Wave2AssetId, Promise<THREE.Group>>();
-const noPick = () => {};
 
 function loadWave2Template(id: Wave2AssetId): Promise<THREE.Group> {
   let pending = templateCache.get(id);
@@ -20,7 +21,7 @@ function loadWave2Template(id: Wave2AssetId): Promise<THREE.Group> {
       .loadAsync(wave2GlbUrl(id))
       .then(({ scene }) => {
         scene.traverse((obj) => {
-          obj.raycast = noPick;
+          obj.raycast = noArtRaycast;
           if (obj instanceof THREE.Mesh) {
             obj.castShadow = true;
             obj.receiveShadow = true;
@@ -42,7 +43,9 @@ function loadWave2Template(id: Wave2AssetId): Promise<THREE.Group> {
  * as non-blocking, zero-raycast world dressing anchored to live terrain height.
  */
 export function ColabWave2Props() {
-  const world = useGame((s) => s.world);
+  const phase = useGame((s) => s.phase);
+  const landKey = useGame((s) => s.snap.landKey);
+  const world = getWorld();
   const [templates, setTemplates] = useState<Partial<Record<Wave2AssetId, THREE.Group>>>({});
 
   useEffect(() => {
@@ -64,20 +67,23 @@ export function ColabWave2Props() {
 
   const instances = useMemo(() => {
     const out: { key: string; object: THREE.Group; pos: [number, number, number]; rotY: number; scale: number }[] = [];
+    void landKey; // Re-anchor placed props after digging or other terrain edits.
+    if (phase === "title" || phase === "raising") return out;
     WAVE2_PLACEMENTS.forEach((p, idx) => {
       const tpl = templates[p.id];
       if (!tpl) return;
       const y = groundY(world, p.x, p.z) + (p.yOffset ?? 0);
+      const object = cloneDecorativeGroup(tpl);
       out.push({
         key: `${p.id}-${idx}`,
-        object: tpl.clone(true),
+        object,
         pos: [p.x, y, p.z],
         rotY: p.rotY,
         scale: p.scale ?? 1,
       });
     });
     return out;
-  }, [templates, world]);
+  }, [templates, world, phase, landKey]);
 
   return (
     <group name="colab-wave2-props" dispose={null}>
