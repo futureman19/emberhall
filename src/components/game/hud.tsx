@@ -354,10 +354,8 @@ function SidePanel() {
     <DrawerShell
       key={panel}
       onClose={closePanel}
-      parchment={panel === "help" || panel === "journal"}
       role="region"
       aria-label={LABELS[panel] ?? "Panel"}
-
     >
       {panel === "help" && <GuideTabs />}
       {panel === "journal" && <JournalPanel />}
