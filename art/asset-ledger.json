@@ -38,6 +38,9 @@
     "src/components/game/chrome/vitals-chip.tsx",
     "src/components/game/chrome/you-drawer.tsx",
     "src/components/game/civic-character.ts",
+    "src/components/game/colab-prop-clone.ts",
+    "src/components/game/colab-wave2-props-data.ts",
+    "src/components/game/colab-wave2-props.tsx",
     "src/components/game/commission-gump.tsx",
     "src/components/game/commons-kit.ts",
     "src/components/game/context-menu.tsx",
@@ -38984,6 +38987,254 @@
       "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
     },
     {
+      "id": "renderer-helper:src/components/game/colab-prop-clone.ts#cloneDecorativeGroup",
+      "canonicalId": "src/components/game/colab-prop-clone.ts#cloneDecorativeGroup",
+      "family": "renderer-helper",
+      "catalogSources": [
+        "src/components/game/colab-prop-clone.ts:7"
+      ],
+      "sourceNames": [
+        "cloneDecorativeGroup"
+      ],
+      "rendererLocations": [
+        "src/components/game/colab-prop-clone.ts:7"
+      ],
+      "rendererMapping": "direct AST declaration/name",
+      "surfaces": [
+        "src/components/game/colab-prop-clone.ts"
+      ],
+      "jsxTags": [],
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/colab-prop-clone.ts:7"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "present",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/colab-prop-clone.ts:7"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/components/game/colab-prop-clone.ts:7"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
+      "id": "renderer-helper:src/components/game/colab-prop-clone.ts#noArtRaycast",
+      "canonicalId": "src/components/game/colab-prop-clone.ts#noArtRaycast",
+      "family": "renderer-helper",
+      "catalogSources": [
+        "src/components/game/colab-prop-clone.ts:4"
+      ],
+      "sourceNames": [
+        "noArtRaycast"
+      ],
+      "rendererLocations": [
+        "src/components/game/colab-prop-clone.ts:4"
+      ],
+      "rendererMapping": "direct AST declaration/name",
+      "surfaces": [
+        "src/components/game/colab-prop-clone.ts"
+      ],
+      "jsxTags": [],
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/colab-prop-clone.ts:4"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "present",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/colab-prop-clone.ts:4"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/components/game/colab-prop-clone.ts:4"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
+      "id": "renderer-helper:src/components/game/colab-wave2-props-data.ts#wave2GlbUrl",
+      "canonicalId": "src/components/game/colab-wave2-props-data.ts#wave2GlbUrl",
+      "family": "renderer-helper",
+      "catalogSources": [
+        "src/components/game/colab-wave2-props-data.ts:54"
+      ],
+      "sourceNames": [
+        "wave2GlbUrl"
+      ],
+      "rendererLocations": [
+        "src/components/game/colab-wave2-props-data.ts:54"
+      ],
+      "rendererMapping": "direct AST declaration/name",
+      "surfaces": [
+        "src/components/game/colab-wave2-props-data.ts"
+      ],
+      "jsxTags": [],
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/colab-wave2-props-data.ts:54"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "present",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/colab-wave2-props-data.ts:54"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/components/game/colab-wave2-props-data.ts:54"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
+      "id": "renderer-helper:src/components/game/colab-wave2-props.tsx#loadWave2Template",
+      "canonicalId": "src/components/game/colab-wave2-props.tsx#loadWave2Template",
+      "family": "renderer-helper",
+      "catalogSources": [
+        "src/components/game/colab-wave2-props.tsx:17"
+      ],
+      "sourceNames": [
+        "loadWave2Template"
+      ],
+      "rendererLocations": [
+        "src/components/game/colab-wave2-props.tsx:17"
+      ],
+      "rendererMapping": "direct AST declaration/name",
+      "surfaces": [
+        "src/components/game/colab-wave2-props.tsx"
+      ],
+      "jsxTags": [],
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/colab-wave2-props.tsx:17"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:!pending",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/colab-wave2-props.tsx:17"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:obj instanceof THREE.Mesh",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/colab-wave2-props.tsx:17"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "present",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/colab-wave2-props.tsx:17"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/components/game/colab-wave2-props.tsx:17"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
       "id": "renderer-helper:src/components/game/commission-gump.tsx#remaining",
       "canonicalId": "src/components/game/commission-gump.tsx#remaining",
       "family": "renderer-helper",
@@ -49966,13 +50217,13 @@
       "canonicalId": "src/components/game/terrain.tsx#align",
       "family": "renderer-helper",
       "catalogSources": [
-        "src/components/game/terrain.tsx:975"
+        "src/components/game/terrain.tsx:977"
       ],
       "sourceNames": [
         "align"
       ],
       "rendererLocations": [
-        "src/components/game/terrain.tsx:975"
+        "src/components/game/terrain.tsx:977"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -50024,13 +50275,13 @@
       "canonicalId": "src/components/game/terrain.tsx#blocked",
       "family": "renderer-helper",
       "catalogSources": [
-        "src/components/game/terrain.tsx:135"
+        "src/components/game/terrain.tsx:136"
       ],
       "sourceNames": [
         "blocked"
       ],
       "rendererLocations": [
-        "src/components/game/terrain.tsx:135"
+        "src/components/game/terrain.tsx:136"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -50106,13 +50357,13 @@
       "canonicalId": "src/components/game/terrain.tsx#colorAt",
       "family": "renderer-helper",
       "catalogSources": [
-        "src/components/game/terrain.tsx:183"
+        "src/components/game/terrain.tsx:184"
       ],
       "sourceNames": [
         "colorAt"
       ],
       "rendererLocations": [
-        "src/components/game/terrain.tsx:183"
+        "src/components/game/terrain.tsx:184"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -50220,13 +50471,13 @@
       "canonicalId": "src/components/game/terrain.tsx#coverAt",
       "family": "renderer-helper",
       "catalogSources": [
-        "src/components/game/terrain.tsx:207"
+        "src/components/game/terrain.tsx:208"
       ],
       "sourceNames": [
         "coverAt"
       ],
       "rendererLocations": [
-        "src/components/game/terrain.tsx:207"
+        "src/components/game/terrain.tsx:208"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -50310,13 +50561,13 @@
       "canonicalId": "src/components/game/terrain.tsx#kindAt",
       "family": "renderer-helper",
       "catalogSources": [
-        "src/components/game/terrain.tsx:175"
+        "src/components/game/terrain.tsx:176"
       ],
       "sourceNames": [
         "kindAt"
       ],
       "rendererLocations": [
-        "src/components/game/terrain.tsx:175"
+        "src/components/game/terrain.tsx:176"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -50368,13 +50619,13 @@
       "canonicalId": "src/components/game/terrain.tsx#paint",
       "family": "renderer-helper",
       "catalogSources": [
-        "src/components/game/terrain.tsx:165"
+        "src/components/game/terrain.tsx:166"
       ],
       "sourceNames": [
         "paint"
       ],
       "rendererLocations": [
-        "src/components/game/terrain.tsx:165"
+        "src/components/game/terrain.tsx:166"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -50434,13 +50685,13 @@
       "canonicalId": "src/components/game/terrain.tsx#smooth01",
       "family": "renderer-helper",
       "catalogSources": [
-        "src/components/game/terrain.tsx:151"
+        "src/components/game/terrain.tsx:152"
       ],
       "sourceNames": [
         "smooth01"
       ],
       "rendererLocations": [
-        "src/components/game/terrain.tsx:151"
+        "src/components/game/terrain.tsx:152"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -50508,13 +50759,13 @@
       "canonicalId": "src/components/game/terrain.tsx#surfaceKindAt",
       "family": "renderer-helper",
       "catalogSources": [
-        "src/components/game/terrain.tsx:179"
+        "src/components/game/terrain.tsx:180"
       ],
       "sourceNames": [
         "surfaceKindAt"
       ],
       "rendererLocations": [
-        "src/components/game/terrain.tsx:179"
+        "src/components/game/terrain.tsx:180"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -50566,13 +50817,13 @@
       "canonicalId": "src/components/game/terrain.tsx#treeGrow",
       "family": "renderer-helper",
       "catalogSources": [
-        "src/components/game/terrain.tsx:146"
+        "src/components/game/terrain.tsx:147"
       ],
       "sourceNames": [
         "treeGrow"
       ],
       "rendererLocations": [
-        "src/components/game/terrain.tsx:146"
+        "src/components/game/terrain.tsx:147"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -52906,6 +53157,7 @@
         "src/components/game/building-meshes.tsx:10",
         "src/components/game/campfire-meshes.tsx:6",
         "src/components/game/cemetery-mist.tsx:5",
+        "src/components/game/colab-wave2-props.tsx:4",
         "src/components/game/crop-meshes.tsx:3",
         "src/components/game/emberdeep-beast.tsx:6",
         "src/components/game/emberdeep-scene.tsx:7",
@@ -52928,7 +53180,7 @@
         "src/components/game/pond-grass.ts:4",
         "src/components/game/sky.tsx:7",
         "src/components/game/spell-effects-mesh.tsx:5",
-        "src/components/game/terrain.tsx:24",
+        "src/components/game/terrain.tsx:25",
         "src/components/game/world-scene.tsx:130",
         "src/components/game/world-scene.tsx:35"
       ],
@@ -52938,6 +53190,7 @@
         "src/components/game/building-meshes.tsx",
         "src/components/game/campfire-meshes.tsx",
         "src/components/game/cemetery-mist.tsx",
+        "src/components/game/colab-wave2-props.tsx",
         "src/components/game/crop-meshes.tsx",
         "src/components/game/emberdeep-beast.tsx",
         "src/components/game/emberdeep-scene.tsx",
@@ -53233,6 +53486,64 @@
       "status": "inventoried",
       "evidence": [
         "src/components/game/cemetery-mist.tsx:59"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
+      "id": "renderer-name:src/components/game/colab-wave2-props.tsx#colab-wave2-props",
+      "canonicalId": "src/components/game/colab-wave2-props.tsx#colab-wave2-props",
+      "family": "renderer-name",
+      "catalogSources": [
+        "src/components/game/colab-wave2-props.tsx:89"
+      ],
+      "sourceNames": [
+        "ColabWave2Props"
+      ],
+      "rendererLocations": [
+        "src/components/game/colab-wave2-props.tsx:89"
+      ],
+      "rendererMapping": "direct AST declaration/name",
+      "surfaces": [
+        "src/components/game/colab-wave2-props.tsx"
+      ],
+      "jsxTags": null,
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/colab-wave2-props.tsx:88"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "present",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/colab-wave2-props.tsx:88"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/components/game/colab-wave2-props.tsx:88"
       ],
       "batchOwner": "phase-0-inventory; future-authoring-unassigned",
       "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
@@ -55098,13 +55409,13 @@
       "canonicalId": "src/components/game/terrain.tsx#authored-field-rocks",
       "family": "renderer-name",
       "catalogSources": [
-        "src/components/game/terrain.tsx:940"
+        "src/components/game/terrain.tsx:942"
       ],
       "sourceNames": [
         "Terrain"
       ],
       "rendererLocations": [
-        "src/components/game/terrain.tsx:940"
+        "src/components/game/terrain.tsx:942"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -55156,13 +55467,13 @@
       "canonicalId": "src/components/game/terrain.tsx#far-horizon-trees",
       "family": "renderer-name",
       "catalogSources": [
-        "src/components/game/terrain.tsx:1135"
+        "src/components/game/terrain.tsx:1137"
       ],
       "sourceNames": [
         "Horizon"
       ],
       "rendererLocations": [
-        "src/components/game/terrain.tsx:1135"
+        "src/components/game/terrain.tsx:1137"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -55214,13 +55525,13 @@
       "canonicalId": "src/components/game/terrain.tsx#lanternwood-soft-canopies",
       "family": "renderer-name",
       "catalogSources": [
-        "src/components/game/terrain.tsx:898"
+        "src/components/game/terrain.tsx:900"
       ],
       "sourceNames": [
         "Terrain"
       ],
       "rendererLocations": [
-        "src/components/game/terrain.tsx:898"
+        "src/components/game/terrain.tsx:900"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -55272,13 +55583,13 @@
       "canonicalId": "src/components/game/terrain.tsx#reedwake-deck-pick",
       "family": "renderer-name",
       "catalogSources": [
-        "src/components/game/terrain.tsx:866"
+        "src/components/game/terrain.tsx:868"
       ],
       "sourceNames": [
         "Terrain"
       ],
       "rendererLocations": [
-        "src/components/game/terrain.tsx:866"
+        "src/components/game/terrain.tsx:868"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -58856,6 +59167,99 @@
       "status": "inventoried",
       "evidence": [
         "src/components/game/chrome/you-drawer.tsx:14"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
+      "id": "renderer:src/components/game/colab-wave2-props.tsx#ColabWave2Props",
+      "canonicalId": "src/components/game/colab-wave2-props.tsx#ColabWave2Props",
+      "family": "renderer",
+      "catalogSources": [
+        "src/components/game/colab-wave2-props.tsx:45"
+      ],
+      "sourceNames": [
+        "ColabWave2Props"
+      ],
+      "rendererLocations": [
+        "src/components/game/colab-wave2-props.tsx:45"
+      ],
+      "rendererMapping": "direct AST declaration/name",
+      "surfaces": [
+        "src/components/game/colab-wave2-props.tsx"
+      ],
+      "jsxTags": [
+        "group",
+        "primitive"
+      ],
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/colab-wave2-props.tsx:45"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:!alive",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/colab-wave2-props.tsx:45"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:!tpl",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/colab-wave2-props.tsx:45"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:phase === \"title\" || phase === \"raising\"",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/colab-wave2-props.tsx:45"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:prev[id] === group",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/colab-wave2-props.tsx:45"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "present",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/colab-wave2-props.tsx:45"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/components/game/colab-wave2-props.tsx:45"
       ],
       "batchOwner": "phase-0-inventory; future-authoring-unassigned",
       "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
@@ -70149,13 +70553,13 @@
       "canonicalId": "src/components/game/terrain.tsx#c00",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/terrain.tsx:169"
+        "src/components/game/terrain.tsx:170"
       ],
       "sourceNames": [
         "c00"
       ],
       "rendererLocations": [
-        "src/components/game/terrain.tsx:169"
+        "src/components/game/terrain.tsx:170"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -70207,13 +70611,13 @@
       "canonicalId": "src/components/game/terrain.tsx#c01",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/terrain.tsx:171"
+        "src/components/game/terrain.tsx:172"
       ],
       "sourceNames": [
         "c01"
       ],
       "rendererLocations": [
-        "src/components/game/terrain.tsx:171"
+        "src/components/game/terrain.tsx:172"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -70265,13 +70669,13 @@
       "canonicalId": "src/components/game/terrain.tsx#c10",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/terrain.tsx:170"
+        "src/components/game/terrain.tsx:171"
       ],
       "sourceNames": [
         "c10"
       ],
       "rendererLocations": [
-        "src/components/game/terrain.tsx:170"
+        "src/components/game/terrain.tsx:171"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -70323,13 +70727,13 @@
       "canonicalId": "src/components/game/terrain.tsx#c11",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/terrain.tsx:172"
+        "src/components/game/terrain.tsx:173"
       ],
       "sourceNames": [
         "c11"
       ],
       "rendererLocations": [
-        "src/components/game/terrain.tsx:172"
+        "src/components/game/terrain.tsx:173"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -70381,13 +70785,13 @@
       "canonicalId": "src/components/game/terrain.tsx#COL_CANOPY",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/terrain.tsx:111"
+        "src/components/game/terrain.tsx:112"
       ],
       "sourceNames": [
         "COL_CANOPY"
       ],
       "rendererLocations": [
-        "src/components/game/terrain.tsx:111"
+        "src/components/game/terrain.tsx:112"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -70439,13 +70843,13 @@
       "canonicalId": "src/components/game/terrain.tsx#COL_FAR",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/terrain.tsx:971"
+        "src/components/game/terrain.tsx:973"
       ],
       "sourceNames": [
         "COL_FAR"
       ],
       "rendererLocations": [
-        "src/components/game/terrain.tsx:971"
+        "src/components/game/terrain.tsx:973"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -70497,13 +70901,13 @@
       "canonicalId": "src/components/game/terrain.tsx#COL_FLOWER_GOLD",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/terrain.tsx:123"
+        "src/components/game/terrain.tsx:124"
       ],
       "sourceNames": [
         "COL_FLOWER_GOLD"
       ],
       "rendererLocations": [
-        "src/components/game/terrain.tsx:123"
+        "src/components/game/terrain.tsx:124"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -70555,13 +70959,13 @@
       "canonicalId": "src/components/game/terrain.tsx#COL_FLOWER_PALE",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/terrain.tsx:124"
+        "src/components/game/terrain.tsx:125"
       ],
       "sourceNames": [
         "COL_FLOWER_PALE"
       ],
       "rendererLocations": [
-        "src/components/game/terrain.tsx:124"
+        "src/components/game/terrain.tsx:125"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -70613,13 +71017,13 @@
       "canonicalId": "src/components/game/terrain.tsx#COL_FLOWER_RUST",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/terrain.tsx:122"
+        "src/components/game/terrain.tsx:123"
       ],
       "sourceNames": [
         "COL_FLOWER_RUST"
       ],
       "rendererLocations": [
-        "src/components/game/terrain.tsx:122"
+        "src/components/game/terrain.tsx:123"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -70671,13 +71075,13 @@
       "canonicalId": "src/components/game/terrain.tsx#COL_GROUND_JUNGLE",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/terrain.tsx:113"
+        "src/components/game/terrain.tsx:114"
       ],
       "sourceNames": [
         "COL_GROUND_JUNGLE"
       ],
       "rendererLocations": [
-        "src/components/game/terrain.tsx:113"
+        "src/components/game/terrain.tsx:114"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -70729,13 +71133,13 @@
       "canonicalId": "src/components/game/terrain.tsx#COL_GROUND_MARSH",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/terrain.tsx:115"
+        "src/components/game/terrain.tsx:116"
       ],
       "sourceNames": [
         "COL_GROUND_MARSH"
       ],
       "rendererLocations": [
-        "src/components/game/terrain.tsx:115"
+        "src/components/game/terrain.tsx:116"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -70787,13 +71191,13 @@
       "canonicalId": "src/components/game/terrain.tsx#COL_GROUND_SAND",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/terrain.tsx:116"
+        "src/components/game/terrain.tsx:117"
       ],
       "sourceNames": [
         "COL_GROUND_SAND"
       ],
       "rendererLocations": [
-        "src/components/game/terrain.tsx:116"
+        "src/components/game/terrain.tsx:117"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -70845,13 +71249,13 @@
       "canonicalId": "src/components/game/terrain.tsx#COL_GROUND_SNOW",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/terrain.tsx:114"
+        "src/components/game/terrain.tsx:115"
       ],
       "sourceNames": [
         "COL_GROUND_SNOW"
       ],
       "rendererLocations": [
-        "src/components/game/terrain.tsx:114"
+        "src/components/game/terrain.tsx:115"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -70903,13 +71307,13 @@
       "canonicalId": "src/components/game/terrain.tsx#COL_GROUND_TAIGA",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/terrain.tsx:112"
+        "src/components/game/terrain.tsx:113"
       ],
       "sourceNames": [
         "COL_GROUND_TAIGA"
       ],
       "rendererLocations": [
-        "src/components/game/terrain.tsx:112"
+        "src/components/game/terrain.tsx:113"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -70961,13 +71365,13 @@
       "canonicalId": "src/components/game/terrain.tsx#COL_MARK",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/terrain.tsx:117"
+        "src/components/game/terrain.tsx:118"
       ],
       "sourceNames": [
         "COL_MARK"
       ],
       "rendererLocations": [
-        "src/components/game/terrain.tsx:117"
+        "src/components/game/terrain.tsx:118"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -71019,13 +71423,13 @@
       "canonicalId": "src/components/game/terrain.tsx#COL_MARK_WOOD",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/terrain.tsx:118"
+        "src/components/game/terrain.tsx:119"
       ],
       "sourceNames": [
         "COL_MARK_WOOD"
       ],
       "rendererLocations": [
-        "src/components/game/terrain.tsx:118"
+        "src/components/game/terrain.tsx:119"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -71077,13 +71481,13 @@
       "canonicalId": "src/components/game/terrain.tsx#COL_SAPLING",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/terrain.tsx:125"
+        "src/components/game/terrain.tsx:126"
       ],
       "sourceNames": [
         "COL_SAPLING"
       ],
       "rendererLocations": [
-        "src/components/game/terrain.tsx:125"
+        "src/components/game/terrain.tsx:126"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -71135,13 +71539,13 @@
       "canonicalId": "src/components/game/terrain.tsx#COL_SHRUB",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/terrain.tsx:119"
+        "src/components/game/terrain.tsx:120"
       ],
       "sourceNames": [
         "COL_SHRUB"
       ],
       "rendererLocations": [
-        "src/components/game/terrain.tsx:119"
+        "src/components/game/terrain.tsx:120"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -71193,13 +71597,13 @@
       "canonicalId": "src/components/game/terrain.tsx#COL_SHRUB_2",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/terrain.tsx:120"
+        "src/components/game/terrain.tsx:121"
       ],
       "sourceNames": [
         "COL_SHRUB_2"
       ],
       "rendererLocations": [
-        "src/components/game/terrain.tsx:120"
+        "src/components/game/terrain.tsx:121"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -71251,13 +71655,13 @@
       "canonicalId": "src/components/game/terrain.tsx#COL_THORN",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/terrain.tsx:121"
+        "src/components/game/terrain.tsx:122"
       ],
       "sourceNames": [
         "COL_THORN"
       ],
       "rendererLocations": [
-        "src/components/game/terrain.tsx:121"
+        "src/components/game/terrain.tsx:122"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -71309,13 +71713,13 @@
       "canonicalId": "src/components/game/terrain.tsx#COL_TUFT",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/terrain.tsx:126"
+        "src/components/game/terrain.tsx:127"
       ],
       "sourceNames": [
         "COL_TUFT"
       ],
       "rendererLocations": [
-        "src/components/game/terrain.tsx:126"
+        "src/components/game/terrain.tsx:127"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -71367,13 +71771,13 @@
       "canonicalId": "src/components/game/terrain.tsx#dummy",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/terrain.tsx:109"
+        "src/components/game/terrain.tsx:110"
       ],
       "sourceNames": [
         "dummy"
       ],
       "rendererLocations": [
-        "src/components/game/terrain.tsx:109"
+        "src/components/game/terrain.tsx:110"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -71425,13 +71829,13 @@
       "canonicalId": "src/components/game/terrain.tsx#ensureColor",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/terrain.tsx:158"
+        "src/components/game/terrain.tsx:159"
       ],
       "sourceNames": [
         "ensureColor"
       ],
       "rendererLocations": [
-        "src/components/game/terrain.tsx:158"
+        "src/components/game/terrain.tsx:159"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -71499,13 +71903,13 @@
       "canonicalId": "src/components/game/terrain.tsx#GROUND_FADE",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/terrain.tsx:128"
+        "src/components/game/terrain.tsx:129"
       ],
       "sourceNames": [
         "GROUND_FADE"
       ],
       "rendererLocations": [
-        "src/components/game/terrain.tsx:128"
+        "src/components/game/terrain.tsx:129"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -71557,13 +71961,13 @@
       "canonicalId": "src/components/game/terrain.tsx#GroundMaterial",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/terrain.tsx:242"
+        "src/components/game/terrain.tsx:243"
       ],
       "sourceNames": [
         "GroundMaterial"
       ],
       "rendererLocations": [
-        "src/components/game/terrain.tsx:242"
+        "src/components/game/terrain.tsx:243"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -71633,13 +72037,13 @@
       "canonicalId": "src/components/game/terrain.tsx#Horizon",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/terrain.tsx:979"
+        "src/components/game/terrain.tsx:981"
       ],
       "sourceNames": [
         "Horizon"
       ],
       "rendererLocations": [
-        "src/components/game/terrain.tsx:979"
+        "src/components/game/terrain.tsx:981"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -71818,13 +72222,13 @@
       "canonicalId": "src/components/game/terrain.tsx#LW_GROUND",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/terrain.tsx:52"
+        "src/components/game/terrain.tsx:53"
       ],
       "sourceNames": [
         "LW_GROUND"
       ],
       "rendererLocations": [
-        "src/components/game/terrain.tsx:52"
+        "src/components/game/terrain.tsx:53"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -71876,13 +72280,13 @@
       "canonicalId": "src/components/game/terrain.tsx#LW_LEAF",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/terrain.tsx:51"
+        "src/components/game/terrain.tsx:52"
       ],
       "sourceNames": [
         "LW_LEAF"
       ],
       "rendererLocations": [
-        "src/components/game/terrain.tsx:51"
+        "src/components/game/terrain.tsx:52"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -71934,13 +72338,13 @@
       "canonicalId": "src/components/game/terrain.tsx#pal",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/terrain.tsx:110"
+        "src/components/game/terrain.tsx:111"
       ],
       "sourceNames": [
         "pal"
       ],
       "rendererLocations": [
-        "src/components/game/terrain.tsx:110"
+        "src/components/game/terrain.tsx:111"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -71992,19 +72396,20 @@
       "canonicalId": "src/components/game/terrain.tsx#Terrain",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/terrain.tsx:317"
+        "src/components/game/terrain.tsx:318"
       ],
       "sourceNames": [
         "Terrain"
       ],
       "rendererLocations": [
-        "src/components/game/terrain.tsx:317"
+        "src/components/game/terrain.tsx:318"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
         "src/components/game/terrain.tsx"
       ],
       "jsxTags": [
+        "ColabWave2Props",
         "GroundMaterial",
         "MeadowFireflies",
         "MeadowTufts",
@@ -72761,13 +73166,13 @@
       "canonicalId": "src/components/game/terrain.tsx#tmp",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/terrain.tsx:173"
+        "src/components/game/terrain.tsx:174"
       ],
       "sourceNames": [
         "tmp"
       ],
       "rendererLocations": [
-        "src/components/game/terrain.tsx:173"
+        "src/components/game/terrain.tsx:174"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -76241,7 +76646,7 @@
         "src/components/game/resource-visuals.ts:10",
         "src/components/game/resource-visuals.ts:3",
         "src/components/game/terrain.tsx:1",
-        "src/components/game/terrain.tsx:48",
+        "src/components/game/terrain.tsx:49",
         "src/components/game/tower-shield.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -76341,7 +76746,7 @@
         "src/components/game/resource-visuals.ts:10",
         "src/components/game/resource-visuals.ts:3",
         "src/components/game/terrain.tsx:1",
-        "src/components/game/terrain.tsx:48",
+        "src/components/game/terrain.tsx:49",
         "src/components/game/tower-shield.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -76474,7 +76879,7 @@
         "src/components/game/resource-visuals.ts:10",
         "src/components/game/resource-visuals.ts:3",
         "src/components/game/terrain.tsx:1",
-        "src/components/game/terrain.tsx:48",
+        "src/components/game/terrain.tsx:49",
         "src/components/game/tower-shield.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -76574,7 +76979,7 @@
         "src/components/game/resource-visuals.ts:10",
         "src/components/game/resource-visuals.ts:3",
         "src/components/game/terrain.tsx:1",
-        "src/components/game/terrain.tsx:48",
+        "src/components/game/terrain.tsx:49",
         "src/components/game/tower-shield.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -76707,7 +77112,7 @@
         "src/components/game/resource-visuals.ts:10",
         "src/components/game/resource-visuals.ts:3",
         "src/components/game/terrain.tsx:1",
-        "src/components/game/terrain.tsx:48",
+        "src/components/game/terrain.tsx:49",
         "src/components/game/tower-shield.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -76807,7 +77212,7 @@
         "src/components/game/resource-visuals.ts:10",
         "src/components/game/resource-visuals.ts:3",
         "src/components/game/terrain.tsx:1",
-        "src/components/game/terrain.tsx:48",
+        "src/components/game/terrain.tsx:49",
         "src/components/game/tower-shield.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -76907,7 +77312,7 @@
         "src/components/game/resource-visuals.ts:10",
         "src/components/game/resource-visuals.ts:3",
         "src/components/game/terrain.tsx:1",
-        "src/components/game/terrain.tsx:48",
+        "src/components/game/terrain.tsx:49",
         "src/components/game/tower-shield.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -77007,7 +77412,7 @@
         "src/components/game/resource-visuals.ts:10",
         "src/components/game/resource-visuals.ts:3",
         "src/components/game/terrain.tsx:1",
-        "src/components/game/terrain.tsx:48",
+        "src/components/game/terrain.tsx:49",
         "src/components/game/tower-shield.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -77107,7 +77512,7 @@
         "src/components/game/resource-visuals.ts:10",
         "src/components/game/resource-visuals.ts:3",
         "src/components/game/terrain.tsx:1",
-        "src/components/game/terrain.tsx:48",
+        "src/components/game/terrain.tsx:49",
         "src/components/game/tower-shield.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -77207,7 +77612,7 @@
         "src/components/game/resource-visuals.ts:10",
         "src/components/game/resource-visuals.ts:3",
         "src/components/game/terrain.tsx:1",
-        "src/components/game/terrain.tsx:48",
+        "src/components/game/terrain.tsx:49",
         "src/components/game/tower-shield.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -77307,7 +77712,7 @@
         "src/components/game/resource-visuals.ts:10",
         "src/components/game/resource-visuals.ts:3",
         "src/components/game/terrain.tsx:1",
-        "src/components/game/terrain.tsx:48",
+        "src/components/game/terrain.tsx:49",
         "src/components/game/tower-shield.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -77407,7 +77812,7 @@
         "src/components/game/resource-visuals.ts:10",
         "src/components/game/resource-visuals.ts:3",
         "src/components/game/terrain.tsx:1",
-        "src/components/game/terrain.tsx:48",
+        "src/components/game/terrain.tsx:49",
         "src/components/game/tower-shield.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -77507,7 +77912,7 @@
         "src/components/game/resource-visuals.ts:10",
         "src/components/game/resource-visuals.ts:3",
         "src/components/game/terrain.tsx:1",
-        "src/components/game/terrain.tsx:48",
+        "src/components/game/terrain.tsx:49",
         "src/components/game/tower-shield.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -77607,7 +78012,7 @@
         "src/components/game/resource-visuals.ts:10",
         "src/components/game/resource-visuals.ts:3",
         "src/components/game/terrain.tsx:1",
-        "src/components/game/terrain.tsx:48",
+        "src/components/game/terrain.tsx:49",
         "src/components/game/tower-shield.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -77740,7 +78145,7 @@
         "src/components/game/resource-visuals.ts:10",
         "src/components/game/resource-visuals.ts:3",
         "src/components/game/terrain.tsx:1",
-        "src/components/game/terrain.tsx:48",
+        "src/components/game/terrain.tsx:49",
         "src/components/game/tower-shield.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -77840,7 +78245,7 @@
         "src/components/game/resource-visuals.ts:10",
         "src/components/game/resource-visuals.ts:3",
         "src/components/game/terrain.tsx:1",
-        "src/components/game/terrain.tsx:48",
+        "src/components/game/terrain.tsx:49",
         "src/components/game/tower-shield.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -77973,7 +78378,7 @@
         "src/components/game/resource-visuals.ts:10",
         "src/components/game/resource-visuals.ts:3",
         "src/components/game/terrain.tsx:1",
-        "src/components/game/terrain.tsx:48",
+        "src/components/game/terrain.tsx:49",
         "src/components/game/tower-shield.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -78106,7 +78511,7 @@
         "src/components/game/resource-visuals.ts:10",
         "src/components/game/resource-visuals.ts:3",
         "src/components/game/terrain.tsx:1",
-        "src/components/game/terrain.tsx:48",
+        "src/components/game/terrain.tsx:49",
         "src/components/game/tower-shield.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -78206,7 +78611,7 @@
         "src/components/game/resource-visuals.ts:10",
         "src/components/game/resource-visuals.ts:3",
         "src/components/game/terrain.tsx:1",
-        "src/components/game/terrain.tsx:48",
+        "src/components/game/terrain.tsx:49",
         "src/components/game/tower-shield.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -78306,7 +78711,7 @@
         "src/components/game/resource-visuals.ts:10",
         "src/components/game/resource-visuals.ts:3",
         "src/components/game/terrain.tsx:1",
-        "src/components/game/terrain.tsx:48",
+        "src/components/game/terrain.tsx:49",
         "src/components/game/tower-shield.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -78505,7 +78910,7 @@
         "src/components/game/resource-visuals.ts:10",
         "src/components/game/resource-visuals.ts:3",
         "src/components/game/terrain.tsx:1",
-        "src/components/game/terrain.tsx:48",
+        "src/components/game/terrain.tsx:49",
         "src/components/game/tower-shield.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -78638,7 +79043,7 @@
         "src/components/game/resource-visuals.ts:10",
         "src/components/game/resource-visuals.ts:3",
         "src/components/game/terrain.tsx:1",
-        "src/components/game/terrain.tsx:48",
+        "src/components/game/terrain.tsx:49",
         "src/components/game/tower-shield.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -78771,7 +79176,7 @@
         "src/components/game/resource-visuals.ts:10",
         "src/components/game/resource-visuals.ts:3",
         "src/components/game/terrain.tsx:1",
-        "src/components/game/terrain.tsx:48",
+        "src/components/game/terrain.tsx:49",
         "src/components/game/tower-shield.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -78871,7 +79276,7 @@
         "src/components/game/resource-visuals.ts:10",
         "src/components/game/resource-visuals.ts:3",
         "src/components/game/terrain.tsx:1",
-        "src/components/game/terrain.tsx:48",
+        "src/components/game/terrain.tsx:49",
         "src/components/game/tower-shield.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -78971,7 +79376,7 @@
         "src/components/game/resource-visuals.ts:10",
         "src/components/game/resource-visuals.ts:3",
         "src/components/game/terrain.tsx:1",
-        "src/components/game/terrain.tsx:48",
+        "src/components/game/terrain.tsx:49",
         "src/components/game/tower-shield.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -79071,7 +79476,7 @@
         "src/components/game/resource-visuals.ts:10",
         "src/components/game/resource-visuals.ts:3",
         "src/components/game/terrain.tsx:1",
-        "src/components/game/terrain.tsx:48",
+        "src/components/game/terrain.tsx:49",
         "src/components/game/tower-shield.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -79171,7 +79576,7 @@
         "src/components/game/resource-visuals.ts:10",
         "src/components/game/resource-visuals.ts:3",
         "src/components/game/terrain.tsx:1",
-        "src/components/game/terrain.tsx:48",
+        "src/components/game/terrain.tsx:49",
         "src/components/game/tower-shield.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -79304,7 +79709,7 @@
         "src/components/game/resource-visuals.ts:10",
         "src/components/game/resource-visuals.ts:3",
         "src/components/game/terrain.tsx:1",
-        "src/components/game/terrain.tsx:48",
+        "src/components/game/terrain.tsx:49",
         "src/components/game/tower-shield.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -79404,7 +79809,7 @@
         "src/components/game/resource-visuals.ts:10",
         "src/components/game/resource-visuals.ts:3",
         "src/components/game/terrain.tsx:1",
-        "src/components/game/terrain.tsx:48",
+        "src/components/game/terrain.tsx:49",
         "src/components/game/tower-shield.tsx:4"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -257537,7 +257942,7 @@
       "rendererLocations": [
         "src/components/game/actions-targets.ts:5",
         "src/components/game/terrain.tsx:1",
-        "src/components/game/terrain.tsx:32",
+        "src/components/game/terrain.tsx:33",
         "src/components/game/vale-map.tsx:1",
         "src/components/game/vale-map.tsx:8"
       ],
@@ -257593,7 +257998,7 @@
       "rendererLocations": [
         "src/components/game/actions-targets.ts:5",
         "src/components/game/terrain.tsx:1",
-        "src/components/game/terrain.tsx:32",
+        "src/components/game/terrain.tsx:33",
         "src/components/game/vale-map.tsx:1",
         "src/components/game/vale-map.tsx:8"
       ],
@@ -257649,7 +258054,7 @@
       "rendererLocations": [
         "src/components/game/actions-targets.ts:5",
         "src/components/game/terrain.tsx:1",
-        "src/components/game/terrain.tsx:32",
+        "src/components/game/terrain.tsx:33",
         "src/components/game/vale-map.tsx:1",
         "src/components/game/vale-map.tsx:8"
       ],
@@ -257705,7 +258110,7 @@
       "rendererLocations": [
         "src/components/game/actions-targets.ts:5",
         "src/components/game/terrain.tsx:1",
-        "src/components/game/terrain.tsx:32",
+        "src/components/game/terrain.tsx:33",
         "src/components/game/vale-map.tsx:1",
         "src/components/game/vale-map.tsx:8"
       ],
@@ -257761,7 +258166,7 @@
       "rendererLocations": [
         "src/components/game/actions-targets.ts:5",
         "src/components/game/terrain.tsx:1",
-        "src/components/game/terrain.tsx:32",
+        "src/components/game/terrain.tsx:33",
         "src/components/game/vale-map.tsx:1",
         "src/components/game/vale-map.tsx:8"
       ],
@@ -257817,7 +258222,7 @@
       "rendererLocations": [
         "src/components/game/actions-targets.ts:5",
         "src/components/game/terrain.tsx:1",
-        "src/components/game/terrain.tsx:32",
+        "src/components/game/terrain.tsx:33",
         "src/components/game/vale-map.tsx:1",
         "src/components/game/vale-map.tsx:8"
       ],
@@ -257873,7 +258278,7 @@
       "rendererLocations": [
         "src/components/game/actions-targets.ts:5",
         "src/components/game/terrain.tsx:1",
-        "src/components/game/terrain.tsx:32",
+        "src/components/game/terrain.tsx:33",
         "src/components/game/vale-map.tsx:1",
         "src/components/game/vale-map.tsx:8"
       ],
@@ -257929,7 +258334,7 @@
       "rendererLocations": [
         "src/components/game/actions-targets.ts:5",
         "src/components/game/terrain.tsx:1",
-        "src/components/game/terrain.tsx:32",
+        "src/components/game/terrain.tsx:33",
         "src/components/game/vale-map.tsx:1",
         "src/components/game/vale-map.tsx:8"
       ],
@@ -257985,7 +258390,7 @@
       "rendererLocations": [
         "src/components/game/actions-targets.ts:5",
         "src/components/game/terrain.tsx:1",
-        "src/components/game/terrain.tsx:32",
+        "src/components/game/terrain.tsx:33",
         "src/components/game/vale-map.tsx:1",
         "src/components/game/vale-map.tsx:8"
       ],
@@ -258041,7 +258446,7 @@
       "rendererLocations": [
         "src/components/game/actions-targets.ts:5",
         "src/components/game/terrain.tsx:1",
-        "src/components/game/terrain.tsx:32",
+        "src/components/game/terrain.tsx:33",
         "src/components/game/vale-map.tsx:1",
         "src/components/game/vale-map.tsx:8"
       ],
@@ -258097,7 +258502,7 @@
       "rendererLocations": [
         "src/components/game/actions-targets.ts:5",
         "src/components/game/terrain.tsx:1",
-        "src/components/game/terrain.tsx:32",
+        "src/components/game/terrain.tsx:33",
         "src/components/game/vale-map.tsx:1",
         "src/components/game/vale-map.tsx:8"
       ],
@@ -258153,7 +258558,7 @@
       "rendererLocations": [
         "src/components/game/actions-targets.ts:5",
         "src/components/game/terrain.tsx:1",
-        "src/components/game/terrain.tsx:32",
+        "src/components/game/terrain.tsx:33",
         "src/components/game/vale-map.tsx:1",
         "src/components/game/vale-map.tsx:8"
       ],
@@ -258209,7 +258614,7 @@
       "rendererLocations": [
         "src/components/game/actions-targets.ts:5",
         "src/components/game/terrain.tsx:1",
-        "src/components/game/terrain.tsx:32",
+        "src/components/game/terrain.tsx:33",
         "src/components/game/vale-map.tsx:1",
         "src/components/game/vale-map.tsx:8"
       ],
@@ -258265,7 +258670,7 @@
       "rendererLocations": [
         "src/components/game/actions-targets.ts:5",
         "src/components/game/terrain.tsx:1",
-        "src/components/game/terrain.tsx:32",
+        "src/components/game/terrain.tsx:33",
         "src/components/game/vale-map.tsx:1",
         "src/components/game/vale-map.tsx:8"
       ],
@@ -270092,7 +270497,7 @@
       ],
       "rendererLocations": [
         "src/components/game/settings-gump.tsx:8",
-        "src/components/game/terrain.tsx:28"
+        "src/components/game/terrain.tsx:29"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
@@ -270144,7 +270549,7 @@
       ],
       "rendererLocations": [
         "src/components/game/settings-gump.tsx:8",
-        "src/components/game/terrain.tsx:28"
+        "src/components/game/terrain.tsx:29"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
@@ -270196,7 +270601,7 @@
       ],
       "rendererLocations": [
         "src/components/game/settings-gump.tsx:8",
-        "src/components/game/terrain.tsx:28"
+        "src/components/game/terrain.tsx:29"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
