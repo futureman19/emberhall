@@ -27,9 +27,17 @@ export function SpellbookGump() {
   return (
     <div className="parchment-panel pointer-events-auto absolute top-16 right-3 max-h-[min(70vh,36rem,calc(100dvh-4rem-var(--corner-clear)))] w-[min(100%-1.5rem,22rem)] overflow-auto rounded-[var(--radius-lg)] border border-amber-900/60 bg-bg/92 p-4 shadow-[0_12px_32px_rgba(0,0,0,0.55)] md:right-[68px]">
       <HubTabBar active="book" />
-      <p className="font-display text-sm text-fg">Spellbook</p>
+      <div className="flex items-center justify-between gap-2">
+        <p className="font-display text-sm text-fg">Spellbook</p>
+        <span className="rounded bg-[#1a222c] px-2 py-0.5 text-[11px] font-medium text-sky-300 tabular-nums">
+          Mana {Math.floor(mana)}/{max}
+        </span>
+      </div>
+      <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-[#1c1814]">
+        <div className="h-full bg-sky-400 transition-all duration-200" style={{ width: `${Math.min(100, Math.round((mana / Math.max(1, max)) * 100))}%` }} />
+      </div>
       <p className="mt-2 text-pretty text-xs leading-relaxed text-muted">
-        Dust from the pack. Mana {Math.floor(mana)}/{max}. The words take or they do not. The moons still hold.
+        Dust from the pack. The words take or they do not. The moons still hold.
       </p>
       <p className="mt-1 text-pretty text-xs leading-relaxed text-muted">
         The vale keeps its own dust: moss in the fen, mandrake in the pines, ginseng in the meadows, ash in the east sands, pearls where the water curls. Pluck them wild — a seed may follow home.

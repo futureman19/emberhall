@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { ItemIcon } from "@/components/game/item-icon";
 import { COMMISSIONS, COMMISSION_HOURS } from "@/game/commissions";
 import { ITEM_META } from "@/game/catalog";
 import { useGame } from "@/game/store";
@@ -40,9 +41,31 @@ export function CommissionTracker() {
   const t = COMMISSIONS.find((t) => t.id === state?.templateId);
   if (obscured || state?.status !== "active" || !t) return null;
   const keeper = snap.people.find((p) => p.id === state.npcId);
-  return <aside data-testid="commission-tracker" className="hud-glass absolute bottom-24 left-3 max-w-60 rounded-[var(--radius-md)] px-3 py-2 text-xs sm:top-20 sm:bottom-auto">
-    <p className="font-display text-gold">Commission · {remaining(state.expiresAt, snap.hour)}</p>
-    <p className="mt-1 text-fg">{Math.min(snap.player?.pack[t.item] ?? 0, t.quantity)}/{t.quantity} {ITEM_META[t.item].label} → {keeper?.name ?? "Keeper"}</p>
-    <p className="mt-1 text-muted">{t.reward} gold on delivery</p>
-  </aside>;
+  const held = Math.min(snap.player?.pack[t.item] ?? 0, t.quantity);
+  const pct = Math.min(100, Math.round((held / Math.max(1, t.quantity)) * 100));
+  return (
+    <aside
+      data-testid="commission-tracker"
+      className="pointer-events-auto absolute bottom-24 left-3 max-w-64 rounded-[var(--radius-md)] border border-amber-900/60 bg-[#191511]/92 px-3 py-2.5 text-xs shadow-[inset_0_1px_0_rgba(255,215,150,0.12),0_8px_20px_rgba(0,0,0,0.45)] backdrop-blur-sm sm:top-20 sm:bottom-auto"
+    >
+      <div className="flex items-center justify-between gap-2">
+        <span className="font-display text-gold">Journal · {remaining(state.expiresAt, snap.hour)}</span>
+        <span className="rounded bg-amber-950/80 px-1.5 py-0.5 text-[10px] font-medium text-gold tabular-nums">{t.reward}g</span>
+      </div>
+      <div className="mt-1.5 flex items-center gap-2">
+        <span className="grid size-8 shrink-0 place-items-center rounded-[var(--radius-xs)] border border-amber-900/50 bg-[#241d17]">
+          <ItemIcon id={t.item} className="size-6" />
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="truncate font-medium text-fg">{ITEM_META[t.item].label}</p>
+          <p className="text-[11px] text-muted tabular-nums">
+            {held}/{t.quantity} → {keeper?.name ?? "Keeper"}
+          </p>
+        </div>
+      </div>
+      <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#2a221b]">
+        <div className="h-full bg-gold transition-all duration-200" style={{ width: `${pct}%` }} />
+      </div>
+    </aside>
+  );
 }

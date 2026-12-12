@@ -160,7 +160,24 @@ export function CraftGump() {
     <div className="craft-panel pointer-events-auto absolute top-16 right-3 z-20 flex max-h-[min(70vh,36rem,calc(100dvh-4rem-var(--corner-clear)))] w-[min(100%-1.5rem,22rem)] flex-col overflow-hidden rounded-[var(--radius-lg)] border border-amber-900/60 bg-bg shadow-[0_12px_32px_rgba(0,0,0,0.55)] md:right-[68px]">
       <div role="region" aria-label="Crafting work" tabIndex={0} className="craft-scroll min-h-0 overflow-y-auto overscroll-contain p-4">
       <HubTabBar active="craft" />
-      <p className="font-display text-sm text-fg">Work</p>
+      <div className="flex items-center justify-between gap-2">
+        <p className="font-display text-sm text-fg">Crafting &amp; Work</p>
+        <div className="flex flex-wrap gap-1" aria-label="Nearby stations">
+          {(["bench", "forge", "loom", "alchemy", "fire"] as const).map((st) => (
+            <span
+              key={st}
+              className={cn(
+                "rounded px-1.5 py-0.5 text-[10px] capitalize",
+                here.has(st)
+                  ? "border border-gold/60 bg-[#2d2318] font-medium text-gold"
+                  : "border border-border/50 bg-[#1a1612] text-muted/50",
+              )}
+            >
+              {st}
+            </span>
+          ))}
+        </div>
+      </div>
       <p className="mt-2 text-pretty text-xs leading-relaxed text-muted">
         Wood at the yard. Iron at a forge. Tailoring now needs a loom; potions an alchemy bench. Build stations from Hold → Work.
       </p>

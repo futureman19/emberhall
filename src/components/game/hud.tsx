@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { CombatCluster } from "@/components/game/chrome/combat-cluster";
 import { CornerCluster } from "@/components/game/chrome/corner-cluster";
 import { UtilityCluster } from "@/components/game/chrome/utility-cluster";
+import { HubTabBar } from "@/components/game/chrome/hub-tab-bar";
 import { VitalsChip } from "@/components/game/chrome/vitals-chip";
 import { DockedMinimap } from "@/components/game/chrome/docked-minimap";
 import { cornerClearance } from "@/components/game/chrome/frame";
@@ -362,7 +363,12 @@ function SidePanel() {
       {panel === "journal" && <JournalPanel />}
       {panel === "vale" && <ValeChart />}
       {panel === "roster" && <RosterPanel />}
-      {panel === "build" && <HoldPanel />}
+      {panel === "build" && (
+        <>
+          <HubTabBar active="build" />
+          <HoldPanel />
+        </>
+      )}
     </DrawerShell>
   );
 }
