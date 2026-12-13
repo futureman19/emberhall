@@ -206,6 +206,12 @@ export function buildingAt(world: World, tx: number, ty: number, reach = 2.8) {
   return best;
 }
 
+export const KAYKIT_CRAFT_HUBS: readonly { id: string; x: number; z: number; station: Station; label: string }[] = [
+  { id: "eh-blacksmith", x: 256 + 15.5, z: 292 + 1.5, station: "forge", label: "Emberhall Blacksmith" },
+  { id: "os-lumbermill", x: 248 - 6.0, z: 148 - 4.0, station: "bench", label: "Oakstand Lumbermill" },
+  { id: "if-mine", x: 420 + 3.5, z: 268 - 10.5, station: "forge", label: "Ironfold Mine Smelter" },
+];
+
 export function stationsHere(world: World, actorId?: string): Station[] {
   const p = actorBody(world, actorId);
   if (!p) return [];
@@ -214,6 +220,9 @@ export function stationsHere(world: World, actorId?: string): Station[] {
     const st = stationOf(b.kind);
     if (!st) continue;
     if (dist(world, b.tx, b.ty, actorId) <= craftReach(b.kind)) out.add(st);
+  }
+  for (const hub of KAYKIT_CRAFT_HUBS) {
+    if (Math.hypot(p.x - hub.x, p.z - hub.z) <= 6.5) out.add(hub.station);
   }
   if (litFireNear(world, actorId)) out.add("fire");
   for (const st of stationsFromPieces(world, actorId)) out.add(st);

@@ -2,8 +2,13 @@ import { useEffect, useState } from "react";
 import { Group, Mesh, MeshStandardMaterial } from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { COURT, GATE } from "../../game/atlas.ts";
+import { commandWalk } from "../../game/player.ts";
+import { KAYKIT_CRAFT_HUBS } from "../../game/craft.ts";
 import { groundY } from "../../game/height.ts";
 import { getWorld } from "../../game/live.ts";
+import { useGame } from "../../game/store.ts";
+
+const CRAFT_HUB_BY_ID = new Map(KAYKIT_CRAFT_HUBS.map((h) => [h.id, h]));
 
 type WorldPropSpec = {
   id: string;
@@ -188,6 +193,7 @@ function loadProp(file: string): Promise<Group> {
 
 export function KayKitWorldProps() {
   const [items, setItems] = useState<{ spec: WorldPropSpec; scene: Group; y: number }[]>([]);
+  const [hoveredHubId, setHoveredHubId] = useState<string | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -210,15 +216,52 @@ export function KayKitWorldProps() {
   if (items.length === 0) return null;
   return (
     <group name="kaykit-world-props">
-      {items.map(({ spec, scene, y }) => (
-        <primitive
-          key={spec.id}
-          object={scene}
-          position={[spec.x, y, spec.z]}
-          rotation={[0, spec.rotY, 0]}
-          scale={spec.scale}
-        />
-      ))}
+      {items.map(({ spec, scene, y }) => {
+        const hub = CRAFT_HUB_BY_ID.get(spec.id);
+        if (!hub) {
+          return (
+            <primitive
+              key={spec.id}
+              object={scene}
+              position={[spec.x, y, spec.z]}
+              rotation={[0, spec.rotY, 0]}
+              scale={spec.scale}
+            />
+          );
+        }
+        const hovered = hoveredHubId === spec.id;
+        return (
+          <group
+            key={spec.id}
+            position={[spec.x, y, spec.z]}
+            onPointerOver={(e) => {
+              e.stopPropagation();
+              setHoveredHubId(spec.id);
+              document.body.style.cursor = "pointer";
+            }}
+            onPointerOut={() => {
+              setHoveredHubId((cur) => (cur === spec.id ? null : cur));
+              document.body.style.cursor = "";
+            }}
+            onClick={(e) => {
+              e.stopPropagation();
+              const w = getWorld();
+              const self = w.people.find((p) => p.isPlayer);
+              if (self && Math.hypot(self.x - hub.x, self.z - hub.z) <= 6.5) {
+                useGame.getState().openCraftGump();
+              } else {
+                commandWalk(w, Math.round(hub.x), Math.round(hub.z));
+              }
+            }}
+          >
+            <primitive object={scene} rotation={[0, spec.rotY, 0]} scale={spec.scale} />
+            <mesh position={[0, 0.08, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+              <ringGeometry args={[2.1, 2.55, 32]} />
+              <meshBasicMaterial color="#e8b85c" transparent opacity={hovered ? 0.85 : 0.35} />
+            </mesh>
+          </group>
+        );
+      })}
     </group>
   );
 }
