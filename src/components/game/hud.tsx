@@ -231,61 +231,55 @@ function TitleOverlay() {
     };
   }, []);
   return (
-    <div className="absolute inset-0 z-50 flex items-center justify-center bg-[radial-gradient(ellipse_at_center,rgba(38,28,18,0.38)_0%,rgba(15,12,9,0.88)_100%)] p-4 pb-16 md:pb-24">
-      <div className="relative w-full max-w-lg overflow-hidden rounded-2xl border-2 border-[#c9a36a]/75 bg-gradient-to-b from-[#26201a]/95 via-[#1d1814]/96 to-[#15110e]/98 p-7 shadow-[0_28px_90px_rgba(0,0,0,0.72),inset_0_1px_0_rgba(255,228,176,0.2)] backdrop-blur-md">
-        {/* warm hearth glow + corner brass rivets */}
-        <div className="pointer-events-none absolute -top-24 left-1/2 h-48 w-80 -translate-x-1/2 rounded-full bg-[#e8b96a]/15 blur-3xl" />
-        <span className="pointer-events-none absolute top-2.5 left-2.5 size-2 rounded-full border border-[#e8b96a]/80 bg-[#7a5a2c]" />
-        <span className="pointer-events-none absolute top-2.5 right-2.5 size-2 rounded-full border border-[#e8b96a]/80 bg-[#7a5a2c]" />
-        <span className="pointer-events-none absolute bottom-2.5 left-2.5 size-2 rounded-full border border-[#e8b96a]/80 bg-[#7a5a2c]" />
-        <span className="pointer-events-none absolute right-2.5 bottom-2.5 size-2 rounded-full border border-[#e8b96a]/80 bg-[#7a5a2c]" />
+    <div className="pointer-events-none absolute inset-0 z-50 flex flex-col justify-end bg-gradient-to-t from-[#120d09]/92 via-[#120d09]/40 to-transparent p-5 pb-10 sm:p-8 sm:pb-14">
+      <div className="pointer-events-auto relative mx-auto w-full max-w-2xl">
+        {/* warm hearth horizon glow */}
+        <div className="pointer-events-none absolute -top-20 left-1/2 h-40 w-[28rem] -translate-x-1/2 rounded-full bg-[#e8b96a]/18 blur-3xl" />
 
         <div className="relative text-center">
-          <div className="mx-auto mb-3 grid size-14 place-items-center rounded-xl border border-[#c9a36a]/65 bg-gradient-to-b from-[#33291f] to-[#1e1812] shadow-[0_0_24px_rgba(232,185,106,0.2),inset_0_1px_0_rgba(255,228,176,0.2)]">
+          <div className="mx-auto mb-3 inline-flex items-center gap-2.5 rounded-full border border-[#e8b96a]/45 bg-[#1b1510]/80 px-3.5 py-1.5 backdrop-blur-md shadow-[0_4px_20px_rgba(0,0,0,0.45)]">
             <img
               src="/art/rpg-icons/skills/hud_worldmap.png"
               alt=""
               aria-hidden
               draggable={false}
-              className="size-9 object-contain"
+              className="size-4 object-contain"
             />
+            <span className="font-display text-[10px] font-medium tracking-[0.32em] text-[#e8b96a] uppercase">
+              The Vale Remembers
+            </span>
           </div>
-          <div className="flex items-center justify-center gap-3">
-            <span className="h-px w-8 bg-gradient-to-r from-transparent to-[#c9a36a]/75" />
-            <p className="font-display text-[11px] tracking-[0.32em] text-[#e8b96a] uppercase">The vale remembers</p>
-            <span className="h-px w-8 bg-gradient-to-l from-transparent to-[#c9a36a]/75" />
-          </div>
-          <h1 className="mt-2 font-display text-4xl font-semibold tracking-[0.1em] text-balance text-[#f7eedc] drop-shadow-[0_3px_12px_rgba(0,0,0,0.8)] md:text-5xl">
+
+          <h1 className="font-display text-5xl font-semibold tracking-[0.14em] text-[#fbf3e4] uppercase drop-shadow-[0_6px_28px_rgba(0,0,0,0.9)] sm:text-6xl">
             Emberhall
           </h1>
-          <p className="mx-auto mt-3 max-w-md text-pretty text-sm leading-relaxed text-[#cfc6b4]">
-            You walk a country, not a yard. Dirt from Ridgewatch to Brinegate. Click the ground — or a name on the map —
-            and walk. Skills rise by using them. The woods do not wait.
+          <p className="mx-auto mt-2.5 max-w-lg text-pretty text-sm leading-relaxed text-[#e0d6c4]/90 drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)] sm:text-[15px]">
+            A living medieval vale from Ridgewatch to Brinegate. Forge your hall, trade with the towns, and walk the wilds.
           </p>
 
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-1.5 text-[11px] font-medium text-[#e6d8bd]">
-            <span className="rounded-full border border-[#c9a36a]/35 bg-[#2a221b]/80 px-2.5 py-1">Open Vale</span>
-            <span className="rounded-full border border-[#c9a36a]/35 bg-[#2a221b]/80 px-2.5 py-1">Craft &amp; Build</span>
-            <span className="rounded-full border border-[#c9a36a]/35 bg-[#2a221b]/80 px-2.5 py-1">19 Living Skills</span>
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-[11px] font-medium text-[#eddcc0]">
+            <span className="rounded-full border border-[#c9a36a]/40 bg-[#1a1410]/75 px-3 py-1 backdrop-blur-sm">Open 3D Vale</span>
+            <span className="rounded-full border border-[#c9a36a]/40 bg-[#1a1410]/75 px-3 py-1 backdrop-blur-sm">Craft &amp; Build</span>
+            <span className="rounded-full border border-[#c9a36a]/40 bg-[#1a1410]/75 px-3 py-1 backdrop-blur-sm">19 Living Skills</span>
           </div>
         </div>
 
         {startError && (
           <p
             role="alert"
-            className="mt-4 rounded-lg border border-accent/60 bg-accent/15 px-3.5 py-2.5 text-pretty text-sm leading-relaxed text-fg"
+            className="mx-auto mt-4 max-w-md rounded-lg border border-accent/60 bg-[#221612]/90 px-3.5 py-2.5 text-center text-pretty text-sm leading-relaxed text-fg backdrop-blur-md"
           >
             {startError} Please try again.
           </p>
         )}
 
-        <div className="relative mt-6 flex flex-col gap-2.5">
+        <div className="relative mx-auto mt-6 max-w-md">
           {confirmNew ? (
             <div
               role="alertdialog"
               aria-labelledby="replace-hall-title"
               aria-describedby="replace-hall-desc"
-              className="rounded-xl border border-[#c9a36a]/45 bg-[#191410]/90 p-4"
+              className="rounded-2xl border border-[#c9a36a]/55 bg-[#191410]/95 p-5 shadow-[0_20px_60px_rgba(0,0,0,0.8)] backdrop-blur-md"
               onKeyDown={(e) => {
                 if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); cancelNew(); }
               }}
@@ -301,7 +295,7 @@ function TitleOverlay() {
                 <button
                   ref={keepButton}
                   type="button"
-                  className="h-12 w-full rounded-lg border border-[#e8b96a] bg-gradient-to-b from-[#d8ad66] to-[#a97c38] text-sm font-semibold tracking-wide text-[#1c150e] shadow-[inset_0_1px_0_rgba(255,244,214,0.5)] transition-transform hover:brightness-105 active:scale-[0.99]"
+                  className="h-12 w-full rounded-xl border border-[#e8b96a] bg-gradient-to-b from-[#dfb56c] to-[#a97c38] text-sm font-semibold tracking-wide text-[#1c150e] shadow-[inset_0_1px_0_rgba(255,244,214,0.55)] transition-transform hover:brightness-105 active:scale-[0.99]"
                   onClick={cancelNew}
                 >
                   Keep my hall
@@ -309,7 +303,7 @@ function TitleOverlay() {
                 <button
                   type="button"
                   disabled={busy}
-                  className="h-12 w-full rounded-lg border border-[#a85a42]/70 bg-[#2a1c17] text-sm font-medium text-[#f2d6cc] transition-colors hover:bg-[#38231c]"
+                  className="h-12 w-full rounded-xl border border-[#a85a42]/70 bg-[#2a1c17] text-sm font-medium text-[#f2d6cc] transition-colors hover:bg-[#38231c]"
                   onClick={() => {
                     if (busy) return;
                     setConfirmNew(false);
@@ -322,13 +316,13 @@ function TitleOverlay() {
               </div>
             </div>
           ) : (
-            <>
+            <div className="flex flex-col gap-2.5 sm:flex-row">
               {hasSave && (
                 <button
                   type="button"
                   data-start="continue"
                   disabled={busy}
-                  className="h-14 w-full rounded-lg border-2 border-[#e8b96a] bg-gradient-to-b from-[#d9ae68] to-[#a87b37] font-display text-base font-semibold tracking-[0.1em] text-[#1c150e] uppercase shadow-[0_6px_22px_rgba(232,185,106,0.28),inset_0_1px_0_rgba(255,244,214,0.6)] transition-transform hover:brightness-105 active:scale-[0.99] disabled:opacity-60"
+                  className="h-14 flex-1 rounded-xl border-2 border-[#e8b96a] bg-gradient-to-b from-[#e0b86e] to-[#a77832] px-6 font-display text-base font-semibold tracking-[0.12em] text-[#1a130c] uppercase shadow-[0_8px_28px_rgba(232,185,106,0.35),inset_0_1px_0_rgba(255,244,214,0.6)] transition-all hover:brightness-105 active:scale-[0.99] disabled:opacity-60"
                   onClick={() => requestStart(false)}
                 >
                   {busy ? "Opening…" : "Continue"}
@@ -341,17 +335,19 @@ function TitleOverlay() {
                 disabled={busy}
                 className={
                   hasSave
-                    ? "h-12 w-full rounded-lg border border-[#c9a36a]/45 bg-[#251e18] font-display text-sm font-medium tracking-[0.1em] text-[#efe5d2] uppercase transition-colors hover:border-[#e8b96a]/80 hover:bg-[#2f261e] disabled:opacity-60"
-                    : "h-14 w-full rounded-lg border-2 border-[#e8b96a] bg-gradient-to-b from-[#d9ae68] to-[#a87b37] font-display text-base font-semibold tracking-[0.1em] text-[#1c150e] uppercase shadow-[0_6px_22px_rgba(232,185,106,0.28),inset_0_1px_0_rgba(255,244,214,0.6)] transition-transform hover:brightness-105 active:scale-[0.99] disabled:opacity-60"
+                    ? "h-14 rounded-xl border border-[#c9a36a]/55 bg-[#1a1410]/85 px-6 font-display text-sm font-medium tracking-[0.12em] text-[#efe5d2] uppercase backdrop-blur-md transition-colors hover:border-[#e8b96a] hover:bg-[#261e17] disabled:opacity-60"
+                    : "h-14 w-full rounded-xl border-2 border-[#e8b96a] bg-gradient-to-b from-[#e0b86e] to-[#a77832] px-6 font-display text-base font-semibold tracking-[0.14em] text-[#1a130c] uppercase shadow-[0_10px_32px_rgba(232,185,106,0.38),inset_0_1px_0_rgba(255,244,214,0.6)] transition-all hover:brightness-105 active:scale-[0.99] disabled:opacity-60"
                 }
                 onClick={() => requestStart(true)}
               >
-                {busy ? "Raising…" : "New hall"}
+                {busy ? "Raising…" : hasSave ? "New Hall" : "Enter the Vale"}
               </button>
-            </>
+            </div>
           )}
-          <div className="mt-2 border-t border-[#c9a36a]/20 pt-3">
-            <SoundToggles className="justify-center" />
+          <div className="mt-4 flex justify-center">
+            <div className="rounded-full border border-[#c9a36a]/25 bg-[#16110d]/70 px-3 py-1 backdrop-blur-sm">
+              <SoundToggles className="justify-center" />
+            </div>
           </div>
         </div>
       </div>

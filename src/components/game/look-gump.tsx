@@ -31,7 +31,6 @@ const ROLE_ICON: Record<ClassId, string> = {
   merchant: "/art/rpg-icons/skills/hud_worldmap.png",
 };
 
-const STEPS = ["A name", "A calling", "A reflection"] as const;
 const CLASSES = Object.keys(CLASS_META) as ClassId[];
 
 function SwatchRow({
@@ -74,7 +73,6 @@ function SwatchRow({
 }
 
 export function LookGump({ onDone }: { onDone: (choice: LookChoice) => void }) {
-  const [step, setStep] = useState(0);
   const [name, setName] = useState(() => personName(Math.random));
   const [cls, setCls] = useState<ClassId>("ranger");
   const [skin, setSkin] = useState("#c9c3b6");
@@ -95,7 +93,6 @@ export function LookGump({ onDone }: { onDone: (choice: LookChoice) => void }) {
   const crafted = listParts();
   const wornParts = partsById(partIds);
   const trimmed = name.trim();
-  const last = step === STEPS.length - 1;
 
   const finish = () =>
     onDone({
@@ -104,88 +101,99 @@ export function LookGump({ onDone }: { onDone: (choice: LookChoice) => void }) {
       look: { schema: LOOK_SCHEMA, cls, skin, hairStyle, hairColor, garb, parts: partIds.length ? partIds : undefined },
     });
 
+  const [tab, setTab] = useState<"calling" | "appearance">("calling");
+
   return (
     <div
-      className="fixed inset-0 z-[90] flex items-center justify-center bg-[radial-gradient(ellipse_at_center,rgba(36,28,20,0.72)_0%,rgba(12,9,7,0.92)_100%)] p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-[90] flex items-center justify-center bg-[radial-gradient(ellipse_at_center,rgba(32,24,16,0.68)_0%,rgba(10,8,6,0.92)_100%)] p-3 backdrop-blur-md sm:p-6"
       data-testid="look-gump"
     >
-      <div className="relative flex max-h-[calc(100dvh-2rem)] w-full max-w-4xl flex-col gap-6 overflow-y-auto overscroll-contain rounded-2xl border-2 border-[#c9a36a]/70 bg-gradient-to-b from-[#26201a] via-[#1d1814] to-[#15110e] p-6 shadow-[0_28px_90px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,228,176,0.18)] sm:flex-row md:p-7">
-        {/* the mirror — always watching, and it answers to fingers */}
-        <div className="order-first flex w-full shrink-0 flex-col sm:order-none sm:h-auto sm:w-64">
-          <div className="relative h-[clamp(7rem,32dvh,13rem)] min-h-0 shrink-0 overflow-hidden rounded-xl border-2 border-[#c9a36a]/60 bg-[radial-gradient(circle_at_50%_35%,#352a1f_0%,#18130f_78%)] shadow-[inset_0_0_30px_rgba(0,0,0,0.65)] sm:h-[clamp(14rem,56dvh,22rem)]">
+      <div className="relative flex max-h-[calc(100dvh-1.5rem)] w-full max-w-5xl flex-col overflow-hidden rounded-3xl border border-[#c9a36a]/65 bg-gradient-to-br from-[#231c16] via-[#1a1511] to-[#120e0b] shadow-[0_32px_100px_rgba(0,0,0,0.82),inset_0_1px_0_rgba(255,228,176,0.22)] sm:flex-row">
+        {/* Left: Illuminated Hero Pedestal Stage */}
+        <div className="relative flex w-full shrink-0 flex-col border-b border-[#c9a36a]/25 bg-[radial-gradient(circle_at_50%_38%,#3a2c1e_0%,#19130e_72%,#110d0a_100%)] sm:w-[44%] sm:border-r sm:border-b-0">
+          <div className="pointer-events-none absolute top-4 left-4 z-10 flex items-center gap-2 rounded-full border border-[#e8b96a]/35 bg-[#15100c]/75 px-3 py-1 backdrop-blur-sm">
+            <span className="size-1.5 rounded-full bg-[#e8b96a]" />
+            <span className="font-display text-[10px] tracking-[0.26em] text-[#e8b96a] uppercase">The Looking Glass</span>
+          </div>
+
+          <div className="relative h-[clamp(11rem,34dvh,16rem)] w-full flex-1 sm:h-auto sm:min-h-[28rem]">
             <LookPreview look={preview} parts={wornParts} />
           </div>
-          <div className="mt-3 shrink-0 rounded-xl border border-[#c9a36a]/30 bg-[#191410]/85 px-3 py-2.5 text-center">
-            <div className="font-display text-lg font-medium text-[#f5ebd6]">{trimmed || "…"}</div>
-            <div className="mt-1 inline-flex items-center gap-1.5 rounded-full border border-[#c9a36a]/35 bg-[#261f18] px-2.5 py-0.5 text-xs font-medium" style={{ color: CLASS_META[cls].color }}>
-              <img src={ROLE_ICON[cls]} alt="" aria-hidden draggable={false} className="size-3.5 object-contain" />
-              {CLASS_META[cls].label}
+
+          {/* Floating Hero Nameplate */}
+          <div className="relative z-10 border-t border-[#c9a36a]/20 bg-gradient-to-t from-[#120e0b]/95 via-[#17120e]/85 to-transparent px-5 py-4 text-center">
+            <div className="font-display text-2xl font-semibold tracking-wide text-[#fbf2e1]">
+              {trimmed || "Unnamed Traveler"}
             </div>
-            <div className="mt-1.5 text-[10px] tracking-wide text-[#9e9484] italic">Drag the mirror to turn them.</div>
+            <div className="mt-1.5 flex items-center justify-center gap-2">
+              <span
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#c9a36a]/45 bg-[#231c15] px-3 py-0.5 text-xs font-medium"
+                style={{ color: CLASS_META[cls].color }}
+              >
+                <img src={ROLE_ICON[cls]} alt="" aria-hidden draggable={false} className="size-3.5 object-contain" />
+                {CLASS_META[cls].label}
+              </span>
+              <span className="text-[11px] text-[#9e9484] italic">Drag to rotate</span>
+            </div>
           </div>
         </div>
 
-        <div className="flex min-w-0 flex-1 flex-col">
-          {/* header + clickable step pills */}
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#c9a36a]/25 pb-3">
-            <div>
-              <div className="font-display text-[11px] tracking-[0.3em] text-[#e8b96a] uppercase">
-                The Looking Glass
-              </div>
-              <h2 className="mt-0.5 font-display text-xl text-[#f5ebd6]">{STEPS[step]}</h2>
-            </div>
-            <div className="flex items-center gap-1.5">
-              {STEPS.map((s, i) => (
-                <button
-                  key={s}
-                  type="button"
-                  onClick={() => setStep(i)}
-                  className={`rounded-full border px-2.5 py-1 text-[11px] font-medium transition-colors ${
-                    i === step
-                      ? "border-[#e8b96a] bg-[#e8b96a]/15 text-[#f7e7c4]"
-                      : i < step
-                        ? "border-[#c9a36a]/45 bg-[#261f18] text-[#d4c6ae]"
-                        : "border-[#3a322c] bg-[#191511] text-[#8a8072]"
-                  }`}
-                >
-                  {i + 1}. {s}
-                </button>
-              ))}
+        {/* Right: Unified Character Ledger */}
+        <div className="flex min-w-0 flex-1 flex-col overflow-y-auto overscroll-contain p-5 sm:p-6">
+          {/* Name Input Bar */}
+          <div>
+            <label className="font-display text-[10px] tracking-[0.26em] text-[#c9a36a] uppercase">
+              Character Name
+            </label>
+            <div className="mt-1.5 flex items-center gap-2">
+              <input
+                value={name}
+                onChange={(e) => setName(e.target.value.slice(0, 24))}
+                data-testid="look-name"
+                className="w-full rounded-xl border border-[#c9a36a]/40 bg-[#120e0b]/90 px-4 py-2.5 font-display text-lg text-[#f7eedc] outline-none transition-colors focus:border-[#e8b96a]"
+                placeholder="Speak your name"
+              />
+              <button
+                type="button"
+                data-testid="look-dice"
+                title="Roll a traditional Vale name"
+                onClick={() => setName(personName(Math.random))}
+                className="grid size-11 shrink-0 place-items-center rounded-xl border border-[#c9a36a]/50 bg-[#261e16] text-xl text-[#e8b96a] transition-colors hover:border-[#e8b96a] hover:bg-[#32271d]"
+              >
+                ⚄
+              </button>
             </div>
           </div>
 
-          <div className="mt-5 min-h-60 flex-1">
-            {step === 0 && (
-              <div className="rounded-xl border border-[#c9a36a]/25 bg-[#1a1511]/85 p-5">
-                <p className="font-serif text-base leading-relaxed text-[#dfd5c3]">
-                  The glass does not ask where you came from. Only what the vale should call you.
-                </p>
-                <div className="mt-5 flex items-center gap-2.5">
-                  <input
-                    value={name}
-                    onChange={(e) => setName(e.target.value.slice(0, 24))}
-                    data-testid="look-name"
-                    className="w-full rounded-lg border-2 border-[#c9a36a]/40 bg-[#120e0b] px-4 py-2.5 font-display text-lg text-[#f5ebd6] outline-none transition-colors focus:border-[#e8b96a]"
-                    placeholder="Speak your name"
-                  />
-                  <button
-                    type="button"
-                    data-testid="look-dice"
-                    title="Let the vale name you"
-                    onClick={() => setName(personName(Math.random))}
-                    className="grid size-12 shrink-0 place-items-center rounded-lg border border-[#c9a36a]/55 bg-[#2a2118] text-xl text-[#e8b96a] transition-colors hover:border-[#e8b96a] hover:bg-[#35291e]"
-                  >
-                    ⚄
-                  </button>
-                </div>
-                <p className="mt-3 text-xs text-[#9c9282]">
-                  Up to 24 letters. Roll the die for a traditional Vale name.
-                </p>
-              </div>
-            )}
+          {/* Section Switcher */}
+          <div className="mt-4 flex gap-2 border-b border-[#c9a36a]/20 pb-3">
+            <button
+              type="button"
+              onClick={() => setTab("calling")}
+              className={`flex-1 rounded-xl border py-2 font-display text-xs font-medium tracking-[0.16em] uppercase transition-all ${
+                tab === "calling"
+                  ? "border-[#e8b96a] bg-[#e8b96a]/15 text-[#fbf0d9]"
+                  : "border-[#3a322c] bg-[#18130f] text-[#9e9382] hover:border-[#c9a36a]/50"
+              }`}
+            >
+              1. Calling
+            </button>
+            <button
+              type="button"
+              onClick={() => setTab("appearance")}
+              className={`flex-1 rounded-xl border py-2 font-display text-xs font-medium tracking-[0.16em] uppercase transition-all ${
+                tab === "appearance"
+                  ? "border-[#e8b96a] bg-[#e8b96a]/15 text-[#fbf0d9]"
+                  : "border-[#3a322c] bg-[#18130f] text-[#9e9382] hover:border-[#c9a36a]/50"
+              }`}
+            >
+              2. Appearance
+            </button>
+          </div>
 
-            {step === 1 && (
-              <div className="flex flex-col gap-2.5">
+          <div className="mt-4 flex-1">
+            {tab === "calling" ? (
+              <div className="grid grid-cols-1 gap-2">
                 {CLASSES.map((c) => {
                   const selected = cls === c;
                   return (
@@ -199,38 +207,33 @@ export function LookGump({ onDone }: { onDone: (choice: LookChoice) => void }) {
                       }}
                       className={`flex items-center gap-3.5 rounded-xl border px-3.5 py-2.5 text-left transition-all ${
                         selected
-                          ? "border-[#e8b96a] bg-[#2a2219] shadow-[0_0_16px_rgba(232,185,106,0.18)]"
-                          : "border-[#3a322c] bg-[#1a1511]/80 hover:border-[#c9a36a]/50 hover:bg-[#231c16]"
+                          ? "border-[#e8b96a] bg-[#2a2117] shadow-[0_0_20px_rgba(232,185,106,0.2)]"
+                          : "border-[#382f28] bg-[#17120e]/85 hover:border-[#c9a36a]/50 hover:bg-[#221b15]"
                       }`}
                     >
                       <span
-                        className="grid size-10 shrink-0 place-items-center rounded-lg border border-[#c9a36a]/40 bg-[#14100d]"
+                        className="grid size-10 shrink-0 place-items-center rounded-lg border border-[#c9a36a]/40 bg-[#120e0b]"
                         style={{ boxShadow: selected ? `0 0 12px ${CLASS_META[c].color}55` : undefined }}
                       >
                         <img src={ROLE_ICON[c]} alt="" aria-hidden draggable={false} className="size-6 object-contain" />
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="flex items-center gap-2">
-                          <span className="font-display text-sm font-medium text-[#f5ebd6]">{CLASS_META[c].label}</span>
+                          <span className="font-display text-sm font-semibold text-[#f7eedc]">{CLASS_META[c].label}</span>
                           <span className="size-2 rounded-full" style={{ background: CLASS_META[c].color }} />
                         </span>
-                        <span className="mt-0.5 block text-xs text-[#b5aa98] italic">{ROLE_HINT[c]}</span>
+                        <span className="mt-0.5 block text-xs text-[#b8ad9b] italic">{ROLE_HINT[c]}</span>
                       </span>
                     </button>
                   );
                 })}
-                <p className="mt-1 text-xs text-[#9c9282] italic">
-                  A calling is a beginning, not a cage — the glass will answer again whenever you return.
-                </p>
               </div>
-            )}
-
-            {step === 2 && (
-              <div className="flex flex-col gap-3">
+            ) : (
+              <div className="flex flex-col gap-2.5">
                 <SwatchRow title="Skin" swatches={SKIN_TONES} value={skin} onPick={setSkin} testid="look-skin" />
                 <div className="rounded-lg border border-[#c9a36a]/20 bg-[#1a1511]/80 p-3">
-                  <div className="mb-2 font-display text-[11px] tracking-[0.22em] text-[#c9a36a] uppercase">Hair</div>
-                  <div className="flex flex-wrap gap-2">
+                  <div className="mb-2 font-display text-[11px] tracking-[0.22em] text-[#c9a36a] uppercase">Hair Style</div>
+                  <div className="flex flex-wrap gap-1.5">
                     {HAIR_STYLES.map((s) => (
                       <button
                         key={s.id}
@@ -238,7 +241,7 @@ export function LookGump({ onDone }: { onDone: (choice: LookChoice) => void }) {
                         title={s.hint}
                         data-testid={`look-hairstyle-${s.id}`}
                         onClick={() => setHairStyle(s.id)}
-                        className={`rounded-md border px-3 py-1.5 text-xs font-medium transition-colors ${
+                        className={`rounded-md border px-2.5 py-1 text-xs font-medium transition-colors ${
                           hairStyle === s.id
                             ? "border-[#e8b96a] bg-[#e8b96a]/15 text-[#f7e7c4]"
                             : "border-[#3a322c] bg-[#14100d] text-[#a79c8b] hover:border-[#c9a36a]/50"
@@ -249,11 +252,11 @@ export function LookGump({ onDone }: { onDone: (choice: LookChoice) => void }) {
                     ))}
                   </div>
                 </div>
-                <SwatchRow title="Hair color" swatches={HAIR_COLORS} value={hairColor} onPick={setHairColor} testid="look-haircolor" />
-                <SwatchRow title="Garb" swatches={GARB_TINTS} value={garb} onPick={setGarb} testid="look-garb" />
+                <SwatchRow title="Hair Color" swatches={HAIR_COLORS} value={hairColor} onPick={setHairColor} testid="look-haircolor" />
+                <SwatchRow title="Garb Tint" swatches={GARB_TINTS} value={garb} onPick={setGarb} testid="look-garb" />
                 <div className="rounded-lg border border-[#c9a36a]/20 bg-[#1a1511]/80 p-3">
-                  <div className="mb-2 font-display text-[11px] tracking-[0.22em] text-[#c9a36a] uppercase">Crafted</div>
-                  <div className="flex flex-wrap gap-2">
+                  <div className="mb-2 font-display text-[11px] tracking-[0.22em] text-[#c9a36a] uppercase">Crafted Parts</div>
+                  <div className="flex flex-wrap gap-1.5">
                     {crafted.map((p) => (
                       <button
                         key={p.id}
@@ -261,7 +264,7 @@ export function LookGump({ onDone }: { onDone: (choice: LookChoice) => void }) {
                         data-testid={`look-part-${p.id}`}
                         title={`${p.name} — ${p.slot}`}
                         onClick={() => setPartIds(partIds.includes(p.id) ? partIds.filter((id) => id !== p.id) : [...partIds, p.id])}
-                        className={`rounded-md border px-2.5 py-1.5 text-xs transition-colors ${
+                        className={`rounded-md border px-2.5 py-1 text-xs transition-colors ${
                           partIds.includes(p.id)
                             ? "border-[#e8b96a] bg-[#e8b96a]/15 text-[#f7e7c4]"
                             : "border-[#3a322c] bg-[#14100d] text-[#a79c8b] hover:border-[#c9a36a]/50"
@@ -274,7 +277,7 @@ export function LookGump({ onDone }: { onDone: (choice: LookChoice) => void }) {
                       type="button"
                       data-testid="look-sculpt"
                       onClick={() => setSculpting(true)}
-                      className="rounded-md border border-dashed border-[#c9a36a]/70 bg-[#251e17] px-3 py-1.5 text-xs font-medium text-[#e8b96a] transition-colors hover:bg-[#31271e]"
+                      className="rounded-md border border-dashed border-[#c9a36a]/70 bg-[#251e17] px-2.5 py-1 text-xs font-medium text-[#e8b96a] transition-colors hover:bg-[#31271e]"
                     >
                       ⚒ Sculpt new
                     </button>
@@ -284,37 +287,17 @@ export function LookGump({ onDone }: { onDone: (choice: LookChoice) => void }) {
             )}
           </div>
 
-          <div className="mt-5 flex items-center justify-between border-t border-[#c9a36a]/25 pt-4">
-            <div className="flex gap-1.5">
-              {STEPS.map((s, i) => (
-                <span
-                  key={s}
-                  className="h-1.5 w-7 rounded-full transition-colors"
-                  style={{ background: i <= step ? "#e8b96a" : "#3a322c" }}
-                />
-              ))}
-            </div>
-            <div className="flex gap-2.5">
-              {step > 0 && (
-                <button
-                  type="button"
-                  data-testid="look-back"
-                  onClick={() => setStep(step - 1)}
-                  className="rounded-lg border border-[#c9a36a]/40 bg-[#231c16] px-4 py-2 text-sm font-medium text-[#dfd5c3] transition-colors hover:border-[#e8b96a]"
-                >
-                  Back
-                </button>
-              )}
-              <button
-                type="button"
-                data-testid={last ? "look-done" : "look-next"}
-                disabled={!trimmed}
-                onClick={() => (last ? finish() : setStep(step + 1))}
-                className="rounded-lg border-2 border-[#e8b96a] bg-gradient-to-b from-[#d8ad66] to-[#a97c38] px-5 py-2 font-display text-sm font-semibold tracking-wide text-[#1c150e] shadow-[0_4px_18px_rgba(232,185,106,0.28),inset_0_1px_0_rgba(255,244,214,0.55)] transition-transform hover:brightness-105 active:scale-[0.99] disabled:opacity-40"
-              >
-                {last ? "Step into the vale" : "Next"}
-              </button>
-            </div>
+          {/* Primary Launch Footer */}
+          <div className="mt-5 flex items-center justify-end gap-3 border-t border-[#c9a36a]/25 pt-4">
+            <button
+              type="button"
+              data-testid="look-done"
+              disabled={!trimmed}
+              onClick={finish}
+              className="h-12 w-full rounded-xl border-2 border-[#e8b96a] bg-gradient-to-b from-[#e0b86e] to-[#a77832] px-6 font-display text-sm font-semibold tracking-[0.14em] text-[#1a130c] uppercase shadow-[0_6px_24px_rgba(232,185,106,0.32),inset_0_1px_0_rgba(255,244,214,0.6)] transition-all hover:brightness-105 active:scale-[0.99] disabled:opacity-40"
+            >
+              Step into the Vale →
+            </button>
           </div>
         </div>
       </div>
