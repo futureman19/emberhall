@@ -179,7 +179,8 @@ function loadProp(file: string): Promise<Group> {
           obj.castShadow = true;
           obj.receiveShadow = true;
           if (obj.material instanceof MeshStandardMaterial) {
-            obj.material.roughness = Math.max(obj.material.roughness, 0.85);
+            obj.material.roughness = Math.max(obj.material.roughness, 0.93);
+            obj.material.metalness = Math.min(obj.material.metalness, 0.04);
           }
         }
       });

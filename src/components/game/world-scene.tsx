@@ -51,6 +51,7 @@ import { cancelHoldBuild, getHoldBuild } from "@/game/placeables/build-mode";
 import { Buildings } from "./building-meshes";
 import { Placeables } from "./placeable-meshes";
 import { LanternwoodDressing } from "./lanternwood-dressing";
+import { ClaymationFoliage } from "./claymation-foliage";
 import { OakStumps } from "./oak-stumps";
 import { Crops } from "./crop-meshes";
 import { Fauna } from "./fauna-meshes";
@@ -1953,6 +1954,7 @@ export function WorldScene() {
     };
   }, [reducedFx]);
   return (
+    <div className="relative h-full w-full">
     <Canvas
       className="h-full w-full touch-none"
       shadows={graphics.shadows}
@@ -1988,6 +1990,7 @@ export function WorldScene() {
       <Buildings />
       <Placeables />
       <LanternwoodDressing />
+      <ClaymationFoliage />
       <OakStumps />
       <Crops />
       <People />
@@ -2033,6 +2036,29 @@ export function WorldScene() {
       <FirstPersonWeapon />
       <SimClock />
     </Canvas>
+    {!underground && !graphics.firstPerson && !reducedFx && (
+      <div
+        data-testid="claymation-tilt-shift"
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-[1]"
+      >
+        <div
+          className="absolute inset-x-0 top-0 h-[13%] backdrop-blur-[1.6px]"
+          style={{
+            WebkitMaskImage: "linear-gradient(to bottom, black 0%, transparent 100%)",
+            maskImage: "linear-gradient(to bottom, black 0%, transparent 100%)",
+          }}
+        />
+        <div
+          className="absolute inset-x-0 bottom-0 h-[13%] backdrop-blur-[1.6px]"
+          style={{
+            WebkitMaskImage: "linear-gradient(to top, black 0%, transparent 100%)",
+            maskImage: "linear-gradient(to top, black 0%, transparent 100%)",
+          }}
+        />
+      </div>
+    )}
+    </div>
   );
 }
 
