@@ -117,7 +117,7 @@ export function LookGump({ onDone }: { onDone: (choice: LookChoice) => void }) {
           </div>
 
           <div className="relative h-[clamp(11rem,34dvh,16rem)] w-full flex-1 sm:h-auto sm:min-h-[28rem]">
-            <LookPreview look={preview} parts={wornParts} />
+            <LookPreview look={preview} parts={wornParts} cls={cls} />
           </div>
 
           {/* Floating Hero Nameplate */}

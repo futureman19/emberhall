@@ -8,11 +8,14 @@ import { applyFresnelRimHighlight, getToonGradientMap } from "./stylized-shading
 // vocabulary.
 import { OrbitControls } from "@react-three/drei";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { useEffect, useRef, useState } from "react";
-import type { Group } from "three";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { AnimationClip, AnimationMixer, Group, Mesh, MeshStandardMaterial } from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import * as SkeletonUtils from "three/addons/utils/SkeletonUtils.js";
 import { FIGURE, HAIR } from "@/game/look/figure.ts";
 import { SLOT_ANCHOR, type VoxelPartV1 } from "@/game/look/parts.ts";
 import type { ResolvedLook } from "@/game/look/resolve.ts";
+import type { ClassId } from "@/game/types.ts";
 
 const LEGS = "#3a342e";
 const FEET = "#2e241c";
@@ -159,21 +162,104 @@ function MirrorControls() {
   );
 }
 
-export function LookPreview({ look, parts = [] }: { look: ResolvedLook; parts?: VoxelPartV1[] }) {
+const CLASS_TO_KAYKIT: Record<ClassId, string> = {
+  ranger: "hero",
+  warrior: "smith",
+  mage: "healer",
+  rogue: "villager",
+  merchant: "barbarian",
+};
+const EXTRA_GEAR_RE = /(?:Sword|Shield|Crossbow|Knife|Throwable|Wand|Spellbook|Mug|Quiver|Arrow|Axe|Staff)/i;
+const mirrorCache = new Map<string, { scene: Group; idle?: AnimationClip }>();
+
+function KayKitMirrorFigure({ cls }: { cls: ClassId }) {
+  const variant = CLASS_TO_KAYKIT[cls] ?? "hero";
+  const [loaded, setLoaded] = useState<{ scene: Group; idle?: AnimationClip } | null>(() => mirrorCache.get(variant) ?? null);
+  const mixerRef = useRef<AnimationMixer | null>(null);
+
+  useEffect(() => {
+    const hit = mirrorCache.get(variant);
+    if (hit) {
+      setLoaded(hit);
+      return;
+    }
+    let active = true;
+    void new GLTFLoader().loadAsync(`/art/kaykit/${variant}.glb`).then(({ scene, animations }) => {
+      scene.traverse((obj) => {
+        if (EXTRA_GEAR_RE.test(obj.name)) {
+          obj.visible = false;
+          return;
+        }
+        if (obj instanceof Mesh) {
+          obj.castShadow = true;
+          obj.receiveShadow = true;
+          obj.frustumCulled = false;
+          if (obj.material instanceof MeshStandardMaterial) {
+            obj.material.roughness = Math.max(obj.material.roughness, 0.82);
+          }
+        }
+      });
+      const idle = animations.find((a) => a.name === "Idle") ?? animations[0];
+      const entry = { scene, idle };
+      mirrorCache.set(variant, entry);
+      if (active) setLoaded(entry);
+    });
+    return () => {
+      active = false;
+    };
+  }, [variant]);
+
+  const instance = useMemo(() => (loaded ? (SkeletonUtils.clone(loaded.scene) as Group) : null), [loaded]);
+
+  useEffect(() => {
+    if (!instance || !loaded?.idle) {
+      mixerRef.current = null;
+      return;
+    }
+    const mixer = new AnimationMixer(instance);
+    mixer.clipAction(loaded.idle).play();
+    mixerRef.current = mixer;
+    return () => {
+      mixer.stopAllAction();
+      mixerRef.current = null;
+    };
+  }, [instance, loaded]);
+
+  useFrame((_, delta) => {
+    mixerRef.current?.update(Math.min(delta, 0.05));
+  });
+
+  if (!instance) return null;
+  return <primitive object={instance} scale={0.72} rotation={[0, Math.PI, 0]} />;
+}
+
+export function LookPreview({
+  look,
+  parts = [],
+  cls = "ranger",
+}: {
+  look: ResolvedLook;
+  parts?: VoxelPartV1[];
+  cls?: ClassId;
+}) {
   // Canvas is client-only; wait for mount so SSR skips it cleanly.
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
   if (!mounted) return null;
   return (
-    <Canvas camera={{ position: [1.5, 1.1, -2.7], fov: 38 }} onCreated={({ camera }) => camera.lookAt(0, FIGURE.torso.y, 0)}>
-      <hemisphereLight args={["#efe3c4", "#3a342e", 1.25]} />
-      <directionalLight position={[3, 5, -4]} intensity={1.1} color="#f2e4c8" />
-      <RowanCharacterProvider skin={look.skin} hair={look.hairColor}>
-        <Figure look={look} parts={parts} />
-      </RowanCharacterProvider>
+    <Canvas camera={{ position: [1.5, 1.25, -2.85], fov: 38 }} onCreated={({ camera }) => camera.lookAt(0, 0.82, 0)}>
+      <hemisphereLight args={["#f5e8cc", "#3e362e", 1.35]} />
+      <directionalLight position={[3, 5, -4]} intensity={1.25} color="#f7e7c8" />
+      <directionalLight position={[-3, 2, 3]} intensity={0.45} color="#d9b27a" />
+      <KayKitMirrorFigure cls={cls} />
+      <group visible={false}>
+        <RowanCharacterProvider skin={look.skin} hair={look.hairColor}>
+          <Figure look={look} parts={parts} />
+        </RowanCharacterProvider>
+      </group>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.005, 0]}>
-        <circleGeometry args={[0.85, 24]} />
-        <meshStandardMaterial color="#2a2620" roughness={0.9} />
+        <circleGeometry args={[0.92, 32]} />
+        <meshStandardMaterial color="#2a241e" roughness={0.9} />
       </mesh>
       <MirrorControls />
     </Canvas>
