@@ -44,7 +44,8 @@ function loadKayKitBuilding(file: string) {
           obj.castShadow = true;
           obj.receiveShadow = true;
           if (obj.material instanceof MeshStandardMaterial) {
-            obj.material.roughness = Math.max(obj.material.roughness, 0.84);
+            obj.material.roughness = Math.max(obj.material.roughness, 0.93);
+            obj.material.metalness = Math.min(obj.material.metalness, 0.04);
           }
         }
       });

@@ -1966,13 +1966,16 @@ export function WorldScene() {
       onContextMenu={(e) => e.preventDefault()}
       onCreated={({ gl }) => {
         gl.setClearColor("#1a1c18", 1);
-        gl.toneMapping = THREE.ACESFilmicToneMapping;
-        gl.toneMappingExposure = 1.58;
+        gl.toneMapping = THREE.AgXToneMapping;
+        gl.toneMappingExposure = 1.38;
         gl.shadowMap.enabled = getGraphicsSettings().shadows;
-        gl.shadowMap.type = THREE.PCFShadowMap;
+        gl.shadowMap.type = THREE.PCFSoftShadowMap;
       }}
     >
       <Lighting shadows={graphics.shadows} />
+      {!underground && (
+        <hemisphereLight name="claymation-bounce" args={["#ffe8c8", "#4f623c", 0.34]} />
+      )}
       <FootstepDust />
       <GraphicsProbe />
       {!underground && <Sky />}

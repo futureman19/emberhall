@@ -47,8 +47,8 @@ function prepKayKitScene(root: Group) {
       obj.receiveShadow = true;
       obj.frustumCulled = false;
       if (obj.material instanceof MeshStandardMaterial) {
-        obj.material.roughness = Math.max(obj.material.roughness, 0.82);
-        obj.material.metalness = Math.min(obj.material.metalness, 0.15);
+        obj.material.roughness = Math.max(obj.material.roughness, 0.91);
+        obj.material.metalness = Math.min(obj.material.metalness, 0.08);
       }
     }
   });

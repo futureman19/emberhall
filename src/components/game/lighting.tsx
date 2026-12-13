@@ -30,9 +30,9 @@ export function Lighting({ shadows }: { shadows: boolean }) {
   const { scene, gl } = useThree();
 
   useLayoutEffect(() => {
-    gl.shadowMap.type = THREE.PCFShadowMap;
-    gl.toneMapping = THREE.ACESFilmicToneMapping;
-    gl.toneMappingExposure = 1.58;
+    gl.shadowMap.type = THREE.PCFSoftShadowMap;
+    gl.toneMapping = THREE.AgXToneMapping;
+    gl.toneMappingExposure = 1.38;
     gl.setClearColor("#1a1c18", 1);
     const light = dir.current;
     if (!light) return;
