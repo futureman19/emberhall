@@ -18,7 +18,7 @@ import type { Building, BuildingKind } from "@/game/types";
 
 import { LANTERNWOOD_BLOCKS, lanternwoodInfluence } from "./lanternwood-art";
 import { LanternwoodBuilding } from "./lanternwood-dressing";
-import { KayKitBuilding } from "./kaykit-building";
+import { KayKitBuilding, hasKayKitBuilding } from "./kaykit-building";
 import { SettlementHoldBuilding } from "./settlement-hold-building";
 import { useArtistKit, usesBlenderHall } from "./lanternwood-kit";
 import { settlementKitName, retainSettlementInteriorVoxel } from "./settlement-kit";
@@ -348,7 +348,7 @@ function OneBuilding({ b, inside }: { b: Building; inside: boolean }) {
         <BlockLayer
           key={`${k}-s`}
           items={layers.solid[k]}
-          pickOnly={!inside}
+          pickOnly={hasKayKitBuilding(b.kind) && !inside}
           {...palette[k]}
           {...(spec.fuse && k === "glass"
             ? { color: "#e8b96a", opacity: 0.92, emissive: "#e8b96a", emissiveIntensity: 0.62 }

@@ -13,12 +13,22 @@ const KIND_TO_KAYKIT: Partial<Record<BuildingKind, string>> = {
   tavern: "building_tavern_red.gltf",
   kitchen: "building_tavern_red.gltf",
   market: "building_market_red.gltf",
+  shop: "building_market_red.gltf",
+  apothecary: "building_market_red.gltf",
   yard: "building_lumbermill_red.gltf",
   dormitory: "building_barracks_red.gltf",
   farm: "building_windmill_red.gltf",
+  tower: "building_tower_A_red.gltf",
+  townhome: "building_home_A_red.gltf",
+  townhouse: "building_home_A_red.gltf",
+  cottage: "building_home_A_red.gltf",
+  hut: "building_home_A_red.gltf",
+  homestead: "building_home_A_red.gltf",
 };
 
-const DEFAULT_MODEL = "building_home_A_red.gltf";
+export function hasKayKitBuilding(kind: BuildingKind): boolean {
+  return Boolean(KIND_TO_KAYKIT[kind]);
+}
 
 const cache = new Map<string, { scene: Group; baseWidth: number; baseDepth: number; minY: number }>();
 const pending = new Map<string, Promise<{ scene: Group; baseWidth: number; baseDepth: number; minY: number }>>();
@@ -67,10 +77,11 @@ export function KayKitBuilding({
   z: number;
   inside: boolean;
 }) {
-  const file = KIND_TO_KAYKIT[kind] ?? DEFAULT_MODEL;
+  const file = KIND_TO_KAYKIT[kind];
   const [loaded, setLoaded] = useState<{ scene: Group; scale: number; cx: number; cz: number; yOff: number } | null>(null);
 
   useEffect(() => {
+    if (!file) return;
     let active = true;
     const spec = SPECS[kind];
     const targetW = Math.max(2.6, (spec.x1 - spec.x0 + 1) * VOX);
