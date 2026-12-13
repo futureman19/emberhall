@@ -3,7 +3,7 @@ import { ItemTipContent } from "@/components/game/item-tip";
 import { ItemIcon } from "@/components/game/item-icon";
 import { Tip } from "@/components/ui/tip";
 import { BUILDING_META, ITEM_META, SECONDS_PER_HOUR } from "@/game/catalog";
-import { HOUSE_DEEDS, HOUSE_SLOTS, isHouseKind } from "@/game/house";
+import { HOUSE_DEEDS, houseSlotsFor, isHouseKind } from "@/game/house";
 import { useGame } from "@/game/store";
 import { housePanelActive } from "./house-panel";
 import { getWorld } from "@/game/live";
@@ -121,7 +121,7 @@ export function HouseGump() {
             </p>
           </div>
           <span className="shrink-0 rounded-[var(--radius-xs)] border border-[#8c6a3d]/65 bg-[#1a140f]/80 px-2 py-1 text-[10px] text-[#e4c183] tabular-nums">
-            {boxHeld.length}/{HOUSE_SLOTS}
+            {boxHeld.length}/{houseSlotsFor(house.kind)}
           </span>
         </div>
       </div>

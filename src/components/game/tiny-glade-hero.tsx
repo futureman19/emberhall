@@ -101,7 +101,7 @@ function useTinyGladeVariant(variant: TinyGladeVariant): LoadedVariant | null {
   return loaded;
 }
 
-function extractGearMesh(variant: TinyGladeVariant, meshName: string): Promise<Group | null> {
+function extractGearMesh(variant: TinyGladeVariant, meshName: string, rareGlow = false): Promise<Group | null> {
   const req = pending.get(variant) ?? loadKayKitVariant(variant).then((entry) => {
     cache.set(variant, entry);
     return entry;
@@ -120,6 +120,13 @@ function extractGearMesh(variant: TinyGladeVariant, meshName: string): Promise<G
     cloned.castShadow = true;
     cloned.receiveShadow = true;
     cloned.frustumCulled = false;
+    if (rareGlow && cloned.material instanceof MeshStandardMaterial) {
+      const mat = cloned.material.clone();
+      mat.emissive.set("#e2b354");
+      mat.emissiveIntensity = 0.28;
+      mat.metalness = Math.max(mat.metalness, 0.35);
+      cloned.material = mat;
+    }
     cloned.position.set(0, 0, 0);
     cloned.rotation.set(0, 0, 0);
     holder.add(cloned);
@@ -193,9 +200,10 @@ export function TinyGladeHero({
     clearAttached(leftSlot);
 
     const mainSpec = gearSpecForMain(mainHand);
+    const hasRareMain = Boolean(getWorld().player.wearRare?.main);
     if (mainSpec && rightSlot) {
       const slot = rightSlot;
-      void extractGearMesh(mainSpec.variant, mainSpec.mesh).then((gear) => {
+      void extractGearMesh(mainSpec.variant, mainSpec.mesh, hasRareMain).then((gear) => {
         if (active && gear) slot.add(gear);
       });
     }

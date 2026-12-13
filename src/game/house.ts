@@ -23,6 +23,12 @@ export const HOUSE_DEEDS: Record<HouseKind, ItemId> = {
 export const HOUSE_RANGE = 3.6;
 export const HOUSE_SLOTS = 8;
 
+export function houseSlotsFor(kind: HouseKind | string): number {
+  if (kind === "homestead") return 28;
+  if (kind === "hut") return 16;
+  return HOUSE_SLOTS;
+}
+
 const FOOTING = new Set(["grass", "dirt", "sand", "snow"]);
 
 export function isHouseKind(kind: string): kind is HouseKind {
@@ -185,7 +191,8 @@ export function commandHouseItem(world: World, buildingId: string, item: ItemId,
   const have = sheet.pack[item] ?? 0;
   if (n < 1 || have < n) return "You do not carry that.";
   const had = building.chest[item] ?? 0;
-  if (had < 1 && chestSlots(building.chest) >= HOUSE_SLOTS) return "The chest is full.";
+  const cap = houseSlotsFor(building.kind);
+  if (had < 1 && chestSlots(building.chest) >= cap) return "The chest is full.";
   sheet.pack[item] = have - n;
   building.chest[item] = had + n;
   emitPersonalActionFx(world, { kind: "chest", direction: "in", buildingId: building.id, item, count: n, x: building.tx, z: building.ty });

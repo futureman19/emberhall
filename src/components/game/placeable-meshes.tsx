@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import { useBlacksmithScene } from "./blacksmith-kit";
+import { useKayKitFurnitureScene } from "./kaykit-furniture";
 import {
   settlementHoldLoomTransform,
   settlementHoldPreviewEnabled,
@@ -121,6 +122,7 @@ function Piece({
     "loom_workstation",
     !ghost && !highlight && definitionId === "loom" && settlementHoldPreviewEnabled(),
   );
+  const kaykitFurniture = useKayKitFurnitureScene(definitionId, !ghost && !highlight && !blacksmith && !pilotLoom);
   const loomPose = definitionId === "loom" ? settlementHoldLoomTransform(tx, ty, rotation) : null;
   const tint = ghost ? ghostTint(!getHoldBuild().reason) : null;
   const shadowRect = useMemo(() => {
@@ -162,6 +164,10 @@ function Piece({
           userData={{ definitionId }}
         >
           <primitive object={pilotLoom} position={loomPose.offset} scale={loomPose.scale} dispose={null} />
+        </group>
+      ) : kaykitFurniture ? (
+        <group name={`kaykit-furniture-${definitionId}`} position={[tx + VOX / 2, y0, ty + VOX / 2]} rotation={[0, rotation * Math.PI / 2, 0]}>
+          <primitive object={kaykitFurniture} scale={0.72} dispose={null} />
         </group>
       ) : KINDS.map((k) => (
         <Layer
