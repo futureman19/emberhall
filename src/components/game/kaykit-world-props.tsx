@@ -22,6 +22,10 @@ const SOUTHMERE = { tx: 360, ty: 460 };
 const HEARTHFEN = { tx: 400, ty: 168 };
 const IRONFOLD = { tx: 420, ty: 268 };
 const BRINEGATE = { tx: 470, ty: 420 };
+const OAKSTAND = { tx: 248, ty: 148 };
+const WOLFHOLLOW = { tx: 188, ty: 88 };
+const RIDGEWATCH = { tx: 250, ty: 48 };
+const THE_FORD = { tx: 256, ty: 384 };
 
 const WORLD_PROPS: WorldPropSpec[] = [
   // Emberhall Courtyard — tuned clear of bank (+5, +3) and banker (+2, +1)
@@ -119,6 +123,41 @@ const WORLD_PROPS: WorldPropSpec[] = [
   { id: "bg-market", file: "medieval/building_market_red.gltf", x: BRINEGATE.tx + 7.5, z: BRINEGATE.ty + 5.0, rotY: -0.5, scale: 1.9 },
   { id: "bg-well", file: "medieval/building_well_red.gltf", x: BRINEGATE.tx + 1.0, z: BRINEGATE.ty + 5.5, rotY: 0.2, scale: 1.45 },
   { id: "bg-keg", file: "props/keg.gltf.glb", x: BRINEGATE.tx + 4.5, z: BRINEGATE.ty + 2.5, rotY: 0.4, scale: 0.72 },
+
+  // Emberhall Resource & Crafting Props (lumber, stone, weaponrack, archery target, sacks, bucket)
+  { id: "eh-lumber", file: "medieval/resource_lumber.gltf", x: COURT.tx - 7.5, z: COURT.ty + 2.5, rotY: 0.4, scale: 1.5 },
+  { id: "eh-stone", file: "medieval/resource_stone.gltf", x: COURT.tx + 9.2, z: COURT.ty - 1.5, rotY: 0.9, scale: 1.5 },
+  { id: "eh-weaponrack", file: "medieval/weaponrack.gltf", x: COURT.tx - 5.8, z: COURT.ty - 2.6, rotY: 0.2, scale: 1.7 },
+  { id: "eh-target", file: "medieval/target.gltf", x: COURT.tx + 8.8, z: COURT.ty + 8.5, rotY: -0.6, scale: 1.6 },
+  { id: "eh-sack", file: "medieval/sack.gltf", x: COURT.tx - 2.2, z: COURT.ty + 7.0, rotY: 0.3, scale: 1.5 },
+  { id: "eh-bucket", file: "medieval/bucket_water.gltf", x: COURT.tx - 4.4, z: COURT.ty + 7.6, rotY: 0.1, scale: 1.5 },
+  { id: "eh-blacksmith", file: "medieval/building_blacksmith_red.gltf", x: COURT.tx + 15.5, z: COURT.ty + 1.5, rotY: -0.9, scale: 2.1 },
+
+  // Oakstand Woods — lumbermill, felled stumps, stacked lumber, camp tent & boulders
+  { id: "os-lumbermill", file: "medieval/building_lumbermill_red.gltf", x: OAKSTAND.tx - 6.0, z: OAKSTAND.ty - 4.0, rotY: 0.4, scale: 2.2 },
+  { id: "os-lumber-1", file: "medieval/resource_lumber.gltf", x: OAKSTAND.tx + 2.5, z: OAKSTAND.ty + 2.0, rotY: 0.8, scale: 1.6 },
+  { id: "os-stump-1", file: "medieval/tree_single_A_cut.gltf", x: OAKSTAND.tx + 6.0, z: OAKSTAND.ty - 2.0, rotY: 0.3, scale: 1.8 },
+  { id: "os-stump-2", file: "medieval/tree_single_A_cut.gltf", x: OAKSTAND.tx - 2.0, z: OAKSTAND.ty + 6.5, rotY: 1.7, scale: 1.8 },
+  { id: "os-trees-1", file: "medieval/trees_A_large.gltf", x: OAKSTAND.tx + 9.0, z: OAKSTAND.ty + 5.0, rotY: 0.5, scale: 2.1 },
+  { id: "os-rock-1", file: "medieval/rock_single_A.gltf", x: OAKSTAND.tx - 9.0, z: OAKSTAND.ty + 4.0, rotY: 1.1, scale: 1.9 },
+
+  // Wolfhollow — ranger camp tent, boulders & trees
+  { id: "wh-tent", file: "medieval/tent.gltf", x: WOLFHOLLOW.tx - 3.5, z: WOLFHOLLOW.ty + 2.0, rotY: 0.6, scale: 1.8 },
+  { id: "wh-trees", file: "medieval/trees_A_large.gltf", x: WOLFHOLLOW.tx + 6.5, z: WOLFHOLLOW.ty - 4.0, rotY: 1.2, scale: 2.2 },
+  { id: "wh-rock-1", file: "medieval/rock_single_B.gltf", x: WOLFHOLLOW.tx - 7.0, z: WOLFHOLLOW.ty - 3.0, rotY: 0.4, scale: 2.0 },
+  { id: "wh-rock-2", file: "medieval/rock_single_C.gltf", x: WOLFHOLLOW.tx + 4.5, z: WOLFHOLLOW.ty + 6.0, rotY: 2.0, scale: 1.8 },
+
+  // Ironfold Mine & Ore Piles
+  { id: "if-mine", file: "medieval/building_mine_red.gltf", x: IRONFOLD.tx + 3.5, z: IRONFOLD.ty - 10.5, rotY: 0.2, scale: 2.3 },
+  { id: "if-stone-1", file: "medieval/resource_stone.gltf", x: IRONFOLD.tx + 7.5, z: IRONFOLD.ty - 6.0, rotY: 0.5, scale: 1.7 },
+  { id: "if-rock-1", file: "medieval/rock_single_A.gltf", x: IRONFOLD.tx - 4.0, z: IRONFOLD.ty - 9.0, rotY: 0.9, scale: 2.1 },
+
+  // Ridgewatch & The Ford — boulders, camp tent & trees
+  { id: "rw-rock-1", file: "medieval/rock_single_B.gltf", x: RIDGEWATCH.tx - 6.0, z: RIDGEWATCH.ty + 3.0, rotY: 0.4, scale: 2.2 },
+  { id: "rw-rock-2", file: "medieval/rock_single_C.gltf", x: RIDGEWATCH.tx + 6.5, z: RIDGEWATCH.ty - 2.5, rotY: 1.5, scale: 2.1 },
+  { id: "rw-tent", file: "medieval/tent.gltf", x: RIDGEWATCH.tx + 1.5, z: RIDGEWATCH.ty + 4.5, rotY: -0.4, scale: 1.8 },
+  { id: "fd-trees", file: "medieval/trees_A_medium.gltf", x: THE_FORD.tx - 8.5, z: THE_FORD.ty - 3.5, rotY: 0.7, scale: 2.0 },
+  { id: "fd-rock", file: "medieval/rock_single_A.gltf", x: THE_FORD.tx + 7.5, z: THE_FORD.ty + 2.5, rotY: 1.2, scale: 1.9 },
 ];
 
 const propCache = new Map<string, Group>();
