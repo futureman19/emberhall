@@ -183,7 +183,7 @@ function loadProp(file: string): Promise<Group> {
             applyClayMaterial(obj.material, 0.93, 0.04);
           }
           const isTree = file.includes("tree");
-          addCreaseLines(obj, isTree ? 40 : 26, isTree ? 0.18 : 0.44);
+          addCreaseLines(obj, isTree ? 32 : 26, isTree ? 0.26 : 0.44, isTree ? "#1c2614" : "#221a14");
         }
       });
       propCache.set(file, scene);

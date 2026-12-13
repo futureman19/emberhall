@@ -19,7 +19,7 @@ import {
 let clayBumpTex: CanvasTexture | null = null;
 let contactShadowTex: CanvasTexture | null = null;
 let contactShadowGeo: PlaneGeometry | null = null;
-const creaseMatCache = new Map<number, LineBasicMaterial>();
+const creaseMatCache = new Map<string, LineBasicMaterial>();
 const shadowMatCache = new Map<number, MeshBasicMaterial>();
 
 export function getClayBumpTexture(): CanvasTexture | null {
@@ -70,12 +70,12 @@ function getContactShadowTexture(): CanvasTexture | null {
   return contactShadowTex;
 }
 
-function getCreaseMaterial(opacity: number): LineBasicMaterial {
-  const key = Math.round(opacity * 100);
+function getCreaseMaterial(opacity: number, color = "#221a14"): LineBasicMaterial {
+  const key = `${color}:${Math.round(opacity * 100)}`;
   let mat = creaseMatCache.get(key);
   if (!mat) {
     mat = new LineBasicMaterial({
-      color: "#221a14",
+      color,
       transparent: true,
       opacity,
       depthWrite: false,
@@ -96,12 +96,12 @@ export function applyClayMaterial(mat: MeshStandardMaterial, roughness = 0.93, m
   }
 }
 
-export function addCreaseLines(mesh: Mesh, thresholdAngle = 24, opacity = 0.48): void {
+export function addCreaseLines(mesh: Mesh, thresholdAngle = 24, opacity = 0.48, color = "#221a14"): void {
   if (mesh instanceof SkinnedMesh) return;
   if (!mesh.geometry || mesh.userData.clayCreased) return;
   mesh.userData.clayCreased = true;
   const edges = new EdgesGeometry(mesh.geometry, thresholdAngle);
-  const lines = new LineSegments(edges, getCreaseMaterial(opacity));
+  const lines = new LineSegments(edges, getCreaseMaterial(opacity, color));
   lines.name = "clay-crease-lines";
   lines.raycast = () => {};
   lines.renderOrder = 1;
