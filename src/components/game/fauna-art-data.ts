@@ -1,5 +1,6 @@
 import { BackSide, Box3, Group, Mesh, MeshBasicMaterial, MeshStandardMaterial } from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import * as SkeletonUtils from "three/addons/utils/SkeletonUtils.js";
 import type { FaunaKind } from "@/game/types";
 import { faunaArtUrl, type FaunaSpellArt } from "./fauna-art-catalog.ts";
 import { noArtRaycast } from "./lanternwood-art.ts";
@@ -11,11 +12,12 @@ export function loadFaunaArt(kind: FaunaKind, art?: FaunaSpellArt): Promise<Grou
   let pending = loads.get(url);
   if (!pending) {
     pending = new GLTFLoader().loadAsync(url)
-      .then(({ scene }) => {
+      .then(({ scene, animations }) => {
         const bounds = new Box3().setFromObject(scene);
         if (bounds.isEmpty() || ![...bounds.min.toArray(), ...bounds.max.toArray()].every(Number.isFinite)) {
           throw new Error(`Invalid fauna geometry: ${kind}`);
         }
+        if (animations?.length) scene.userData.animations = animations;
         return scene;
       })
       .catch((error: unknown) => {
@@ -29,14 +31,17 @@ export function loadFaunaArt(kind: FaunaKind, art?: FaunaSpellArt): Promise<Grou
 
 /** Clones transforms only; source geometry and materials remain shared. */
 export function cloneFaunaArt(source: Group): Group {
-  const scene = source.clone(true);
+  const anims = source.userData?.animations;
+  const scene = anims?.length ? (SkeletonUtils.clone(source) as Group) : source.clone(true);
   scene.name = `authored-${source.name || "fauna"}`;
   scene.userData.decorative = true;
+  if (anims?.length) scene.userData.animations = anims;
   scene.traverse((object) => {
     object.raycast = noArtRaycast;
     if (object instanceof Mesh) {
       object.castShadow = true;
       object.receiveShadow = true;
+      if (anims?.length) object.frustumCulled = false;
     }
   });
   return scene;
