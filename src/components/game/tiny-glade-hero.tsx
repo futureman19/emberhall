@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useFrame } from "@react-three/fiber";
-import { AnimationAction, AnimationClip, AnimationMixer, Box3, Group, Mesh, MeshStandardMaterial, Vector3 } from "three";
+import { AnimationAction, AnimationClip, AnimationMixer, Box3, Color, Float32BufferAttribute, Group, Mesh, MeshStandardMaterial, Vector3 } from "three";
 import { FBXLoader } from "three/addons/loaders/FBXLoader.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import * as SkeletonUtils from "three/addons/utils/SkeletonUtils.js";
@@ -45,6 +45,69 @@ function applyPainterlyMaterial(root: Group) {
   });
 }
 
+function paintTinyGladeColors(root: Group) {
+  const box = new Box3().setFromObject(root);
+  const minY = box.min.y;
+  const h = Math.max(0.001, box.max.y - minY);
+  const w = Math.max(0.001, box.max.x - box.min.x);
+  const cx = (box.min.x + box.max.x) * 0.5;
+  const cz = (box.min.z + box.max.z) * 0.5;
+
+  const cBoot = new Color("#5a3822");
+  const cTrouser = new Color("#4f463c");
+  const cBelt = new Color("#5e3921");
+  const cBrass = new Color("#e2b458");
+  const cTunic = new Color("#5d7546");
+  const cCape = new Color("#b54f3a");
+  const cLinen = new Color("#ede2cb");
+  const cSkin = new Color("#ecc29c");
+  const cHair = new Color("#4c3220");
+
+  root.traverse((obj) => {
+    if (!(obj instanceof Mesh) || !obj.geometry?.attributes?.position) return;
+    const pos = obj.geometry.attributes.position;
+    if (obj.geometry.attributes.color) return;
+    const cols = new Float32Array(pos.count * 3);
+    const tmp = new Vector3();
+    for (let i = 0; i < pos.count; i++) {
+      tmp.fromBufferAttribute(pos, i);
+      obj.localToWorld(tmp);
+      const ny = (tmp.y - minY) / h;
+      const nx = (tmp.x - cx) / (w * 0.5); // -1..1 (arms out in T-pose)
+      const nz = (tmp.z - cz) / h;         // Mixamo front is +Z, back is -Z
+      let col = cTunic;
+      if (ny < 0.19) {
+        col = cBoot;
+      } else if (ny < 0.43) {
+        col = cTrouser;
+      } else if (ny < 0.48 && Math.abs(nx) < 0.34) {
+        col = Math.abs(nx) < 0.08 && nz > 0.02 ? cBrass : cBelt;
+      } else if (ny < 0.78) {
+        if (Math.abs(nx) > 0.72) {
+          col = cSkin; // hands
+        } else if (ny > 0.72 && Math.abs(nx) < 0.14 && nz > 0.01) {
+          col = cLinen; // cream linen collar
+        } else if ((ny > 0.68 && Math.abs(nx) < 0.42) || (nz < -0.025 && ny > 0.44 && Math.abs(nx) < 0.38)) {
+          col = cCape; // terracotta shoulder mantle + back cape
+        } else {
+          col = cTunic; // sage-green tunic & sleeves
+        }
+      } else {
+        // Head (ny >= 0.78): hair on crown & back, skin on face
+        if (ny > 0.90 || nz < -0.01 || (ny > 0.85 && Math.abs(nx) > 0.11)) {
+          col = cHair;
+        } else {
+          col = cSkin;
+        }
+      }
+      cols[i * 3] = col.r;
+      cols[i * 3 + 1] = col.g;
+      cols[i * 3 + 2] = col.b;
+    }
+    obj.geometry.setAttribute("color", new Float32BufferAttribute(cols, 3));
+  });
+}
+
 async function loadRiggedHero(): Promise<LoadedVariant> {
   const fbx = new FBXLoader();
   const [walkFbx, idleFbx, attackFbx, gatherFbx] = await Promise.all([
@@ -53,17 +116,18 @@ async function loadRiggedHero(): Promise<LoadedVariant> {
     fbx.loadAsync("/art/character-reimagined/mixamo/attack.fbx").catch(() => null),
     fbx.loadAsync("/art/character-reimagined/mixamo/gather.fbx").catch(() => null),
   ]);
+  walkFbx.updateMatrixWorld(true);
+  paintTinyGladeColors(walkFbx);
   applyPainterlyMaterial(walkFbx);
   const box = new Box3().setFromObject(walkFbx);
   const size = box.getSize(new Vector3());
   const scale = size.y > 0.001 ? 1.48 / size.y : 0.01;
-  const yOffset = -box.min.y * scale;
   const clips: Partial<Record<AnimState, AnimationClip>> = {};
   if (walkFbx.animations[0]) clips.walk = walkFbx.animations[0];
   if (idleFbx?.animations[0]) clips.idle = idleFbx.animations[0];
   if (attackFbx?.animations[0]) clips.attack = attackFbx.animations[0];
   if (gatherFbx?.animations[0]) clips.gather = gatherFbx.animations[0];
-  return { scene: walkFbx, clips, scale, yOffset, yawOffset: Math.PI };
+  return { scene: walkFbx, clips, scale, yOffset: 0, yawOffset: Math.PI };
 }
 
 function useTinyGladeVariant(variant: TinyGladeVariant): LoadedVariant | null {
