@@ -11,11 +11,14 @@ import { PAINTED_ITEM_ICON } from "./rpg-icon-map";
  * The vale's items — uses transparent Emberhall Guild Maker painted PNG icons
  * when available, falling back to bold flat SVG silhouettes.
  */
+const RARE_TIER_ITEMS = new Set<string>(["war_axe", "war_hammer", "tower_shield", "staff", "quarterstaff", "deed_homestead", "deed_hut", "deed_porch", "charm", "ring"]);
+
 export function ItemIcon({ id, className }: { id: ItemId; className?: string }) {
   const kind = ITEM_ICON_KIND[id];
   const painted = PAINTED_ITEM_ICON[kind];
+  const rareGlow = RARE_TIER_ITEMS.has(id) ? " drop-shadow-[0_0_5px_rgba(232,185,106,0.65)]" : "";
   if (painted) {
-    return <img src={painted} alt="" aria-hidden draggable={false} className={className ? `object-contain ${className}` : "object-contain"} />;
+    return <img src={painted} alt="" aria-hidden draggable={false} className={className ? `object-contain ${className}${rareGlow}` : `object-contain${rareGlow}`} />;
   }
   const glyph = ICON_PATHS[kind];
   return (

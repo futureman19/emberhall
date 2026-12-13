@@ -149,6 +149,7 @@ function gearSpecForMain(mainHand?: string): { variant: TinyGladeVariant; mesh: 
 function gearSpecForOff(offHand?: string): { variant: TinyGladeVariant; mesh: string } | null {
   if (!offHand) return null;
   if (offHand === "tower_shield") return { variant: "smith", mesh: "Rectangle_Shield" };
+  if (offHand.includes("spike")) return { variant: "smith", mesh: "Spike_Shield" };
   if (offHand.includes("iron") || offHand.includes("heater")) return { variant: "smith", mesh: "Badge_Shield" };
   if (offHand.includes("shield")) return { variant: "smith", mesh: "Round_Shield" };
   return null;
