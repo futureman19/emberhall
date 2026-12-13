@@ -18,6 +18,7 @@ import type { Building, BuildingKind } from "@/game/types";
 
 import { LANTERNWOOD_BLOCKS, lanternwoodInfluence } from "./lanternwood-art";
 import { LanternwoodBuilding } from "./lanternwood-dressing";
+import { KayKitBuilding } from "./kaykit-building";
 import { SettlementHoldBuilding } from "./settlement-hold-building";
 import { useArtistKit, usesBlenderHall } from "./lanternwood-kit";
 import { settlementKitName, retainSettlementInteriorVoxel } from "./settlement-kit";
@@ -334,8 +335,7 @@ function OneBuilding({ b, inside }: { b: Building; inside: boolean }) {
         liftAt(Math.round(e.point.x), Math.round(e.point.z));
       }}
     >
-      {exterior && authored && <primitive name={`blender-${kitName}-exterior`} object={authored} position={[b.tx, y0, b.ty]} dispose={null} />}
-      {exterior && b.kind === "bank" && <SettlementHoldBuilding x={b.tx} y={y0} z={b.ty} />}
+      <KayKitBuilding kind={b.kind} x={b.tx} y={y0} z={b.ty} inside={inside} />
       <BuildingGroundingAndLightPool b={b} y0={y0} />
       {furnishings && <primitive name={`blender-interior-${b.kind}`} object={furnishings} position={[b.tx, y0, b.ty]} dispose={null} />}
       {furnishings && KINDS.map(k => (
@@ -344,12 +344,11 @@ function OneBuilding({ b, inside }: { b: Building; inside: boolean }) {
       {settlementExterior && KINDS.map(k => (
         <BlockLayer key={`${k}-retained-interior`} items={layers.interior[k]} {...palette[k]} scale={B * GAP} />
       ))}
-      {!exterior && <LanternwoodBuilding kind={b.kind} x={b.tx} z={b.ty} y={y0} inside={inside} />}
       {KINDS.map((k) => (
         <BlockLayer
           key={`${k}-s`}
           items={layers.solid[k]}
-          pickOnly={exterior}
+          pickOnly={!inside}
           {...palette[k]}
           {...(spec.fuse && k === "glass"
             ? { color: "#e8b96a", opacity: 0.92, emissive: "#e8b96a", emissiveIntensity: 0.62 }
