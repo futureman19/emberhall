@@ -15,14 +15,26 @@ type PropSpec = {
 };
 
 const COURT_PROPS: PropSpec[] = [
-  { id: "barrel-w1", file: "barrel_large.gltf.glb", dx: -3.6, dz: 1.4, rotY: 0.4, scale: 0.72 },
-  { id: "barrel-w2", file: "barrel_large.gltf.glb", dx: -4.4, dz: 2.1, rotY: 1.2, scale: 0.68 },
-  { id: "crates-w", file: "box_stacked.gltf.glb", dx: -4.2, dz: 0.3, rotY: 0.25, scale: 0.68 },
-  { id: "keg-e1", file: "keg.gltf.glb", dx: 3.9, dz: 1.2, rotY: -0.6, scale: 0.72 },
-  { id: "table-e", file: "table_medium.gltf.glb", dx: 4.5, dz: 2.8, rotY: 0.15, scale: 0.75 },
-  { id: "crates-s", file: "box_stacked.gltf.glb", dx: 3.4, dz: 4.2, rotY: 1.4, scale: 0.65 },
-  { id: "banner-l", file: "banner_patternA_red.gltf.glb", dx: -2.6, dz: -1.8, rotY: 0.0, scale: 0.85 },
-  { id: "banner-r", file: "banner_patternA_red.gltf.glb", dx: 2.6, dz: -1.8, rotY: 0.0, scale: 0.85 },
+  // Courtyard dungeon/guild props
+  { id: "barrel-w1", file: "props/barrel_large.gltf.glb", dx: -3.6, dz: 1.4, rotY: 0.4, scale: 0.72 },
+  { id: "barrel-w2", file: "props/barrel_large.gltf.glb", dx: -4.4, dz: 2.1, rotY: 1.2, scale: 0.68 },
+  { id: "crates-w", file: "props/box_stacked.gltf.glb", dx: -4.2, dz: 0.3, rotY: 0.25, scale: 0.68 },
+  { id: "keg-e1", file: "props/keg.gltf.glb", dx: 3.9, dz: 1.2, rotY: -0.6, scale: 0.72 },
+  { id: "table-e", file: "props/table_medium.gltf.glb", dx: 4.5, dz: 2.8, rotY: 0.15, scale: 0.75 },
+  { id: "crates-s", file: "props/box_stacked.gltf.glb", dx: 3.4, dz: 4.2, rotY: 1.4, scale: 0.65 },
+  { id: "banner-l", file: "props/banner_patternA_red.gltf.glb", dx: -2.6, dz: -1.8, rotY: 0.0, scale: 0.85 },
+  { id: "banner-r", file: "props/banner_patternA_red.gltf.glb", dx: 2.6, dz: -1.8, rotY: 0.0, scale: 0.85 },
+  // KayKit Medieval Hexagon village landmarks & trees
+  { id: "well-court", file: "medieval/building_well_red.gltf", dx: -2.2, dz: 6.4, rotY: 0.3, scale: 1.65 },
+  { id: "market-e", file: "medieval/building_market_red.gltf", dx: 9.5, dz: 5.5, rotY: -0.5, scale: 2.2 },
+  { id: "cottage-w", file: "medieval/building_home_A_red.gltf", dx: -12.5, dz: 7.5, rotY: 0.65, scale: 2.4 },
+  { id: "tower-nw", file: "medieval/building_tower_A_red.gltf", dx: -13.0, dz: -8.5, rotY: 0.3, scale: 2.6 },
+  { id: "windmill-ne", file: "medieval/building_windmill_red.gltf", dx: 14.5, dz: -9.0, rotY: -0.7, scale: 2.7 },
+  { id: "trees-nw", file: "medieval/trees_A_large.gltf", dx: -9.0, dz: -5.5, rotY: 0.2, scale: 2.1 },
+  { id: "trees-ne", file: "medieval/trees_A_medium.gltf", dx: 10.5, dz: -4.5, rotY: 1.1, scale: 2.1 },
+  { id: "tree-sw1", file: "medieval/tree_single_A.gltf", dx: -8.2, dz: 4.8, rotY: 0.8, scale: 2.0 },
+  { id: "tree-se1", file: "medieval/tree_single_B.gltf", dx: 8.6, dz: 9.2, rotY: -0.4, scale: 2.0 },
+  { id: "trees-s", file: "medieval/trees_A_medium.gltf", dx: -5.5, dz: 12.0, rotY: 2.1, scale: 2.0 },
 ];
 
 const propCache = new Map<string, Group>();
@@ -33,7 +45,7 @@ function loadProp(file: string): Promise<Group> {
   if (hit) return Promise.resolve(hit);
   let req = propPending.get(file);
   if (!req) {
-    req = new GLTFLoader().loadAsync(`/art/kaykit/props/${file}`).then(({ scene }) => {
+    req = new GLTFLoader().loadAsync(`/art/kaykit/${file}`).then(({ scene }) => {
       scene.traverse((obj) => {
         if (obj instanceof Mesh) {
           obj.castShadow = true;
