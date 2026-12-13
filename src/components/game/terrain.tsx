@@ -6,7 +6,6 @@ import { createPondWater } from "./pond-water.ts";
 import { PondGrass } from "./pond-grass-scene.tsx";
 import { MeadowTufts } from "./meadow-tufts.tsx";
 import { getClayBumpTexture } from "./clay-surface";
-import { kayKitGeoForSpecies, useKayKitTimberPack } from "./kaykit-timber";
 import { MeadowFireflies } from "./meadow-fireflies.tsx";
 import { ColabWave2Props } from "./colab-wave2-props.tsx";
 import { createPondTreeSway } from "./pond-tree-sway.ts";
@@ -322,7 +321,6 @@ export function Terrain() {
   const houseTouch = useHouseTouch();
   const worldTouch = useWorldTouch();
   const timber = useTimberGeometry();
-  const kaykitTimber = useKayKitTimberPack();
   const fieldProps = useFieldPropGeometry();
   const authoredRocks = useRef<THREE.InstancedMesh>(null);
   const timberBatches = useMemo(createTimberBatches, []);
@@ -875,34 +873,18 @@ export function Terrain() {
       {timberBatches.map(batch => {
         const geometry = timber[batch.id];
         if (!geometry) return null;
-        const kkGeo = kaykitTimber ? kayKitGeoForSpecies(kaykitTimber, batch.id) : null;
         return <group key={batch.id} dispose={null}>
-          <instancedMesh name={`harvestable-${batch.id}-trunks`} ref={batch.trunk} args={[geometry.trunk, undefined, count]} count={0} visible={!kkGeo} castShadow receiveShadow frustumCulled={false} {...pickMap(batch.solidAt)}>
+          <instancedMesh name={`harvestable-${batch.id}-trunks`} ref={batch.trunk} args={[geometry.trunk, undefined, count]} count={0} castShadow receiveShadow frustumCulled={false} {...pickMap(batch.solidAt)}>
             <meshStandardMaterial vertexColors={Boolean(geometry.trunk.getAttribute("color"))} roughness={0.95} flatShading bumpMap={getClayBumpTexture() ?? undefined} bumpScale={0.05} />
           </instancedMesh>
-          <instancedMesh name={`harvestable-${batch.id}-crowns`} ref={batch.crown} args={[kkGeo ?? geometry.crown, undefined, count]} count={0} castShadow receiveShadow frustumCulled={false} {...pickMap(batch.solidAt)}>
-            <meshStandardMaterial
-              vertexColors={!kkGeo && Boolean(geometry.crown.getAttribute("color"))}
-              map={kkGeo ? (kaykitTimber?.map ?? undefined) : undefined}
-              roughness={0.95}
-              flatShading
-              bumpMap={getClayBumpTexture() ?? undefined}
-              bumpScale={0.036}
-            />
+          <instancedMesh name={`harvestable-${batch.id}-crowns`} ref={batch.crown} args={[geometry.crown, undefined, count]} count={0} castShadow receiveShadow frustumCulled={false} {...pickMap(batch.solidAt)}>
+            <meshStandardMaterial vertexColors={Boolean(geometry.crown.getAttribute("color"))} roughness={0.95} flatShading bumpMap={getClayBumpTexture() ?? undefined} bumpScale={0.04} />
           </instancedMesh>
-          <instancedMesh name={`harvestable-${batch.id}-trunks-faded`} ref={batch.trunkGhost} args={[geometry.trunk, undefined, count]} count={0} visible={!kkGeo} frustumCulled={false} {...pickMap(batch.ghostAt)}>
+          <instancedMesh name={`harvestable-${batch.id}-trunks-faded`} ref={batch.trunkGhost} args={[geometry.trunk, undefined, count]} count={0} frustumCulled={false} {...pickMap(batch.ghostAt)}>
             <meshStandardMaterial vertexColors={Boolean(geometry.trunk.getAttribute("color"))} roughness={0.94} transparent opacity={0.2} depthWrite={false} />
           </instancedMesh>
-          <instancedMesh name={`harvestable-${batch.id}-crowns-faded`} ref={batch.crownGhost} args={[kkGeo ?? geometry.crown, undefined, count]} count={0} frustumCulled={false} {...pickMap(batch.ghostAt)}>
-            <meshStandardMaterial
-              vertexColors={!kkGeo && Boolean(geometry.crown.getAttribute("color"))}
-              map={kkGeo ? (kaykitTimber?.map ?? undefined) : undefined}
-              roughness={0.95}
-              flatShading
-              transparent
-              opacity={0.2}
-              depthWrite={false}
-            />
+          <instancedMesh name={`harvestable-${batch.id}-crowns-faded`} ref={batch.crownGhost} args={[geometry.crown, undefined, count]} count={0} frustumCulled={false} {...pickMap(batch.ghostAt)}>
+            <meshStandardMaterial vertexColors={Boolean(geometry.crown.getAttribute("color"))} roughness={0.95} flatShading transparent opacity={0.2} depthWrite={false} />
           </instancedMesh>
         </group>;
       })}
