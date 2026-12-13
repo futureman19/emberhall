@@ -22,7 +22,7 @@ let contactShadowGeo: PlaneGeometry | null = null;
 const creaseMatCache = new Map<number, LineBasicMaterial>();
 const shadowMatCache = new Map<number, MeshBasicMaterial>();
 
-function getClayBumpTexture(): CanvasTexture | null {
+export function getClayBumpTexture(): CanvasTexture | null {
   if (typeof document === "undefined") return null;
   if (clayBumpTex) return clayBumpTex;
   const size = 128;

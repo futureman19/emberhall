@@ -80,15 +80,15 @@ export function makeGrassTex() {
       g = g * (1 - d) + (0.54 + tone * 0.12) * d;
       b = b * (1 - d) + (0.18 + stroke * 0.04) * d;
     }
-    // Stylized grass-blade tuft shadows & sunlit tips
-    if (tuft > 0.72) {
-      r += 0.10;
-      g += 0.14;
+    // Stylized grass-blade tuft shadows & sunlit tips (deepened for tactile clay relief)
+    if (tuft > 0.70) {
+      r += 0.11;
+      g += 0.15;
       b += 0.04;
-    } else if (tuft < 0.28) {
-      r *= 0.76;
-      g *= 0.80;
-      b *= 0.78;
+    } else if (tuft < 0.30) {
+      r *= 0.64;
+      g *= 0.68;
+      b *= 0.66;
     }
     return [Math.min(255, r * 255), Math.min(255, g * 255), Math.min(255, b * 255)];
   });

@@ -5,6 +5,7 @@ import { createGroundUpdatePlanner } from "./ground-update-planner.ts";
 import { createPondWater } from "./pond-water.ts";
 import { PondGrass } from "./pond-grass-scene.tsx";
 import { MeadowTufts } from "./meadow-tufts.tsx";
+import { getClayBumpTexture } from "./clay-surface";
 import { MeadowFireflies } from "./meadow-fireflies.tsx";
 import { ColabWave2Props } from "./colab-wave2-props.tsx";
 import { createPondTreeSway } from "./pond-tree-sway.ts";
@@ -257,8 +258,8 @@ function GroundMaterial({ far = false }: { far?: boolean }) {
       vertexColors
       map={maps.grass}
       bumpMap={far ? undefined : maps.bump}
-      bumpScale={0.18}
-      roughness={0.94}
+      bumpScale={0.38}
+      roughness={0.95}
       metalness={0.02}
       customProgramCacheKey={() => (far ? "vale-ground-far-lanternwood-v3" : "vale-ground-lanternwood-pond-v3")}
       onBeforeCompile={(shader) => {
@@ -873,11 +874,11 @@ export function Terrain() {
         const geometry = timber[batch.id];
         if (!geometry) return null;
         return <group key={batch.id} dispose={null}>
-          <instancedMesh name={`harvestable-${batch.id}-trunks`} ref={batch.trunk} args={[geometry.trunk, undefined, count]} count={0} castShadow frustumCulled={false} {...pickMap(batch.solidAt)}>
-            <meshStandardMaterial vertexColors={Boolean(geometry.trunk.getAttribute("color"))} roughness={0.94} />
+          <instancedMesh name={`harvestable-${batch.id}-trunks`} ref={batch.trunk} args={[geometry.trunk, undefined, count]} count={0} castShadow receiveShadow frustumCulled={false} {...pickMap(batch.solidAt)}>
+            <meshStandardMaterial vertexColors={Boolean(geometry.trunk.getAttribute("color"))} roughness={0.95} flatShading bumpMap={getClayBumpTexture() ?? undefined} bumpScale={0.05} />
           </instancedMesh>
-          <instancedMesh name={`harvestable-${batch.id}-crowns`} ref={batch.crown} args={[geometry.crown, undefined, count]} count={0} castShadow frustumCulled={false} {...pickMap(batch.solidAt)}>
-            <meshStandardMaterial vertexColors={Boolean(geometry.crown.getAttribute("color"))} roughness={0.95} />
+          <instancedMesh name={`harvestable-${batch.id}-crowns`} ref={batch.crown} args={[geometry.crown, undefined, count]} count={0} castShadow receiveShadow frustumCulled={false} {...pickMap(batch.solidAt)}>
+            <meshStandardMaterial vertexColors={Boolean(geometry.crown.getAttribute("color"))} roughness={0.96} flatShading bumpMap={getClayBumpTexture() ?? undefined} bumpScale={0.045} />
           </instancedMesh>
           <instancedMesh name={`harvestable-${batch.id}-trunks-faded`} ref={batch.trunkGhost} args={[geometry.trunk, undefined, count]} count={0} frustumCulled={false} {...pickMap(batch.ghostAt)}>
             <meshStandardMaterial vertexColors={Boolean(geometry.trunk.getAttribute("color"))} roughness={0.94} transparent opacity={0.2} depthWrite={false} />
@@ -895,21 +896,22 @@ export function Terrain() {
         {...pickMap(solidAt)}
       >
         <cylinderGeometry args={[0.1, 0.14, TRUNK_H, 5]} />
-        <meshStandardMaterial color="#ffffff" roughness={0.94} />
+        <meshStandardMaterial color="#ffffff" roughness={0.95} flatShading bumpMap={getClayBumpTexture() ?? undefined} bumpScale={0.05} />
       </instancedMesh>
-      <instancedMesh name="lanternwood-soft-canopies" ref={softCanopy} args={[undefined, undefined, count * 2]} castShadow frustumCulled={false} raycast={noArtRaycast}>
+      <instancedMesh name="lanternwood-soft-canopies" ref={softCanopy} args={[undefined, undefined, count * 2]} castShadow receiveShadow frustumCulled={false} raycast={noArtRaycast}>
         <dodecahedronGeometry args={[1, 0]} />
-        <meshStandardMaterial roughness={0.96} />
+        <meshStandardMaterial roughness={0.96} flatShading bumpMap={getClayBumpTexture() ?? undefined} bumpScale={0.045} />
       </instancedMesh>
       <instancedMesh
         ref={canopy}
         args={[undefined, undefined, count]}
         castShadow
+        receiveShadow
         frustumCulled={false}
         {...pickMap(solidAt)}
       >
         <coneGeometry args={[CANOPY_R, CANOPY_H, 5]} />
-        <meshStandardMaterial color="#ffffff" roughness={0.95} />
+        <meshStandardMaterial color="#ffffff" roughness={0.96} flatShading bumpMap={getClayBumpTexture() ?? undefined} bumpScale={0.045} />
       </instancedMesh>
       <instancedMesh
         ref={trunksGhost}
