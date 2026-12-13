@@ -6,6 +6,7 @@ Run:
 
 import math
 import os
+import random
 import bpy
 from mathutils import Vector
 
@@ -128,6 +129,115 @@ def add_wheat_patch(cx, cy, rows=3, cols=5, spacing=0.32):
             stalk.data.materials.append(wheat_mat)
 
 
+def add_foliage_dressing(
+    seed=1,
+    radius=5.7,
+    avoid=(),
+    bushes=18,
+    tufts=65,
+    flowers=42,
+    pebbles=22,
+    mood="meadow",
+):
+    """Scatter low-poly bushes, grass tufts, wildflowers & pebbles across the hex island."""
+    rng = random.Random(seed)
+    if mood == "ruins":
+        bush_cols = [(0.13, 0.21, 0.11), (0.16, 0.24, 0.13), (0.11, 0.18, 0.10)]
+        tuft_cols = [(0.16, 0.25, 0.12), (0.20, 0.28, 0.14)]
+        flower_cols = [(0.55, 0.45, 0.72), (0.72, 0.68, 0.58)]
+    elif mood == "dawn":
+        bush_cols = [(0.20, 0.35, 0.13), (0.26, 0.40, 0.15), (0.17, 0.30, 0.12)]
+        tuft_cols = [(0.26, 0.41, 0.16), (0.34, 0.46, 0.18), (0.44, 0.46, 0.19)]
+        flower_cols = [(0.92, 0.78, 0.28), (0.95, 0.90, 0.76), (0.86, 0.48, 0.32), (0.72, 0.58, 0.85)]
+    else:
+        bush_cols = [(0.17, 0.30, 0.13), (0.22, 0.35, 0.15), (0.14, 0.25, 0.11)]
+        tuft_cols = [(0.22, 0.36, 0.15), (0.28, 0.40, 0.17), (0.19, 0.31, 0.13)]
+        flower_cols = [(0.92, 0.76, 0.30), (0.94, 0.88, 0.75), (0.84, 0.44, 0.30), (0.68, 0.54, 0.82)]
+
+    bush_mats = [make_mat(f"Bush_{seed}_{i}", c, roughness=0.92) for i, c in enumerate(bush_cols)]
+    tuft_mats = [make_mat(f"Tuft_{seed}_{i}", c, roughness=0.90) for i, c in enumerate(tuft_cols)]
+    flower_mats = [make_mat(f"Flower_{seed}_{i}", c, roughness=0.78) for i, c in enumerate(flower_cols)]
+    pebble_mat = make_mat(f"Pebble_{seed}", (0.42, 0.40, 0.37), roughness=0.92)
+
+    def pick_xy(min_r=0.4, max_r=radius):
+        for _ in range(30):
+            ang = rng.uniform(0, math.tau)
+            dist = math.sqrt(rng.uniform(0, 1)) * (max_r - min_r) + min_r
+            x, y = math.cos(ang) * dist, math.sin(ang) * dist
+            # Keep inside hexagonal boundary (apothem = radius * cos(30°))
+            if abs(y) > max_r * 0.83:
+                continue
+            if any(math.hypot(x - ax, y - ay) < ar for ax, ay, ar in avoid):
+                continue
+            return x, y
+        return None
+
+    # Leafy low-poly bushes (2-3 clustered icospheres)
+    for _ in range(bushes):
+        pt = pick_xy(min_r=1.4, max_r=radius * 0.96)
+        if not pt:
+            continue
+        bx, by = pt
+        mat = rng.choice(bush_mats)
+        base_s = rng.uniform(0.24, 0.42)
+        for j in range(rng.randint(2, 3)):
+            ox = rng.uniform(-0.18, 0.18)
+            oy = rng.uniform(-0.18, 0.18)
+            s = base_s * rng.uniform(0.7, 1.05)
+            bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=s, location=(bx + ox, by + oy, s * 0.55))
+            b = bpy.context.active_object
+            b.scale = (1.1, 1.0, 0.78)
+            b.rotation_euler = (0, 0, rng.uniform(0, math.tau))
+            b.data.materials.append(mat)
+
+    # Grass tufts (3-blade low-poly clusters)
+    for _ in range(tufts):
+        pt = pick_xy(min_r=0.5, max_r=radius * 0.97)
+        if not pt:
+            continue
+        gx, gy = pt
+        mat = rng.choice(tuft_mats)
+        for k in range(3):
+            a = k * (math.tau / 3) + rng.uniform(-0.3, 0.3)
+            h = rng.uniform(0.18, 0.34)
+            bpy.ops.mesh.primitive_cone_add(
+                vertices=4,
+                radius1=0.045,
+                radius2=0.008,
+                depth=h,
+                location=(gx + math.cos(a) * 0.05, gy + math.sin(a) * 0.05, h * 0.45),
+            )
+            blade = bpy.context.active_object
+            blade.rotation_euler = (rng.uniform(-0.28, 0.28), rng.uniform(-0.28, 0.28), a)
+            blade.data.materials.append(mat)
+
+    # Wildflower clusters
+    for _ in range(flowers):
+        pt = pick_xy(min_r=0.8, max_r=radius * 0.95)
+        if not pt:
+            continue
+        fx, fy = pt
+        fmat = rng.choice(flower_mats)
+        for _ in range(rng.randint(2, 4)):
+            ox = rng.uniform(-0.16, 0.16)
+            oy = rng.uniform(-0.16, 0.16)
+            bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=rng.uniform(0.045, 0.075), location=(fx + ox, fy + oy, rng.uniform(0.10, 0.18)))
+            fl = bpy.context.active_object
+            fl.data.materials.append(fmat)
+
+    # Mossy pebbles
+    for _ in range(pebbles):
+        pt = pick_xy(min_r=0.8, max_r=radius * 0.96)
+        if not pt:
+            continue
+        px, py = pt
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=rng.uniform(0.07, 0.14), location=(px, py, 0.03))
+        peb = bpy.context.active_object
+        peb.scale = (rng.uniform(0.9, 1.3), rng.uniform(0.8, 1.2), 0.45)
+        peb.rotation_euler = (0, 0, rng.uniform(0, math.tau))
+        peb.data.materials.append(pebble_mat)
+
+
 def import_asset(filepath, location=(0, 0, 0), rot_z_deg=0.0, scale=1.0):
     before = set(bpy.data.objects)
     bpy.ops.import_scene.gltf(filepath=filepath)
@@ -222,6 +332,17 @@ def build_vale():
     add_point_light((-2.6, -0.2, 1.8), energy=20, color=(1.0, 0.68, 0.30), radius=0.6)
     add_point_light((2.6, -0.2, 1.8), energy=20, color=(1.0, 0.68, 0.30), radius=0.6)
 
+    # Lush village foliage & wildflowers
+    add_foliage_dressing(
+        seed=101,
+        avoid=[(0.0, 2.0, 1.9), (-3.1, 0.3, 1.3), (3.1, 0.3, 1.3), (-2.4, -2.3, 1.2), (2.4, -2.3, 1.2), (0.0, -1.2, 1.2), (0.0, -2.8, 1.0)],
+        bushes=22,
+        tufts=75,
+        flowers=50,
+        pebbles=24,
+        mood="meadow",
+    )
+
     setup_camera(loc=(0.0, -16.8, 9.2), target=(0.0, 0.2, 1.6), lens=40.0, fstop=3.5)
     render_to("intro_vale.png")
 
@@ -259,6 +380,17 @@ def build_land():
     import_asset(f"{QUAT}/Deer.glb", (-3.6, -2.8, 0.0), rot_z_deg=45, scale=0.22)
 
     add_point_light((2.4, 0.6, 1.4), energy=35, color=(1.0, 0.55, 0.18), radius=0.5)
+
+    # Lush farmland meadow grass, bushes & wildflowers
+    add_foliage_dressing(
+        seed=202,
+        avoid=[(-2.8, 1.8, 1.5), (0.2, 2.5, 1.4), (3.0, 1.4, 1.4), (-2.2, -1.9, 1.3), (0.3, -2.6, 1.1), (-0.7, -1.2, 0.7), (1.8, -0.5, 0.7)],
+        bushes=20,
+        tufts=85,
+        flowers=60,
+        pebbles=24,
+        mood="dawn",
+    )
 
     setup_camera(loc=(0.0, -16.8, 9.0), target=(0.0, 0.0, 1.5), lens=40.0, fstop=3.5)
     render_to("intro_land.png")
@@ -303,6 +435,17 @@ def build_folk():
     add_point_light((-2.2, 1.4, 1.5), energy=35, color=(1.0, 0.62, 0.24), radius=0.5)
     add_point_light((2.2, 1.4, 1.5), energy=40, color=(0.86, 0.56, 1.0), radius=0.5)
 
+    # Mossy ruin brambles, ferns & stones
+    add_foliage_dressing(
+        seed=303,
+        avoid=[(0.0, -0.8, 2.6), (0.0, 2.7, 1.4)],
+        bushes=20,
+        tufts=70,
+        flowers=24,
+        pebbles=36,
+        mood="ruins",
+    )
+
     setup_camera(loc=(0.0, -15.6, 7.8), target=(0.0, -0.1, 1.4), lens=42.0, fstop=3.2)
     render_to("intro_folk.png")
 
@@ -337,6 +480,17 @@ def build_hall():
     add_point_light((-2.6, -1.1, 1.1), energy=35, color=(1.0, 0.70, 0.28), radius=0.5)
     add_point_light((-0.8, 0.4, 1.8), energy=28, color=(1.0, 0.72, 0.32), radius=0.6)
 
+    # Cozy garden hedges, grass tufts & wildflowers around the homestead
+    add_foliage_dressing(
+        seed=404,
+        avoid=[(-1.1, 1.6, 1.6), (2.8, 1.6, 1.2), (-0.6, -1.6, 1.1), (0.8, -2.0, 0.8), (0.0, -3.1, 0.9)],
+        bushes=22,
+        tufts=80,
+        flowers=65,
+        pebbles=22,
+        mood="meadow",
+    )
+
     setup_camera(loc=(0.0, -16.2, 8.6), target=(0.0, 0.0, 1.5), lens=40.0, fstop=3.5)
     render_to("intro_hall.png")
 
@@ -366,6 +520,17 @@ def build_arrival():
 
     # Warm golden threshold light spilling from Emberhall's entrance
     add_point_light((0.0, 0.6, 1.4), energy=48, color=(1.0, 0.78, 0.34), radius=0.65)
+
+    # Sunlit meadow bushes, grass & wildflowers bordering the approach
+    add_foliage_dressing(
+        seed=505,
+        avoid=[(0.0, 2.1, 1.9), (-3.5, 1.0, 1.3), (3.5, 1.0, 1.3), (0.0, -1.2, 1.1), (0.0, -3.1, 1.0), (2.5, -2.3, 0.8)],
+        bushes=24,
+        tufts=85,
+        flowers=65,
+        pebbles=26,
+        mood="dawn",
+    )
 
     setup_camera(loc=(0.0, -16.4, 8.2), target=(0.0, 0.3, 1.6), lens=40.0, fstop=3.5)
     render_to("intro_arrival.png")
