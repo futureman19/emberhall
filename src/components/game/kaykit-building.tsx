@@ -4,6 +4,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { SPECS } from "@/game/placeables/legacy-buildings";
 import { VOX } from "@/game/placeables/types";
 import type { BuildingKind } from "@/game/types";
+import { addCreaseLines, applyClayMaterial, createContactShadowMesh } from "./clay-surface";
 
 const KIND_TO_KAYKIT: Partial<Record<BuildingKind, string>> = {
   hall: "building_castle_red.gltf",
@@ -44,13 +45,18 @@ function loadKayKitBuilding(file: string) {
           obj.castShadow = true;
           obj.receiveShadow = true;
           if (obj.material instanceof MeshStandardMaterial) {
-            obj.material.roughness = Math.max(obj.material.roughness, 0.93);
-            obj.material.metalness = Math.min(obj.material.metalness, 0.04);
+            applyClayMaterial(obj.material, 0.93, 0.04);
           }
+          addCreaseLines(obj, 24, 0.5);
         }
       });
       const box = new Box3().setFromObject(scene);
       const size = box.getSize(new Vector3());
+      const shadow = createContactShadowMesh(Math.max(0.5, size.x) * 0.62, Math.max(0.5, size.z) * 0.62, 0.5);
+      if (shadow) {
+        shadow.position.y = box.min.y + 0.025;
+        scene.add(shadow);
+      }
       const entry = {
         scene,
         baseWidth: Math.max(0.5, size.x),

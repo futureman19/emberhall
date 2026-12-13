@@ -84,16 +84,16 @@ export function Lighting({ shadows }: { shadows: boolean }) {
     const flash = skyFlash.v * skyFlash.v;
 
     const ambI =
-      pit ? 0.44 : night ? 0.36 : dusk ? 0.66 : climate === "taiga" ? 0.62 : climate === "jungle" ? 0.72 : 0.80;
+      pit ? 0.44 : night ? 0.24 : dusk ? 0.36 : climate === "taiga" ? 0.36 : climate === "jungle" ? 0.40 : 0.42;
     const dirI =
-      pit ? 0.85 : night ? 0.48 : dusk ? 1.55 : climate === "taiga" ? 1.75 : climate === "jungle" ? 2.05 : 2.30;
+      pit ? 0.85 : night ? 0.55 : dusk ? 1.85 : climate === "taiga" ? 2.15 : climate === "jungle" ? 2.45 : 2.75;
     const local = lanternwoodInfluence(px, pz);
     const woodlandFill = !pit && w.hour >= 7 && w.hour <= 18 ? local : 0;
     if (dir.current) dir.current.shadow.radius = 2.6 + local * 1.5;
     const cloudDim = 1 - cloud * 0.28;
-    if (amb.current) amb.current.intensity = ambI * (1 - cloud * 0.14) + flash * 0.9 + woodlandFill * 0.24;
+    if (amb.current) amb.current.intensity = ambI * (1 - cloud * 0.14) + flash * 0.9 + woodlandFill * 0.18;
     if (hemi.current)
-      hemi.current.intensity = (pit ? 0.32 : night ? 0.28 : dusk ? 0.48 : climate === "taiga" ? 0.45 : 0.68) + woodlandFill * 0.20;
+      hemi.current.intensity = (pit ? 0.32 : night ? 0.18 : dusk ? 0.28 : climate === "taiga" ? 0.28 : 0.34) + woodlandFill * 0.14;
 
     const lx = px + sunDir.x * 48;
     const ly = py + sunDir.y * 48;
@@ -149,7 +149,7 @@ export function Lighting({ shadows }: { shadows: boolean }) {
         shadow-mapSize-width={2048}
         shadow-mapSize-height={2048}
       />
-      <hemisphereLight ref={hemi} args={["#fff3d6", "#6d7d4e", 0.65]} />
+      <hemisphereLight ref={hemi} args={["#fff0d0", "#3a462a", 0.34]} />
       <group ref={sun} frustumCulled={false}>
         <mesh frustumCulled={false} renderOrder={-1}>
           <sphereGeometry args={[2.4, 20, 14]} />

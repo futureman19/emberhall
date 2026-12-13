@@ -5,6 +5,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import * as SkeletonUtils from "three/addons/utils/SkeletonUtils.js";
 import { getWorld } from "../../game/live.ts";
 import type { Person } from "../../game/types.ts";
+import { applyClayMaterial, createContactShadowMesh } from "./clay-surface";
 
 export type TinyGladeVariant = "hero" | "smith" | "healer" | "villager" | "barbarian";
 type AnimState = "idle" | "walk" | "attack" | "gather";
@@ -47,11 +48,12 @@ function prepKayKitScene(root: Group) {
       obj.receiveShadow = true;
       obj.frustumCulled = false;
       if (obj.material instanceof MeshStandardMaterial) {
-        obj.material.roughness = Math.max(obj.material.roughness, 0.91);
-        obj.material.metalness = Math.min(obj.material.metalness, 0.08);
+        applyClayMaterial(obj.material, 0.91, 0.08);
       }
     }
   });
+  const shadow = createContactShadowMesh(0.55, 0.55, 0.42);
+  if (shadow) root.add(shadow);
 }
 
 function pickClip(animations: AnimationClip[], names: string[]): AnimationClip | undefined {

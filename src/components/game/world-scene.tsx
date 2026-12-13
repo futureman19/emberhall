@@ -1975,9 +1975,6 @@ export function WorldScene() {
       }}
     >
       <Lighting shadows={graphics.shadows} />
-      {!underground && (
-        <hemisphereLight name="claymation-bounce" args={["#ffe8c8", "#4f623c", 0.34]} />
-      )}
       <FootstepDust />
       <GraphicsProbe />
       {!underground && <Sky />}

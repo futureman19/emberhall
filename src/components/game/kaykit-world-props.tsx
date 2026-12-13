@@ -7,6 +7,7 @@ import { KAYKIT_CRAFT_HUBS } from "../../game/craft.ts";
 import { groundY } from "../../game/height.ts";
 import { getWorld } from "../../game/live.ts";
 import { useGame } from "../../game/store.ts";
+import { addCreaseLines, applyClayMaterial } from "./clay-surface";
 
 const CRAFT_HUB_BY_ID = new Map(KAYKIT_CRAFT_HUBS.map((h) => [h.id, h]));
 
@@ -179,9 +180,9 @@ function loadProp(file: string): Promise<Group> {
           obj.castShadow = true;
           obj.receiveShadow = true;
           if (obj.material instanceof MeshStandardMaterial) {
-            obj.material.roughness = Math.max(obj.material.roughness, 0.93);
-            obj.material.metalness = Math.min(obj.material.metalness, 0.04);
+            applyClayMaterial(obj.material, 0.93, 0.04);
           }
+          addCreaseLines(obj, 26, 0.44);
         }
       });
       propCache.set(file, scene);
