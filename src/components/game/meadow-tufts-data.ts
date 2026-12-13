@@ -22,7 +22,7 @@ import { lanternwoodInfluence } from "./lanternwood-art.ts";
 export const MEADOW_STREAM_RADIUS = 32;
 export const MEADOW_CELL_STEP = 4;
 export const MAX_TUFT_CLUSTERS = 2600;
-export const MAX_MEADOW_FLOWERS = 300;
+export const MAX_MEADOW_FLOWERS = 480;
 export const GRASS_SPECIES_COUNT = 15;
 export const MAX_SPECIES_INSTANCES = 420;
 
