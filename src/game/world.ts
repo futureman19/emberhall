@@ -164,7 +164,7 @@ export function generateTiles(seed: number): Tile[][] {
           h = 1;
         }
       }
-      if (kind === "grass" && hash2(x, y, seed + 3) > 0.91) kind = "tree";
+      if (kind === "grass" && hash2(x, y, seed + 3) > 0.928) kind = "tree";
       row[x] = { h: Math.max(0, h), kind };
     }
     tiles[y] = row;
@@ -184,7 +184,7 @@ export function generateTiles(seed: number): Tile[][] {
           const t = tiles[y]![x]!;
           if (t.kind === "road" || t.kind === "water") continue;
           if (Math.hypot(x - p.tx, y - p.ty) > p.radius) continue;
-          if (hash2(x, y, seed + 7) > 0.62) t.kind = "tree";
+          if (hash2(x, y, seed + 7) > 0.70) t.kind = "tree";
         }
       }
     }

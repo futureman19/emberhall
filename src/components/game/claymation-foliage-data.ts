@@ -1,5 +1,6 @@
-// Pure deterministic instance generator for Emberhall's claymation foliage
-// (sculpted low-poly bushes, wildflowers, and mossy pebbles).
+// Pure deterministic instance generator for Emberhall's claymation ground dressing:
+// sculpted bushes, wildflowers, chunky rocks/pebbles, fallen logs & sticks,
+// mossy ground patches, and fluttering tiny meadow bugs.
 
 import { tileAt } from "../../game/atlas.ts";
 import { groundY } from "../../game/height.ts";
@@ -20,11 +21,17 @@ export type ClaymationFoliageBatch = {
   bushes: FoliageInstance[];
   flowers: FoliageInstance[];
   pebbles: FoliageInstance[];
+  logs: FoliageInstance[];
+  moss: FoliageInstance[];
+  bugs: FoliageInstance[];
 };
 
 const BUSH_COLORS = ["#4a6e36", "#587d3e", "#3d5e2e", "#638444"];
 const FLOWER_COLORS = ["#ebbf47", "#f2e5bf", "#d67a52", "#ad8ad8"];
-const PEBBLE_COLORS = ["#736e66", "#8a8378", "#656159"];
+const PEBBLE_COLORS = ["#736e66", "#8a8378", "#656159", "#948c7e"];
+const LOG_COLORS = ["#543c26", "#6a4c30", "#473320", "#75583a"];
+const MOSS_COLORS = ["#355427", "#42632d", "#2d4921"];
+const BUG_COLORS = ["#f6df7b", "#f4ece0", "#9ed4f5", "#e89262"];
 
 function hash2(tx: number, ty: number, salt: number): number {
   let h = (tx * 374761393 + ty * 668265263 + salt * 1442695041) | 0;
@@ -40,10 +47,16 @@ export function buildClaymationFoliage(
   maxBushes: number,
   maxFlowers: number,
   maxPebbles: number,
+  maxLogs = 140,
+  maxMoss = 180,
+  maxBugs = 45,
 ): ClaymationFoliageBatch {
   const bushes: FoliageInstance[] = [];
   const flowers: FoliageInstance[] = [];
   const pebbles: FoliageInstance[] = [];
+  const logs: FoliageInstance[] = [];
+  const moss: FoliageInstance[] = [];
+  const bugs: FoliageInstance[] = [];
 
   const x0 = Math.floor(cx - radius);
   const x1 = Math.ceil(cx + radius);
@@ -51,7 +64,6 @@ export function buildClaymationFoliage(
   const z1 = Math.ceil(cz + radius);
   const r2 = radius * radius;
 
-  // Index building centers for cozy perimeter grounding
   const nearBuildings: Array<{ x: number; z: number }> = [];
   for (const b of world.buildings) {
     const dx = b.tx - cx;
@@ -96,7 +108,6 @@ export function buildClaymationFoliage(
           rotY: hash2(tx, ty, 25) * Math.PI * 2,
           color: col,
         });
-        // Add a second overlapping clay lobe for a handcrafted multi-mound bush
         if (bushes.length < maxBushes) {
           const lobeS = baseS * (0.68 + hash2(tx, ty, 26) * 0.25);
           const ang = hash2(tx, ty, 27) * Math.PI * 2;
@@ -117,7 +128,7 @@ export function buildClaymationFoliage(
 
       // Clay wildflowers
       const r1 = hash2(tx, ty, 31);
-      const flowerChance = nearBld ? 0.24 : 0.12;
+      const flowerChance = nearBld ? 0.24 : 0.13;
       if (r1 < flowerChance && flowers.length < maxFlowers) {
         const col = FLOWER_COLORS[Math.floor(hash2(tx, ty, 32) * FLOWER_COLORS.length)]!;
         const count = 2 + Math.floor(hash2(tx, ty, 33) * 2);
@@ -138,28 +149,80 @@ export function buildClaymationFoliage(
             color: col,
           });
         }
+        // Tiny fluttering butterfly/bug above some flower patches
+        if (hash2(tx, ty, 91) < 0.14 && bugs.length < maxBugs) {
+          bugs.push({
+            x: fx0,
+            y: groundY(world, fx0, fz0) + 0.42 + hash2(tx, ty, 92) * 0.35,
+            z: fz0,
+            sx: 0.055,
+            sy: 0.025,
+            sz: 0.04,
+            rotY: hash2(tx, ty, 93) * Math.PI * 2,
+            color: BUG_COLORS[Math.floor(hash2(tx, ty, 94) * BUG_COLORS.length)]!,
+          });
+        }
       }
 
-      // Mossy clay pebbles
+      // Little rocks & pebbles
       const r2h = hash2(tx, ty, 61);
-      if (r2h < 0.075 && pebbles.length < maxPebbles) {
+      if (r2h < 0.11 && pebbles.length < maxPebbles) {
         const px = tx + (hash2(tx, ty, 62) - 0.5) * 0.7;
         const pz = ty + (hash2(tx, ty, 63) - 0.5) * 0.7;
-        const ps = 0.08 + hash2(tx, ty, 64) * 0.08;
+        const isRock = hash2(tx, ty, 67) < 0.28;
+        const ps = isRock ? 0.16 + hash2(tx, ty, 64) * 0.12 : 0.08 + hash2(tx, ty, 64) * 0.08;
         const col = PEBBLE_COLORS[Math.floor(hash2(tx, ty, 65) * PEBBLE_COLORS.length)]!;
         pebbles.push({
           x: px,
-          y: groundY(world, px, pz) + ps * 0.25,
+          y: groundY(world, px, pz) + ps * (isRock ? 0.38 : 0.25),
           z: pz,
           sx: ps * 1.25,
-          sy: ps * 0.46,
+          sy: ps * (isRock ? 0.72 : 0.46),
           sz: ps * 0.95,
           rotY: hash2(tx, ty, 66) * Math.PI * 2,
           color: col,
         });
       }
+
+      // Fallen logs & sticks/twigs
+      const r3 = hash2(tx, ty, 71);
+      if (r3 < 0.055 && logs.length < maxLogs) {
+        const lx = tx + (hash2(tx, ty, 72) - 0.5) * 0.6;
+        const lz = ty + (hash2(tx, ty, 73) - 0.5) * 0.6;
+        const isLog = hash2(tx, ty, 74) < 0.32;
+        const radiusLog = isLog ? 0.11 + hash2(tx, ty, 75) * 0.06 : 0.032 + hash2(tx, ty, 75) * 0.02;
+        const len = isLog ? 0.75 + hash2(tx, ty, 76) * 0.55 : 0.35 + hash2(tx, ty, 76) * 0.35;
+        logs.push({
+          x: lx,
+          y: groundY(world, lx, lz) + radiusLog * 0.65,
+          z: lz,
+          sx: radiusLog,
+          sy: len,
+          sz: radiusLog,
+          rotY: hash2(tx, ty, 77) * Math.PI * 2,
+          color: LOG_COLORS[Math.floor(hash2(tx, ty, 78) * LOG_COLORS.length)]!,
+        });
+      }
+
+      // Mossy ground patches
+      const r4 = hash2(tx, ty, 81);
+      if (r4 < 0.075 && moss.length < maxMoss) {
+        const mx = tx + (hash2(tx, ty, 82) - 0.5) * 0.6;
+        const mz = ty + (hash2(tx, ty, 83) - 0.5) * 0.6;
+        const ms = 0.28 + hash2(tx, ty, 84) * 0.30;
+        moss.push({
+          x: mx,
+          y: groundY(world, mx, mz) + 0.022,
+          z: mz,
+          sx: ms * 1.2,
+          sy: 0.025,
+          sz: ms,
+          rotY: hash2(tx, ty, 85) * Math.PI * 2,
+          color: MOSS_COLORS[Math.floor(hash2(tx, ty, 86) * MOSS_COLORS.length)]!,
+        });
+      }
     }
   }
 
-  return { bushes, flowers, pebbles };
+  return { bushes, flowers, pebbles, logs, moss, bugs };
 }
