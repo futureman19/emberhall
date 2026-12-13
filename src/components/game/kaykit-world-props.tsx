@@ -19,6 +19,9 @@ const CAIRN_OF_ASH = { tx: 64, ty: 96 };
 const MILLCROSS = { tx: 96, ty: 300 };
 const KINGSFORD = { tx: 176, ty: 336 };
 const SOUTHMERE = { tx: 360, ty: 460 };
+const HEARTHFEN = { tx: 400, ty: 168 };
+const IRONFOLD = { tx: 420, ty: 268 };
+const BRINEGATE = { tx: 470, ty: 420 };
 
 const WORLD_PROPS: WorldPropSpec[] = [
   // Emberhall Courtyard — tuned clear of bank (+5, +3) and banker (+2, +1)
@@ -93,6 +96,29 @@ const WORLD_PROPS: WorldPropSpec[] = [
   { id: "sm-well", file: "medieval/building_well_red.gltf", x: SOUTHMERE.tx + 2.0, z: SOUTHMERE.ty + 5.0, rotY: 0.1, scale: 1.45 },
   { id: "sm-trees-1", file: "medieval/trees_A_large.gltf", x: SOUTHMERE.tx + 12.0, z: SOUTHMERE.ty + 6.5, rotY: 0.9, scale: 2.0 },
   { id: "sm-trees-2", file: "medieval/tree_single_B.gltf", x: SOUTHMERE.tx - 11.5, z: SOUTHMERE.ty + 2.0, rotY: 1.7, scale: 1.9 },
+
+  // Hearthfen — marshland cottages, well, supply barrels & trees
+  { id: "hf-cottage-1", file: "medieval/building_home_A_red.gltf", x: HEARTHFEN.tx - 8.5, z: HEARTHFEN.ty - 5.0, rotY: 0.3, scale: 2.1 },
+  { id: "hf-cottage-2", file: "medieval/building_home_A_red.gltf", x: HEARTHFEN.tx + 9.0, z: HEARTHFEN.ty + 4.5, rotY: -0.7, scale: 2.0 },
+  { id: "hf-well", file: "medieval/building_well_red.gltf", x: HEARTHFEN.tx - 1.5, z: HEARTHFEN.ty + 5.0, rotY: 0.4, scale: 1.45 },
+  { id: "hf-barrels", file: "props/barrel_large.gltf.glb", x: HEARTHFEN.tx + 4.5, z: HEARTHFEN.ty - 2.0, rotY: 0.8, scale: 0.7 },
+  { id: "hf-trees", file: "medieval/trees_A_large.gltf", x: HEARTHFEN.tx + 10.5, z: HEARTHFEN.ty - 6.0, rotY: 1.3, scale: 2.0 },
+
+  // Ironfold — mining watchtower, market/smithy, cottage, crates, torches & rubble
+  { id: "if-tower", file: "medieval/building_tower_A_red.gltf", x: IRONFOLD.tx + 10.5, z: IRONFOLD.ty - 7.5, rotY: -0.4, scale: 2.4 },
+  { id: "if-market", file: "medieval/building_market_red.gltf", x: IRONFOLD.tx - 8.0, z: IRONFOLD.ty + 4.0, rotY: 0.3, scale: 1.95 },
+  { id: "if-cottage", file: "medieval/building_home_A_red.gltf", x: IRONFOLD.tx - 10.0, z: IRONFOLD.ty - 6.0, rotY: 0.6, scale: 2.1 },
+  { id: "if-crates", file: "props/box_stacked.gltf.glb", x: IRONFOLD.tx + 5.0, z: IRONFOLD.ty + 3.5, rotY: 0.5, scale: 0.75 },
+  { id: "if-torch-1", file: "props/torch_lit.gltf.glb", x: IRONFOLD.tx + 6.5, z: IRONFOLD.ty - 3.5, rotY: 0, scale: 0.9 },
+  { id: "if-rubble", file: "props/rubble_large.gltf.glb", x: IRONFOLD.tx + 12.0, z: IRONFOLD.ty + 2.5, rotY: 1.1, scale: 1.0 },
+
+  // Brinegate — coastal watchtower, market, twin cottages, barrels & well
+  { id: "bg-tower", file: "medieval/building_tower_A_red.gltf", x: BRINEGATE.tx + 10.0, z: BRINEGATE.ty - 7.0, rotY: -0.3, scale: 2.35 },
+  { id: "bg-cottage-1", file: "medieval/building_home_A_red.gltf", x: BRINEGATE.tx - 9.5, z: BRINEGATE.ty - 5.0, rotY: 0.5, scale: 2.1 },
+  { id: "bg-cottage-2", file: "medieval/building_home_A_red.gltf", x: BRINEGATE.tx - 9.0, z: BRINEGATE.ty + 7.0, rotY: 0.8, scale: 2.05 },
+  { id: "bg-market", file: "medieval/building_market_red.gltf", x: BRINEGATE.tx + 7.5, z: BRINEGATE.ty + 5.0, rotY: -0.5, scale: 1.9 },
+  { id: "bg-well", file: "medieval/building_well_red.gltf", x: BRINEGATE.tx + 1.0, z: BRINEGATE.ty + 5.5, rotY: 0.2, scale: 1.45 },
+  { id: "bg-keg", file: "props/keg.gltf.glb", x: BRINEGATE.tx + 4.5, z: BRINEGATE.ty + 2.5, rotY: 0.4, scale: 0.72 },
 ];
 
 const propCache = new Map<string, Group>();
