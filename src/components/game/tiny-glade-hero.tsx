@@ -23,7 +23,13 @@ const pending = new Map<TinyGladeVariant, Promise<LoadedVariant>>();
 const EXTRA_GEAR_RE = /(?:Sword|Shield|Crossbow|Knife|Throwable|Wand|Spellbook|Mug|Quiver|Arrow|Axe|Staff)/i;
 
 export function variantForPerson(p: Person): TinyGladeVariant {
-  if (p.isPlayer) return "hero";
+  if (p.isPlayer) {
+    if (p.cls === "warrior") return "smith";
+    if (p.cls === "mage") return "healer";
+    if (p.cls === "rogue") return "villager";
+    if (p.cls === "merchant") return "barbarian";
+    return "hero";
+  }
   if (p.role === "healer" || p.role === "alchemist") return "healer";
   if (p.role === "provisioner" || p.role === "banker") return "smith";
   if (p.cls === "ranger") return "barbarian";
