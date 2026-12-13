@@ -182,7 +182,8 @@ function loadProp(file: string): Promise<Group> {
           if (obj.material instanceof MeshStandardMaterial) {
             applyClayMaterial(obj.material, 0.93, 0.04);
           }
-          addCreaseLines(obj, 26, 0.44);
+          const isTree = file.includes("tree");
+          addCreaseLines(obj, isTree ? 40 : 26, isTree ? 0.18 : 0.44);
         }
       });
       propCache.set(file, scene);

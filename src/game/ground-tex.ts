@@ -80,15 +80,15 @@ export function makeGrassTex() {
       g = g * (1 - d) + (0.54 + tone * 0.12) * d;
       b = b * (1 - d) + (0.18 + stroke * 0.04) * d;
     }
-    // Stylized grass-blade tuft shadows & sunlit tips (deepened for tactile clay relief)
-    if (tuft > 0.70) {
-      r += 0.11;
-      g += 0.15;
-      b += 0.04;
-    } else if (tuft < 0.30) {
-      r *= 0.64;
-      g *= 0.68;
-      b *= 0.66;
+    // Stylized grass-blade tuft shadows & sunlit tips (rich sculpted clay relief)
+    if (tuft > 0.68) {
+      r += 0.14;
+      g += 0.17;
+      b += 0.05;
+    } else if (tuft < 0.34) {
+      r *= 0.54;
+      g *= 0.58;
+      b *= 0.56;
     }
     return [Math.min(255, r * 255), Math.min(255, g * 255), Math.min(255, b * 255)];
   });
@@ -96,7 +96,11 @@ export function makeGrassTex() {
 
 export function makeGrassBumpTex() {
   return makeTex(256, (u, v) => {
-    const h = fbm(u * 6.0, v * 6.0, 24, 31) * 0.65 + fbm(u * 14.0, v * 14.0, 48, 53) * 0.35;
+    const mound = fbm(u * 2.8, v * 2.8, 12, 19);
+    const tuft = fbm(u * 7.5, v * 7.5, 28, 31);
+    const grain = fbm(u * 16.0, v * 16.0, 56, 53);
+    const raw = mound * 0.42 + tuft * 0.38 + grain * 0.20;
+    const h = 0.5 + (raw - 0.5) * 1.95;
     const val = Math.min(255, Math.max(0, Math.round(h * 255)));
     return [val, val, val];
   });
@@ -111,15 +115,15 @@ export function makeDirtTex() {
     let r = 0.42 + tone * 0.24 + grit * 0.06;
     let g = 0.30 + tone * 0.18 + grit * 0.04;
     let b = 0.18 + tone * 0.10;
-    // Stylized pebble highlights & soil crevices
-    if (grit > 0.74) {
-      r += 0.12;
-      g += 0.10;
-      b += 0.08;
-    } else if (grit < 0.26) {
-      r *= 0.80;
-      g *= 0.78;
-      b *= 0.76;
+    // Stylized pebble highlights & deep soil crevices
+    if (grit > 0.72) {
+      r += 0.15;
+      g += 0.12;
+      b += 0.09;
+    } else if (grit < 0.30) {
+      r *= 0.68;
+      g *= 0.66;
+      b *= 0.64;
     }
     return [Math.min(255, r * 255), Math.min(255, g * 255), Math.min(255, b * 255)];
   });
