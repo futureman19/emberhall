@@ -16,6 +16,9 @@ type WorldPropSpec = {
 
 const GREYBARROW_MOUTH = { tx: 110, ty: 428 };
 const CAIRN_OF_ASH = { tx: 64, ty: 96 };
+const MILLCROSS = { tx: 96, ty: 300 };
+const KINGSFORD = { tx: 176, ty: 336 };
+const SOUTHMERE = { tx: 360, ty: 460 };
 
 const WORLD_PROPS: WorldPropSpec[] = [
   // Emberhall Courtyard — tuned clear of bank (+5, +3) and banker (+2, +1)
@@ -61,6 +64,35 @@ const WORLD_PROPS: WorldPropSpec[] = [
   { id: "ash-torch-1", file: "props/torch_lit.gltf.glb", x: CAIRN_OF_ASH.tx - 3.2, z: CAIRN_OF_ASH.ty + 2.5, rotY: 0, scale: 0.9 },
   { id: "ash-torch-2", file: "props/torch_lit.gltf.glb", x: CAIRN_OF_ASH.tx + 3.2, z: CAIRN_OF_ASH.ty + 2.5, rotY: 0, scale: 0.9 },
   { id: "ash-rubble", file: "props/rubble_large.gltf.glb", x: CAIRN_OF_ASH.tx + 5.0, z: CAIRN_OF_ASH.ty + 1.0, rotY: 1.3, scale: 1.0 },
+
+  // Millcross Village — windmill, market stall, cottage, well & trees
+  { id: "mc-windmill", file: "medieval/building_windmill_red.gltf", x: MILLCROSS.tx - 8.5, z: MILLCROSS.ty - 6.0, rotY: 0.5, scale: 2.4 },
+  { id: "mc-market", file: "medieval/building_market_red.gltf", x: MILLCROSS.tx + 7.5, z: MILLCROSS.ty + 3.0, rotY: -0.4, scale: 1.9 },
+  { id: "mc-cottage", file: "medieval/building_home_A_red.gltf", x: MILLCROSS.tx - 9.0, z: MILLCROSS.ty + 6.5, rotY: 0.9, scale: 2.1 },
+  { id: "mc-well", file: "medieval/building_well_red.gltf", x: MILLCROSS.tx + 1.5, z: MILLCROSS.ty + 5.5, rotY: 0.2, scale: 1.45 },
+  { id: "mc-trees-1", file: "medieval/trees_A_large.gltf", x: MILLCROSS.tx + 10.5, z: MILLCROSS.ty - 5.5, rotY: 0.6, scale: 1.95 },
+  { id: "mc-trees-2", file: "medieval/tree_single_A.gltf", x: MILLCROSS.tx - 4.5, z: MILLCROSS.ty + 10.0, rotY: 1.4, scale: 1.85 },
+
+  // Kingsford Capital — twin towers, market row, cottages, banners & well
+  { id: "kf-tower-w", file: "medieval/building_tower_A_red.gltf", x: KINGSFORD.tx - 13.5, z: KINGSFORD.ty - 8.0, rotY: 0.2, scale: 2.5 },
+  { id: "kf-tower-e", file: "medieval/building_tower_A_red.gltf", x: KINGSFORD.tx + 13.5, z: KINGSFORD.ty - 8.0, rotY: -0.2, scale: 2.5 },
+  { id: "kf-market-w", file: "medieval/building_market_red.gltf", x: KINGSFORD.tx - 8.0, z: KINGSFORD.ty + 4.5, rotY: 0.3, scale: 2.0 },
+  { id: "kf-market-e", file: "medieval/building_market_red.gltf", x: KINGSFORD.tx + 8.5, z: KINGSFORD.ty + 4.5, rotY: -0.3, scale: 2.0 },
+  { id: "kf-cottage-w", file: "medieval/building_home_A_red.gltf", x: KINGSFORD.tx - 15.0, z: KINGSFORD.ty + 9.0, rotY: 0.7, scale: 2.2 },
+  { id: "kf-cottage-e", file: "medieval/building_home_A_red.gltf", x: KINGSFORD.tx + 15.0, z: KINGSFORD.ty + 9.0, rotY: -0.7, scale: 2.2 },
+  { id: "kf-well", file: "medieval/building_well_red.gltf", x: KINGSFORD.tx, z: KINGSFORD.ty + 8.5, rotY: 0, scale: 1.5 },
+  { id: "kf-banner-l", file: "props/banner_patternA_red.gltf.glb", x: KINGSFORD.tx - 5.0, z: KINGSFORD.ty - 4.0, rotY: 0, scale: 0.9 },
+  { id: "kf-banner-r", file: "props/banner_patternA_red.gltf.glb", x: KINGSFORD.tx + 5.0, z: KINGSFORD.ty - 4.0, rotY: 0, scale: 0.9 },
+  { id: "kf-trees-n", file: "medieval/trees_A_large.gltf", x: KINGSFORD.tx - 18.0, z: KINGSFORD.ty - 2.0, rotY: 0.4, scale: 2.0 },
+  { id: "kf-trees-e", file: "medieval/trees_A_medium.gltf", x: KINGSFORD.tx + 18.0, z: KINGSFORD.ty + 1.0, rotY: 1.2, scale: 2.0 },
+
+  // Southmere Village — waterside cottages, market, well & lush trees
+  { id: "sm-cottage-1", file: "medieval/building_home_A_red.gltf", x: SOUTHMERE.tx - 9.0, z: SOUTHMERE.ty - 5.5, rotY: 0.4, scale: 2.1 },
+  { id: "sm-cottage-2", file: "medieval/building_home_A_red.gltf", x: SOUTHMERE.tx + 9.5, z: SOUTHMERE.ty - 4.5, rotY: -0.6, scale: 2.1 },
+  { id: "sm-market", file: "medieval/building_market_red.gltf", x: SOUTHMERE.tx - 7.5, z: SOUTHMERE.ty + 6.0, rotY: 0.5, scale: 1.9 },
+  { id: "sm-well", file: "medieval/building_well_red.gltf", x: SOUTHMERE.tx + 2.0, z: SOUTHMERE.ty + 5.0, rotY: 0.1, scale: 1.45 },
+  { id: "sm-trees-1", file: "medieval/trees_A_large.gltf", x: SOUTHMERE.tx + 12.0, z: SOUTHMERE.ty + 6.5, rotY: 0.9, scale: 2.0 },
+  { id: "sm-trees-2", file: "medieval/tree_single_B.gltf", x: SOUTHMERE.tx - 11.5, z: SOUTHMERE.ty + 2.0, rotY: 1.7, scale: 1.9 },
 ];
 
 const propCache = new Map<string, Group>();
