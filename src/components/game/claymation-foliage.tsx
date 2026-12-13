@@ -5,7 +5,9 @@ import { COURT } from "@/game/atlas";
 import { inEmberdeep } from "@/game/emberdeep";
 import { isPhoneBrowser } from "@/game/graphics-settings";
 import { getWorld } from "@/game/live";
+import type { Season } from "@/game/seasons";
 import { buildClaymationFoliage, type FoliageInstance } from "./claymation-foliage-data";
+import { useCurrentSeason } from "./seasonal-timber";
 
 const DUMMY = new THREE.Object3D();
 const COLOR = new THREE.Color();
@@ -29,6 +31,7 @@ function uploadBatch(mesh: THREE.InstancedMesh | null, items: FoliageInstance[],
 }
 
 export function ClaymationFoliage() {
+  const season = useCurrentSeason();
   const phone = useMemo(() => isPhoneBrowser(), []);
   const maxBushes = phone ? 180 : 420;
   const maxFlowers = phone ? 220 : 520;
@@ -45,7 +48,7 @@ export function ClaymationFoliage() {
   const mossRef = useRef<THREE.InstancedMesh>(null);
   const bugRef = useRef<THREE.InstancedMesh>(null);
   const bugsData = useRef<FoliageInstance[]>([]);
-  const lastCenter = useRef<{ x: number; z: number; seed: number } | null>(null);
+  const lastCenter = useRef<{ x: number; z: number; seed: number; season: Season } | null>(null);
 
   const icoGeo = useMemo(() => new THREE.IcosahedronGeometry(1, 1), []);
   const cylGeo = useMemo(() => new THREE.CylinderGeometry(0.85, 1.0, 1.0, 6), []);
@@ -86,8 +89,8 @@ export function ClaymationFoliage() {
     }
 
     const prev = lastCenter.current;
-    if (!prev || prev.seed !== w.seed || Math.hypot(px - prev.x, pz - prev.z) >= 6) {
-      lastCenter.current = { x: px, z: pz, seed: w.seed };
+    if (!prev || prev.seed !== w.seed || prev.season !== season || Math.hypot(px - prev.x, pz - prev.z) >= 6) {
+      lastCenter.current = { x: px, z: pz, seed: w.seed, season };
       const batch = buildClaymationFoliage(
         w,
         px,
@@ -99,6 +102,7 @@ export function ClaymationFoliage() {
         maxLogs,
         maxMoss,
         maxBugs,
+        season,
       );
       uploadBatch(bushRef.current, batch.bushes);
       uploadBatch(flowerRef.current, batch.flowers);

@@ -4,6 +4,7 @@
 
 import { tileAt } from "../../game/atlas.ts";
 import { groundY } from "../../game/height.ts";
+import type { Season } from "../../game/seasons.ts";
 import type { World } from "../../game/types.ts";
 
 export type FoliageInstance = {
@@ -26,11 +27,23 @@ export type ClaymationFoliageBatch = {
   bugs: FoliageInstance[];
 };
 
-const BUSH_COLORS = ["#4a6e36", "#587d3e", "#3d5e2e", "#638444"];
-const FLOWER_COLORS = ["#ebbf47", "#f2e5bf", "#d67a52", "#ad8ad8"];
+const BUSH_COLORS_BY_SEASON: Record<Season, string[]> = {
+  spring: ["#4a6e36", "#587d3e", "#3d5e2e", "#638444"],
+  fall: ["#8f5428", "#b5742c", "#6e5a2c", "#a34724"],
+  winter: ["#cdd9e2", "#9fb3bf", "#3b5446", "#dce6ee"],
+};
+const FLOWER_COLORS_BY_SEASON: Record<Season, string[]> = {
+  spring: ["#ebbf47", "#f2e5bf", "#d67a52", "#ad8ad8"],
+  fall: ["#d98a2b", "#c95328", "#e8c468", "#9e4d38"],
+  winter: [],
+};
 const PEBBLE_COLORS = ["#736e66", "#8a8378", "#656159", "#948c7e"];
 const LOG_COLORS = ["#543c26", "#6a4c30", "#473320", "#75583a"];
-const MOSS_COLORS = ["#355427", "#42632d", "#2d4921"];
+const MOSS_COLORS_BY_SEASON: Record<Season, string[]> = {
+  spring: ["#355427", "#42632d", "#2d4921"],
+  fall: ["#5e582b", "#785a2a", "#4b4b26"],
+  winter: ["#8fa3a8", "#a8bcc4", "#6e8286"],
+};
 const BUG_COLORS = ["#f6df7b", "#f4ece0", "#9ed4f5", "#e89262"];
 
 function hash2(tx: number, ty: number, salt: number): number {
@@ -50,7 +63,11 @@ export function buildClaymationFoliage(
   maxLogs = 140,
   maxMoss = 180,
   maxBugs = 45,
+  season: Season = "spring",
 ): ClaymationFoliageBatch {
+  const BUSH_COLORS = BUSH_COLORS_BY_SEASON[season];
+  const FLOWER_COLORS = FLOWER_COLORS_BY_SEASON[season];
+  const MOSS_COLORS = MOSS_COLORS_BY_SEASON[season];
   const bushes: FoliageInstance[] = [];
   const flowers: FoliageInstance[] = [];
   const pebbles: FoliageInstance[] = [];
@@ -126,10 +143,10 @@ export function buildClaymationFoliage(
         }
       }
 
-      // Clay wildflowers
+      // Clay wildflowers (hibernate in winter)
       const r1 = hash2(tx, ty, 31);
-      const flowerChance = nearBld ? 0.24 : 0.13;
-      if (r1 < flowerChance && flowers.length < maxFlowers) {
+      const flowerChance = season === "winter" ? 0 : nearBld ? 0.24 : 0.13;
+      if (r1 < flowerChance && FLOWER_COLORS.length > 0 && flowers.length < maxFlowers) {
         const col = FLOWER_COLORS[Math.floor(hash2(tx, ty, 32) * FLOWER_COLORS.length)]!;
         const count = 2 + Math.floor(hash2(tx, ty, 33) * 2);
         const fx0 = tx + (hash2(tx, ty, 34) - 0.5) * 0.6;

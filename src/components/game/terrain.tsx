@@ -6,7 +6,8 @@ import { createPondWater } from "./pond-water.ts";
 import { PondGrass } from "./pond-grass-scene.tsx";
 import { MeadowTufts } from "./meadow-tufts.tsx";
 import { getClayBumpTexture } from "./clay-surface";
-import { useSeasonalTimber } from "./seasonal-timber";
+import { useCurrentSeason, useSeasonalTimber } from "./seasonal-timber";
+import { SEASON_GROUND_COLOR } from "@/game/seasons";
 import { MeadowFireflies } from "./meadow-fireflies.tsx";
 import { ColabWave2Props } from "./colab-wave2-props.tsx";
 import { createPondTreeSway } from "./pond-tree-sway.ts";
@@ -244,6 +245,7 @@ function coverAt(world: World, x: number, z: number, dest: Float32Array, i: numb
 
 function GroundMaterial({ far = false }: { far?: boolean }) {
   const maps = useMemo(() => ({ grass: makeGrassTex(), dirt: makeDirtTex(), bump: makeGrassBumpTex() }), []);
+  const season = useCurrentSeason();
   const pondWater = useMemo(createPondWater, []);
   useEffect(() => () => pondWater.dispose(), [pondWater]);
   useFrame((_, delta) => {
@@ -255,6 +257,7 @@ function GroundMaterial({ far = false }: { far?: boolean }) {
   return (
     <meshStandardMaterial
       name={far ? "vale-horizon-ground" : "emberhall-starter-pond-water"}
+      color={SEASON_GROUND_COLOR[season]}
       userData={{ pondWater: pondWater.uniforms }}
       vertexColors
       map={maps.grass}

@@ -13,6 +13,12 @@ export const SEASON_LABEL: Record<Season, string> = {
   winter: "Winter",
 };
 
+export const SEASON_GROUND_COLOR: Record<Season, string> = {
+  spring: "#ffffff",
+  fall: "#e6cc9e",
+  winter: "#dce7f0",
+};
+
 let override: Season | null = null;
 const listeners = new Set<() => void>();
 

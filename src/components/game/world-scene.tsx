@@ -52,6 +52,7 @@ import { Buildings } from "./building-meshes";
 import { Placeables } from "./placeable-meshes";
 import { LanternwoodDressing } from "./lanternwood-dressing";
 import { ClaymationFoliage } from "./claymation-foliage";
+import { SeasonalParticles } from "./seasonal-particles";
 import { OakStumps } from "./oak-stumps";
 import { Crops } from "./crop-meshes";
 import { Fauna } from "./fauna-meshes";
@@ -1988,6 +1989,7 @@ export function WorldScene() {
       <Placeables />
       <LanternwoodDressing />
       <ClaymationFoliage />
+      <SeasonalParticles />
       <OakStumps />
       <Crops />
       <People />
