@@ -62,6 +62,7 @@ import { inEmberdeep } from "@/game/emberdeep";
 import { Sky } from "./sky";
 import { WeatherFx } from "./weather-fx";
 import { People } from "./people-meshes";
+import { KayKitWorldProps } from "./kaykit-world-props";
 import { LivingAtmosphere } from "./living-atmosphere";
 import { CombatJuiceFx } from "./combat-juice-fx";
 import { LivingTownfolk } from "./living-townfolk";
@@ -1987,6 +1988,7 @@ export function WorldScene() {
       <OakStumps />
       <Crops />
       <People />
+      <KayKitWorldProps />
       <Fauna />
       <LivingAtmosphere />
       <CombatJuiceFx />

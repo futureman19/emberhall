@@ -6,7 +6,7 @@ import * as SkeletonUtils from "three/addons/utils/SkeletonUtils.js";
 import { getWorld } from "../../game/live.ts";
 import type { Person } from "../../game/types.ts";
 
-export type TinyGladeVariant = "hero" | "smith" | "healer" | "villager";
+export type TinyGladeVariant = "hero" | "smith" | "healer" | "villager" | "barbarian";
 type AnimState = "idle" | "walk" | "attack" | "gather";
 
 type LoadedVariant = {
@@ -26,6 +26,7 @@ export function variantForPerson(p: Person): TinyGladeVariant {
   if (p.isPlayer) return "hero";
   if (p.role === "healer" || p.role === "alchemist") return "healer";
   if (p.role === "provisioner" || p.role === "banker") return "smith";
+  if (p.cls === "ranger") return "barbarian";
   return "villager";
 }
 
@@ -94,7 +95,7 @@ function useTinyGladeVariant(variant: TinyGladeVariant): LoadedVariant | null {
   return loaded;
 }
 
-export function TinyGladeHero({ p, ghost }: { p: Person; ghost: boolean }) {
+export function TinyGladeHero({ p, ghost, mainHand }: { p: Person; ghost: boolean; mainHand?: string }) {
   const groupRef = useRef<Group>(null);
   const mixerRef = useRef<AnimationMixer | null>(null);
   const actionsRef = useRef<Partial<Record<AnimState, AnimationAction>>>({});
@@ -103,6 +104,16 @@ export function TinyGladeHero({ p, ghost }: { p: Person; ghost: boolean }) {
   const loaded = useTinyGladeVariant(variant);
 
   const instance = useMemo(() => (loaded ? (SkeletonUtils.clone(loaded.scene) as Group) : null), [loaded]);
+
+  useEffect(() => {
+    if (!instance || !p.isPlayer) return;
+    const isBow = mainHand === "bow";
+    const isMelee = Boolean(mainHand) && !isBow;
+    instance.traverse((obj) => {
+      if (obj.name === "1H_Crossbow") obj.visible = isBow;
+      else if (obj.name === "Knife") obj.visible = isMelee;
+    });
+  }, [instance, p.isPlayer, mainHand]);
 
   useEffect(() => {
     if (!instance || !loaded || Object.keys(loaded.clips).length === 0) {
