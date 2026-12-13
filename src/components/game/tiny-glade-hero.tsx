@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useFrame } from "@react-three/fiber";
-import { AnimationAction, AnimationClip, AnimationMixer, Box3, Float32BufferAttribute, Group, Mesh, MeshStandardMaterial, SRGBColorSpace, Texture, TextureLoader, Vector3 } from "three";
-import { FBXLoader } from "three/addons/loaders/FBXLoader.js";
+import { AnimationAction, AnimationClip, AnimationMixer, Group, Mesh, MeshStandardMaterial } from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import * as SkeletonUtils from "three/addons/utils/SkeletonUtils.js";
 import { getWorld } from "../../game/live.ts";
@@ -21,6 +20,8 @@ type LoadedVariant = {
 const cache = new Map<TinyGladeVariant, LoadedVariant>();
 const pending = new Map<TinyGladeVariant, Promise<LoadedVariant>>();
 
+const EXTRA_GEAR_RE = /(?:Sword|Shield|Crossbow|Knife|Throwable|Wand|Spellbook|Mug|Quiver|Arrow|Axe|Staff)/i;
+
 export function variantForPerson(p: Person): TinyGladeVariant {
   if (p.isPlayer) return "hero";
   if (p.role === "healer" || p.role === "alchemist") return "healer";
@@ -28,77 +29,42 @@ export function variantForPerson(p: Person): TinyGladeVariant {
   return "villager";
 }
 
-function applyPainterlyMaterial(root: Group) {
+function prepKayKitScene(root: Group) {
   root.traverse((obj) => {
+    if (EXTRA_GEAR_RE.test(obj.name)) {
+      obj.visible = false;
+      return;
+    }
     if (obj instanceof Mesh) {
       obj.castShadow = true;
       obj.receiveShadow = true;
       obj.frustumCulled = false;
-      const hasColor = Boolean(obj.geometry?.attributes?.color);
-      obj.material = new MeshStandardMaterial({
-        color: hasColor ? "#ffffff" : "#b8a894",
-        vertexColors: hasColor,
-        roughness: 0.92,
-        metalness: 0.0,
-      });
+      if (obj.material instanceof MeshStandardMaterial) {
+        obj.material.roughness = Math.max(obj.material.roughness, 0.82);
+        obj.material.metalness = Math.min(obj.material.metalness, 0.15);
+      }
     }
   });
 }
 
-function applyProjectedAlbedoUVs(root: Group, albedo: Texture) {
-  const box = new Box3().setFromObject(root);
-  const minX = box.min.x;
-  const minY = box.min.y;
-  const w = Math.max(0.001, box.max.x - minX);
-  const h = Math.max(0.001, box.max.y - minY);
-
-  root.traverse((obj) => {
-    if (!(obj instanceof Mesh) || !obj.geometry?.attributes?.position) return;
-    const pos = obj.geometry.attributes.position;
-    const uvs = new Float32Array(pos.count * 2);
-    const tmp = new Vector3();
-    for (let i = 0; i < pos.count; i++) {
-      tmp.fromBufferAttribute(pos, i);
-      obj.localToWorld(tmp);
-      const u = Math.min(0.995, Math.max(0.005, (tmp.x - minX) / w));
-      const v = Math.min(0.995, Math.max(0.005, (tmp.y - minY) / h));
-      uvs[i * 2] = u;
-      uvs[i * 2 + 1] = v;
-    }
-    obj.geometry.setAttribute("uv", new Float32BufferAttribute(uvs, 2));
-    obj.castShadow = true;
-    obj.receiveShadow = true;
-    obj.frustumCulled = false;
-    obj.material = new MeshStandardMaterial({
-      map: albedo,
-      roughness: 0.88,
-      metalness: 0.0,
-    });
-  });
+function pickClip(animations: AnimationClip[], names: string[]): AnimationClip | undefined {
+  for (const n of names) {
+    const found = animations.find((a) => a.name === n);
+    if (found) return found;
+  }
+  return animations.find((a) => names.some((n) => a.name.toLowerCase().includes(n.toLowerCase())));
 }
 
-async function loadRiggedHero(): Promise<LoadedVariant> {
-  const fbx = new FBXLoader();
-  const texLoader = new TextureLoader();
-  const [walkFbx, idleFbx, attackFbx, gatherFbx, albedo] = await Promise.all([
-    fbx.loadAsync("/art/character-reimagined/mixamo/walk.fbx"),
-    fbx.loadAsync("/art/character-reimagined/mixamo/idle.fbx").catch(() => null),
-    fbx.loadAsync("/art/character-reimagined/mixamo/attack.fbx").catch(() => null),
-    fbx.loadAsync("/art/character-reimagined/mixamo/gather.fbx").catch(() => null),
-    texLoader.loadAsync("/art/character-reimagined/mixamo/hero-albedo.png"),
-  ]);
-  albedo.colorSpace = SRGBColorSpace;
-  walkFbx.updateMatrixWorld(true);
-  applyProjectedAlbedoUVs(walkFbx, albedo);
-  const box = new Box3().setFromObject(walkFbx);
-  const size = box.getSize(new Vector3());
-  const scale = size.y > 0.001 ? 1.48 / size.y : 0.01;
-  const clips: Partial<Record<AnimState, AnimationClip>> = {};
-  if (walkFbx.animations[0]) clips.walk = walkFbx.animations[0];
-  if (idleFbx?.animations[0]) clips.idle = idleFbx.animations[0];
-  if (attackFbx?.animations[0]) clips.attack = attackFbx.animations[0];
-  if (gatherFbx?.animations[0]) clips.gather = gatherFbx.animations[0];
-  return { scene: walkFbx, clips, scale, yOffset: 0, yawOffset: Math.PI };
+async function loadKayKitVariant(variant: TinyGladeVariant): Promise<LoadedVariant> {
+  const { scene, animations } = await new GLTFLoader().loadAsync(`/art/kaykit/${variant}.glb`);
+  prepKayKitScene(scene);
+  const clips: Partial<Record<AnimState, AnimationClip>> = {
+    idle: pickClip(animations, ["Idle", "2H_Melee_Idle"]),
+    walk: pickClip(animations, ["Walking_A", "Walking_B", "Running_A"]),
+    attack: pickClip(animations, ["1H_Melee_Attack_Chop", "1H_Melee_Attack_Slice_Diagonal"]),
+    gather: pickClip(animations, ["PickUp", "Interact"]),
+  };
+  return { scene, clips, scale: 0.68, yOffset: 0, yawOffset: Math.PI };
 }
 
 function useTinyGladeVariant(variant: TinyGladeVariant): LoadedVariant | null {
@@ -112,22 +78,10 @@ function useTinyGladeVariant(variant: TinyGladeVariant): LoadedVariant | null {
     let active = true;
     let req = pending.get(variant);
     if (!req) {
-      req =
-        variant === "hero"
-          ? loadRiggedHero().then((entry) => {
-              cache.set(variant, entry);
-              return entry;
-            })
-          : new GLTFLoader()
-              .loadAsync(`/art/character-reimagined/tiny-glade-${variant}.glb`)
-              .then(({ scene, animations }) => {
-                applyPainterlyMaterial(scene);
-                const clips: Partial<Record<AnimState, AnimationClip>> = {};
-                if (animations[0]) clips.idle = animations[0];
-                const entry: LoadedVariant = { scene, clips, scale: 1, yOffset: 0, yawOffset: 0 };
-                cache.set(variant, entry);
-                return entry;
-              });
+      req = loadKayKitVariant(variant).then((entry) => {
+        cache.set(variant, entry);
+        return entry;
+      });
       pending.set(variant, req);
     }
     void req.then((entry) => {
