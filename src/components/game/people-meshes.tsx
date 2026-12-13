@@ -1,4 +1,5 @@
 import { RowanCharacterProvider } from "./rowan-character.tsx";
+import { TinyGladeHero } from "./tiny-glade-hero.tsx";
 import { applyFresnelRimHighlight, getContactShadowTexture } from "./stylized-shading.ts";
 import { equipmentMaterial, type EquipmentSurface } from "./equipment-material.ts";
 import { AuthoredCharacterGeometry, AuthoredCharacterFace, AuthoredCharacterTunic } from "./authored-character.tsx";
@@ -1183,6 +1184,8 @@ function Figure({
           <meshBasicMaterial map={getContactShadowTexture()} transparent opacity={0.58} depthWrite={false} polygonOffset polygonOffsetFactor={-1} />
         </mesh>
       )}
+      {p.isPlayer && <TinyGladeHero p={p} ghost={ghost} />}
+      <group visible={!p.isPlayer}>
       {cloak && (
         <mesh position={[0, FIGURE.cloak.y + bob, FIGURE.cloak.z]} castShadow={!ghost}>
           <AuthoredCharacterGeometry part="cloak" size={FIGURE.cloak.size} authored={authored} />
@@ -1299,6 +1302,7 @@ function Figure({
           <meshBasicMaterial color="#ece6d8" transparent opacity={0.35} />
         </mesh>
       )}
+      </group>
     </group>
     </RowanCharacterProvider>
   );

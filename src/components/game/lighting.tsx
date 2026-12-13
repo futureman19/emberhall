@@ -17,7 +17,7 @@ import { skyFlash, skyTone, sunColorFor, sunDirFor, sunHeight } from "./sky-math
 // Distant land fades toward the sky's haze, tinted a touch groundward so
 // trees and hills keep their footing. The dome publishes skyTone each frame
 // (weather and lightning already folded in) — background and fog wear it.
-const GROUND_HAZE = new THREE.Color("#6f7a62");
+const GROUND_HAZE = new THREE.Color("#b8c8a2");
 
 export function Lighting({ shadows }: { shadows: boolean }) {
   const dir = useRef<THREE.DirectionalLight>(null);
@@ -89,11 +89,11 @@ export function Lighting({ shadows }: { shadows: boolean }) {
       pit ? 0.85 : night ? 0.48 : dusk ? 1.55 : climate === "taiga" ? 1.75 : climate === "jungle" ? 2.05 : 2.30;
     const local = lanternwoodInfluence(px, pz);
     const woodlandFill = !pit && w.hour >= 7 && w.hour <= 18 ? local : 0;
-    if (dir.current) dir.current.shadow.radius = 1 + local * 1.5;
-    const cloudDim = 1 - cloud * 0.30;
+    if (dir.current) dir.current.shadow.radius = 2.6 + local * 1.5;
+    const cloudDim = 1 - cloud * 0.28;
     if (amb.current) amb.current.intensity = ambI * (1 - cloud * 0.14) + flash * 0.9 + woodlandFill * 0.24;
     if (hemi.current)
-      hemi.current.intensity = (pit ? 0.28 : night ? 0.24 : dusk ? 0.38 : climate === "taiga" ? 0.32 : 0.48) + woodlandFill * 0.18;
+      hemi.current.intensity = (pit ? 0.32 : night ? 0.28 : dusk ? 0.48 : climate === "taiga" ? 0.45 : 0.68) + woodlandFill * 0.20;
 
     const lx = px + sunDir.x * 48;
     const ly = py + sunDir.y * 48;
@@ -137,19 +137,19 @@ export function Lighting({ shadows }: { shadows: boolean }) {
 
   return (
     <>
-      <color ref={bg} attach="background" args={["#e6ebe3"]} />
-      <fogExp2 ref={fog} attach="fog" args={["#c2cbbd", 0.007]} />
-      <ambientLight ref={amb} intensity={0.58} color="#ece6d8" />
+      <color ref={bg} attach="background" args={["#edf0e2"]} />
+      <fogExp2 ref={fog} attach="fog" args={["#d7e0c8", 0.0052]} />
+      <ambientLight ref={amb} intensity={0.64} color="#f6eedc" />
       <directionalLight
         ref={dir}
         castShadow={shadows}
         position={[COURT.tx + 22, 40, COURT.ty + 14]}
-        intensity={1.94}
-        color="#fff1c8"
+        intensity={2.05}
+        color="#fff0c2"
         shadow-mapSize-width={2048}
         shadow-mapSize-height={2048}
       />
-      <hemisphereLight ref={hemi} args={["#c5d0c4", "#3a3228", 0.29]} />
+      <hemisphereLight ref={hemi} args={["#fff3d6", "#6d7d4e", 0.65]} />
       <group ref={sun} frustumCulled={false}>
         <mesh frustumCulled={false} renderOrder={-1}>
           <sphereGeometry args={[2.4, 20, 14]} />
