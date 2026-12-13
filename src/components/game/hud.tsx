@@ -19,6 +19,7 @@ import { JournalPanel } from "./journal-panel";
 import { RosterPanel } from "./roster-panel";
 import { DiscoveryBanner } from "./discovery-banner";
 import { CommissionTracker } from "@/components/game/commission-gump";
+import { BountyBoardHud } from "./bounty-board";
 import { HouseGump } from "@/components/game/house-gump";
 import { housePanelActive } from "@/components/game/house-panel";
 import { SpellbookGump } from "@/components/game/spell-gump";
@@ -110,6 +111,7 @@ function PlayingChrome() {
       <VitalsChip />
       <EmberdeepTravel />
       <CommissionTracker />
+      <BountyBoardHud />
       <UtilityCluster actionsOpen={actionsOpen} onToggleActions={() => setActionsOpen((v) => !v)} />
       <CombatCluster />
       <CornerCluster mapOpen={mapOpen} onToggleMap={dock.toggle} />
@@ -231,7 +233,7 @@ function TitleOverlay() {
     };
   }, []);
   return (
-    <div className="pointer-events-none absolute inset-0 z-50 flex flex-col justify-end bg-gradient-to-t from-[#120d09]/92 via-[#120d09]/40 to-transparent p-5 pb-10 sm:p-8 sm:pb-14">
+    <div className="pointer-events-none absolute inset-0 z-50 flex flex-col justify-end bg-gradient-to-t from-[#0e0a07]/96 via-[#120d09]/62 to-transparent p-5 pb-10 sm:p-8 sm:pb-14">
       <div className="pointer-events-auto relative mx-auto w-full max-w-2xl">
         {/* warm hearth horizon glow */}
         <div className="pointer-events-none absolute -top-20 left-1/2 h-40 w-[28rem] -translate-x-1/2 rounded-full bg-[#e8b96a]/18 blur-3xl" />
