@@ -95,7 +95,65 @@ function useTinyGladeVariant(variant: TinyGladeVariant): LoadedVariant | null {
   return loaded;
 }
 
-export function TinyGladeHero({ p, ghost, mainHand }: { p: Person; ghost: boolean; mainHand?: string }) {
+function extractGearMesh(variant: TinyGladeVariant, meshName: string): Promise<Group | null> {
+  const req = pending.get(variant) ?? loadKayKitVariant(variant).then((entry) => {
+    cache.set(variant, entry);
+    return entry;
+  });
+  pending.set(variant, req);
+  return req.then((entry) => {
+    let found: Mesh | null = null;
+    entry.scene.traverse((obj) => {
+      if (!found && obj instanceof Mesh && obj.name === meshName) found = obj;
+    });
+    if (!found) return null;
+    const holder = new Group();
+    holder.name = `kaykit-gear-${meshName}`;
+    const cloned = (found as Mesh).clone();
+    cloned.visible = true;
+    cloned.castShadow = true;
+    cloned.receiveShadow = true;
+    cloned.frustumCulled = false;
+    cloned.position.set(0, 0, 0);
+    cloned.rotation.set(0, 0, 0);
+    holder.add(cloned);
+    return holder;
+  }).catch(() => null);
+}
+
+function gearSpecForMain(mainHand?: string): { variant: TinyGladeVariant; mesh: string } | null {
+  if (!mainHand || mainHand === "bow" || mainHand === "dagger" || mainHand === "knife") return null;
+  if (mainHand === "sword") return { variant: "smith", mesh: "1H_Sword" };
+  if (mainHand === "war_axe") return { variant: "barbarian", mesh: "2H_Axe" };
+  if (mainHand === "hatchet" || mainHand === "pick" || mainHand === "war_hammer" || mainHand === "mace") {
+    return { variant: "barbarian", mesh: "1H_Axe" };
+  }
+  if (mainHand === "staff" || mainHand === "quarterstaff") return { variant: "healer", mesh: "2H_Staff" };
+  if (mainHand === "spear") return { variant: "smith", mesh: "2H_Sword" };
+  return { variant: "smith", mesh: "1H_Sword" };
+}
+
+function gearSpecForOff(offHand?: string): { variant: TinyGladeVariant; mesh: string } | null {
+  if (!offHand) return null;
+  if (offHand === "tower_shield") return { variant: "smith", mesh: "Rectangle_Shield" };
+  if (offHand.includes("iron") || offHand.includes("heater")) return { variant: "smith", mesh: "Badge_Shield" };
+  if (offHand.includes("shield")) return { variant: "smith", mesh: "Round_Shield" };
+  return null;
+}
+
+export function TinyGladeHero({
+  p,
+  ghost,
+  mainHand,
+  offHand,
+  hasCloak,
+}: {
+  p: Person;
+  ghost: boolean;
+  mainHand?: string;
+  offHand?: string;
+  hasCloak?: boolean;
+}) {
   const groupRef = useRef<Group>(null);
   const mixerRef = useRef<AnimationMixer | null>(null);
   const actionsRef = useRef<Partial<Record<AnimState, AnimationAction>>>({});
@@ -107,13 +165,47 @@ export function TinyGladeHero({ p, ghost, mainHand }: { p: Person; ghost: boolea
 
   useEffect(() => {
     if (!instance || !p.isPlayer) return;
+    let active = true;
     const isBow = mainHand === "bow";
-    const isMelee = Boolean(mainHand) && !isBow;
+    const isDagger = mainHand === "dagger" || mainHand === "knife";
+    const rightSlot = instance.getObjectByName("handslot.r") ?? null;
+    const leftSlot = instance.getObjectByName("handslot.l") ?? null;
+
     instance.traverse((obj) => {
       if (obj.name === "1H_Crossbow") obj.visible = isBow;
-      else if (obj.name === "Knife") obj.visible = isMelee;
+      else if (obj.name === "Knife") obj.visible = isDagger;
+      else if (obj.name === "Rogue_Cape" && hasCloak !== undefined) obj.visible = hasCloak;
     });
-  }, [instance, p.isPlayer, mainHand]);
+
+    const clearAttached = (slot: typeof rightSlot) => {
+      if (!slot) return;
+      for (const child of [...slot.children]) {
+        if (child.name.startsWith("kaykit-gear-")) slot.remove(child);
+      }
+    };
+    clearAttached(rightSlot);
+    clearAttached(leftSlot);
+
+    const mainSpec = gearSpecForMain(mainHand);
+    if (mainSpec && rightSlot) {
+      const slot = rightSlot;
+      void extractGearMesh(mainSpec.variant, mainSpec.mesh).then((gear) => {
+        if (active && gear) slot.add(gear);
+      });
+    }
+    const offSpec = gearSpecForOff(offHand);
+    if (offSpec && leftSlot) {
+      const slot = leftSlot;
+      void extractGearMesh(offSpec.variant, offSpec.mesh).then((gear) => {
+        if (active && gear) slot.add(gear);
+      });
+    }
+    return () => {
+      active = false;
+      clearAttached(rightSlot);
+      clearAttached(leftSlot);
+    };
+  }, [instance, p.isPlayer, mainHand, offHand, hasCloak]);
 
   useEffect(() => {
     if (!instance || !loaded || Object.keys(loaded.clips).length === 0) {

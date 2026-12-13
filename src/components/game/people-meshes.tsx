@@ -1184,7 +1184,7 @@ function Figure({
           <meshBasicMaterial map={getContactShadowTexture()} transparent opacity={0.58} depthWrite={false} polygonOffset polygonOffsetFactor={-1} />
         </mesh>
       )}
-      {authored && <TinyGladeHero p={p} ghost={ghost} mainHand={wear.main} />}
+      {authored && <TinyGladeHero p={p} ghost={ghost} mainHand={wear.main} offHand={wear.off} hasCloak={Boolean(cloak)} />}
       <group visible={!authored}>
       {cloak && (
         <mesh position={[0, FIGURE.cloak.y + bob, FIGURE.cloak.z]} castShadow={!ghost}>
