@@ -1,6 +1,8 @@
 import { Cloud, CloudLightning, CloudRain, CloudSun, Sun } from "lucide-react";
 import { insideLabel } from "@/components/game/building-meshes";
 import { BUILDING_META } from "@/game/catalog";
+import { cycleSeasonOverride, SEASON_LABEL } from "@/game/seasons";
+import { useCurrentSeason } from "../seasonal-timber";
 import { phaseName } from "@/game/gates";
 import { useGame } from "@/game/store";
 
@@ -28,6 +30,7 @@ export function VitalsChip() {
   const blessed = snap.hour < (snap.player?.blessUntil ?? 0);
   const unseen = snap.hour < (snap.player?.invisUntil ?? 0);
   const WeatherIcon = WEATHER_ICON[snap.weather.kind as keyof typeof WEATHER_ICON] ?? Cloud;
+  const season = useCurrentSeason();
   return (
     <div data-testid="vitals-chip" className="hud-glass pointer-events-auto fixed top-3 left-3 max-w-32 min-w-0 rounded-[var(--radius-md)] px-2.5 py-1.5 md:max-w-none md:px-3 md:py-2">
       <button
@@ -43,6 +46,15 @@ export function VitalsChip() {
         {ghost ? "Ghost" : <span className="truncate">{clockLabel(snap.clock, snap.day)} · {phaseName(snap.hour)}</span>}
         <WeatherIcon className="size-3.5 shrink-0 md:hidden" aria-label={snap.weather.label} />
         <span className="hidden md:inline">· {snap.weather.label}</span>
+        <button
+          type="button"
+          data-testid="season-cycle"
+          onClick={() => cycleSeasonOverride(snap.hour)}
+          title="Click to preview Spring / Fall / Winter"
+          className="ml-1 rounded border border-gold/30 px-1.5 py-0.5 text-[9px] tracking-wider text-gold uppercase hover:border-gold hover:text-fg"
+        >
+          {SEASON_LABEL[season]}
+        </button>
       </p>
       {(poisoned || blessed || unseen) && (
         <p className="mt-1 text-[10px] tracking-wider uppercase">
