@@ -11,6 +11,8 @@ export type GraphicsSettings = {
   reducedEffects: boolean;
   /** Eye-height look. Click-to-walk stays. Default is the tactical orbit. */
   firstPerson: boolean;
+  /** The player's body: the risen skeleton warrior instead of the adventurer. */
+  skeletonFigure: boolean;
 };
 
 export const DEFAULT_GRAPHICS_SETTINGS: Readonly<GraphicsSettings> = Object.freeze({
@@ -18,6 +20,7 @@ export const DEFAULT_GRAPHICS_SETTINGS: Readonly<GraphicsSettings> = Object.free
   horizonTreeReduction: 0,
   reducedEffects: false,
   firstPerson: false,
+  skeletonFigure: false,
 });
 
 /** Phone browsers (coarse pointer, small screen) start on the light tier —
@@ -27,6 +30,7 @@ export const PHONE_GRAPHICS_SETTINGS: Readonly<GraphicsSettings> = Object.freeze
   horizonTreeReduction: 15,
   reducedEffects: false,
   firstPerson: false,
+  skeletonFigure: false,
 });
 
 let phoneTierOverride: boolean | null = null;
@@ -56,12 +60,14 @@ function isGraphicsSettings(value: unknown): value is GraphicsSettings {
         key === "shadows" ||
         key === "horizonTreeReduction" ||
         key === "reducedEffects" ||
-        key === "firstPerson",
+        key === "firstPerson" ||
+        key === "skeletonFigure",
     ) &&
     typeof record.shadows === "boolean" &&
     HORIZON_TREE_REDUCTIONS.includes(record.horizonTreeReduction as HorizonTreeReduction) &&
     (record.reducedEffects === undefined || typeof record.reducedEffects === "boolean") &&
-    (record.firstPerson === undefined || typeof record.firstPerson === "boolean")
+    (record.firstPerson === undefined || typeof record.firstPerson === "boolean") &&
+    (record.skeletonFigure === undefined || typeof record.skeletonFigure === "boolean")
   );
 }
 
@@ -75,6 +81,7 @@ export function loadGraphicsSettings(storage: ReadStorage): GraphicsSettings {
           ...parsed,
           reducedEffects: parsed.reducedEffects ?? false,
           firstPerson: parsed.firstPerson ?? false,
+          skeletonFigure: parsed.skeletonFigure ?? false,
         }
       : { ...(isPhoneBrowser() ? PHONE_GRAPHICS_SETTINGS : DEFAULT_GRAPHICS_SETTINGS) };
   } catch {
@@ -118,6 +125,7 @@ export function updateGraphicsSettings(patch: Partial<GraphicsSettings>) {
       : current.horizonTreeReduction,
     reducedEffects: typeof patch.reducedEffects === "boolean" ? patch.reducedEffects : current.reducedEffects,
     firstPerson: typeof patch.firstPerson === "boolean" ? patch.firstPerson : current.firstPerson,
+    skeletonFigure: typeof patch.skeletonFigure === "boolean" ? patch.skeletonFigure : current.skeletonFigure,
   };
   current = next;
   hydrated = true;

@@ -1,4 +1,4 @@
-import { AudioLines, Eye, Gem, Music2, Save, Sparkles, SunMedium, Trees, Volume2 } from "lucide-react";
+import { AudioLines, Eye, Gem, Music2, Save, Skull, Sparkles, SunMedium, Trees, Volume2 } from "lucide-react";
 import { useWallet } from "@1sat/react";
 import { Button } from "@/components/ui/button";
 import {
@@ -199,6 +199,14 @@ function GraphicsSection() {
         hint="Calm the flashes; keep the results"
         ariaLabel={`Reduced effects: ${graphics.reducedEffects ? "on" : "off"}`}
         icon={<Sparkles className="size-4" aria-hidden />}
+      />
+      <BrassToggle
+        checked={graphics.skeletonFigure}
+        onToggle={() => updateGraphicsSettings({ skeletonFigure: !graphics.skeletonFigure })}
+        label="Skeleton warrior"
+        hint="Your body, risen — the axe comes with it"
+        ariaLabel={`Skeleton warrior: ${graphics.skeletonFigure ? "on" : "off"}`}
+        icon={<Skull className="size-4" aria-hidden />}
       />
     </SettingsSection>
   );

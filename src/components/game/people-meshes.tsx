@@ -1,5 +1,7 @@
 import { RowanCharacterProvider } from "./rowan-character.tsx";
 import { TinyGladeHero } from "./tiny-glade-hero.tsx";
+import { SkeletonFigure } from "./skeleton-figure.tsx";
+import { useSkeletonFigureReady } from "./skeleton-figure-ready.ts";
 import { applyFresnelRimHighlight, getContactShadowTexture } from "./stylized-shading.ts";
 import { equipmentMaterial, type EquipmentSurface } from "./equipment-material.ts";
 import { AuthoredCharacterGeometry, AuthoredCharacterFace, AuthoredCharacterTunic } from "./authored-character.tsx";
@@ -1174,6 +1176,9 @@ function Figure({
       (p.role === "healer" ? "#ece6d8" : p.cls === "ranger" ? "#6a7a48" : "#a85a42");
   const hover = ghost ? 0.32 : 0;
   const firstPerson = useGraphicsSettings().firstPerson;
+  const skeletonSetting = useGraphicsSettings().skeletonFigure;
+  // The risen body replaces the adventurer for the player only, once its asset is in memory.
+  const skeleton = useSkeletonFigureReady(p.isPlayer && skeletonSetting);
 
   return (
     <RowanCharacterProvider enabled={authored} skin={look.skin} hair={look.hairColor} ghost={ghost}>
@@ -1184,7 +1189,8 @@ function Figure({
           <meshBasicMaterial map={getContactShadowTexture()} transparent opacity={0.58} depthWrite={false} polygonOffset polygonOffsetFactor={-1} />
         </mesh>
       )}
-      {authored && <TinyGladeHero p={p} ghost={ghost} mainHand={wear.main} offHand={wear.off} hasCloak={Boolean(cloak)} />}
+      {authored && !skeleton && <TinyGladeHero p={p} ghost={ghost} mainHand={wear.main} offHand={wear.off} hasCloak={Boolean(cloak)} />}
+      {authored && skeleton && <SkeletonFigure p={p} ghost={ghost} />}
       <group visible={!authored}>
       {cloak && (
         <mesh position={[0, FIGURE.cloak.y + bob, FIGURE.cloak.z]} castShadow={!ghost}>

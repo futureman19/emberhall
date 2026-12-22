@@ -84,7 +84,7 @@ try {
     const saved = await page.evaluate(() => localStorage.getItem("emberhall-graphics-v1"));
     assert.equal(
       saved,
-      JSON.stringify({ shadows: false, horizonTreeReduction: 30, reducedEffects: false, firstPerson: false }),
+      JSON.stringify({ shadows: false, horizonTreeReduction: 30, reducedEffects: false, firstPerson: false, skeletonFigure: false }),
       `${viewport.name}: graphics choices should persist`,
     );
 

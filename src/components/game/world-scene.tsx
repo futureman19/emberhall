@@ -90,9 +90,43 @@ declare global {
         farTreeStock: number | null;
         farTreeCandidates: number | null;
         farTreeLimit: number | null;
+        /** Which player body is in the scene right now (the skeleton warrior, the adventurer). */
+        skeletonFigureMounted: boolean;
+        adventurerMounted: boolean;
+        /** World-space heights of the player's visible body and of the townsfolk bodies. */
+        figureHeights: { player: number | null; folkMin: number | null; folkMax: number | null };
       };
     };
   }
+}
+
+function hasAdventurer(root: THREE.Object3D | null): boolean {
+  let found = false;
+  root?.traverse((object: THREE.Object3D) => {
+    if (object.name.startsWith("tiny-glade-") && object.name.endsWith("-mesh")) found = true;
+  });
+  return found;
+}
+
+/** Bind-pose world heights: the body the player is actually showing vs. the adventurer bodies the townsfolk wear. */
+function measureFigureHeights(scene: THREE.Scene, player: THREE.Object3D | undefined) {
+  const box = new THREE.Box3();
+  const height = (object: THREE.Object3D) => {
+    box.setFromObject(object);
+    return box.isEmpty() ? null : Number((box.max.y - box.min.y).toFixed(3));
+  };
+  const playerBody =
+    player?.getObjectByName("skeleton-warrior-figure") ?? player?.children.find((child) => child.name.startsWith("tiny-glade-"));
+  let folkMin: number | null = null;
+  let folkMax: number | null = null;
+  scene.traverse((object: THREE.Object3D) => {
+    if (object.parent?.name !== "emberhall-npc-figure" || !object.name.startsWith("tiny-glade-")) return;
+    const h = height(object);
+    if (h === null) return;
+    folkMin = folkMin === null ? h : Math.min(folkMin, h);
+    folkMax = folkMax === null ? h : Math.max(folkMax, h);
+  });
+  return { player: playerBody ? height(playerBody) : null, folkMin, folkMax };
 }
 
 function GraphicsProbe() {
@@ -104,6 +138,8 @@ function GraphicsProbe() {
     const probe = {
       getState: () => {
         const far = scene.getObjectByName("far-horizon-trees") as THREE.InstancedMesh | undefined;
+        // Only the player's own figure: every townsperson wears an adventurer body too.
+        const player = scene.getObjectByName("emberhall-player-figure");
         return {
           shadows: gl.shadowMap.enabled,
           drawCalls: gl.info.render.calls,
@@ -115,6 +151,9 @@ function GraphicsProbe() {
           farTreeCandidates:
             typeof far?.userData.candidateCount === "number" ? far.userData.candidateCount : null,
           farTreeLimit: typeof far?.userData.limit === "number" ? far.userData.limit : null,
+          skeletonFigureMounted: Boolean(player?.getObjectByName("skeleton-warrior-figure")),
+          adventurerMounted: hasAdventurer(player ?? null),
+          figureHeights: measureFigureHeights(scene, player),
         };
       },
     };
@@ -1963,6 +2002,7 @@ export function WorldScene() {
       data-horizon-tree-reduction={graphics.horizonTreeReduction}
       data-effects={reducedFx ? "reduced" : "full"}
       data-first-person={graphics.firstPerson ? "on" : "off"}
+      data-skeleton-figure={graphics.skeletonFigure ? "on" : "off"}
       dpr={[1, 1.5]}
       camera={{ position: [COURT.tx + 16, 23, COURT.ty + 20], fov: 48, near: 0.2, far: 480 }}
       gl={{ antialias: !isPhoneBrowser(), alpha: false }}
