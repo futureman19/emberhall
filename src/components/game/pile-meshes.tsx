@@ -5,7 +5,6 @@ import { useDeathGeometry } from "./death-geometry.ts";
 import { groundY } from "@/game/height";
 import { getWorld } from "@/game/live";
 import { useGame } from "@/game/store";
-import { useFieldPropGeometry } from "./field-prop-art";
 import { noArtRaycast } from "./lanternwood-art";
 
 const lootCache = new Map<string, Group>();
@@ -116,7 +115,6 @@ function DeathBody({ tx, ty }: { tx: number; ty: number }) {
 }
 
 export function Piles() {
-  const props = useFieldPropGeometry();
   const piles = useGame((s) => s.snap.piles);
   return (
     <group>

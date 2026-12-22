@@ -38422,13 +38422,13 @@
       "canonicalId": "src/components/game/building-meshes.tsx#insideLabel",
       "family": "renderer-helper",
       "catalogSources": [
-        "src/components/game/building-meshes.tsx:56"
+        "src/components/game/building-meshes.tsx:54"
       ],
       "sourceNames": [
         "insideLabel"
       ],
       "rendererLocations": [
-        "src/components/game/building-meshes.tsx:56"
+        "src/components/game/building-meshes.tsx:54"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -38488,13 +38488,13 @@
       "canonicalId": "src/components/game/building-meshes.tsx#occupant",
       "family": "renderer-helper",
       "catalogSources": [
-        "src/components/game/building-meshes.tsx:41"
+        "src/components/game/building-meshes.tsx:39"
       ],
       "sourceNames": [
         "occupant"
       ],
       "rendererLocations": [
-        "src/components/game/building-meshes.tsx:41"
+        "src/components/game/building-meshes.tsx:39"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -44958,13 +44958,13 @@
       "canonicalId": "src/components/game/kaykit-building.tsx#hasKayKitBuilding",
       "family": "renderer-helper",
       "catalogSources": [
-        "src/components/game/kaykit-building.tsx:30"
+        "src/components/game/kaykit-building.tsx:31"
       ],
       "sourceNames": [
         "hasKayKitBuilding"
       ],
       "rendererLocations": [
-        "src/components/game/kaykit-building.tsx:30"
+        "src/components/game/kaykit-building.tsx:31"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -45016,13 +45016,13 @@
       "canonicalId": "src/components/game/kaykit-building.tsx#loadKayKitBuilding",
       "family": "renderer-helper",
       "catalogSources": [
-        "src/components/game/kaykit-building.tsx:37"
+        "src/components/game/kaykit-building.tsx:38"
       ],
       "sourceNames": [
         "loadKayKitBuilding"
       ],
       "rendererLocations": [
-        "src/components/game/kaykit-building.tsx:37"
+        "src/components/game/kaykit-building.tsx:38"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -49440,13 +49440,13 @@
       "canonicalId": "src/components/game/pile-meshes.tsx#loadLootModel",
       "family": "renderer-helper",
       "catalogSources": [
-        "src/components/game/pile-meshes.tsx:14"
+        "src/components/game/pile-meshes.tsx:13"
       ],
       "sourceNames": [
         "loadLootModel"
       ],
       "rendererLocations": [
-        "src/components/game/pile-meshes.tsx:14"
+        "src/components/game/pile-meshes.tsx:13"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -49530,13 +49530,13 @@
       "canonicalId": "src/components/game/pile-meshes.tsx#lootModelFor",
       "family": "renderer-helper",
       "catalogSources": [
-        "src/components/game/pile-meshes.tsx:38"
+        "src/components/game/pile-meshes.tsx:37"
       ],
       "sourceNames": [
         "lootModelFor"
       ],
       "rendererLocations": [
-        "src/components/game/pile-meshes.tsx:38"
+        "src/components/game/pile-meshes.tsx:37"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -56078,13 +56078,13 @@
       "canonicalId": "src/components/game/tiny-glade-hero.tsx#extractGearMesh",
       "family": "renderer-helper",
       "catalogSources": [
-        "src/components/game/tiny-glade-hero.tsx:106"
+        "src/components/game/tiny-glade-hero.tsx:107"
       ],
       "sourceNames": [
         "extractGearMesh"
       ],
       "rendererLocations": [
-        "src/components/game/tiny-glade-hero.tsx:106"
+        "src/components/game/tiny-glade-hero.tsx:107"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -56160,13 +56160,13 @@
       "canonicalId": "src/components/game/tiny-glade-hero.tsx#gearSpecForMain",
       "family": "renderer-helper",
       "catalogSources": [
-        "src/components/game/tiny-glade-hero.tsx:139"
+        "src/components/game/tiny-glade-hero.tsx:140"
       ],
       "sourceNames": [
         "gearSpecForMain"
       ],
       "rendererLocations": [
-        "src/components/game/tiny-glade-hero.tsx:139"
+        "src/components/game/tiny-glade-hero.tsx:140"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -56266,13 +56266,13 @@
       "canonicalId": "src/components/game/tiny-glade-hero.tsx#gearSpecForOff",
       "family": "renderer-helper",
       "catalogSources": [
-        "src/components/game/tiny-glade-hero.tsx:151"
+        "src/components/game/tiny-glade-hero.tsx:152"
       ],
       "sourceNames": [
         "gearSpecForOff"
       ],
       "rendererLocations": [
-        "src/components/game/tiny-glade-hero.tsx:151"
+        "src/components/game/tiny-glade-hero.tsx:152"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -56364,13 +56364,13 @@
       "canonicalId": "src/components/game/tiny-glade-hero.tsx#loadKayKitVariant",
       "family": "renderer-helper",
       "catalogSources": [
-        "src/components/game/tiny-glade-hero.tsx:67"
+        "src/components/game/tiny-glade-hero.tsx:68"
       ],
       "sourceNames": [
         "loadKayKitVariant"
       ],
       "rendererLocations": [
-        "src/components/game/tiny-glade-hero.tsx:67"
+        "src/components/game/tiny-glade-hero.tsx:68"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -56422,13 +56422,13 @@
       "canonicalId": "src/components/game/tiny-glade-hero.tsx#pickClip",
       "family": "renderer-helper",
       "catalogSources": [
-        "src/components/game/tiny-glade-hero.tsx:59"
+        "src/components/game/tiny-glade-hero.tsx:60"
       ],
       "sourceNames": [
         "pickClip"
       ],
       "rendererLocations": [
-        "src/components/game/tiny-glade-hero.tsx:59"
+        "src/components/game/tiny-glade-hero.tsx:60"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -56488,13 +56488,13 @@
       "canonicalId": "src/components/game/tiny-glade-hero.tsx#prepKayKitScene",
       "family": "renderer-helper",
       "catalogSources": [
-        "src/components/game/tiny-glade-hero.tsx:40"
+        "src/components/game/tiny-glade-hero.tsx:41"
       ],
       "sourceNames": [
         "prepKayKitScene"
       ],
       "rendererLocations": [
-        "src/components/game/tiny-glade-hero.tsx:40"
+        "src/components/game/tiny-glade-hero.tsx:41"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -56578,13 +56578,13 @@
       "canonicalId": "src/components/game/tiny-glade-hero.tsx#useTinyGladeVariant",
       "family": "renderer-helper",
       "catalogSources": [
-        "src/components/game/tiny-glade-hero.tsx:79"
+        "src/components/game/tiny-glade-hero.tsx:80"
       ],
       "sourceNames": [
         "useTinyGladeVariant"
       ],
       "rendererLocations": [
-        "src/components/game/tiny-glade-hero.tsx:79"
+        "src/components/game/tiny-glade-hero.tsx:80"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -56660,13 +56660,13 @@
       "canonicalId": "src/components/game/tiny-glade-hero.tsx#variantForPerson",
       "family": "renderer-helper",
       "catalogSources": [
-        "src/components/game/tiny-glade-hero.tsx:26"
+        "src/components/game/tiny-glade-hero.tsx:27"
       ],
       "sourceNames": [
         "variantForPerson"
       ],
       "rendererLocations": [
-        "src/components/game/tiny-glade-hero.tsx:26"
+        "src/components/game/tiny-glade-hero.tsx:27"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -60632,13 +60632,13 @@
       "canonicalId": "src/components/game/pile-meshes.tsx#authored-death-head",
       "family": "renderer-name",
       "catalogSources": [
-        "src/components/game/pile-meshes.tsx:107"
+        "src/components/game/pile-meshes.tsx:106"
       ],
       "sourceNames": [
         "DeathBody"
       ],
       "rendererLocations": [
-        "src/components/game/pile-meshes.tsx:107"
+        "src/components/game/pile-meshes.tsx:106"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -60690,13 +60690,13 @@
       "canonicalId": "src/components/game/pile-meshes.tsx#authored-death-shroud",
       "family": "renderer-name",
       "catalogSources": [
-        "src/components/game/pile-meshes.tsx:108"
+        "src/components/game/pile-meshes.tsx:107"
       ],
       "sourceNames": [
         "DeathBody"
       ],
       "rendererLocations": [
-        "src/components/game/pile-meshes.tsx:108"
+        "src/components/game/pile-meshes.tsx:107"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -60748,13 +60748,13 @@
       "canonicalId": "src/components/game/pile-meshes.tsx#authored-death-tunic",
       "family": "renderer-name",
       "catalogSources": [
-        "src/components/game/pile-meshes.tsx:106"
+        "src/components/game/pile-meshes.tsx:105"
       ],
       "sourceNames": [
         "DeathBody"
       ],
       "rendererLocations": [
-        "src/components/game/pile-meshes.tsx:106"
+        "src/components/game/pile-meshes.tsx:105"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -62716,13 +62716,13 @@
       "canonicalId": "src/components/game/bounty-board.tsx#BountyBoardHud",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/bounty-board.tsx:72"
+        "src/components/game/bounty-board.tsx:74"
       ],
       "sourceNames": [
         "BountyBoardHud"
       ],
       "rendererLocations": [
-        "src/components/game/bounty-board.tsx:72"
+        "src/components/game/bounty-board.tsx:74"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -62851,13 +62851,13 @@
       "canonicalId": "src/components/game/building-meshes.tsx#BlockLayer",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/building-meshes.tsx:61"
+        "src/components/game/building-meshes.tsx:59"
       ],
       "sourceNames": [
         "BlockLayer"
       ],
       "rendererLocations": [
-        "src/components/game/building-meshes.tsx:61"
+        "src/components/game/building-meshes.tsx:59"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -62977,13 +62977,13 @@
       "canonicalId": "src/components/game/building-meshes.tsx#BuildingGroundingAndLightPool",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/building-meshes.tsx:134"
+        "src/components/game/building-meshes.tsx:132"
       ],
       "sourceNames": [
         "BuildingGroundingAndLightPool"
       ],
       "rendererLocations": [
-        "src/components/game/building-meshes.tsx:134"
+        "src/components/game/building-meshes.tsx:132"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -63055,13 +63055,13 @@
       "canonicalId": "src/components/game/building-meshes.tsx#Buildings",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/building-meshes.tsx:380"
+        "src/components/game/building-meshes.tsx:378"
       ],
       "sourceNames": [
         "Buildings"
       ],
       "rendererLocations": [
-        "src/components/game/building-meshes.tsx:380"
+        "src/components/game/building-meshes.tsx:378"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -63166,13 +63166,13 @@
       "canonicalId": "src/components/game/building-meshes.tsx#GhostAt",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/building-meshes.tsx:464"
+        "src/components/game/building-meshes.tsx:462"
       ],
       "sourceNames": [
         "GhostAt"
       ],
       "rendererLocations": [
-        "src/components/game/building-meshes.tsx:464"
+        "src/components/game/building-meshes.tsx:462"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -63258,13 +63258,13 @@
       "canonicalId": "src/components/game/building-meshes.tsx#OneBuilding",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/building-meshes.tsx:197"
+        "src/components/game/building-meshes.tsx:195"
       ],
       "sourceNames": [
         "OneBuilding"
       ],
       "rendererLocations": [
-        "src/components/game/building-meshes.tsx:197"
+        "src/components/game/building-meshes.tsx:195"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -63506,13 +63506,13 @@
       "canonicalId": "src/components/game/building-meshes.tsx#PlaceGhost",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/building-meshes.tsx:457"
+        "src/components/game/building-meshes.tsx:455"
       ],
       "sourceNames": [
         "PlaceGhost"
       ],
       "rendererLocations": [
-        "src/components/game/building-meshes.tsx:457"
+        "src/components/game/building-meshes.tsx:455"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -63574,13 +63574,13 @@
       "canonicalId": "src/components/game/building-meshes.tsx#PreviewLayer",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/building-meshes.tsx:433"
+        "src/components/game/building-meshes.tsx:431"
       ],
       "sourceNames": [
         "PreviewLayer"
       ],
       "rendererLocations": [
-        "src/components/game/building-meshes.tsx:433"
+        "src/components/game/building-meshes.tsx:431"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -70651,13 +70651,13 @@
       "canonicalId": "src/components/game/kaykit-building.tsx#KayKitBuilding",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/kaykit-building.tsx:74"
+        "src/components/game/kaykit-building.tsx:75"
       ],
       "sourceNames": [
         "KayKitBuilding"
       ],
       "rendererLocations": [
-        "src/components/game/kaykit-building.tsx:74"
+        "src/components/game/kaykit-building.tsx:75"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -76254,13 +76254,13 @@
       "canonicalId": "src/components/game/pile-meshes.tsx#DeathBody",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/pile-meshes.tsx:88"
+        "src/components/game/pile-meshes.tsx:87"
       ],
       "sourceNames": [
         "DeathBody"
       ],
       "rendererLocations": [
-        "src/components/game/pile-meshes.tsx:88"
+        "src/components/game/pile-meshes.tsx:87"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -76319,13 +76319,13 @@
       "canonicalId": "src/components/game/pile-meshes.tsx#KayKitLootMesh",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/pile-meshes.tsx:52"
+        "src/components/game/pile-meshes.tsx:51"
       ],
       "sourceNames": [
         "KayKitLootMesh"
       ],
       "rendererLocations": [
-        "src/components/game/pile-meshes.tsx:52"
+        "src/components/game/pile-meshes.tsx:51"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -76407,13 +76407,13 @@
       "canonicalId": "src/components/game/pile-meshes.tsx#Piles",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/pile-meshes.tsx:118"
+        "src/components/game/pile-meshes.tsx:117"
       ],
       "sourceNames": [
         "Piles"
       ],
       "rendererLocations": [
-        "src/components/game/pile-meshes.tsx:118"
+        "src/components/game/pile-meshes.tsx:117"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -81618,13 +81618,13 @@
       "canonicalId": "src/components/game/tiny-glade-hero.tsx#TinyGladeHero",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/tiny-glade-hero.tsx:160"
+        "src/components/game/tiny-glade-hero.tsx:161"
       ],
       "sourceNames": [
         "TinyGladeHero"
       ],
       "rendererLocations": [
-        "src/components/game/tiny-glade-hero.tsx:160"
+        "src/components/game/tiny-glade-hero.tsx:161"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -283389,7 +283389,7 @@
         "Block"
       ],
       "rendererLocations": [
-        "src/components/game/building-meshes.tsx:29",
+        "src/components/game/building-meshes.tsx:27",
         "src/components/game/placeable-meshes.tsx:20"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -283441,7 +283441,7 @@
         "Block"
       ],
       "rendererLocations": [
-        "src/components/game/building-meshes.tsx:29",
+        "src/components/game/building-meshes.tsx:27",
         "src/components/game/placeable-meshes.tsx:20"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -283493,7 +283493,7 @@
         "Block"
       ],
       "rendererLocations": [
-        "src/components/game/building-meshes.tsx:29",
+        "src/components/game/building-meshes.tsx:27",
         "src/components/game/placeable-meshes.tsx:20"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -283545,7 +283545,7 @@
         "Block"
       ],
       "rendererLocations": [
-        "src/components/game/building-meshes.tsx:29",
+        "src/components/game/building-meshes.tsx:27",
         "src/components/game/placeable-meshes.tsx:20"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -283597,7 +283597,7 @@
         "Block"
       ],
       "rendererLocations": [
-        "src/components/game/building-meshes.tsx:29",
+        "src/components/game/building-meshes.tsx:27",
         "src/components/game/placeable-meshes.tsx:20"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -283649,7 +283649,7 @@
         "Block"
       ],
       "rendererLocations": [
-        "src/components/game/building-meshes.tsx:29",
+        "src/components/game/building-meshes.tsx:27",
         "src/components/game/placeable-meshes.tsx:20"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -283701,7 +283701,7 @@
         "Block"
       ],
       "rendererLocations": [
-        "src/components/game/building-meshes.tsx:29",
+        "src/components/game/building-meshes.tsx:27",
         "src/components/game/placeable-meshes.tsx:20"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -283753,7 +283753,7 @@
         "Block"
       ],
       "rendererLocations": [
-        "src/components/game/building-meshes.tsx:29",
+        "src/components/game/building-meshes.tsx:27",
         "src/components/game/placeable-meshes.tsx:20"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -283805,7 +283805,7 @@
         "Block"
       ],
       "rendererLocations": [
-        "src/components/game/building-meshes.tsx:29",
+        "src/components/game/building-meshes.tsx:27",
         "src/components/game/placeable-meshes.tsx:20"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -283857,7 +283857,7 @@
         "Block"
       ],
       "rendererLocations": [
-        "src/components/game/building-meshes.tsx:29",
+        "src/components/game/building-meshes.tsx:27",
         "src/components/game/placeable-meshes.tsx:20"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -283909,7 +283909,7 @@
         "Block"
       ],
       "rendererLocations": [
-        "src/components/game/building-meshes.tsx:29",
+        "src/components/game/building-meshes.tsx:27",
         "src/components/game/placeable-meshes.tsx:20"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",

@@ -23,6 +23,7 @@ const pending = new Map<TinyGladeVariant, Promise<LoadedVariant>>();
 
 const EXTRA_GEAR_RE = /(?:Sword|Shield|Crossbow|Knife|Throwable|Wand|Spellbook|Mug|Quiver|Arrow|Axe|Staff)/i;
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function variantForPerson(p: Person): TinyGladeVariant {
   if (p.isPlayer) {
     if (p.cls === "warrior") return "smith";

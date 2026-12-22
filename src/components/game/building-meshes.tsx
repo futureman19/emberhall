@@ -17,9 +17,7 @@ import { hitAt, hoverAt, leftAt, liftAt } from "@/game/world-pointer";
 import type { Building, BuildingKind } from "@/game/types";
 
 import { LANTERNWOOD_BLOCKS, lanternwoodInfluence } from "./lanternwood-art";
-import { LanternwoodBuilding } from "./lanternwood-dressing";
 import { KayKitBuilding, hasKayKitBuilding } from "./kaykit-building";
-import { SettlementHoldBuilding } from "./settlement-hold-building";
 import { useArtistKit, usesBlenderHall } from "./lanternwood-kit";
 import { settlementKitName, retainSettlementInteriorVoxel } from "./settlement-kit";
 import { hospitalityKitName, retainHospitalityInteriorVoxel } from "./hospitality-kit";

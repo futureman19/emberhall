@@ -66,7 +66,9 @@ function loadState(): SavedState {
 function saveState(state: SavedState) {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  } catch {}
+  } catch {
+    // Storage can be unavailable (private mode); the defaults are fine.
+  }
 }
 
 export function BountyBoardHud() {

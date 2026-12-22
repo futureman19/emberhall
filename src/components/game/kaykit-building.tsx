@@ -27,6 +27,7 @@ const KIND_TO_KAYKIT: Partial<Record<BuildingKind, string>> = {
   homestead: "building_home_A_red.gltf",
 };
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function hasKayKitBuilding(kind: BuildingKind): boolean {
   return Boolean(KIND_TO_KAYKIT[kind]);
 }
