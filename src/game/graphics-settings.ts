@@ -4,6 +4,15 @@ export const GRAPHICS_STORAGE_KEY = "emberhall-graphics-v1";
 export const HORIZON_TREE_REDUCTIONS = [0, 15, 30] as const;
 export type HorizonTreeReduction = (typeof HORIZON_TREE_REDUCTIONS)[number];
 
+/** The player's body. "adventurer" is the KayKit body the vale has always drawn;
+ *  the others are Tripo-made figures loaded on request (settings → Graphics → Your body). */
+export const PLAYER_FIGURE_IDS = ["adventurer", "skeleton", "hooded_skeleton", "dwarf", "adventuress"] as const;
+export type PlayerFigureId = (typeof PLAYER_FIGURE_IDS)[number];
+
+export function isPlayerFigureId(value: unknown): value is PlayerFigureId {
+  return typeof value === "string" && (PLAYER_FIGURE_IDS as readonly string[]).includes(value);
+}
+
 export type GraphicsSettings = {
   shadows: boolean;
   horizonTreeReduction: HorizonTreeReduction;
@@ -11,8 +20,8 @@ export type GraphicsSettings = {
   reducedEffects: boolean;
   /** Eye-height look. Click-to-walk stays. Default is the tactical orbit. */
   firstPerson: boolean;
-  /** The player's body: the risen skeleton warrior instead of the adventurer. */
-  skeletonFigure: boolean;
+  /** Which body the player wears. */
+  figure: PlayerFigureId;
 };
 
 export const DEFAULT_GRAPHICS_SETTINGS: Readonly<GraphicsSettings> = Object.freeze({
@@ -20,7 +29,7 @@ export const DEFAULT_GRAPHICS_SETTINGS: Readonly<GraphicsSettings> = Object.free
   horizonTreeReduction: 0,
   reducedEffects: false,
   firstPerson: false,
-  skeletonFigure: false,
+  figure: "adventurer",
 });
 
 /** Phone browsers (coarse pointer, small screen) start on the light tier —
@@ -30,7 +39,7 @@ export const PHONE_GRAPHICS_SETTINGS: Readonly<GraphicsSettings> = Object.freeze
   horizonTreeReduction: 15,
   reducedEffects: false,
   firstPerson: false,
-  skeletonFigure: false,
+  figure: "adventurer",
 });
 
 let phoneTierOverride: boolean | null = null;
@@ -48,7 +57,13 @@ export function isPhoneBrowser(): boolean {
 type ReadStorage = Pick<Storage, "getItem">;
 type WriteStorage = Pick<Storage, "setItem">;
 
-function isGraphicsSettings(value: unknown): value is GraphicsSettings {
+type StoredGraphicsSettings = Omit<GraphicsSettings, "figure"> & {
+  figure?: unknown;
+  /** The first cut of the body choice (a boolean "skeleton warrior" switch); still read, never written. */
+  skeletonFigure?: boolean;
+};
+
+function isGraphicsSettings(value: unknown): value is StoredGraphicsSettings {
   if (!value || typeof value !== "object") return false;
   const record = value as Record<string, unknown>;
   const keys = Object.keys(record);
@@ -61,12 +76,14 @@ function isGraphicsSettings(value: unknown): value is GraphicsSettings {
         key === "horizonTreeReduction" ||
         key === "reducedEffects" ||
         key === "firstPerson" ||
+        key === "figure" ||
         key === "skeletonFigure",
     ) &&
     typeof record.shadows === "boolean" &&
     HORIZON_TREE_REDUCTIONS.includes(record.horizonTreeReduction as HorizonTreeReduction) &&
     (record.reducedEffects === undefined || typeof record.reducedEffects === "boolean") &&
     (record.firstPerson === undefined || typeof record.firstPerson === "boolean") &&
+    (record.figure === undefined || isPlayerFigureId(record.figure)) &&
     (record.skeletonFigure === undefined || typeof record.skeletonFigure === "boolean")
   );
 }
@@ -76,14 +93,17 @@ export function loadGraphicsSettings(storage: ReadStorage): GraphicsSettings {
     const raw = storage.getItem(GRAPHICS_STORAGE_KEY);
     if (!raw) return { ...(isPhoneBrowser() ? PHONE_GRAPHICS_SETTINGS : DEFAULT_GRAPHICS_SETTINGS) };
     const parsed: unknown = JSON.parse(raw);
-    return isGraphicsSettings(parsed)
-      ? {
-          ...parsed,
-          reducedEffects: parsed.reducedEffects ?? false,
-          firstPerson: parsed.firstPerson ?? false,
-          skeletonFigure: parsed.skeletonFigure ?? false,
-        }
-      : { ...(isPhoneBrowser() ? PHONE_GRAPHICS_SETTINGS : DEFAULT_GRAPHICS_SETTINGS) };
+    if (!isGraphicsSettings(parsed)) {
+      return { ...(isPhoneBrowser() ? PHONE_GRAPHICS_SETTINGS : DEFAULT_GRAPHICS_SETTINGS) };
+    }
+    // The boolean switch became a choice of bodies: on meant the skeleton warrior.
+    const { skeletonFigure: legacySkeleton, ...rest } = parsed;
+    return {
+      ...rest,
+      reducedEffects: rest.reducedEffects ?? false,
+      firstPerson: rest.firstPerson ?? false,
+      figure: isPlayerFigureId(rest.figure) ? rest.figure : legacySkeleton ? "skeleton" : "adventurer",
+    };
   } catch {
     return { ...(isPhoneBrowser() ? PHONE_GRAPHICS_SETTINGS : DEFAULT_GRAPHICS_SETTINGS) };
   }
@@ -125,7 +145,7 @@ export function updateGraphicsSettings(patch: Partial<GraphicsSettings>) {
       : current.horizonTreeReduction,
     reducedEffects: typeof patch.reducedEffects === "boolean" ? patch.reducedEffects : current.reducedEffects,
     firstPerson: typeof patch.firstPerson === "boolean" ? patch.firstPerson : current.firstPerson,
-    skeletonFigure: typeof patch.skeletonFigure === "boolean" ? patch.skeletonFigure : current.skeletonFigure,
+    figure: isPlayerFigureId(patch.figure) ? patch.figure : current.figure,
   };
   current = next;
   hydrated = true;

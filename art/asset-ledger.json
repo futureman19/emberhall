@@ -133,6 +133,9 @@
     "src/components/game/pets-gump.tsx",
     "src/components/game/pile-meshes.tsx",
     "src/components/game/placeable-meshes.tsx",
+    "src/components/game/player-figure-art.ts",
+    "src/components/game/player-figure-ready.ts",
+    "src/components/game/player-figure.tsx",
     "src/components/game/pond-autumn.ts",
     "src/components/game/pond-grass-scene.tsx",
     "src/components/game/pond-grass.ts",
@@ -155,9 +158,6 @@
     "src/components/game/settlement-hold-building.tsx",
     "src/components/game/settlement-kit.ts",
     "src/components/game/signage-kit.ts",
-    "src/components/game/skeleton-figure-art.ts",
-    "src/components/game/skeleton-figure-ready.ts",
-    "src/components/game/skeleton-figure.tsx",
     "src/components/game/sky-math.ts",
     "src/components/game/sky.tsx",
     "src/components/game/spell-effects-mesh.tsx",
@@ -7225,7 +7225,7 @@
         "src/components/game/forged-weapon.tsx:3",
         "src/components/game/living-doll.tsx:5",
         "src/components/game/look-preview.tsx:15",
-        "src/components/game/people-meshes.tsx:37",
+        "src/components/game/people-meshes.tsx:38",
         "src/components/game/rowan-character-data.ts:3"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -7283,7 +7283,7 @@
         "src/components/game/forged-weapon.tsx:3",
         "src/components/game/living-doll.tsx:5",
         "src/components/game/look-preview.tsx:15",
-        "src/components/game/people-meshes.tsx:37",
+        "src/components/game/people-meshes.tsx:38",
         "src/components/game/rowan-character-data.ts:3"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -7341,7 +7341,7 @@
         "src/components/game/forged-weapon.tsx:3",
         "src/components/game/living-doll.tsx:5",
         "src/components/game/look-preview.tsx:15",
-        "src/components/game/people-meshes.tsx:37",
+        "src/components/game/people-meshes.tsx:38",
         "src/components/game/rowan-character-data.ts:3"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -7399,7 +7399,7 @@
         "src/components/game/forged-weapon.tsx:3",
         "src/components/game/living-doll.tsx:5",
         "src/components/game/look-preview.tsx:15",
-        "src/components/game/people-meshes.tsx:37",
+        "src/components/game/people-meshes.tsx:38",
         "src/components/game/rowan-character-data.ts:3"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -7457,7 +7457,7 @@
         "src/components/game/forged-weapon.tsx:3",
         "src/components/game/living-doll.tsx:5",
         "src/components/game/look-preview.tsx:15",
-        "src/components/game/people-meshes.tsx:37",
+        "src/components/game/people-meshes.tsx:38",
         "src/components/game/rowan-character-data.ts:3"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -7515,7 +7515,7 @@
         "src/components/game/forged-weapon.tsx:3",
         "src/components/game/living-doll.tsx:5",
         "src/components/game/look-preview.tsx:15",
-        "src/components/game/people-meshes.tsx:37",
+        "src/components/game/people-meshes.tsx:38",
         "src/components/game/rowan-character-data.ts:3"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -7573,7 +7573,7 @@
         "src/components/game/forged-weapon.tsx:3",
         "src/components/game/living-doll.tsx:5",
         "src/components/game/look-preview.tsx:15",
-        "src/components/game/people-meshes.tsx:37",
+        "src/components/game/people-meshes.tsx:38",
         "src/components/game/rowan-character-data.ts:3"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -7631,7 +7631,7 @@
         "src/components/game/forged-weapon.tsx:3",
         "src/components/game/living-doll.tsx:5",
         "src/components/game/look-preview.tsx:15",
-        "src/components/game/people-meshes.tsx:37",
+        "src/components/game/people-meshes.tsx:38",
         "src/components/game/rowan-character-data.ts:3"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -7689,7 +7689,7 @@
         "src/components/game/forged-weapon.tsx:3",
         "src/components/game/living-doll.tsx:5",
         "src/components/game/look-preview.tsx:15",
-        "src/components/game/people-meshes.tsx:37",
+        "src/components/game/people-meshes.tsx:38",
         "src/components/game/rowan-character-data.ts:3"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -7747,7 +7747,7 @@
         "src/components/game/forged-weapon.tsx:3",
         "src/components/game/living-doll.tsx:5",
         "src/components/game/look-preview.tsx:15",
-        "src/components/game/people-meshes.tsx:37",
+        "src/components/game/people-meshes.tsx:38",
         "src/components/game/rowan-character-data.ts:3"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -7805,7 +7805,7 @@
         "src/components/game/forged-weapon.tsx:3",
         "src/components/game/living-doll.tsx:5",
         "src/components/game/look-preview.tsx:15",
-        "src/components/game/people-meshes.tsx:37",
+        "src/components/game/people-meshes.tsx:38",
         "src/components/game/rowan-character-data.ts:3"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -7861,7 +7861,7 @@
       ],
       "rendererLocations": [
         "src/components/game/look-preview.tsx:15",
-        "src/components/game/people-meshes.tsx:37",
+        "src/components/game/people-meshes.tsx:38",
         "src/components/game/rowan-character-data.ts:3"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -7915,7 +7915,7 @@
       ],
       "rendererLocations": [
         "src/components/game/look-preview.tsx:15",
-        "src/components/game/people-meshes.tsx:37",
+        "src/components/game/people-meshes.tsx:38",
         "src/components/game/rowan-character-data.ts:3"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -7969,7 +7969,7 @@
       ],
       "rendererLocations": [
         "src/components/game/look-preview.tsx:15",
-        "src/components/game/people-meshes.tsx:37",
+        "src/components/game/people-meshes.tsx:38",
         "src/components/game/rowan-character-data.ts:3"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -8023,7 +8023,7 @@
       ],
       "rendererLocations": [
         "src/components/game/look-preview.tsx:15",
-        "src/components/game/people-meshes.tsx:37",
+        "src/components/game/people-meshes.tsx:38",
         "src/components/game/rowan-character-data.ts:3"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -8077,7 +8077,7 @@
       ],
       "rendererLocations": [
         "src/components/game/look-preview.tsx:15",
-        "src/components/game/people-meshes.tsx:37",
+        "src/components/game/people-meshes.tsx:38",
         "src/components/game/rowan-character-data.ts:3"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -8132,7 +8132,7 @@
       "rendererLocations": [
         "src/components/game/living-doll.tsx:6",
         "src/components/game/look-preview.tsx:16",
-        "src/components/game/people-meshes.tsx:38"
+        "src/components/game/people-meshes.tsx:39"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
@@ -8186,7 +8186,7 @@
       "rendererLocations": [
         "src/components/game/living-doll.tsx:6",
         "src/components/game/look-preview.tsx:16",
-        "src/components/game/people-meshes.tsx:38"
+        "src/components/game/people-meshes.tsx:39"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
@@ -8240,7 +8240,7 @@
       "rendererLocations": [
         "src/components/game/living-doll.tsx:6",
         "src/components/game/look-preview.tsx:16",
-        "src/components/game/people-meshes.tsx:38"
+        "src/components/game/people-meshes.tsx:39"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
@@ -8294,7 +8294,7 @@
       "rendererLocations": [
         "src/components/game/living-doll.tsx:6",
         "src/components/game/look-preview.tsx:16",
-        "src/components/game/people-meshes.tsx:38"
+        "src/components/game/people-meshes.tsx:39"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
@@ -10607,7 +10607,7 @@
         "src/components/game/look-preview.tsx:1",
         "src/components/game/look-preview.tsx:18",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:20",
+        "src/components/game/people-meshes.tsx:21",
         "src/components/game/roster-panel.tsx:5"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -10673,7 +10673,7 @@
         "src/components/game/look-preview.tsx:1",
         "src/components/game/look-preview.tsx:18",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:20",
+        "src/components/game/people-meshes.tsx:21",
         "src/components/game/roster-panel.tsx:5"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -10739,7 +10739,7 @@
         "src/components/game/look-preview.tsx:1",
         "src/components/game/look-preview.tsx:18",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:20",
+        "src/components/game/people-meshes.tsx:21",
         "src/components/game/roster-panel.tsx:5"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -10805,7 +10805,7 @@
         "src/components/game/look-preview.tsx:1",
         "src/components/game/look-preview.tsx:18",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:20",
+        "src/components/game/people-meshes.tsx:21",
         "src/components/game/roster-panel.tsx:5"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -10871,7 +10871,7 @@
         "src/components/game/look-preview.tsx:1",
         "src/components/game/look-preview.tsx:18",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:20",
+        "src/components/game/people-meshes.tsx:21",
         "src/components/game/roster-panel.tsx:5"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -21769,7 +21769,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -21883,7 +21883,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -21997,7 +21997,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -22111,7 +22111,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -22225,7 +22225,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -22339,7 +22339,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -22453,7 +22453,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -22567,7 +22567,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -22681,7 +22681,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -22795,7 +22795,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -22909,7 +22909,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -23023,7 +23023,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -23137,7 +23137,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -23251,7 +23251,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -23365,7 +23365,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -23479,7 +23479,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -23593,7 +23593,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -23707,7 +23707,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -23821,7 +23821,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -23935,7 +23935,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -24049,7 +24049,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -24163,7 +24163,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -24284,7 +24284,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -24398,7 +24398,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -24512,7 +24512,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -24626,7 +24626,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -24740,7 +24740,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -24854,7 +24854,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -24968,7 +24968,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -25082,7 +25082,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -25196,7 +25196,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -25310,7 +25310,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -25431,7 +25431,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -25545,7 +25545,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -25659,7 +25659,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -25773,7 +25773,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -25887,7 +25887,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -26008,7 +26008,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -26122,7 +26122,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -26236,7 +26236,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -26350,7 +26350,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -26464,7 +26464,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -26578,7 +26578,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -26692,7 +26692,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -26806,7 +26806,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -26920,7 +26920,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -27034,7 +27034,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -27148,7 +27148,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -27262,7 +27262,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -27376,7 +27376,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -27490,7 +27490,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -27604,7 +27604,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -27718,7 +27718,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -27832,7 +27832,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -27946,7 +27946,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -28060,7 +28060,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -28181,7 +28181,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -28295,7 +28295,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -28409,7 +28409,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -28523,7 +28523,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -28637,7 +28637,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -28751,7 +28751,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -28865,7 +28865,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -28979,7 +28979,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -29093,7 +29093,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -29207,7 +29207,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -29321,7 +29321,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -29435,7 +29435,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -29549,7 +29549,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -29663,7 +29663,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -29777,7 +29777,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -29891,7 +29891,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -30005,7 +30005,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -30119,7 +30119,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -30233,7 +30233,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -30347,7 +30347,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -30461,7 +30461,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -30575,7 +30575,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -30689,7 +30689,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -30803,7 +30803,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:48",
+        "src/components/game/people-meshes.tsx:49",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -49300,13 +49300,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#groundAt",
       "family": "renderer-helper",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:50"
+        "src/components/game/people-meshes.tsx:51"
       ],
       "sourceNames": [
         "groundAt"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:50"
+        "src/components/game/people-meshes.tsx:51"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -49603,6 +49603,360 @@
       "status": "inventoried",
       "evidence": [
         "src/components/game/pile-meshes.tsx:38"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
+      "id": "renderer-helper:src/components/game/player-figure-art.ts#figureClipNames",
+      "canonicalId": "src/components/game/player-figure-art.ts#figureClipNames",
+      "family": "renderer-helper",
+      "catalogSources": [
+        "src/components/game/player-figure-art.ts:46"
+      ],
+      "sourceNames": [
+        "figureClipNames"
+      ],
+      "rendererLocations": [
+        "src/components/game/player-figure-art.ts:46"
+      ],
+      "rendererMapping": "direct AST declaration/name",
+      "surfaces": [
+        "src/components/game/player-figure-art.ts"
+      ],
+      "jsxTags": [],
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/player-figure-art.ts:45"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:hit",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/player-figure-art.ts:45"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "present",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/player-figure-art.ts:45"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/components/game/player-figure-art.ts:45"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
+      "id": "renderer-helper:src/components/game/player-figure-art.ts#figureClipState",
+      "canonicalId": "src/components/game/player-figure-art.ts#figureClipState",
+      "family": "renderer-helper",
+      "catalogSources": [
+        "src/components/game/player-figure-art.ts:39"
+      ],
+      "sourceNames": [
+        "figureClipState"
+      ],
+      "rendererLocations": [
+        "src/components/game/player-figure-art.ts:39"
+      ],
+      "rendererMapping": "direct AST declaration/name",
+      "surfaces": [
+        "src/components/game/player-figure-art.ts"
+      ],
+      "jsxTags": [],
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/player-figure-art.ts:38"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:intent && SWING_INTENTS.has(intent)",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/player-figure-art.ts:38"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:moving",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/player-figure-art.ts:38"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "present",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/player-figure-art.ts:38"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/components/game/player-figure-art.ts:38"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
+      "id": "renderer-helper:src/components/game/player-figure-ready.ts#getCustomFigure",
+      "canonicalId": "src/components/game/player-figure-ready.ts#getCustomFigure",
+      "family": "renderer-helper",
+      "catalogSources": [
+        "src/components/game/player-figure-ready.ts:45"
+      ],
+      "sourceNames": [
+        "getCustomFigure"
+      ],
+      "rendererLocations": [
+        "src/components/game/player-figure-ready.ts:45"
+      ],
+      "rendererMapping": "direct AST declaration/name",
+      "surfaces": [
+        "src/components/game/player-figure-ready.ts"
+      ],
+      "jsxTags": [],
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/player-figure-ready.ts:45"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "present",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/player-figure-ready.ts:45"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/components/game/player-figure-ready.ts:45"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
+      "id": "renderer-helper:src/components/game/player-figure-ready.ts#loadFigure",
+      "canonicalId": "src/components/game/player-figure-ready.ts#loadFigure",
+      "family": "renderer-helper",
+      "catalogSources": [
+        "src/components/game/player-figure-ready.ts:18"
+      ],
+      "sourceNames": [
+        "loadFigure"
+      ],
+      "rendererLocations": [
+        "src/components/game/player-figure-ready.ts:18"
+      ],
+      "rendererMapping": "direct AST declaration/name",
+      "surfaces": [
+        "src/components/game/player-figure-ready.ts"
+      ],
+      "jsxTags": [],
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/player-figure-ready.ts:18"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:!job",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/player-figure-ready.ts:18"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:clip",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/player-figure-ready.ts:18"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "present",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/player-figure-ready.ts:18"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/components/game/player-figure-ready.ts:18"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
+      "id": "renderer-helper:src/components/game/player-figure-ready.ts#useCustomFigureReady",
+      "canonicalId": "src/components/game/player-figure-ready.ts#useCustomFigureReady",
+      "family": "renderer-helper",
+      "catalogSources": [
+        "src/components/game/player-figure-ready.ts:51"
+      ],
+      "sourceNames": [
+        "useCustomFigureReady"
+      ],
+      "rendererLocations": [
+        "src/components/game/player-figure-ready.ts:51"
+      ],
+      "rendererMapping": "direct AST declaration/name",
+      "surfaces": [
+        "src/components/game/player-figure-ready.ts"
+      ],
+      "jsxTags": [],
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/player-figure-ready.ts:50"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:!id",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/player-figure-ready.ts:50"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:active",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/player-figure-ready.ts:50"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:cache.has(id)",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/player-figure-ready.ts:50"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "present",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/player-figure-ready.ts:50"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/components/game/player-figure-ready.ts:50"
       ],
       "batchOwner": "phase-0-inventory; future-authoring-unassigned",
       "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
@@ -53546,360 +53900,6 @@
       "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
     },
     {
-      "id": "renderer-helper:src/components/game/skeleton-figure-art.ts#skeletonClipNames",
-      "canonicalId": "src/components/game/skeleton-figure-art.ts#skeletonClipNames",
-      "family": "renderer-helper",
-      "catalogSources": [
-        "src/components/game/skeleton-figure-art.ts:23"
-      ],
-      "sourceNames": [
-        "skeletonClipNames"
-      ],
-      "rendererLocations": [
-        "src/components/game/skeleton-figure-art.ts:23"
-      ],
-      "rendererMapping": "direct AST declaration/name",
-      "surfaces": [
-        "src/components/game/skeleton-figure-art.ts"
-      ],
-      "jsxTags": [],
-      "states": [
-        {
-          "id": "catalog-or-current-presentation",
-          "status": "inventoried",
-          "evidence": [
-            "src/components/game/skeleton-figure-art.ts:23"
-          ],
-          "applicability": "source contract; runtime unverified"
-        },
-        {
-          "id": "predicate:hit",
-          "status": "inventoried",
-          "evidence": [
-            "src/components/game/skeleton-figure-art.ts:23"
-          ],
-          "applicability": "source contract; runtime unverified"
-        },
-        {
-          "id": "present",
-          "status": "inventoried",
-          "evidence": [
-            "src/components/game/skeleton-figure-art.ts:23"
-          ],
-          "applicability": "source contract; runtime unverified"
-        }
-      ],
-      "source": {
-        "blend": null,
-        "script": null,
-        "export": null,
-        "parts": null,
-        "materials": null,
-        "attachments": null,
-        "lods": null
-      },
-      "metrics": {
-        "bounds": null,
-        "bytes": null,
-        "triangles": null,
-        "materialSlots": null
-      },
-      "status": "inventoried",
-      "evidence": [
-        "src/components/game/skeleton-figure-art.ts:23"
-      ],
-      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
-      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
-    },
-    {
-      "id": "renderer-helper:src/components/game/skeleton-figure-art.ts#skeletonClipState",
-      "canonicalId": "src/components/game/skeleton-figure-art.ts#skeletonClipState",
-      "family": "renderer-helper",
-      "catalogSources": [
-        "src/components/game/skeleton-figure-art.ts:16"
-      ],
-      "sourceNames": [
-        "skeletonClipState"
-      ],
-      "rendererLocations": [
-        "src/components/game/skeleton-figure-art.ts:16"
-      ],
-      "rendererMapping": "direct AST declaration/name",
-      "surfaces": [
-        "src/components/game/skeleton-figure-art.ts"
-      ],
-      "jsxTags": [],
-      "states": [
-        {
-          "id": "catalog-or-current-presentation",
-          "status": "inventoried",
-          "evidence": [
-            "src/components/game/skeleton-figure-art.ts:16"
-          ],
-          "applicability": "source contract; runtime unverified"
-        },
-        {
-          "id": "predicate:intent && SWING_INTENTS.has(intent)",
-          "status": "inventoried",
-          "evidence": [
-            "src/components/game/skeleton-figure-art.ts:16"
-          ],
-          "applicability": "source contract; runtime unverified"
-        },
-        {
-          "id": "predicate:moving",
-          "status": "inventoried",
-          "evidence": [
-            "src/components/game/skeleton-figure-art.ts:16"
-          ],
-          "applicability": "source contract; runtime unverified"
-        },
-        {
-          "id": "present",
-          "status": "inventoried",
-          "evidence": [
-            "src/components/game/skeleton-figure-art.ts:16"
-          ],
-          "applicability": "source contract; runtime unverified"
-        }
-      ],
-      "source": {
-        "blend": null,
-        "script": null,
-        "export": null,
-        "parts": null,
-        "materials": null,
-        "attachments": null,
-        "lods": null
-      },
-      "metrics": {
-        "bounds": null,
-        "bytes": null,
-        "triangles": null,
-        "materialSlots": null
-      },
-      "status": "inventoried",
-      "evidence": [
-        "src/components/game/skeleton-figure-art.ts:16"
-      ],
-      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
-      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
-    },
-    {
-      "id": "renderer-helper:src/components/game/skeleton-figure-ready.ts#getSkeletonFigure",
-      "canonicalId": "src/components/game/skeleton-figure-ready.ts#getSkeletonFigure",
-      "family": "renderer-helper",
-      "catalogSources": [
-        "src/components/game/skeleton-figure-ready.ts:36"
-      ],
-      "sourceNames": [
-        "getSkeletonFigure"
-      ],
-      "rendererLocations": [
-        "src/components/game/skeleton-figure-ready.ts:36"
-      ],
-      "rendererMapping": "direct AST declaration/name",
-      "surfaces": [
-        "src/components/game/skeleton-figure-ready.ts"
-      ],
-      "jsxTags": [],
-      "states": [
-        {
-          "id": "catalog-or-current-presentation",
-          "status": "inventoried",
-          "evidence": [
-            "src/components/game/skeleton-figure-ready.ts:36"
-          ],
-          "applicability": "source contract; runtime unverified"
-        },
-        {
-          "id": "present",
-          "status": "inventoried",
-          "evidence": [
-            "src/components/game/skeleton-figure-ready.ts:36"
-          ],
-          "applicability": "source contract; runtime unverified"
-        }
-      ],
-      "source": {
-        "blend": null,
-        "script": null,
-        "export": null,
-        "parts": null,
-        "materials": null,
-        "attachments": null,
-        "lods": null
-      },
-      "metrics": {
-        "bounds": null,
-        "bytes": null,
-        "triangles": null,
-        "materialSlots": null
-      },
-      "status": "inventoried",
-      "evidence": [
-        "src/components/game/skeleton-figure-ready.ts:36"
-      ],
-      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
-      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
-    },
-    {
-      "id": "renderer-helper:src/components/game/skeleton-figure-ready.ts#loadSkeletonFigure",
-      "canonicalId": "src/components/game/skeleton-figure-ready.ts#loadSkeletonFigure",
-      "family": "renderer-helper",
-      "catalogSources": [
-        "src/components/game/skeleton-figure-ready.ts:13"
-      ],
-      "sourceNames": [
-        "loadSkeletonFigure"
-      ],
-      "rendererLocations": [
-        "src/components/game/skeleton-figure-ready.ts:13"
-      ],
-      "rendererMapping": "direct AST declaration/name",
-      "surfaces": [
-        "src/components/game/skeleton-figure-ready.ts"
-      ],
-      "jsxTags": [],
-      "states": [
-        {
-          "id": "catalog-or-current-presentation",
-          "status": "inventoried",
-          "evidence": [
-            "src/components/game/skeleton-figure-ready.ts:13"
-          ],
-          "applicability": "source contract; runtime unverified"
-        },
-        {
-          "id": "predicate:!pending",
-          "status": "inventoried",
-          "evidence": [
-            "src/components/game/skeleton-figure-ready.ts:13"
-          ],
-          "applicability": "source contract; runtime unverified"
-        },
-        {
-          "id": "predicate:clip",
-          "status": "inventoried",
-          "evidence": [
-            "src/components/game/skeleton-figure-ready.ts:13"
-          ],
-          "applicability": "source contract; runtime unverified"
-        },
-        {
-          "id": "present",
-          "status": "inventoried",
-          "evidence": [
-            "src/components/game/skeleton-figure-ready.ts:13"
-          ],
-          "applicability": "source contract; runtime unverified"
-        }
-      ],
-      "source": {
-        "blend": null,
-        "script": null,
-        "export": null,
-        "parts": null,
-        "materials": null,
-        "attachments": null,
-        "lods": null
-      },
-      "metrics": {
-        "bounds": null,
-        "bytes": null,
-        "triangles": null,
-        "materialSlots": null
-      },
-      "status": "inventoried",
-      "evidence": [
-        "src/components/game/skeleton-figure-ready.ts:13"
-      ],
-      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
-      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
-    },
-    {
-      "id": "renderer-helper:src/components/game/skeleton-figure-ready.ts#useSkeletonFigureReady",
-      "canonicalId": "src/components/game/skeleton-figure-ready.ts#useSkeletonFigureReady",
-      "family": "renderer-helper",
-      "catalogSources": [
-        "src/components/game/skeleton-figure-ready.ts:41"
-      ],
-      "sourceNames": [
-        "useSkeletonFigureReady"
-      ],
-      "rendererLocations": [
-        "src/components/game/skeleton-figure-ready.ts:41"
-      ],
-      "rendererMapping": "direct AST declaration/name",
-      "surfaces": [
-        "src/components/game/skeleton-figure-ready.ts"
-      ],
-      "jsxTags": [],
-      "states": [
-        {
-          "id": "catalog-or-current-presentation",
-          "status": "inventoried",
-          "evidence": [
-            "src/components/game/skeleton-figure-ready.ts:41"
-          ],
-          "applicability": "source contract; runtime unverified"
-        },
-        {
-          "id": "predicate:!enabled",
-          "status": "inventoried",
-          "evidence": [
-            "src/components/game/skeleton-figure-ready.ts:41"
-          ],
-          "applicability": "source contract; runtime unverified"
-        },
-        {
-          "id": "predicate:active",
-          "status": "inventoried",
-          "evidence": [
-            "src/components/game/skeleton-figure-ready.ts:41"
-          ],
-          "applicability": "source contract; runtime unverified"
-        },
-        {
-          "id": "predicate:cached",
-          "status": "inventoried",
-          "evidence": [
-            "src/components/game/skeleton-figure-ready.ts:41"
-          ],
-          "applicability": "source contract; runtime unverified"
-        },
-        {
-          "id": "present",
-          "status": "inventoried",
-          "evidence": [
-            "src/components/game/skeleton-figure-ready.ts:41"
-          ],
-          "applicability": "source contract; runtime unverified"
-        }
-      ],
-      "source": {
-        "blend": null,
-        "script": null,
-        "export": null,
-        "parts": null,
-        "materials": null,
-        "attachments": null,
-        "lods": null
-      },
-      "metrics": {
-        "bounds": null,
-        "bytes": null,
-        "triangles": null,
-        "materialSlots": null
-      },
-      "status": "inventoried",
-      "evidence": [
-        "src/components/game/skeleton-figure-ready.ts:41"
-      ],
-      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
-      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
-    },
-    {
       "id": "renderer-helper:src/components/game/sky-math.ts#sunColorFor",
       "canonicalId": "src/components/game/sky-math.ts#sunColorFor",
       "family": "renderer-helper",
@@ -57094,7 +57094,7 @@
       "rendererLocations": [
         "src/components/game/context-menu.tsx:50",
         "src/components/game/use-house-touch.ts:8",
-        "src/components/game/world-scene.tsx:347"
+        "src/components/game/world-scene.tsx:358"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -58115,7 +58115,7 @@
       ],
       "rendererLocations": [
         "src/components/game/vale-map.tsx:342",
-        "src/components/game/world-scene.tsx:330"
+        "src/components/game/world-scene.tsx:341"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -58648,17 +58648,75 @@
       "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
     },
     {
+      "id": "renderer-helper:src/components/game/world-scene.tsx#customFigureOf",
+      "canonicalId": "src/components/game/world-scene.tsx#customFigureOf",
+      "family": "renderer-helper",
+      "catalogSources": [
+        "src/components/game/world-scene.tsx:115"
+      ],
+      "sourceNames": [
+        "customFigureOf"
+      ],
+      "rendererLocations": [
+        "src/components/game/world-scene.tsx:115"
+      ],
+      "rendererMapping": "direct AST declaration/name",
+      "surfaces": [
+        "src/components/game/world-scene.tsx"
+      ],
+      "jsxTags": [],
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/world-scene.tsx:115"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "present",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/world-scene.tsx:115"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/components/game/world-scene.tsx:115"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
       "id": "renderer-helper:src/components/game/world-scene.tsx#GraphicsProbe",
       "canonicalId": "src/components/game/world-scene.tsx#GraphicsProbe",
       "family": "renderer-helper",
       "catalogSources": [
-        "src/components/game/world-scene.tsx:132"
+        "src/components/game/world-scene.tsx:138"
       ],
       "sourceNames": [
         "GraphicsProbe"
       ],
       "rendererLocations": [
-        "src/components/game/world-scene.tsx:132"
+        "src/components/game/world-scene.tsx:138"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -58679,6 +58737,22 @@
           "status": "inventoried",
           "evidence": [
             "src/components/game/world-scene.tsx:68"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:custom",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/world-scene.tsx:138"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:hasAdventurer(player ?? null)",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/world-scene.tsx:138"
           ],
           "applicability": "source contract; runtime unverified"
         },
@@ -58758,7 +58832,7 @@
       "canonicalId": "src/components/game/world-scene.tsx#groundY",
       "family": "renderer-helper",
       "catalogSources": [
-        "src/components/game/world-scene.tsx:175"
+        "src/components/game/world-scene.tsx:186"
       ],
       "sourceNames": [
         "groundY"
@@ -58789,7 +58863,7 @@
         "src/components/game/meadow-tufts-data.ts:15",
         "src/components/game/mirrors-mesh.tsx:5",
         "src/components/game/oak-stumps.tsx:4",
-        "src/components/game/people-meshes.tsx:32",
+        "src/components/game/people-meshes.tsx:33",
         "src/components/game/pile-meshes.tsx:5",
         "src/components/game/placeable-meshes.tsx:13",
         "src/components/game/pond-autumn.ts:13",
@@ -58797,7 +58871,7 @@
         "src/components/game/sky.tsx:7",
         "src/components/game/spell-effects-mesh.tsx:5",
         "src/components/game/terrain.tsx:28",
-        "src/components/game/world-scene.tsx:175",
+        "src/components/game/world-scene.tsx:186",
         "src/components/game/world-scene.tsx:35"
       ],
       "rendererMapping": "direct AST declaration/name",
@@ -60458,13 +60532,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#character-contact-shadow",
       "family": "renderer-name",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:1187"
+        "src/components/game/people-meshes.tsx:1189"
       ],
       "sourceNames": [
         "Figure"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:1187"
+        "src/components/game/people-meshes.tsx:1189"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -60516,13 +60590,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#weapon-arm",
       "family": "renderer-name",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:1234"
+        "src/components/game/people-meshes.tsx:1236"
       ],
       "sourceNames": [
         "Figure"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:1234"
+        "src/components/game/people-meshes.tsx:1236"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -60574,13 +60648,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#weapon-held",
       "family": "renderer-name",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:1243"
+        "src/components/game/people-meshes.tsx:1245"
       ],
       "sourceNames": [
         "Figure"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:1243"
+        "src/components/game/people-meshes.tsx:1245"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -61266,64 +61340,6 @@
       "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
     },
     {
-      "id": "renderer-name:src/components/game/skeleton-figure.tsx#skeleton-warrior",
-      "canonicalId": "src/components/game/skeleton-figure.tsx#skeleton-warrior",
-      "family": "renderer-name",
-      "catalogSources": [
-        "src/components/game/skeleton-figure.tsx:89"
-      ],
-      "sourceNames": [
-        "SkeletonFigure"
-      ],
-      "rendererLocations": [
-        "src/components/game/skeleton-figure.tsx:89"
-      ],
-      "rendererMapping": "direct AST declaration/name",
-      "surfaces": [
-        "src/components/game/skeleton-figure.tsx"
-      ],
-      "jsxTags": null,
-      "states": [
-        {
-          "id": "catalog-or-current-presentation",
-          "status": "inventoried",
-          "evidence": [
-            "src/components/game/skeleton-figure.tsx:140"
-          ],
-          "applicability": "source contract; runtime unverified"
-        },
-        {
-          "id": "present",
-          "status": "inventoried",
-          "evidence": [
-            "src/components/game/skeleton-figure.tsx:140"
-          ],
-          "applicability": "source contract; runtime unverified"
-        }
-      ],
-      "source": {
-        "blend": null,
-        "script": null,
-        "export": null,
-        "parts": null,
-        "materials": null,
-        "attachments": null,
-        "lods": null
-      },
-      "metrics": {
-        "bounds": null,
-        "bytes": null,
-        "triangles": null,
-        "materialSlots": null
-      },
-      "status": "inventoried",
-      "evidence": [
-        "src/components/game/skeleton-figure.tsx:140"
-      ],
-      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
-      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
-    },
-    {
       "id": "renderer-name:src/components/game/spell-effects-mesh.tsx#spell-flight",
       "canonicalId": "src/components/game/spell-effects-mesh.tsx#spell-flight",
       "family": "renderer-name",
@@ -61734,13 +61750,13 @@
       "canonicalId": "src/components/game/world-scene.tsx#transient-action-fx",
       "family": "renderer-name",
       "catalogSources": [
-        "src/components/game/world-scene.tsx:2053"
+        "src/components/game/world-scene.tsx:2064"
       ],
       "sourceNames": [
         "WorldScene"
       ],
       "rendererLocations": [
-        "src/components/game/world-scene.tsx:2053"
+        "src/components/game/world-scene.tsx:2064"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -72768,13 +72784,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#BandageBillboard",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:644"
+        "src/components/game/people-meshes.tsx:645"
       ],
       "sourceNames": [
         "BandageBillboard"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:644"
+        "src/components/game/people-meshes.tsx:645"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -72862,13 +72878,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#BandageWrap",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:519"
+        "src/components/game/people-meshes.tsx:520"
       ],
       "sourceNames": [
         "BandageWrap"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:519"
+        "src/components/game/people-meshes.tsx:520"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -72952,13 +72968,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#Bow",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:214"
+        "src/components/game/people-meshes.tsx:215"
       ],
       "sourceNames": [
         "Bow"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:214"
+        "src/components/game/people-meshes.tsx:215"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -73029,13 +73045,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#Club",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:169"
+        "src/components/game/people-meshes.tsx:170"
       ],
       "sourceNames": [
         "Club"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:169"
+        "src/components/game/people-meshes.tsx:170"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -73093,13 +73109,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#ConstructionBillboard",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:873"
+        "src/components/game/people-meshes.tsx:874"
       ],
       "sourceNames": [
         "ConstructionBillboard"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:873"
+        "src/components/game/people-meshes.tsx:874"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -73186,13 +73202,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#ConstructionTool",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:854"
+        "src/components/game/people-meshes.tsx:855"
       ],
       "sourceNames": [
         "ConstructionTool"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:854"
+        "src/components/game/people-meshes.tsx:855"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -73273,13 +73289,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#CorpseBillboard",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:801"
+        "src/components/game/people-meshes.tsx:802"
       ],
       "sourceNames": [
         "CorpseBillboard"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:801"
+        "src/components/game/people-meshes.tsx:802"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -73374,13 +73390,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#CraftingBillboard",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:732"
+        "src/components/game/people-meshes.tsx:733"
       ],
       "sourceNames": [
         "CraftingBillboard"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:732"
+        "src/components/game/people-meshes.tsx:733"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -73491,13 +73507,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#CraftingTool",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:710"
+        "src/components/game/people-meshes.tsx:711"
       ],
       "sourceNames": [
         "CraftingTool"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:710"
+        "src/components/game/people-meshes.tsx:711"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -73588,13 +73604,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#EquipmentMat",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:97"
+        "src/components/game/people-meshes.tsx:98"
       ],
       "sourceNames": [
         "EquipmentMat"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:97"
+        "src/components/game/people-meshes.tsx:98"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -73648,13 +73664,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#ExtractionBillboard",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:822"
+        "src/components/game/people-meshes.tsx:823"
       ],
       "sourceNames": [
         "ExtractionBillboard"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:822"
+        "src/components/game/people-meshes.tsx:823"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -73805,13 +73821,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#Figure",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:914"
+        "src/components/game/people-meshes.tsx:915"
       ],
       "sourceNames": [
         "Figure"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:914"
+        "src/components/game/people-meshes.tsx:915"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -73828,6 +73844,7 @@
         "CorpseBillboard",
         "CraftingBillboard",
         "CraftingTool",
+        "CustomFigure",
         "ExtractionBillboard",
         "GatheringBillboard",
         "GatheringTool",
@@ -73839,7 +73856,6 @@
         "PalmFlame",
         "RowanCharacterProvider",
         "Shield",
-        "SkeletonFigure",
         "StowingWeapon",
         "TinyGladeHero",
         "boxGeometry",
@@ -74080,6 +74096,14 @@
           "status": "inventoried",
           "evidence": [
             "src/components/game/people-meshes.tsx:856"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:figure === \"adventurer\"",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/people-meshes.tsx:915"
           ],
           "applicability": "source contract; runtime unverified"
         },
@@ -74495,13 +74519,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#FishingRod",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:308"
+        "src/components/game/people-meshes.tsx:309"
       ],
       "sourceNames": [
         "FishingRod"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:308"
+        "src/components/game/people-meshes.tsx:309"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -74561,13 +74585,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#GatheringBillboard",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:779"
+        "src/components/game/people-meshes.tsx:780"
       ],
       "sourceNames": [
         "GatheringBillboard"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:779"
+        "src/components/game/people-meshes.tsx:780"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -74686,13 +74710,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#GatheringTool",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:755"
+        "src/components/game/people-meshes.tsx:756"
       ],
       "sourceNames": [
         "GatheringTool"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:755"
+        "src/components/game/people-meshes.tsx:756"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -74782,13 +74806,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#HairMeshes",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:58"
+        "src/components/game/people-meshes.tsx:59"
       ],
       "sourceNames": [
         "HairMeshes"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:58"
+        "src/components/game/people-meshes.tsx:59"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -74853,13 +74877,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#Hatchet",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:120"
+        "src/components/game/people-meshes.tsx:121"
       ],
       "sourceNames": [
         "Hatchet"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:120"
+        "src/components/game/people-meshes.tsx:121"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -74918,13 +74942,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#Held",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:290"
+        "src/components/game/people-meshes.tsx:291"
       ],
       "sourceNames": [
         "Held"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:290"
+        "src/components/game/people-meshes.tsx:291"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -75094,13 +75118,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#Hoe",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:323"
+        "src/components/game/people-meshes.tsx:324"
       ],
       "sourceNames": [
         "Hoe"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:323"
+        "src/components/game/people-meshes.tsx:324"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -75159,13 +75183,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#Knife",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:135"
+        "src/components/game/people-meshes.tsx:136"
       ],
       "sourceNames": [
         "Knife"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:135"
+        "src/components/game/people-meshes.tsx:136"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -75224,13 +75248,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#Mace",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:184"
+        "src/components/game/people-meshes.tsx:185"
       ],
       "sourceNames": [
         "Mace"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:184"
+        "src/components/game/people-meshes.tsx:185"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -75289,13 +75313,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#Mat",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:101"
+        "src/components/game/people-meshes.tsx:102"
       ],
       "sourceNames": [
         "Mat"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:101"
+        "src/components/game/people-meshes.tsx:102"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -75357,13 +75381,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#MeleeSwingArc",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:382"
+        "src/components/game/people-meshes.tsx:383"
       ],
       "sourceNames": [
         "MeleeSwingArc"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:382"
+        "src/components/game/people-meshes.tsx:383"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -75467,13 +75491,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#NpcInteractionBillboard",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:893"
+        "src/components/game/people-meshes.tsx:894"
       ],
       "sourceNames": [
         "NpcInteractionBillboard"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:893"
+        "src/components/game/people-meshes.tsx:894"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -75576,13 +75600,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#PalmFlame",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:438"
+        "src/components/game/people-meshes.tsx:439"
       ],
       "sourceNames": [
         "PalmFlame"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:438"
+        "src/components/game/people-meshes.tsx:439"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -75689,13 +75713,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#People",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:1317"
+        "src/components/game/people-meshes.tsx:1319"
       ],
       "sourceNames": [
         "People"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:1317"
+        "src/components/game/people-meshes.tsx:1319"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -75758,13 +75782,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#Pick",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:338"
+        "src/components/game/people-meshes.tsx:339"
       ],
       "sourceNames": [
         "Pick"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:338"
+        "src/components/game/people-meshes.tsx:339"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -75823,13 +75847,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#Shield",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:269"
+        "src/components/game/people-meshes.tsx:270"
       ],
       "sourceNames": [
         "Shield"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:269"
+        "src/components/game/people-meshes.tsx:270"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -75904,13 +75928,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#Staff",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:199"
+        "src/components/game/people-meshes.tsx:200"
       ],
       "sourceNames": [
         "Staff"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:199"
+        "src/components/game/people-meshes.tsx:200"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -75969,13 +75993,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#StowingWeapon",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:369"
+        "src/components/game/people-meshes.tsx:370"
       ],
       "sourceNames": [
         "StowingWeapon"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:369"
+        "src/components/game/people-meshes.tsx:370"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -76046,13 +76070,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#Sword",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:150"
+        "src/components/game/people-meshes.tsx:151"
       ],
       "sourceNames": [
         "Sword"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:150"
+        "src/components/game/people-meshes.tsx:151"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -76111,13 +76135,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#Torch",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:248"
+        "src/components/game/people-meshes.tsx:249"
       ],
       "sourceNames": [
         "Torch"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:248"
+        "src/components/game/people-meshes.tsx:249"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -76177,13 +76201,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#WeaponGrip",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:354"
+        "src/components/game/people-meshes.tsx:355"
       ],
       "sourceNames": [
         "WeaponGrip"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:354"
+        "src/components/game/people-meshes.tsx:355"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -76826,6 +76850,187 @@
       "status": "inventoried",
       "evidence": [
         "src/components/game/placeable-meshes.tsx:110"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
+      "id": "renderer:src/components/game/player-figure.tsx#CustomFigure",
+      "canonicalId": "src/components/game/player-figure.tsx#CustomFigure",
+      "family": "renderer",
+      "catalogSources": [
+        "src/components/game/player-figure.tsx:13"
+      ],
+      "sourceNames": [
+        "CustomFigure"
+      ],
+      "rendererLocations": [
+        "src/components/game/player-figure.tsx:13"
+      ],
+      "rendererMapping": "direct AST declaration/name",
+      "surfaces": [
+        "src/components/game/player-figure.tsx"
+      ],
+      "jsxTags": [
+        "group",
+        "primitive"
+      ],
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/player-figure.tsx:13"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:!(object instanceof Mesh)",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/player-figure.tsx:13"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:!(object instanceof Mesh) || !(object.material instanceof MeshStandardMaterial)",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/player-figure.tsx:13"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:!instance || !loaded",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/player-figure.tsx:13"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:!loaded",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/player-figure.tsx:13"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:!mixer",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/player-figure.tsx:13"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:actions.idle",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/player-figure.tsx:13"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:actions.walk",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/player-figure.tsx:13"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:actions[desired]",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/player-figure.tsx:13"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:activeRef.current",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/player-figure.tsx:13"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:clip",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/player-figure.tsx:13"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:ghost",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/player-figure.tsx:13"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:object.material instanceof MeshStandardMaterial",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/player-figure.tsx:13"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:p.isPlayer",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/player-figure.tsx:13"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:previous",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/player-figure.tsx:13"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:target !== activeRef.current && actions[target]",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/player-figure.tsx:13"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "present",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/player-figure.tsx:13"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/components/game/player-figure.tsx:13"
       ],
       "batchOwner": "phase-0-inventory; future-authoring-unassigned",
       "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
@@ -77798,195 +78003,6 @@
       "status": "inventoried",
       "evidence": [
         "src/components/game/settlement-hold-building.tsx:24"
-      ],
-      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
-      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
-    },
-    {
-      "id": "renderer:src/components/game/skeleton-figure.tsx#SkeletonFigure",
-      "canonicalId": "src/components/game/skeleton-figure.tsx#SkeletonFigure",
-      "family": "renderer",
-      "catalogSources": [
-        "src/components/game/skeleton-figure.tsx:17"
-      ],
-      "sourceNames": [
-        "SkeletonFigure"
-      ],
-      "rendererLocations": [
-        "src/components/game/skeleton-figure.tsx:17"
-      ],
-      "rendererMapping": "direct AST declaration/name",
-      "surfaces": [
-        "src/components/game/skeleton-figure.tsx"
-      ],
-      "jsxTags": [
-        "group",
-        "primitive"
-      ],
-      "states": [
-        {
-          "id": "catalog-or-current-presentation",
-          "status": "inventoried",
-          "evidence": [
-            "src/components/game/skeleton-figure.tsx:70"
-          ],
-          "applicability": "source contract; runtime unverified"
-        },
-        {
-          "id": "predicate:!(object instanceof Mesh)",
-          "status": "inventoried",
-          "evidence": [
-            "src/components/game/skeleton-figure.tsx:70"
-          ],
-          "applicability": "source contract; runtime unverified"
-        },
-        {
-          "id": "predicate:!(object instanceof Mesh) || !(object.material instanceof MeshStandardMaterial)",
-          "status": "inventoried",
-          "evidence": [
-            "src/components/game/skeleton-figure.tsx:70"
-          ],
-          "applicability": "source contract; runtime unverified"
-        },
-        {
-          "id": "predicate:!instance",
-          "status": "inventoried",
-          "evidence": [
-            "src/components/game/skeleton-figure.tsx:70"
-          ],
-          "applicability": "source contract; runtime unverified"
-        },
-        {
-          "id": "predicate:!instance || !loaded",
-          "status": "inventoried",
-          "evidence": [
-            "src/components/game/skeleton-figure.tsx:17"
-          ],
-          "applicability": "source contract; runtime unverified"
-        },
-        {
-          "id": "predicate:!loaded",
-          "status": "inventoried",
-          "evidence": [
-            "src/components/game/skeleton-figure.tsx:17"
-          ],
-          "applicability": "source contract; runtime unverified"
-        },
-        {
-          "id": "predicate:!mixer",
-          "status": "inventoried",
-          "evidence": [
-            "src/components/game/skeleton-figure.tsx:70"
-          ],
-          "applicability": "source contract; runtime unverified"
-        },
-        {
-          "id": "predicate:actions.idle",
-          "status": "inventoried",
-          "evidence": [
-            "src/components/game/skeleton-figure.tsx:70"
-          ],
-          "applicability": "source contract; runtime unverified"
-        },
-        {
-          "id": "predicate:actions.walk",
-          "status": "inventoried",
-          "evidence": [
-            "src/components/game/skeleton-figure.tsx:70"
-          ],
-          "applicability": "source contract; runtime unverified"
-        },
-        {
-          "id": "predicate:actions[desired]",
-          "status": "inventoried",
-          "evidence": [
-            "src/components/game/skeleton-figure.tsx:70"
-          ],
-          "applicability": "source contract; runtime unverified"
-        },
-        {
-          "id": "predicate:activeRef.current",
-          "status": "inventoried",
-          "evidence": [
-            "src/components/game/skeleton-figure.tsx:70"
-          ],
-          "applicability": "source contract; runtime unverified"
-        },
-        {
-          "id": "predicate:clip",
-          "status": "inventoried",
-          "evidence": [
-            "src/components/game/skeleton-figure.tsx:17"
-          ],
-          "applicability": "source contract; runtime unverified"
-        },
-        {
-          "id": "predicate:ghost",
-          "status": "inventoried",
-          "evidence": [
-            "src/components/game/skeleton-figure.tsx:70"
-          ],
-          "applicability": "source contract; runtime unverified"
-        },
-        {
-          "id": "predicate:object.material instanceof MeshStandardMaterial",
-          "status": "inventoried",
-          "evidence": [
-            "src/components/game/skeleton-figure.tsx:70"
-          ],
-          "applicability": "source contract; runtime unverified"
-        },
-        {
-          "id": "predicate:p.isPlayer",
-          "status": "inventoried",
-          "evidence": [
-            "src/components/game/skeleton-figure.tsx:70"
-          ],
-          "applicability": "source contract; runtime unverified"
-        },
-        {
-          "id": "predicate:previous",
-          "status": "inventoried",
-          "evidence": [
-            "src/components/game/skeleton-figure.tsx:70"
-          ],
-          "applicability": "source contract; runtime unverified"
-        },
-        {
-          "id": "predicate:target !== activeRef.current && actions[target]",
-          "status": "inventoried",
-          "evidence": [
-            "src/components/game/skeleton-figure.tsx:70"
-          ],
-          "applicability": "source contract; runtime unverified"
-        },
-        {
-          "id": "present",
-          "status": "inventoried",
-          "evidence": [
-            "src/components/game/skeleton-figure.tsx:70"
-          ],
-          "applicability": "source contract; runtime unverified"
-        }
-      ],
-      "source": {
-        "blend": null,
-        "script": null,
-        "export": null,
-        "parts": null,
-        "materials": null,
-        "attachments": null,
-        "lods": null
-      },
-      "metrics": {
-        "bounds": null,
-        "bytes": null,
-        "triangles": null,
-        "materialSlots": null
-      },
-      "status": "inventoried",
-      "evidence": [
-        "src/components/game/skeleton-figure.tsx:70"
       ],
       "batchOwner": "phase-0-inventory; future-authoring-unassigned",
       "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
@@ -82081,13 +82097,13 @@
       "canonicalId": "src/components/game/world-scene.tsx#CastFxMesh",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/world-scene.tsx:458"
+        "src/components/game/world-scene.tsx:469"
       ],
       "sourceNames": [
         "CastFxMesh"
       ],
       "rendererLocations": [
-        "src/components/game/world-scene.tsx:458"
+        "src/components/game/world-scene.tsx:469"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -82318,13 +82334,13 @@
       "canonicalId": "src/components/game/world-scene.tsx#ChipBits",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/world-scene.tsx:1940"
+        "src/components/game/world-scene.tsx:1951"
       ],
       "sourceNames": [
         "ChipBits"
       ],
       "rendererLocations": [
-        "src/components/game/world-scene.tsx:1940"
+        "src/components/game/world-scene.tsx:1951"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -82404,13 +82420,13 @@
       "canonicalId": "src/components/game/world-scene.tsx#CombatFxMesh",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/world-scene.tsx:1806"
+        "src/components/game/world-scene.tsx:1817"
       ],
       "sourceNames": [
         "CombatFxMesh"
       ],
       "rendererLocations": [
-        "src/components/game/world-scene.tsx:1806"
+        "src/components/game/world-scene.tsx:1817"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -82520,13 +82536,13 @@
       "canonicalId": "src/components/game/world-scene.tsx#CompanionFxMesh",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/world-scene.tsx:1422"
+        "src/components/game/world-scene.tsx:1433"
       ],
       "sourceNames": [
         "CompanionFxMesh"
       ],
       "rendererLocations": [
-        "src/components/game/world-scene.tsx:1422"
+        "src/components/game/world-scene.tsx:1433"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -82701,13 +82717,13 @@
       "canonicalId": "src/components/game/world-scene.tsx#ConstructionFxMesh",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/world-scene.tsx:1488"
+        "src/components/game/world-scene.tsx:1499"
       ],
       "sourceNames": [
         "ConstructionFxMesh"
       ],
       "rendererLocations": [
-        "src/components/game/world-scene.tsx:1488"
+        "src/components/game/world-scene.tsx:1499"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -82847,13 +82863,13 @@
       "canonicalId": "src/components/game/world-scene.tsx#CorpseFxMesh",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/world-scene.tsx:1667"
+        "src/components/game/world-scene.tsx:1678"
       ],
       "sourceNames": [
         "CorpseFxMesh"
       ],
       "rendererLocations": [
-        "src/components/game/world-scene.tsx:1667"
+        "src/components/game/world-scene.tsx:1678"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -82988,13 +83004,13 @@
       "canonicalId": "src/components/game/world-scene.tsx#CraftFxMesh",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/world-scene.tsx:1284"
+        "src/components/game/world-scene.tsx:1295"
       ],
       "sourceNames": [
         "CraftFxMesh"
       ],
       "rendererLocations": [
-        "src/components/game/world-scene.tsx:1284"
+        "src/components/game/world-scene.tsx:1295"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -83112,13 +83128,13 @@
       "canonicalId": "src/components/game/world-scene.tsx#DeathFxMesh",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/world-scene.tsx:1910"
+        "src/components/game/world-scene.tsx:1921"
       ],
       "sourceNames": [
         "DeathFxMesh"
       ],
       "rendererLocations": [
-        "src/components/game/world-scene.tsx:1910"
+        "src/components/game/world-scene.tsx:1921"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -83198,13 +83214,13 @@
       "canonicalId": "src/components/game/world-scene.tsx#ExtractionFxMesh",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/world-scene.tsx:1571"
+        "src/components/game/world-scene.tsx:1582"
       ],
       "sourceNames": [
         "ExtractionFxMesh"
       ],
       "rendererLocations": [
-        "src/components/game/world-scene.tsx:1571"
+        "src/components/game/world-scene.tsx:1582"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -83344,13 +83360,13 @@
       "canonicalId": "src/components/game/world-scene.tsx#FizzleFxMesh",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/world-scene.tsx:1039"
+        "src/components/game/world-scene.tsx:1050"
       ],
       "sourceNames": [
         "FizzleFxMesh"
       ],
       "rendererLocations": [
-        "src/components/game/world-scene.tsx:1039"
+        "src/components/game/world-scene.tsx:1050"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -83449,13 +83465,13 @@
       "canonicalId": "src/components/game/world-scene.tsx#GatheringFxMesh",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/world-scene.tsx:1752"
+        "src/components/game/world-scene.tsx:1763"
       ],
       "sourceNames": [
         "GatheringFxMesh"
       ],
       "rendererLocations": [
-        "src/components/game/world-scene.tsx:1752"
+        "src/components/game/world-scene.tsx:1763"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -83580,13 +83596,13 @@
       "canonicalId": "src/components/game/world-scene.tsx#HealingFxMesh",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/world-scene.tsx:1102"
+        "src/components/game/world-scene.tsx:1113"
       ],
       "sourceNames": [
         "HealingFxMesh"
       ],
       "rendererLocations": [
-        "src/components/game/world-scene.tsx:1102"
+        "src/components/game/world-scene.tsx:1113"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -83677,13 +83693,13 @@
       "canonicalId": "src/components/game/world-scene.tsx#MarkStones",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/world-scene.tsx:403"
+        "src/components/game/world-scene.tsx:414"
       ],
       "sourceNames": [
         "MarkStones"
       ],
       "rendererLocations": [
-        "src/components/game/world-scene.tsx:403"
+        "src/components/game/world-scene.tsx:414"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -83750,13 +83766,13 @@
       "canonicalId": "src/components/game/world-scene.tsx#measureFigureHeights",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/world-scene.tsx:112"
+        "src/components/game/world-scene.tsx:119"
       ],
       "sourceNames": [
         "measureFigureHeights"
       ],
       "rendererLocations": [
-        "src/components/game/world-scene.tsx:112"
+        "src/components/game/world-scene.tsx:119"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -83856,13 +83872,13 @@
       "canonicalId": "src/components/game/world-scene.tsx#MoongateTravelFxMesh",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/world-scene.tsx:889"
+        "src/components/game/world-scene.tsx:900"
       ],
       "sourceNames": [
         "MoongateTravelFxMesh"
       ],
       "rendererLocations": [
-        "src/components/game/world-scene.tsx:889"
+        "src/components/game/world-scene.tsx:900"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -84011,13 +84027,13 @@
       "canonicalId": "src/components/game/world-scene.tsx#NpcInteractionFxMesh",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/world-scene.tsx:1353"
+        "src/components/game/world-scene.tsx:1364"
       ],
       "sourceNames": [
         "NpcInteractionFxMesh"
       ],
       "rendererLocations": [
-        "src/components/game/world-scene.tsx:1353"
+        "src/components/game/world-scene.tsx:1364"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -84187,13 +84203,13 @@
       "canonicalId": "src/components/game/world-scene.tsx#PersonalActionFxMesh",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/world-scene.tsx:791"
+        "src/components/game/world-scene.tsx:802"
       ],
       "sourceNames": [
         "PersonalActionFxMesh"
       ],
       "rendererLocations": [
-        "src/components/game/world-scene.tsx:791"
+        "src/components/game/world-scene.tsx:802"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -84433,13 +84449,13 @@
       "canonicalId": "src/components/game/world-scene.tsx#PlacePointer",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/world-scene.tsx:179"
+        "src/components/game/world-scene.tsx:190"
       ],
       "sourceNames": [
         "PlacePointer"
       ],
       "rendererLocations": [
-        "src/components/game/world-scene.tsx:179"
+        "src/components/game/world-scene.tsx:190"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -84595,13 +84611,13 @@
       "canonicalId": "src/components/game/world-scene.tsx#Rig",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/world-scene.tsx:285"
+        "src/components/game/world-scene.tsx:296"
       ],
       "sourceNames": [
         "Rig"
       ],
       "rendererLocations": [
-        "src/components/game/world-scene.tsx:285"
+        "src/components/game/world-scene.tsx:296"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -84743,13 +84759,13 @@
       "canonicalId": "src/components/game/world-scene.tsx#SimClock",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/world-scene.tsx:168"
+        "src/components/game/world-scene.tsx:179"
       ],
       "sourceNames": [
         "SimClock"
       ],
       "rendererLocations": [
-        "src/components/game/world-scene.tsx:168"
+        "src/components/game/world-scene.tsx:179"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -84801,13 +84817,13 @@
       "canonicalId": "src/components/game/world-scene.tsx#TamingFxMesh",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/world-scene.tsx:1164"
+        "src/components/game/world-scene.tsx:1175"
       ],
       "sourceNames": [
         "TamingFxMesh"
       ],
       "rendererLocations": [
-        "src/components/game/world-scene.tsx:1164"
+        "src/components/game/world-scene.tsx:1175"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -84962,13 +84978,13 @@
       "canonicalId": "src/components/game/world-scene.tsx#TravelFxMesh",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/world-scene.tsx:958"
+        "src/components/game/world-scene.tsx:969"
       ],
       "sourceNames": [
         "TravelFxMesh"
       ],
       "rendererLocations": [
-        "src/components/game/world-scene.tsx:958"
+        "src/components/game/world-scene.tsx:969"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -85066,13 +85082,13 @@
       "canonicalId": "src/components/game/world-scene.tsx#WalkMarker",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/world-scene.tsx:431"
+        "src/components/game/world-scene.tsx:442"
       ],
       "sourceNames": [
         "WalkMarker"
       ],
       "rendererLocations": [
-        "src/components/game/world-scene.tsx:431"
+        "src/components/game/world-scene.tsx:442"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -85152,13 +85168,13 @@
       "canonicalId": "src/components/game/world-scene.tsx#WorldScene",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/world-scene.tsx:1984"
+        "src/components/game/world-scene.tsx:1995"
       ],
       "sourceNames": [
         "WorldScene"
       ],
       "rendererLocations": [
-        "src/components/game/world-scene.tsx:1984"
+        "src/components/game/world-scene.tsx:1995"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -85245,14 +85261,6 @@
           "status": "inventoried",
           "evidence": [
             "src/components/game/world-scene.tsx:1833"
-          ],
-          "applicability": "source contract; runtime unverified"
-        },
-        {
-          "id": "predicate:graphics.skeletonFigure",
-          "status": "inventoried",
-          "evidence": [
-            "src/components/game/world-scene.tsx:1945"
           ],
           "applicability": "source contract; runtime unverified"
         },
@@ -153354,11 +153362,241 @@
       "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
     },
     {
+      "id": "state-vocabulary:src/game/graphics-settings.ts#GraphicsSettings.figure=adventurer",
+      "canonicalId": "src/game/graphics-settings.ts#GraphicsSettings.figure=adventurer",
+      "family": "state-vocabulary",
+      "catalogSources": [
+        "src/game/graphics-settings.ts:24"
+      ],
+      "sourceNames": [
+        "GraphicsSettings.figure"
+      ],
+      "rendererLocations": [],
+      "rendererMapping": "unresolved; vocabulary/catalog inventory only",
+      "surfaces": [],
+      "jsxTags": null,
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/game/graphics-settings.ts:24"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/game/graphics-settings.ts:24"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
+      "id": "state-vocabulary:src/game/graphics-settings.ts#GraphicsSettings.figure=adventuress",
+      "canonicalId": "src/game/graphics-settings.ts#GraphicsSettings.figure=adventuress",
+      "family": "state-vocabulary",
+      "catalogSources": [
+        "src/game/graphics-settings.ts:24"
+      ],
+      "sourceNames": [
+        "GraphicsSettings.figure"
+      ],
+      "rendererLocations": [],
+      "rendererMapping": "unresolved; vocabulary/catalog inventory only",
+      "surfaces": [],
+      "jsxTags": null,
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/game/graphics-settings.ts:24"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/game/graphics-settings.ts:24"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
+      "id": "state-vocabulary:src/game/graphics-settings.ts#GraphicsSettings.figure=dwarf",
+      "canonicalId": "src/game/graphics-settings.ts#GraphicsSettings.figure=dwarf",
+      "family": "state-vocabulary",
+      "catalogSources": [
+        "src/game/graphics-settings.ts:24"
+      ],
+      "sourceNames": [
+        "GraphicsSettings.figure"
+      ],
+      "rendererLocations": [],
+      "rendererMapping": "unresolved; vocabulary/catalog inventory only",
+      "surfaces": [],
+      "jsxTags": null,
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/game/graphics-settings.ts:24"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/game/graphics-settings.ts:24"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
+      "id": "state-vocabulary:src/game/graphics-settings.ts#GraphicsSettings.figure=hooded_skeleton",
+      "canonicalId": "src/game/graphics-settings.ts#GraphicsSettings.figure=hooded_skeleton",
+      "family": "state-vocabulary",
+      "catalogSources": [
+        "src/game/graphics-settings.ts:24"
+      ],
+      "sourceNames": [
+        "GraphicsSettings.figure"
+      ],
+      "rendererLocations": [],
+      "rendererMapping": "unresolved; vocabulary/catalog inventory only",
+      "surfaces": [],
+      "jsxTags": null,
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/game/graphics-settings.ts:24"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/game/graphics-settings.ts:24"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
+      "id": "state-vocabulary:src/game/graphics-settings.ts#GraphicsSettings.figure=skeleton",
+      "canonicalId": "src/game/graphics-settings.ts#GraphicsSettings.figure=skeleton",
+      "family": "state-vocabulary",
+      "catalogSources": [
+        "src/game/graphics-settings.ts:24"
+      ],
+      "sourceNames": [
+        "GraphicsSettings.figure"
+      ],
+      "rendererLocations": [],
+      "rendererMapping": "unresolved; vocabulary/catalog inventory only",
+      "surfaces": [],
+      "jsxTags": null,
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/game/graphics-settings.ts:24"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/game/graphics-settings.ts:24"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
       "id": "state-vocabulary:src/game/graphics-settings.ts#GraphicsSettings.firstPerson=false",
       "canonicalId": "src/game/graphics-settings.ts#GraphicsSettings.firstPerson=false",
       "family": "state-vocabulary",
       "catalogSources": [
-        "src/game/graphics-settings.ts:13"
+        "src/game/graphics-settings.ts:22"
       ],
       "sourceNames": [
         "GraphicsSettings.firstPerson"
@@ -153404,7 +153642,7 @@
       "canonicalId": "src/game/graphics-settings.ts#GraphicsSettings.firstPerson=true",
       "family": "state-vocabulary",
       "catalogSources": [
-        "src/game/graphics-settings.ts:13"
+        "src/game/graphics-settings.ts:22"
       ],
       "sourceNames": [
         "GraphicsSettings.firstPerson"
@@ -153450,7 +153688,7 @@
       "canonicalId": "src/game/graphics-settings.ts#GraphicsSettings.horizonTreeReduction=0",
       "family": "state-vocabulary",
       "catalogSources": [
-        "src/game/graphics-settings.ts:9"
+        "src/game/graphics-settings.ts:18"
       ],
       "sourceNames": [
         "GraphicsSettings.horizonTreeReduction"
@@ -153496,7 +153734,7 @@
       "canonicalId": "src/game/graphics-settings.ts#GraphicsSettings.horizonTreeReduction=15",
       "family": "state-vocabulary",
       "catalogSources": [
-        "src/game/graphics-settings.ts:9"
+        "src/game/graphics-settings.ts:18"
       ],
       "sourceNames": [
         "GraphicsSettings.horizonTreeReduction"
@@ -153542,7 +153780,7 @@
       "canonicalId": "src/game/graphics-settings.ts#GraphicsSettings.horizonTreeReduction=30",
       "family": "state-vocabulary",
       "catalogSources": [
-        "src/game/graphics-settings.ts:9"
+        "src/game/graphics-settings.ts:18"
       ],
       "sourceNames": [
         "GraphicsSettings.horizonTreeReduction"
@@ -153588,7 +153826,7 @@
       "canonicalId": "src/game/graphics-settings.ts#GraphicsSettings.reducedEffects=false",
       "family": "state-vocabulary",
       "catalogSources": [
-        "src/game/graphics-settings.ts:11"
+        "src/game/graphics-settings.ts:20"
       ],
       "sourceNames": [
         "GraphicsSettings.reducedEffects"
@@ -153634,7 +153872,7 @@
       "canonicalId": "src/game/graphics-settings.ts#GraphicsSettings.reducedEffects=true",
       "family": "state-vocabulary",
       "catalogSources": [
-        "src/game/graphics-settings.ts:11"
+        "src/game/graphics-settings.ts:20"
       ],
       "sourceNames": [
         "GraphicsSettings.reducedEffects"
@@ -153680,7 +153918,7 @@
       "canonicalId": "src/game/graphics-settings.ts#GraphicsSettings.shadows=false",
       "family": "state-vocabulary",
       "catalogSources": [
-        "src/game/graphics-settings.ts:8"
+        "src/game/graphics-settings.ts:17"
       ],
       "sourceNames": [
         "GraphicsSettings.shadows"
@@ -153726,7 +153964,7 @@
       "canonicalId": "src/game/graphics-settings.ts#GraphicsSettings.shadows=true",
       "family": "state-vocabulary",
       "catalogSources": [
-        "src/game/graphics-settings.ts:8"
+        "src/game/graphics-settings.ts:17"
       ],
       "sourceNames": [
         "GraphicsSettings.shadows"
@@ -153768,14 +154006,14 @@
       "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
     },
     {
-      "id": "state-vocabulary:src/game/graphics-settings.ts#GraphicsSettings.skeletonFigure=false",
-      "canonicalId": "src/game/graphics-settings.ts#GraphicsSettings.skeletonFigure=false",
+      "id": "state-vocabulary:src/game/graphics-settings.ts#StoredGraphicsSettings.firstPerson=false",
+      "canonicalId": "src/game/graphics-settings.ts#StoredGraphicsSettings.firstPerson=false",
       "family": "state-vocabulary",
       "catalogSources": [
-        "src/game/graphics-settings.ts:15"
+        "src/game/graphics-settings.ts:22"
       ],
       "sourceNames": [
-        "GraphicsSettings.skeletonFigure"
+        "StoredGraphicsSettings.firstPerson"
       ],
       "rendererLocations": [],
       "rendererMapping": "unresolved; vocabulary/catalog inventory only",
@@ -153786,7 +154024,7 @@
           "id": "catalog-or-current-presentation",
           "status": "inventoried",
           "evidence": [
-            "src/game/graphics-settings.ts:15"
+            "src/game/graphics-settings.ts:22"
           ],
           "applicability": "source contract; runtime unverified"
         }
@@ -153808,20 +154046,20 @@
       },
       "status": "inventoried",
       "evidence": [
-        "src/game/graphics-settings.ts:15"
+        "src/game/graphics-settings.ts:22"
       ],
       "batchOwner": "phase-0-inventory; future-authoring-unassigned",
       "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
     },
     {
-      "id": "state-vocabulary:src/game/graphics-settings.ts#GraphicsSettings.skeletonFigure=true",
-      "canonicalId": "src/game/graphics-settings.ts#GraphicsSettings.skeletonFigure=true",
+      "id": "state-vocabulary:src/game/graphics-settings.ts#StoredGraphicsSettings.firstPerson=true",
+      "canonicalId": "src/game/graphics-settings.ts#StoredGraphicsSettings.firstPerson=true",
       "family": "state-vocabulary",
       "catalogSources": [
-        "src/game/graphics-settings.ts:15"
+        "src/game/graphics-settings.ts:22"
       ],
       "sourceNames": [
-        "GraphicsSettings.skeletonFigure"
+        "StoredGraphicsSettings.firstPerson"
       ],
       "rendererLocations": [],
       "rendererMapping": "unresolved; vocabulary/catalog inventory only",
@@ -153832,7 +154070,7 @@
           "id": "catalog-or-current-presentation",
           "status": "inventoried",
           "evidence": [
-            "src/game/graphics-settings.ts:15"
+            "src/game/graphics-settings.ts:22"
           ],
           "applicability": "source contract; runtime unverified"
         }
@@ -153854,7 +154092,421 @@
       },
       "status": "inventoried",
       "evidence": [
-        "src/game/graphics-settings.ts:15"
+        "src/game/graphics-settings.ts:22"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
+      "id": "state-vocabulary:src/game/graphics-settings.ts#StoredGraphicsSettings.horizonTreeReduction=0",
+      "canonicalId": "src/game/graphics-settings.ts#StoredGraphicsSettings.horizonTreeReduction=0",
+      "family": "state-vocabulary",
+      "catalogSources": [
+        "src/game/graphics-settings.ts:18"
+      ],
+      "sourceNames": [
+        "StoredGraphicsSettings.horizonTreeReduction"
+      ],
+      "rendererLocations": [],
+      "rendererMapping": "unresolved; vocabulary/catalog inventory only",
+      "surfaces": [],
+      "jsxTags": null,
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/game/graphics-settings.ts:18"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/game/graphics-settings.ts:18"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
+      "id": "state-vocabulary:src/game/graphics-settings.ts#StoredGraphicsSettings.horizonTreeReduction=15",
+      "canonicalId": "src/game/graphics-settings.ts#StoredGraphicsSettings.horizonTreeReduction=15",
+      "family": "state-vocabulary",
+      "catalogSources": [
+        "src/game/graphics-settings.ts:18"
+      ],
+      "sourceNames": [
+        "StoredGraphicsSettings.horizonTreeReduction"
+      ],
+      "rendererLocations": [],
+      "rendererMapping": "unresolved; vocabulary/catalog inventory only",
+      "surfaces": [],
+      "jsxTags": null,
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/game/graphics-settings.ts:18"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/game/graphics-settings.ts:18"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
+      "id": "state-vocabulary:src/game/graphics-settings.ts#StoredGraphicsSettings.horizonTreeReduction=30",
+      "canonicalId": "src/game/graphics-settings.ts#StoredGraphicsSettings.horizonTreeReduction=30",
+      "family": "state-vocabulary",
+      "catalogSources": [
+        "src/game/graphics-settings.ts:18"
+      ],
+      "sourceNames": [
+        "StoredGraphicsSettings.horizonTreeReduction"
+      ],
+      "rendererLocations": [],
+      "rendererMapping": "unresolved; vocabulary/catalog inventory only",
+      "surfaces": [],
+      "jsxTags": null,
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/game/graphics-settings.ts:18"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/game/graphics-settings.ts:18"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
+      "id": "state-vocabulary:src/game/graphics-settings.ts#StoredGraphicsSettings.reducedEffects=false",
+      "canonicalId": "src/game/graphics-settings.ts#StoredGraphicsSettings.reducedEffects=false",
+      "family": "state-vocabulary",
+      "catalogSources": [
+        "src/game/graphics-settings.ts:20"
+      ],
+      "sourceNames": [
+        "StoredGraphicsSettings.reducedEffects"
+      ],
+      "rendererLocations": [],
+      "rendererMapping": "unresolved; vocabulary/catalog inventory only",
+      "surfaces": [],
+      "jsxTags": null,
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/game/graphics-settings.ts:20"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/game/graphics-settings.ts:20"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
+      "id": "state-vocabulary:src/game/graphics-settings.ts#StoredGraphicsSettings.reducedEffects=true",
+      "canonicalId": "src/game/graphics-settings.ts#StoredGraphicsSettings.reducedEffects=true",
+      "family": "state-vocabulary",
+      "catalogSources": [
+        "src/game/graphics-settings.ts:20"
+      ],
+      "sourceNames": [
+        "StoredGraphicsSettings.reducedEffects"
+      ],
+      "rendererLocations": [],
+      "rendererMapping": "unresolved; vocabulary/catalog inventory only",
+      "surfaces": [],
+      "jsxTags": null,
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/game/graphics-settings.ts:20"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/game/graphics-settings.ts:20"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
+      "id": "state-vocabulary:src/game/graphics-settings.ts#StoredGraphicsSettings.shadows=false",
+      "canonicalId": "src/game/graphics-settings.ts#StoredGraphicsSettings.shadows=false",
+      "family": "state-vocabulary",
+      "catalogSources": [
+        "src/game/graphics-settings.ts:17"
+      ],
+      "sourceNames": [
+        "StoredGraphicsSettings.shadows"
+      ],
+      "rendererLocations": [],
+      "rendererMapping": "unresolved; vocabulary/catalog inventory only",
+      "surfaces": [],
+      "jsxTags": null,
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/game/graphics-settings.ts:17"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/game/graphics-settings.ts:17"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
+      "id": "state-vocabulary:src/game/graphics-settings.ts#StoredGraphicsSettings.shadows=true",
+      "canonicalId": "src/game/graphics-settings.ts#StoredGraphicsSettings.shadows=true",
+      "family": "state-vocabulary",
+      "catalogSources": [
+        "src/game/graphics-settings.ts:17"
+      ],
+      "sourceNames": [
+        "StoredGraphicsSettings.shadows"
+      ],
+      "rendererLocations": [],
+      "rendererMapping": "unresolved; vocabulary/catalog inventory only",
+      "surfaces": [],
+      "jsxTags": null,
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/game/graphics-settings.ts:17"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/game/graphics-settings.ts:17"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
+      "id": "state-vocabulary:src/game/graphics-settings.ts#StoredGraphicsSettings.skeletonFigure=false",
+      "canonicalId": "src/game/graphics-settings.ts#StoredGraphicsSettings.skeletonFigure=false",
+      "family": "state-vocabulary",
+      "catalogSources": [
+        "src/game/graphics-settings.ts:63"
+      ],
+      "sourceNames": [
+        "StoredGraphicsSettings.skeletonFigure"
+      ],
+      "rendererLocations": [],
+      "rendererMapping": "unresolved; vocabulary/catalog inventory only",
+      "surfaces": [],
+      "jsxTags": null,
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/game/graphics-settings.ts:63"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/game/graphics-settings.ts:63"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
+      "id": "state-vocabulary:src/game/graphics-settings.ts#StoredGraphicsSettings.skeletonFigure=true",
+      "canonicalId": "src/game/graphics-settings.ts#StoredGraphicsSettings.skeletonFigure=true",
+      "family": "state-vocabulary",
+      "catalogSources": [
+        "src/game/graphics-settings.ts:63"
+      ],
+      "sourceNames": [
+        "StoredGraphicsSettings.skeletonFigure"
+      ],
+      "rendererLocations": [],
+      "rendererMapping": "unresolved; vocabulary/catalog inventory only",
+      "surfaces": [],
+      "jsxTags": null,
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/game/graphics-settings.ts:63"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/game/graphics-settings.ts:63"
       ],
       "batchOwner": "phase-0-inventory; future-authoring-unassigned",
       "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
@@ -273702,13 +274354,13 @@
       "canonicalId": "src/components/game/settings-gump.tsx#AudioSection",
       "family": "ui",
       "catalogSources": [
-        "src/components/game/settings-gump.tsx:173"
+        "src/components/game/settings-gump.tsx:221"
       ],
       "sourceNames": [
         "AudioSection"
       ],
       "rendererLocations": [
-        "src/components/game/settings-gump.tsx:173"
+        "src/components/game/settings-gump.tsx:221"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -273760,17 +274412,156 @@
       "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
     },
     {
+      "id": "ui:src/components/game/settings-gump.tsx#BodyButton",
+      "canonicalId": "src/components/game/settings-gump.tsx#BodyButton",
+      "family": "ui",
+      "catalogSources": [
+        "src/components/game/settings-gump.tsx:154"
+      ],
+      "sourceNames": [
+        "BodyButton"
+      ],
+      "rendererLocations": [
+        "src/components/game/settings-gump.tsx:154"
+      ],
+      "rendererMapping": "direct AST declaration/name",
+      "surfaces": [
+        "src/components/game/settings-gump.tsx"
+      ],
+      "jsxTags": [
+        "button"
+      ],
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/settings-gump.tsx:154"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:selected",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/settings-gump.tsx:154"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "present",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/settings-gump.tsx:154"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/components/game/settings-gump.tsx:154"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
+      "id": "ui:src/components/game/settings-gump.tsx#BodyControl",
+      "canonicalId": "src/components/game/settings-gump.tsx#BodyControl",
+      "family": "ui",
+      "catalogSources": [
+        "src/components/game/settings-gump.tsx:129"
+      ],
+      "sourceNames": [
+        "BodyControl"
+      ],
+      "rendererLocations": [
+        "src/components/game/settings-gump.tsx:129"
+      ],
+      "rendererMapping": "direct AST declaration/name",
+      "surfaces": [
+        "src/components/game/settings-gump.tsx"
+      ],
+      "jsxTags": [
+        "BodyButton",
+        "Skull",
+        "div",
+        "span"
+      ],
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/settings-gump.tsx:129"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:value === \"adventurer\"",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/settings-gump.tsx:129"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "present",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/settings-gump.tsx:129"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/components/game/settings-gump.tsx:129"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
       "id": "ui:src/components/game/settings-gump.tsx#BrassToggle",
       "canonicalId": "src/components/game/settings-gump.tsx#BrassToggle",
       "family": "ui",
       "catalogSources": [
-        "src/components/game/settings-gump.tsx:32"
+        "src/components/game/settings-gump.tsx:35"
       ],
       "sourceNames": [
         "BrassToggle"
       ],
       "rendererLocations": [
-        "src/components/game/settings-gump.tsx:32"
+        "src/components/game/settings-gump.tsx:35"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -273833,13 +274624,13 @@
       "canonicalId": "src/components/game/settings-gump.tsx#CloseRow",
       "family": "ui",
       "catalogSources": [
-        "src/components/game/settings-gump.tsx:306"
+        "src/components/game/settings-gump.tsx:347"
       ],
       "sourceNames": [
         "CloseRow"
       ],
       "rendererLocations": [
-        "src/components/game/settings-gump.tsx:306"
+        "src/components/game/settings-gump.tsx:347"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -273893,13 +274684,13 @@
       "canonicalId": "src/components/game/settings-gump.tsx#ControlsSection",
       "family": "ui",
       "catalogSources": [
-        "src/components/game/settings-gump.tsx:215"
+        "src/components/game/settings-gump.tsx:256"
       ],
       "sourceNames": [
         "ControlsSection"
       ],
       "rendererLocations": [
-        "src/components/game/settings-gump.tsx:215"
+        "src/components/game/settings-gump.tsx:256"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -273966,22 +274757,22 @@
       "canonicalId": "src/components/game/settings-gump.tsx#GraphicsSection",
       "family": "ui",
       "catalogSources": [
-        "src/components/game/settings-gump.tsx:182"
+        "src/components/game/settings-gump.tsx:230"
       ],
       "sourceNames": [
         "GraphicsSection"
       ],
       "rendererLocations": [
-        "src/components/game/settings-gump.tsx:182"
+        "src/components/game/settings-gump.tsx:230"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
         "src/components/game/settings-gump.tsx"
       ],
       "jsxTags": [
+        "BodyControl",
         "BrassToggle",
         "SettingsSection",
-        "Skull",
         "Sparkles",
         "SunMedium",
         "TreeDensityControl"
@@ -274008,14 +274799,6 @@
           "status": "inventoried",
           "evidence": [
             "src/components/game/settings-gump.tsx:63"
-          ],
-          "applicability": "source contract; runtime unverified"
-        },
-        {
-          "id": "predicate:graphics.skeletonFigure",
-          "status": "inventoried",
-          "evidence": [
-            "src/components/game/settings-gump.tsx:182"
           ],
           "applicability": "source contract; runtime unverified"
         },
@@ -274055,13 +274838,13 @@
       "canonicalId": "src/components/game/settings-gump.tsx#SaveRow",
       "family": "ui",
       "catalogSources": [
-        "src/components/game/settings-gump.tsx:235"
+        "src/components/game/settings-gump.tsx:276"
       ],
       "sourceNames": [
         "SaveRow"
       ],
       "rendererLocations": [
-        "src/components/game/settings-gump.tsx:235"
+        "src/components/game/settings-gump.tsx:276"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -274126,13 +274909,13 @@
       "canonicalId": "src/components/game/settings-gump.tsx#SettingsGump",
       "family": "ui",
       "catalogSources": [
-        "src/components/game/settings-gump.tsx:126"
+        "src/components/game/settings-gump.tsx:174"
       ],
       "sourceNames": [
         "SettingsGump"
       ],
       "rendererLocations": [
-        "src/components/game/settings-gump.tsx:126"
+        "src/components/game/settings-gump.tsx:174"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -274200,13 +274983,13 @@
       "canonicalId": "src/components/game/settings-gump.tsx#SettingsSection",
       "family": "ui",
       "catalogSources": [
-        "src/components/game/settings-gump.tsx:17"
+        "src/components/game/settings-gump.tsx:20"
       ],
       "sourceNames": [
         "SettingsSection"
       ],
       "rendererLocations": [
-        "src/components/game/settings-gump.tsx:17"
+        "src/components/game/settings-gump.tsx:20"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -274263,13 +275046,13 @@
       "canonicalId": "src/components/game/settings-gump.tsx#SoundRow",
       "family": "ui",
       "catalogSources": [
-        "src/components/game/settings-gump.tsx:156"
+        "src/components/game/settings-gump.tsx:204"
       ],
       "sourceNames": [
         "SoundRow"
       ],
       "rendererLocations": [
-        "src/components/game/settings-gump.tsx:156"
+        "src/components/game/settings-gump.tsx:204"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -274340,13 +275123,13 @@
       "canonicalId": "src/components/game/settings-gump.tsx#TreeDensityButton",
       "family": "ui",
       "catalogSources": [
-        "src/components/game/settings-gump.tsx:105"
+        "src/components/game/settings-gump.tsx:108"
       ],
       "sourceNames": [
         "TreeDensityButton"
       ],
       "rendererLocations": [
-        "src/components/game/settings-gump.tsx:105"
+        "src/components/game/settings-gump.tsx:108"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -274416,13 +275199,13 @@
       "canonicalId": "src/components/game/settings-gump.tsx#TreeDensityControl",
       "family": "ui",
       "catalogSources": [
-        "src/components/game/settings-gump.tsx:67"
+        "src/components/game/settings-gump.tsx:70"
       ],
       "sourceNames": [
         "TreeDensityControl"
       ],
       "rendererLocations": [
-        "src/components/game/settings-gump.tsx:67"
+        "src/components/game/settings-gump.tsx:70"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -274488,13 +275271,13 @@
       "canonicalId": "src/components/game/settings-gump.tsx#VaultRow",
       "family": "ui",
       "catalogSources": [
-        "src/components/game/settings-gump.tsx:264"
+        "src/components/game/settings-gump.tsx:305"
       ],
       "sourceNames": [
         "VaultRow"
       ],
       "rendererLocations": [
-        "src/components/game/settings-gump.tsx:264"
+        "src/components/game/settings-gump.tsx:305"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -274558,13 +275341,13 @@
       "canonicalId": "src/components/game/settings-gump.tsx#WorldSection",
       "family": "ui",
       "catalogSources": [
-        "src/components/game/settings-gump.tsx:294"
+        "src/components/game/settings-gump.tsx:335"
       ],
       "sourceNames": [
         "WorldSection"
       ],
       "rendererLocations": [
-        "src/components/game/settings-gump.tsx:294"
+        "src/components/game/settings-gump.tsx:335"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -281115,7 +281898,7 @@
         "HorizonTreeReduction"
       ],
       "rendererLocations": [
-        "src/components/game/settings-gump.tsx:8",
+        "src/components/game/settings-gump.tsx:9",
         "src/components/game/terrain.tsx:32"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -281167,7 +281950,7 @@
         "HorizonTreeReduction"
       ],
       "rendererLocations": [
-        "src/components/game/settings-gump.tsx:8",
+        "src/components/game/settings-gump.tsx:9",
         "src/components/game/terrain.tsx:32"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -281219,7 +282002,7 @@
         "HorizonTreeReduction"
       ],
       "rendererLocations": [
-        "src/components/game/settings-gump.tsx:8",
+        "src/components/game/settings-gump.tsx:9",
         "src/components/game/terrain.tsx:32"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -281256,6 +282039,276 @@
       "status": "inventoried",
       "evidence": [
         "src/game/graphics-settings.ts:5"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
+      "id": "vocabulary/src/game/graphics-settings.ts#PlayerFigureId:adventurer",
+      "canonicalId": "adventurer",
+      "family": "vocabulary/src/game/graphics-settings.ts#PlayerFigureId",
+      "catalogSources": [
+        "src/game/graphics-settings.ts:10"
+      ],
+      "sourceNames": [
+        "PlayerFigureId"
+      ],
+      "rendererLocations": [
+        "src/components/game/player-figure-art.ts:5",
+        "src/components/game/settings-gump.tsx:10",
+        "src/components/game/world-scene.tsx:37"
+      ],
+      "rendererMapping": "family consumer; per-ID dispatch unverified",
+      "surfaces": [
+        "src/components/game/player-figure-art.ts",
+        "src/components/game/settings-gump.tsx",
+        "src/components/game/world-scene.tsx"
+      ],
+      "jsxTags": null,
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/game/graphics-settings.ts:10"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/game/graphics-settings.ts:10"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
+      "id": "vocabulary/src/game/graphics-settings.ts#PlayerFigureId:adventuress",
+      "canonicalId": "adventuress",
+      "family": "vocabulary/src/game/graphics-settings.ts#PlayerFigureId",
+      "catalogSources": [
+        "src/game/graphics-settings.ts:10"
+      ],
+      "sourceNames": [
+        "PlayerFigureId"
+      ],
+      "rendererLocations": [
+        "src/components/game/player-figure-art.ts:5",
+        "src/components/game/settings-gump.tsx:10",
+        "src/components/game/world-scene.tsx:37"
+      ],
+      "rendererMapping": "family consumer; per-ID dispatch unverified",
+      "surfaces": [
+        "src/components/game/player-figure-art.ts",
+        "src/components/game/settings-gump.tsx",
+        "src/components/game/world-scene.tsx"
+      ],
+      "jsxTags": null,
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/game/graphics-settings.ts:10"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/game/graphics-settings.ts:10"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
+      "id": "vocabulary/src/game/graphics-settings.ts#PlayerFigureId:dwarf",
+      "canonicalId": "dwarf",
+      "family": "vocabulary/src/game/graphics-settings.ts#PlayerFigureId",
+      "catalogSources": [
+        "src/game/graphics-settings.ts:10"
+      ],
+      "sourceNames": [
+        "PlayerFigureId"
+      ],
+      "rendererLocations": [
+        "src/components/game/player-figure-art.ts:5",
+        "src/components/game/settings-gump.tsx:10",
+        "src/components/game/world-scene.tsx:37"
+      ],
+      "rendererMapping": "family consumer; per-ID dispatch unverified",
+      "surfaces": [
+        "src/components/game/player-figure-art.ts",
+        "src/components/game/settings-gump.tsx",
+        "src/components/game/world-scene.tsx"
+      ],
+      "jsxTags": null,
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/game/graphics-settings.ts:10"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/game/graphics-settings.ts:10"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
+      "id": "vocabulary/src/game/graphics-settings.ts#PlayerFigureId:hooded_skeleton",
+      "canonicalId": "hooded_skeleton",
+      "family": "vocabulary/src/game/graphics-settings.ts#PlayerFigureId",
+      "catalogSources": [
+        "src/game/graphics-settings.ts:10"
+      ],
+      "sourceNames": [
+        "PlayerFigureId"
+      ],
+      "rendererLocations": [
+        "src/components/game/player-figure-art.ts:5",
+        "src/components/game/settings-gump.tsx:10",
+        "src/components/game/world-scene.tsx:37"
+      ],
+      "rendererMapping": "family consumer; per-ID dispatch unverified",
+      "surfaces": [
+        "src/components/game/player-figure-art.ts",
+        "src/components/game/settings-gump.tsx",
+        "src/components/game/world-scene.tsx"
+      ],
+      "jsxTags": null,
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/game/graphics-settings.ts:10"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/game/graphics-settings.ts:10"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
+      "id": "vocabulary/src/game/graphics-settings.ts#PlayerFigureId:skeleton",
+      "canonicalId": "skeleton",
+      "family": "vocabulary/src/game/graphics-settings.ts#PlayerFigureId",
+      "catalogSources": [
+        "src/game/graphics-settings.ts:10"
+      ],
+      "sourceNames": [
+        "PlayerFigureId"
+      ],
+      "rendererLocations": [
+        "src/components/game/player-figure-art.ts:5",
+        "src/components/game/settings-gump.tsx:10",
+        "src/components/game/world-scene.tsx:37"
+      ],
+      "rendererMapping": "family consumer; per-ID dispatch unverified",
+      "surfaces": [
+        "src/components/game/player-figure-art.ts",
+        "src/components/game/settings-gump.tsx",
+        "src/components/game/world-scene.tsx"
+      ],
+      "jsxTags": null,
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/game/graphics-settings.ts:10"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/game/graphics-settings.ts:10"
       ],
       "batchOwner": "phase-0-inventory; future-authoring-unassigned",
       "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
@@ -300648,7 +301701,7 @@
         "src/components/game/item-icon-catalog.ts:8",
         "src/components/game/living-doll.tsx:9",
         "src/components/game/paperdoll.tsx:9",
-        "src/components/game/people-meshes.tsx:48"
+        "src/components/game/people-meshes.tsx:49"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
@@ -300704,7 +301757,7 @@
         "src/components/game/item-icon-catalog.ts:8",
         "src/components/game/living-doll.tsx:9",
         "src/components/game/paperdoll.tsx:9",
-        "src/components/game/people-meshes.tsx:48"
+        "src/components/game/people-meshes.tsx:49"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
@@ -300760,7 +301813,7 @@
         "src/components/game/item-icon-catalog.ts:8",
         "src/components/game/living-doll.tsx:9",
         "src/components/game/paperdoll.tsx:9",
-        "src/components/game/people-meshes.tsx:48"
+        "src/components/game/people-meshes.tsx:49"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
@@ -300816,7 +301869,7 @@
         "src/components/game/item-icon-catalog.ts:8",
         "src/components/game/living-doll.tsx:9",
         "src/components/game/paperdoll.tsx:9",
-        "src/components/game/people-meshes.tsx:48"
+        "src/components/game/people-meshes.tsx:49"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
@@ -300872,7 +301925,7 @@
         "src/components/game/item-icon-catalog.ts:8",
         "src/components/game/living-doll.tsx:9",
         "src/components/game/paperdoll.tsx:9",
-        "src/components/game/people-meshes.tsx:48"
+        "src/components/game/people-meshes.tsx:49"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
@@ -300928,7 +301981,7 @@
         "src/components/game/item-icon-catalog.ts:8",
         "src/components/game/living-doll.tsx:9",
         "src/components/game/paperdoll.tsx:9",
-        "src/components/game/people-meshes.tsx:48"
+        "src/components/game/people-meshes.tsx:49"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
@@ -300984,7 +302037,7 @@
         "src/components/game/item-icon-catalog.ts:8",
         "src/components/game/living-doll.tsx:9",
         "src/components/game/paperdoll.tsx:9",
-        "src/components/game/people-meshes.tsx:48"
+        "src/components/game/people-meshes.tsx:49"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
@@ -301040,7 +302093,7 @@
         "src/components/game/item-icon-catalog.ts:8",
         "src/components/game/living-doll.tsx:9",
         "src/components/game/paperdoll.tsx:9",
-        "src/components/game/people-meshes.tsx:48"
+        "src/components/game/people-meshes.tsx:49"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
@@ -301096,7 +302149,7 @@
         "src/components/game/item-icon-catalog.ts:8",
         "src/components/game/living-doll.tsx:9",
         "src/components/game/paperdoll.tsx:9",
-        "src/components/game/people-meshes.tsx:48"
+        "src/components/game/people-meshes.tsx:49"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
@@ -301152,7 +302205,7 @@
         "src/components/game/item-icon-catalog.ts:8",
         "src/components/game/living-doll.tsx:9",
         "src/components/game/paperdoll.tsx:9",
-        "src/components/game/people-meshes.tsx:48"
+        "src/components/game/people-meshes.tsx:49"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
@@ -304839,7 +305892,7 @@
         "WeaponForm"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:42"
+        "src/components/game/people-meshes.tsx:43"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
@@ -304889,7 +305942,7 @@
         "WeaponForm"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:42"
+        "src/components/game/people-meshes.tsx:43"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
@@ -304939,7 +305992,7 @@
         "WeaponForm"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:42"
+        "src/components/game/people-meshes.tsx:43"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [

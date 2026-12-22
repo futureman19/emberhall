@@ -34,7 +34,7 @@ import { EXTRACTION_DURATION, extractionVisualProfile, getExtractionFx } from "@
 import { GATHERING_DURATION, gatheringPose, gatheringVisualProfile, getGatheringFx } from "@/game/gathering-animation";
 import { groundY as heightAt } from "@/game/height";
 import { keepStoryY } from "@/game/keep-story";
-import { getGraphicsSettings, isPhoneBrowser, useGraphicsSettings } from "@/game/graphics-settings";
+import { getGraphicsSettings, isPhoneBrowser, useGraphicsSettings, type PlayerFigureId } from "@/game/graphics-settings";
 import { SPELL_EFFECT_CAP, selectSpellLabel, spellEffects, spellImpactOpacityScale } from "@/game/spell-effects";
 import { SpellFlightMesh, SpellStatusMesh } from "./spell-effects-mesh";
 import { ZoneMesh } from "./zones-mesh";
@@ -90,8 +90,8 @@ declare global {
         farTreeStock: number | null;
         farTreeCandidates: number | null;
         farTreeLimit: number | null;
-        /** Which player body is in the scene right now (the skeleton warrior, the adventurer). */
-        skeletonFigureMounted: boolean;
+        /** The player's body that is in the scene right now: the chosen figure, the adventurer, or none. */
+        figureMounted: PlayerFigureId | "none";
         adventurerMounted: boolean;
         /** World-space heights of the player's visible body and of the townsfolk bodies. */
         figureHeights: { player: number | null; folkMin: number | null; folkMax: number | null };
@@ -109,14 +109,20 @@ function hasAdventurer(root: THREE.Object3D | null): boolean {
 }
 
 /** Bind-pose world heights: the body the player is actually showing vs. the adventurer bodies the townsfolk wear. */
+const FIGURE_PREFIX = "player-figure:";
+
+/** The chosen Tripo body mounted under the player, if any. */
+function customFigureOf(player: THREE.Object3D | undefined) {
+  return player?.children.find((child) => child.name.startsWith(FIGURE_PREFIX));
+}
+
 function measureFigureHeights(scene: THREE.Scene, player: THREE.Object3D | undefined) {
   const box = new THREE.Box3();
   const height = (object: THREE.Object3D) => {
     box.setFromObject(object);
     return box.isEmpty() ? null : Number((box.max.y - box.min.y).toFixed(3));
   };
-  const playerBody =
-    player?.getObjectByName("skeleton-warrior-figure") ?? player?.children.find((child) => child.name.startsWith("tiny-glade-"));
+  const playerBody = customFigureOf(player) ?? player?.children.find((child) => child.name.startsWith("tiny-glade-"));
   let folkMin: number | null = null;
   let folkMax: number | null = null;
   scene.traverse((object: THREE.Object3D) => {
@@ -135,11 +141,12 @@ function GraphicsProbe() {
     if (typeof window === "undefined") return;
     const enabled = import.meta.env.DEV || new URLSearchParams(window.location.search).has("qa");
     if (!enabled) return;
-    const probe = {
+    const probe: NonNullable<Window["__emberGraphicsRuntime"]> = {
       getState: () => {
         const far = scene.getObjectByName("far-horizon-trees") as THREE.InstancedMesh | undefined;
         // Only the player's own figure: every townsperson wears an adventurer body too.
         const player = scene.getObjectByName("emberhall-player-figure");
+        const custom = customFigureOf(player);
         return {
           shadows: gl.shadowMap.enabled,
           drawCalls: gl.info.render.calls,
@@ -151,7 +158,11 @@ function GraphicsProbe() {
           farTreeCandidates:
             typeof far?.userData.candidateCount === "number" ? far.userData.candidateCount : null,
           farTreeLimit: typeof far?.userData.limit === "number" ? far.userData.limit : null,
-          skeletonFigureMounted: Boolean(player?.getObjectByName("skeleton-warrior-figure")),
+          figureMounted: custom
+            ? (custom.name.slice(FIGURE_PREFIX.length) as PlayerFigureId)
+            : hasAdventurer(player ?? null)
+              ? "adventurer"
+              : "none",
           adventurerMounted: hasAdventurer(player ?? null),
           figureHeights: measureFigureHeights(scene, player),
         };
@@ -2002,7 +2013,7 @@ export function WorldScene() {
       data-horizon-tree-reduction={graphics.horizonTreeReduction}
       data-effects={reducedFx ? "reduced" : "full"}
       data-first-person={graphics.firstPerson ? "on" : "off"}
-      data-skeleton-figure={graphics.skeletonFigure ? "on" : "off"}
+      data-player-figure={graphics.figure}
       dpr={[1, 1.5]}
       camera={{ position: [COURT.tx + 16, 23, COURT.ty + 20], fov: 48, near: 0.2, far: 480 }}
       gl={{ antialias: !isPhoneBrowser(), alpha: false }}

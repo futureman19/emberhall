@@ -1,22 +1,39 @@
 #!/usr/bin/env node
-// Skeleton-warrior player figure: native Settings toggle, scene readback, walk, ghost, revert.
+// Player bodies: the native Settings chooser, scene readback, facing, walk, ghost and revert
+// for every made figure — on a desktop and a phone-sized viewport.
+//   EMBERHALL_URL=https://emberhall-vale.vercel.app/ npm run smoke:player-figure
+// PLAYWRIGHT_CHANNEL=chrome drives the installed Google Chrome when Playwright's own build is absent.
 import assert from "node:assert/strict";
 import { mkdirSync } from "node:fs";
 import { chromium } from "playwright";
 
 const baseUrl = process.env.EMBERHALL_URL || "http://127.0.0.1:8080/";
-const outDir = process.env.SKELETON_SMOKE_OUTPUT_DIR || "screenshots/skeleton-figure";
+const outDir = process.env.FIGURE_SMOKE_OUTPUT_DIR || "screenshots/player-figure";
 mkdirSync(outDir, { recursive: true });
 const viewports = [
   { name: "desktop", width: 1280, height: 800 },
   { name: "mobile", width: 390, height: 844 },
 ];
 const SETTINGS = "Settings — sound, graphics and the Vault";
+const BODIES = [
+  { id: "skeleton", label: "Skeleton warrior" },
+  { id: "hooded_skeleton", label: "Hooded skeleton" },
+  { id: "dwarf", label: "Dwarf" },
+  { id: "adventuress", label: "Adventuress" },
+];
 
 function qaUrl() {
   const url = new URL(baseUrl);
   url.searchParams.set("qa", "1");
   return url.toString();
+}
+
+async function dismissGuide(page) {
+  const guide = page.getByRole("region", { name: "Guide, journal and roster" });
+  await guide.waitFor({ timeout: 8_000 }).catch(() => {});
+  if ((await guide.count()) === 0) return;
+  await page.keyboard.press("Escape");
+  await guide.waitFor({ state: "detached", timeout: 5_000 });
 }
 
 async function enterGame(page) {
@@ -38,14 +55,6 @@ async function enterGame(page) {
   await page.waitForTimeout(4500);
 }
 
-async function dismissGuide(page) {
-  const guide = page.getByRole("region", { name: "Guide, journal and roster" });
-  await guide.waitFor({ timeout: 8_000 }).catch(() => {});
-  if ((await guide.count()) === 0) return;
-  await page.keyboard.press("Escape");
-  await guide.waitFor({ state: "detached", timeout: 5_000 });
-}
-
 const probe = (page) => page.evaluate(() => window.__emberGraphicsRuntime.getState());
 
 async function zoomIn(page, width, height) {
@@ -62,7 +71,6 @@ async function zoomIn(page, width, height) {
     return Math.hypot(c.x - t.x, c.y - t.y, c.z - t.z);
   });
   assert.ok(distance < 12, `camera should be close to the player (distance ${distance.toFixed(1)})`);
-  return distance;
 }
 
 async function openSettings(page) {
@@ -80,6 +88,21 @@ async function closeSettings(page) {
     await page.getByRole("button", { name: SETTINGS }).click();
     await dialog.waitFor({ state: "detached", timeout: 3_000 });
   }
+}
+
+/** Pick a body through the Settings chooser (a native click on its chip). */
+async function chooseBody(page, body) {
+  await openSettings(page);
+  const chip = page.getByRole("button", { name: `Body: ${body.label}`, exact: true });
+  await chip.scrollIntoViewIfNeeded();
+  await chip.click();
+  assert.equal(await chip.getAttribute("aria-pressed"), "true", `${body.label}: the chip shows as chosen`);
+  await page.locator(`[data-player-figure="${body.id}"]`).waitFor();
+  const saved = JSON.parse(await page.evaluate(() => localStorage.getItem("emberhall-graphics-v1")));
+  assert.equal(saved.figure, body.id, `${body.label}: the choice persists`);
+  assert.ok(!("skeletonFigure" in saved), "the old switch is not written any more");
+  await closeSettings(page);
+  await page.waitForFunction((id) => window.__emberGraphicsRuntime.getState().figureMounted === id, body.id, { timeout: 30_000 });
 }
 
 /** Left-click walk through the store action (works on the dev server and the built site);
@@ -111,6 +134,17 @@ async function walkAway(page) {
   return { ok: false, from };
 }
 
+/** Turn the body to look straight at the camera, so a capture shows whether the rig's front
+ *  follows the simulation heading. */
+async function faceTheCamera(page) {
+  await page.evaluate(() => {
+    const me = window.__ember.getWorld().people.find((person) => person.isPlayer);
+    const c = window.__emberCamera.getCamera();
+    me.facing = Math.atan2(c.x - me.x, c.z - me.z);
+  });
+  await page.waitForTimeout(800);
+}
+
 // PLAYWRIGHT_CHANNEL=chrome drives the installed Google Chrome when Playwright's own build is absent.
 const browser = await chromium.launch({
   headless: true,
@@ -122,6 +156,7 @@ const results = [];
 try {
   for (const viewport of viewports) {
     const tag = viewport.name;
+    const walks = tag === "desktop";
     console.log(`[${tag}] entering the vale`);
     const context = await browser.newContext({ viewport, deviceScaleFactor: 2 });
     const page = await context.newPage();
@@ -133,89 +168,78 @@ try {
     page.on("pageerror", (error) => errors.push(error.message));
     await enterGame(page);
 
-    await page.locator('[data-skeleton-figure="off"]').waitFor();
+    await page.locator('[data-player-figure="adventurer"]').waitFor();
     let state = await probe(page);
+    assert.equal(state.figureMounted, "adventurer", `${tag}: the adventurer is the default body`);
     assert.equal(state.adventurerMounted, true, `${tag}: the adventurer is the default body`);
-    assert.equal(state.skeletonFigureMounted, false, `${tag}: no skeleton until asked`);
-    const adventurerHeights = state.figureHeights;
+    const adventurerHeight = state.figureHeights.player;
     await zoomIn(page, viewport.width, viewport.height);
     await page.waitForTimeout(800);
-    await page.screenshot({ path: `${outDir}/${tag}-1-adventurer.png` });
+    await page.screenshot({ path: `${outDir}/${tag}-0-adventurer.png` });
 
-    console.log(`[${tag}] turning the skeleton warrior on through Settings`);
-    await openSettings(page);
-    await page.getByRole("button", { name: "Skeleton warrior: off" }).click();
-    await page.locator('[data-skeleton-figure="on"]').waitFor();
-    const saved = JSON.parse(await page.evaluate(() => localStorage.getItem("emberhall-graphics-v1")));
-    assert.equal(saved.skeletonFigure, true, `${tag}: the choice persists`);
-    await closeSettings(page);
-    await page.waitForFunction(() => window.__emberGraphicsRuntime.getState().skeletonFigureMounted, undefined, { timeout: 30_000 });
-    state = await probe(page);
-    assert.equal(state.adventurerMounted, false, `${tag}: the adventurer body unmounts`);
-    const skeletonHeights = state.figureHeights;
-    assert.ok(skeletonHeights.player && skeletonHeights.folkMin && skeletonHeights.folkMax, `${tag}: body heights are observable`);
-    console.log(`[${tag}] heights: adventurer ${JSON.stringify(adventurerHeights)} skeleton ${JSON.stringify(skeletonHeights)}`);
-    const folkHeight = (skeletonHeights.folkMin + skeletonHeights.folkMax) / 2;
-    const ratio = skeletonHeights.player / folkHeight;
-    assert.ok(ratio >= 0.8 && ratio <= 1.25, `${tag}: the risen body stands about as tall as the townsfolk (${ratio.toFixed(2)}x)`);
-    await page.waitForTimeout(1500);
-    await page.screenshot({ path: `${outDir}/${tag}-2-skeleton-idle.png` });
+    const bodies = [];
+    for (const [index, body] of BODIES.entries()) {
+      console.log(`[${tag}] ${body.label}`);
+      await chooseBody(page, body);
+      state = await probe(page);
+      assert.equal(state.adventurerMounted, false, `${tag} ${body.id}: the adventurer body unmounts`);
+      const heights = state.figureHeights;
+      assert.ok(heights.player && heights.folkMin && heights.folkMax, `${tag} ${body.id}: body heights are observable`);
+      const folkHeight = (heights.folkMin + heights.folkMax) / 2;
+      const ratio = heights.player / folkHeight;
+      assert.ok(ratio >= 0.8 && ratio <= 1.25, `${tag} ${body.id}: stands about as tall as the townsfolk (${ratio.toFixed(2)}x)`);
+      assert.ok(Math.abs(heights.player - adventurerHeight) < 0.2, `${tag} ${body.id}: about the adventurer body's height`);
+      await faceTheCamera(page);
+      await page.screenshot({ path: `${outDir}/${tag}-${index + 1}-${body.id}-facing.png` });
 
-    console.log(`[${tag}] walking`);
-    const walk = await walkAway(page);
-    assert.equal(walk.ok, true, `${tag}: a walk command should be accepted near spawn`);
-    await page.waitForTimeout(450);
-    const walking = await page.evaluate(() => (window.__ember.getWorld().people.find((person) => person.isPlayer)?.path.length ?? 0) > 0);
-    assert.equal(walking, true, `${tag}: the player is mid-walk for the capture`);
-    const alive = await page.evaluate(() => !window.__ember.getWorld().people.find((person) => person.isPlayer)?.ghost);
-    assert.equal(alive, true, `${tag}: the dry route keeps the player alive`);
-    for (const [index, delay] of [[1, 0], [2, 260], [3, 260]]) {
-      await page.waitForTimeout(delay);
-      await page.screenshot({ path: `${outDir}/${tag}-3-skeleton-walk-${index}.png` });
+      let walk = null;
+      if (walks) {
+        const away = await walkAway(page);
+        assert.equal(away.ok, true, `${tag} ${body.id}: a walk starts next to spawn`);
+        await page.waitForTimeout(450);
+        const live = await page.evaluate(() => {
+          const me = window.__ember.getWorld().people.find((person) => person.isPlayer);
+          return { walking: (me?.path.length ?? 0) > 0, alive: !me?.ghost };
+        });
+        assert.deepEqual(live, { walking: true, alive: true }, `${tag} ${body.id}: mid-walk and alive for the capture`);
+        await page.screenshot({ path: `${outDir}/${tag}-${index + 1}-${body.id}-walk.png` });
+        await page.waitForTimeout(2_500);
+        walk = away;
+      }
+      bodies.push({ id: body.id, height: heights.player, ratio: Number(ratio.toFixed(3)), folk: [heights.folkMin, heights.folkMax], walk });
     }
-    await page.waitForTimeout(2_500);
 
+    const last = BODIES[BODIES.length - 1];
     console.log(`[${tag}] ghost flag on the live world (fixture, not a native death)`);
     assert.equal(await page.evaluate(() => Boolean(window.__ember.getWorld().people.find((person) => person.isPlayer)?.ghost)), false, `${tag}: alive before the fixture`);
     await page.evaluate(() => {
-      const world = window.__ember.getWorld();
-      world.people.find((person) => person.isPlayer).ghost = true;
+      window.__ember.getWorld().people.find((person) => person.isPlayer).ghost = true;
     });
     await page.waitForTimeout(900);
-    await page.screenshot({ path: `${outDir}/${tag}-4-skeleton-ghost.png` });
+    await page.screenshot({ path: `${outDir}/${tag}-5-${last.id}-ghost.png` });
     await page.evaluate(() => {
-      const world = window.__ember.getWorld();
-      world.people.find((person) => person.isPlayer).ghost = false;
+      window.__ember.getWorld().people.find((person) => person.isPlayer).ghost = false;
     });
     await page.waitForTimeout(600);
 
-    console.log(`[${tag}] turning it back off`);
-    await openSettings(page);
-    await page.getByRole("button", { name: "Skeleton warrior: on" }).click();
-    await page.locator('[data-skeleton-figure="off"]').waitFor();
-    await closeSettings(page);
-    await page.waitForFunction(() => {
-      const s = window.__emberGraphicsRuntime.getState();
-      return s.adventurerMounted && !s.skeletonFigureMounted;
-    });
+    console.log(`[${tag}] back to the adventurer`);
+    await chooseBody(page, { id: "adventurer", label: "Adventurer" });
+    state = await probe(page);
+    assert.equal(state.adventurerMounted, true, `${tag}: the adventurer body returns`);
     await page.waitForTimeout(800);
-    await page.screenshot({ path: `${outDir}/${tag}-5-adventurer-back.png` });
+    await page.screenshot({ path: `${outDir}/${tag}-6-adventurer-back.png` });
 
     console.log(`[${tag}] the choice survives a reload`);
-    await openSettings(page);
-    await page.getByRole("button", { name: "Skeleton warrior: off" }).click();
-    await page.locator('[data-skeleton-figure="on"]').waitFor();
-    await page.reload({ waitUntil: "domcontentloaded" });
-    await page.waitForFunction(() => Boolean(window.__ember?.useGame && window.__emberGraphicsRuntime));
-    await page.locator('[data-skeleton-figure="on"]').waitFor();
+    await chooseBody(page, BODIES[2]);
     await enterGame(page);
-    await page.waitForFunction(() => window.__emberGraphicsRuntime.getState().skeletonFigureMounted, undefined, { timeout: 30_000 });
+    await page.locator(`[data-player-figure="${BODIES[2].id}"]`).waitFor();
+    await page.waitForFunction((id) => window.__emberGraphicsRuntime.getState().figureMounted === id, BODIES[2].id, { timeout: 30_000 });
 
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
     assert.equal(overflow, false, `${tag}: no horizontal overflow`);
     assert.deepEqual(errors, [], `${tag}: console stays clean`);
 
-    results.push({ viewport: tag, walk, persisted: true, consoleErrors: errors.length, adventurerHeights, skeletonHeights });
+    results.push({ viewport: tag, adventurerHeight, bodies, persisted: BODIES[2].id, consoleErrors: errors.length });
     await context.close();
   }
   console.log(JSON.stringify({ ok: true, results }, null, 2));

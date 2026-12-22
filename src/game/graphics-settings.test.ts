@@ -3,6 +3,7 @@ import test from "node:test";
 import {
   DEFAULT_GRAPHICS_SETTINGS,
   GRAPHICS_STORAGE_KEY,
+  isPlayerFigureId,
   loadGraphicsSettings,
   saveGraphicsSettings,
   setPhoneTierOverride,
@@ -18,23 +19,29 @@ function memoryStorage() {
   };
 }
 
+const ADVENTURER = "adventurer";
+
 test("graphics settings default to full quality and full effects", () => {
   const storage = memoryStorage();
   assert.deepEqual(loadGraphicsSettings(storage), DEFAULT_GRAPHICS_SETTINGS);
   assert.equal(DEFAULT_GRAPHICS_SETTINGS.reducedEffects, false);
   assert.equal(DEFAULT_GRAPHICS_SETTINGS.firstPerson, false);
-  assert.equal(DEFAULT_GRAPHICS_SETTINGS.skeletonFigure, false);
+  assert.equal(DEFAULT_GRAPHICS_SETTINGS.figure, ADVENTURER);
 });
 
-test("graphics settings persist shadows, supported tree reductions and reduced effects", () => {
+test("graphics settings persist shadows, supported tree reductions, reduced effects and the body", () => {
   const storage = memoryStorage();
-  for (const horizonTreeReduction of [0, 15, 30] as const) {
+  for (const [horizonTreeReduction, figure] of [
+    [0, "skeleton"],
+    [15, "dwarf"],
+    [30, "adventuress"],
+  ] as const) {
     const settings: GraphicsSettings = {
       shadows: horizonTreeReduction !== 30,
       horizonTreeReduction,
       reducedEffects: horizonTreeReduction === 15,
       firstPerson: horizonTreeReduction === 0,
-      skeletonFigure: horizonTreeReduction !== 15,
+      figure,
     };
     saveGraphicsSettings(storage, settings);
     assert.deepEqual(loadGraphicsSettings(storage), settings);
@@ -49,7 +56,7 @@ test("graphics settings saved before reduced effects existed load with effects o
     horizonTreeReduction: 15,
     reducedEffects: false,
     firstPerson: false,
-    skeletonFigure: false,
+    figure: ADVENTURER,
   });
 });
 
@@ -64,7 +71,7 @@ test("graphics settings saved before first-person existed load with the orbit", 
     horizonTreeReduction: 0,
     reducedEffects: false,
     firstPerson: false,
-    skeletonFigure: false,
+    figure: ADVENTURER,
   });
 });
 
@@ -76,6 +83,7 @@ test("graphics settings reject malformed and unsupported values", () => {
     JSON.stringify({ shadows: false, horizonTreeReduction: 25 }),
     JSON.stringify({ shadows: false, horizonTreeReduction: 30, extra: true }),
     JSON.stringify({ shadows: false, horizonTreeReduction: 30, reducedEffects: "yes" }),
+    JSON.stringify({ shadows: false, horizonTreeReduction: 30, figure: "yes" }),
     JSON.stringify({ shadows: false, horizonTreeReduction: 30, skeletonFigure: "yes" }),
   ]) {
     storage.values.set(GRAPHICS_STORAGE_KEY, value);
@@ -91,7 +99,7 @@ test("phone browsers get the light tier when nothing is stored", () => {
       horizonTreeReduction: 15,
       reducedEffects: false,
       firstPerson: false,
-      skeletonFigure: false,
+      figure: ADVENTURER,
     });
   } finally {
     setPhoneTierOverride(null);
@@ -102,7 +110,7 @@ test("the phone tier never overrides an explicit saved choice", () => {
   const storage = memoryStorage();
   storage.values.set(
     GRAPHICS_STORAGE_KEY,
-    JSON.stringify({ shadows: true, horizonTreeReduction: 0, reducedEffects: true, firstPerson: true, skeletonFigure: true }),
+    JSON.stringify({ shadows: true, horizonTreeReduction: 0, reducedEffects: true, firstPerson: true, figure: "dwarf" }),
   );
   setPhoneTierOverride(true);
   try {
@@ -111,7 +119,7 @@ test("the phone tier never overrides an explicit saved choice", () => {
       horizonTreeReduction: 0,
       reducedEffects: true,
       firstPerson: true,
-      skeletonFigure: true,
+      figure: "dwarf",
     });
   } finally {
     setPhoneTierOverride(null);
@@ -127,7 +135,7 @@ test("the phone tier leaves desktop defaults alone", () => {
   }
 });
 
-test("graphics settings saved before the skeleton figure existed load with the adventurer", () => {
+test("graphics settings saved before the body choice existed load with the adventurer", () => {
   const storage = memoryStorage();
   storage.values.set(
     GRAPHICS_STORAGE_KEY,
@@ -138,18 +146,31 @@ test("graphics settings saved before the skeleton figure existed load with the a
     horizonTreeReduction: 0,
     reducedEffects: false,
     firstPerson: true,
-    skeletonFigure: false,
+    figure: ADVENTURER,
   });
 });
 
-test("the skeleton figure is a saved choice the phone tier does not make for you", () => {
+test("the first cut of the body choice (a skeleton switch) becomes the skeleton warrior", () => {
   const storage = memoryStorage();
-  saveGraphicsSettings(storage, { ...DEFAULT_GRAPHICS_SETTINGS, skeletonFigure: true });
-  setPhoneTierOverride(true);
-  try {
-    assert.equal(loadGraphicsSettings(storage).skeletonFigure, true);
-    assert.equal(loadGraphicsSettings(memoryStorage()).skeletonFigure, false);
-  } finally {
-    setPhoneTierOverride(null);
+  storage.values.set(
+    GRAPHICS_STORAGE_KEY,
+    JSON.stringify({ shadows: true, horizonTreeReduction: 0, reducedEffects: false, firstPerson: false, skeletonFigure: true }),
+  );
+  const loaded = loadGraphicsSettings(storage);
+  assert.equal(loaded.figure, "skeleton");
+  assert.ok(!("skeletonFigure" in loaded), "the old switch is not carried forward");
+  storage.values.set(
+    GRAPHICS_STORAGE_KEY,
+    JSON.stringify({ shadows: true, horizonTreeReduction: 0, reducedEffects: false, firstPerson: false, skeletonFigure: false, figure: "dwarf" }),
+  );
+  assert.equal(loadGraphicsSettings(storage).figure, "dwarf", "an explicit body wins over the old switch");
+});
+
+test("the body is a closed set", () => {
+  for (const id of ["adventurer", "skeleton", "hooded_skeleton", "dwarf", "adventuress"]) {
+    assert.equal(isPlayerFigureId(id), true, id);
+  }
+  for (const id of ["", "king", "Skeleton", null, undefined, 3]) {
+    assert.equal(isPlayerFigureId(id), false, String(id));
   }
 });

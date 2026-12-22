@@ -3,10 +3,13 @@ import { useWallet } from "@1sat/react";
 import { Button } from "@/components/ui/button";
 import {
   HORIZON_TREE_REDUCTIONS,
+  PLAYER_FIGURE_IDS,
   updateGraphicsSettings,
   useGraphicsSettings,
   type HorizonTreeReduction,
+  type PlayerFigureId,
 } from "@/game/graphics-settings";
+import { PLAYER_FIGURE_LABELS } from "./player-figure-art.ts";
 import { musicMuted, toggleValeMusic } from "@/game/vale-music";
 import { sfxMuted, toggleSfx } from "@/game/vale-sfx";
 import { useGame } from "@/game/store";
@@ -122,6 +125,51 @@ function TreeDensityButton({ reduction, selected }: { reduction: HorizonTreeRedu
   );
 }
 
+/** The player's body: the adventurer the vale has always drawn, or a made figure of their own. */
+function BodyControl({ value }: { value: PlayerFigureId }) {
+  return (
+    <div
+      className="rounded-[var(--radius-sm)] border border-[#684d30]/75 bg-[linear-gradient(180deg,#2b231b_0%,#241d17_100%)] p-3 shadow-[inset_0_1px_0_rgba(255,225,173,0.08)]"
+      role="group"
+      aria-label="Your body"
+    >
+      <div className="flex items-center gap-2.5">
+        <span className="grid size-8 shrink-0 place-items-center rounded-[var(--radius-xs)] border border-[#a47d49]/65 bg-[#3a2c1b] text-[#e0b775]">
+          <Skull className="size-4" aria-hidden />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block text-sm text-[#eee2cd]">Your body</span>
+          <span className="mt-0.5 block text-[10px] text-[#a99a82]">{value === "adventurer" ? "The vale’s own adventurer" : "A made figure — what it holds is part of it"}</span>
+        </span>
+      </div>
+      <div className="mt-3 flex flex-wrap gap-1">
+        {PLAYER_FIGURE_IDS.map((id) => (
+          <BodyButton key={id} id={id} selected={value === id} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function BodyButton({ id, selected }: { id: PlayerFigureId; selected: boolean }) {
+  return (
+    <button
+      type="button"
+      className={cn(
+        "min-h-10 rounded-[var(--radius-xs)] border px-2 text-[11px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e1b973]",
+        selected
+          ? "border-[#c9a36a]/80 bg-[#4a3822] text-[#f0d29a] shadow-[inset_0_1px_0_rgba(255,231,184,0.2)]"
+          : "border-[#5e472e]/75 bg-[#19140f]/75 text-[#a99a82] hover:border-[#967143] hover:text-[#ead9bd]",
+      )}
+      aria-pressed={selected}
+      aria-label={`Body: ${PLAYER_FIGURE_LABELS[id]}`}
+      onClick={() => updateGraphicsSettings({ figure: id })}
+    >
+      {PLAYER_FIGURE_LABELS[id]}
+    </button>
+  );
+}
+
 /** The little room of levers — sound, graphics and the chain wallet, off the dock. */
 export function SettingsGump() {
   const open = useGame((s) => s.openSettings);
@@ -200,14 +248,7 @@ function GraphicsSection() {
         ariaLabel={`Reduced effects: ${graphics.reducedEffects ? "on" : "off"}`}
         icon={<Sparkles className="size-4" aria-hidden />}
       />
-      <BrassToggle
-        checked={graphics.skeletonFigure}
-        onToggle={() => updateGraphicsSettings({ skeletonFigure: !graphics.skeletonFigure })}
-        label="Skeleton warrior"
-        hint="Your body, risen — the axe comes with it"
-        ariaLabel={`Skeleton warrior: ${graphics.skeletonFigure ? "on" : "off"}`}
-        icon={<Skull className="size-4" aria-hidden />}
-      />
+      <BodyControl value={graphics.figure} />
     </SettingsSection>
   );
 }

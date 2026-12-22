@@ -4,26 +4,23 @@ import { AnimationAction, AnimationClip, AnimationMixer, Group, Mesh, MeshStanda
 import * as SkeletonUtils from "three/addons/utils/SkeletonUtils.js";
 import { getWorld } from "@/game/live";
 import type { Person } from "@/game/types";
-import {
-  SKELETON_FIGURE_SCALE,
-  SKELETON_FIGURE_YAW,
-  skeletonClipState,
-  type SkeletonClipState,
-} from "./skeleton-figure-art.ts";
-import { getSkeletonFigure } from "./skeleton-figure-ready.ts";
+import { CUSTOM_FIGURES, figureClipState, type CustomFigureId, type FigureClipState } from "./player-figure-art.ts";
+import { getCustomFigure } from "./player-figure-ready.ts";
 
-/** The player's risen body. Visual only: the axe is baked into the mesh, so worn
- *  weapons keep their stats but are not drawn on this figure. Mount once the asset is loaded. */
-export function SkeletonFigure({ p, ghost }: { p: Person; ghost: boolean }) {
+/** A Tripo-made body for the player. Visual only: whatever it holds is baked into the
+ *  mesh, so worn weapons keep their stats but are not drawn on this figure. Mount once
+ *  the asset is loaded. */
+export function CustomFigure({ id, p, ghost }: { id: CustomFigureId; p: Person; ghost: boolean }) {
   const mixerRef = useRef<AnimationMixer | null>(null);
-  const actionsRef = useRef<Partial<Record<SkeletonClipState, AnimationAction>>>({});
-  const activeRef = useRef<SkeletonClipState | null>(null);
+  const actionsRef = useRef<Partial<Record<FigureClipState, AnimationAction>>>({});
+  const activeRef = useRef<FigureClipState | null>(null);
 
+  // A plain cache read: it changes from null to the body once the load lands.
+  const loaded = getCustomFigure(id);
   const instance = useMemo(() => {
-    const loaded = getSkeletonFigure();
     if (!loaded) return null;
     const clone = SkeletonUtils.clone(loaded.scene) as Group;
-    clone.name = "skeleton-warrior-figure";
+    clone.name = `body:${id}`;
     clone.traverse((object) => {
       if (!(object instanceof Mesh)) return;
       object.castShadow = true;
@@ -33,17 +30,16 @@ export function SkeletonFigure({ p, ghost }: { p: Person; ghost: boolean }) {
       if (object.material instanceof MeshStandardMaterial) object.material = object.material.clone();
     });
     return clone;
-  }, []);
+  }, [id, loaded]);
 
   useEffect(() => {
-    const loaded = getSkeletonFigure();
     if (!instance || !loaded) return;
     const mixer = new AnimationMixer(instance);
-    const actions: Partial<Record<SkeletonClipState, AnimationAction>> = {};
-    for (const [state, clip] of Object.entries(loaded.clips) as [SkeletonClipState, AnimationClip | undefined][]) {
+    const actions: Partial<Record<FigureClipState, AnimationAction>> = {};
+    for (const [state, clip] of Object.entries(loaded.clips) as [FigureClipState, AnimationClip | undefined][]) {
       if (clip) actions[state] = mixer.clipAction(clip);
     }
-    const start: SkeletonClipState = actions.idle ? "idle" : actions.walk ? "walk" : "slash";
+    const start: FigureClipState = actions.idle ? "idle" : actions.walk ? "walk" : "slash";
     actions[start]?.reset().play();
     mixerRef.current = mixer;
     actionsRef.current = actions;
@@ -54,7 +50,7 @@ export function SkeletonFigure({ p, ghost }: { p: Person; ghost: boolean }) {
       actionsRef.current = {};
       activeRef.current = null;
     };
-  }, [instance]);
+  }, [instance, loaded]);
 
   // The same not-quite-there translucence the vale's ghosts wear.
   useEffect(() => {
@@ -73,8 +69,8 @@ export function SkeletonFigure({ p, ghost }: { p: Person; ghost: boolean }) {
     const mixer = mixerRef.current;
     if (!mixer) return;
     const actions = actionsRef.current;
-    const desired = skeletonClipState(p.path.length > 0, p.isPlayer ? getWorld().player.intent?.kind : undefined);
-    const target: SkeletonClipState = actions[desired] ? desired : actions.idle ? "idle" : actions.walk ? "walk" : "slash";
+    const desired = figureClipState(p.path.length > 0, p.isPlayer ? getWorld().player.intent?.kind : undefined);
+    const target: FigureClipState = actions[desired] ? desired : actions.idle ? "idle" : actions.walk ? "walk" : "slash";
     if (target !== activeRef.current && actions[target]) {
       const previous = activeRef.current ? actions[activeRef.current] : null;
       actions[target]!.reset().fadeIn(0.18).play();
@@ -84,10 +80,13 @@ export function SkeletonFigure({ p, ghost }: { p: Person; ghost: boolean }) {
     mixer.update(Math.min(rawDt, 0.1));
   });
 
-  if (!instance) return null;
+  if (!instance || !loaded) return null;
+  const art = CUSTOM_FIGURES[id];
   return (
-    <group name="skeleton-warrior" rotation={[0, SKELETON_FIGURE_YAW, 0]}>
-      <primitive object={instance} scale={SKELETON_FIGURE_SCALE} dispose={null} />
+    <group name={`player-figure:${id}`} rotation={[0, art.yaw, 0]}>
+      <group scale={art.scale}>
+        <primitive object={instance} position={[0, loaded.feetOffset, 0]} dispose={null} />
+      </group>
     </group>
   );
 }
