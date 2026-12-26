@@ -91,3 +91,19 @@ node scripts/neon-art-interaction-qa.mjs http://127.0.0.1:5601 <new-output-dir>
 ```
 
 `npm test` stops after the inherited script failures. To run the source suite independently, execute the second command in `package.json` `scripts.test` (the `node --experimental-strip-types --test ...` portion). Harness output must be a new directory outside the watched repository during interaction runs; otherwise Vite can reload between scenarios.
+
+## Deployed preview verification
+
+- Preview: https://emberhall-vale-b5lzyxobn-andrews-projects-ffe8a9fd.vercel.app
+- Deployment: `dpl_DauDnBRje3KWQVZf9PbwaZGaKAkA`, target `preview`, state `READY`.
+- Deployed source: `7a3b3796c12bef303af97e5bb893839d0315759d` (renderer `9b0c3d9` plus QA/evidence only).
+- Root document: HTTP 200, `text/html`.
+- Production alias still resolves to unchanged `dpl_AMViSGnsLYUU3wP4ge3KPpSih65T`, target `production`, state `READY`.
+
+Evidence: `hosted-smoke/` and `hosted-capture/`.
+
+- Built-preview native desktop mouse walk: PASS; exact intent `(257,300)`, arrival `(257,300)` after 18 bounded production ticks.
+- Built-preview native `390×844` touch walk: PASS; same exact intent and arrival.
+- Hosted two-viewport capture: PASS; mounted adventurer and nonzero folk heights stabilized, no horizontal overflow, no failed responses, page exceptions, WebGL/shader errors, or missing visual assets.
+- Existing auth/CORS console errors remain recorded. Existing phone HUD crowding/edge cropping and the subtle court-readability limits are not claimed as fixed.
+- The first hosted-smoke attempt used raw tile height instead of smoothed render height and clicked valid but wrong actions. The QA projection was corrected to the existing ground-smoothing formula; only the harness changed, and the successful run is preserved separately. This was not an application fix or a hidden retry.

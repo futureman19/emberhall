@@ -57,9 +57,19 @@ async function projectTarget(page) {
     if (!rect) throw new Error("no hosted canvas rect");
     const tx = 257;
     const ty = 300;
+    // Projection-only mirror of groundY at an integer, non-bridge court tile.
+    // Raw tile h is not the rendered surface height: terrain smooths the four
+    // neighbors and applies EH=0.2. Do not import dev source on a built host.
+    const rawH = (x, y) => world.tiles[y]?.[x]?.h ?? 0;
+    const smoothH = (x, y) => {
+      const tile = world.tiles[y]?.[x];
+      if (!tile) return 0;
+      if (tile.kind === "water" || tile.kind === "pit" || tile.kind === "wall") return tile.h;
+      return (tile.h * 4 + rawH(x - 1, y) + rawH(x + 1, y) + rawH(x, y - 1) + rawH(x, y + 1)) / 8;
+    };
     return {
       tx, ty,
-      y: (world.tiles[ty]?.[tx]?.h ?? 0) + 0.08,
+      y: smoothH(tx, ty) * 0.2 + 0.08,
       p: window.__emberCamera.getCamera(),
       t: window.__emberCamera.getTarget(),
       rect: { x: rect.x, y: rect.y, width: rect.width, height: rect.height },
