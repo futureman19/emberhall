@@ -26,6 +26,94 @@ test("ground shader uses bounded world-space masks and no geometry displacement"
   for (const word of ["gl_Position", "transformed", "discard", "uOrigin"]) assert.ok(!LANTERNWOOD_GROUND_GLSL.includes(word));
 });
 
+test("court stone is lighter and more neutral with less per-cell contrast", () => {
+  assert.ok(LANTERNWOOD_GROUND_GLSL.includes(
+    "vec3 stone = mix(vec3(0.45, 0.44, 0.36), vec3(0.60, 0.57, 0.46), hash(cell));",
+  ));
+  const oldLow = [0.38, 0.39, 0.30] as const;
+  const oldHigh = [0.58, 0.55, 0.42] as const;
+  const newLow = [0.45, 0.44, 0.36] as const;
+  const newHigh = [0.60, 0.57, 0.46] as const;
+  for (let channel = 0; channel < 3; channel++) {
+    assert.ok(newLow[channel]! > oldLow[channel]!);
+    assert.ok(newHigh[channel]! > oldHigh[channel]!);
+    assert.ok(newHigh[channel]! - newLow[channel]! < oldHigh[channel]! - oldLow[channel]!);
+  }
+  assert.ok(newLow[1] - newLow[0] < oldLow[1] - oldLow[0], "less green cast in dark cells");
+});
+
+test("court joints are lighter, less green and closer to the stone value", () => {
+  assert.ok(LANTERNWOOD_GROUND_GLSL.includes(
+    "vec3 joint = mix(vec3(0.28, 0.29, 0.20), vec3(0.31, 0.34, 0.22), smoothstep(0.35, 0.68, noise(p * 0.9)));",
+  ));
+  const luminance = (rgb: readonly number[]) => rgb[0]! * 0.2126 + rgb[1]! * 0.7152 + rgb[2]! * 0.0722;
+  const oldJointLow = [0.20, 0.22, 0.14] as const;
+  const oldJointHigh = [0.24, 0.32, 0.14] as const;
+  const newJointLow = [0.28, 0.29, 0.20] as const;
+  const newJointHigh = [0.31, 0.34, 0.22] as const;
+  assert.ok(newJointLow[1] - newJointLow[0] < oldJointLow[1] - oldJointLow[0]);
+  assert.ok(newJointHigh[1] - newJointHigh[0] < oldJointHigh[1] - oldJointHigh[0]);
+  assert.ok(luminance(newJointLow) > luminance(oldJointLow));
+  assert.ok(luminance(newJointHigh) > luminance(oldJointHigh));
+  assert.ok(
+    luminance([0.45, 0.44, 0.36]) - luminance(newJointLow) < luminance([0.38, 0.39, 0.30]) - luminance(oldJointLow),
+  );
+  assert.ok(
+    luminance([0.60, 0.57, 0.46]) - luminance(newJointHigh) < luminance([0.58, 0.55, 0.42]) - luminance(oldJointHigh),
+  );
+});
+
+test("court paver insets thin every joint and narrow hash variation", () => {
+  assert.ok(LANTERNWOOD_GROUND_GLSL.includes("float inset = 0.448 + hash(cell + 2.0) * 0.018;"));
+  const oldInset = (hash: number) => 0.432 + hash * 0.025;
+  const newInset = (hash: number) => 0.448 + hash * 0.018;
+  for (const hash of [0, 0.25, 0.5, 0.75, 1]) {
+    assert.ok(0.5 - newInset(hash) < 0.5 - oldInset(hash));
+  }
+  assert.ok(newInset(1) - newInset(0) < oldInset(1) - oldInset(0));
+});
+
+test("court meadow modulation has a narrower shimmer range", () => {
+  assert.ok(LANTERNWOOD_GROUND_GLSL.includes("meadow *= 0.95 + noise(p * 1.1) * 0.08;"));
+  const oldRange = 0.13;
+  const newRange = 0.08;
+  assert.ok(newRange < oldRange);
+  assert.equal(0.95 + newRange, 1.03);
+  assert.ok(0.95 > 0.92);
+});
+
+test("every court ground smoothstep ramp keeps increasing edges", () => {
+  const ramps = [...LANTERNWOOD_GROUND_GLSL.matchAll(/smoothstep\(\s*(\d+(?:\.\d+)?),\s*(\d+(?:\.\d+)?),/g)]
+    .map(match => [Number(match[1]), Number(match[2])] as const);
+  assert.equal(ramps.length, 9, "all constant ramps remain under contract");
+  for (const [low, high] of ramps) assert.ok(low < high, `${low} must be below ${high}`);
+  assert.ok(LANTERNWOOD_GROUND_GLSL.includes("float aa = max(fwidth(edge), 0.008);"));
+  assert.ok(LANTERNWOOD_GROUND_GLSL.includes("smoothstep(inset - aa, inset + aa, edge)"));
+  assert.ok(LANTERNWOOD_GROUND_GLSL.includes("float bevel = smoothstep(0.32, inset, edge);"));
+  assert.ok(0.448 > 0.32, "the smallest paver inset stays above the bevel start");
+});
+
+test("court ground stays local, coverage-driven, antialiased and fragment-only", () => {
+  const glsl = LANTERNWOOD_GROUND_GLSL;
+  assert.ok(glsl.includes("vec2 p = vWp.xz;"));
+  assert.ok(glsl.includes(`length(vWp.xz - vec2(${COURT.tx.toFixed(1)}, ${COURT.ty.toFixed(1)}))`));
+  assert.ok(glsl.includes("float grassMask = smoothstep(0.30, 0.80, vCover.x);"));
+  assert.ok(glsl.includes("float earthMask = smoothstep(0.28, 0.7, vCover.y) * (1.0 - grassMask);"));
+  assert.ok(glsl.includes("float stoneMask = smoothstep(0.68, 0.86, vCover.z);"));
+  assert.ok(glsl.includes("grassMask * lwArea * 0.72"));
+  assert.ok(glsl.includes("earthMask * lwArea * 0.62"));
+  assert.ok(glsl.includes("stoneMask * lwArea * 0.86"));
+  assert.ok(glsl.includes("vec2 row = vec2(p.x / 0.92 + mod(floor(p.y / 0.68), 2.0) * 0.5, p.y / 0.68);"));
+  assert.ok(glsl.includes("fwidth(edge)"));
+  for (const place of PLACES.filter(p => p.id !== "emberhall")) {
+    assert.equal(lanternwoodInfluence(place.tx, place.ty), 0, place.id);
+    assert.deepEqual(groundClump(place.tx, place.ty), [], place.id);
+  }
+  for (const word of ["gl_Position", "transformed", "discard", "uOrigin", "begin_vertex", "project_vertex", "vertexShader"]) {
+    assert.ok(!glsl.includes(word), `fragment-only ground must not contain ${word}`);
+  }
+});
+
 test("preview is centred on the real starting town and excludes every other settlement", () => {
   assert.equal(lanternwoodInfluence(COURT.tx, COURT.ty), 1);
   assert.equal(lanternwoodInfluence(COURT.tx + LANTERNWOOD.inner, COURT.ty), 1);
