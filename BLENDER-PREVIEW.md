@@ -1,36 +1,56 @@
-# Blender courtyard kit — first playable asset slice
+# Blender Lanternwood kit — Neon Hall source
 
-Preview: https://emberhall-vale-8xm6v7zds-andrews-projects-ffe8a9fd.vercel.app
-Deployment: dpl_9VBPkUJzRnecF4u62LvrWW41YzC2 (read back as Preview / Ready).
-Branch: feature/emberhall-blender-courtyard. No production promotion or merge.
+Current branch: `feature/neon-hall-polish`. The editable source and runtime assets below describe the current ridge-Z Hall candidate, not the historical first-slice deployment at the end of this document.
 
 ## Editable source and runtime assets
-- `art/blender/lanternwood-kit.blend`: actual Blender 5.2.1 source, named individual parts and editable curve/bevel modifiers; hall and two trees arranged as a kit lineup.
+- `art/blender/lanternwood-kit.blend`: Blender 5.2.1 source with named individual parts and editable curve/bevel modifiers; Hall and two trees arranged as a kit lineup.
 - `art/blender/build_lanternwood.py`: repeatable custom modeling/export script. These are script-authored Blender meshes, not manually sculpted human artwork.
 - `public/art/lanternwood/hall.glb`, `tree-0.glb`, `tree-1.glb`: runtime meshes, consolidated into material batches.
-- `public/art/lanternwood/manifest.json`: actual export bounds/geometry counts/byte sizes.
+- `public/art/lanternwood/manifest.json`: export bounds, geometry counts and byte sizes.
 
-Rebuild from repository root:
-`"C:/Users/futur/AppData/Local/Programs/Blender-5.2.1/blender.exe" --background --python-exit-code 1 --python art/blender/build_lanternwood.py`
+Rebuilding overwrites generated assets. Save manual Blender edits under a different filename first. Source lineup offsets are removed from export copies to retain local ground pivots.
 
-Rebuilding overwrites the source .blend and GLBs. Save manual Blender edits under a different filename before rebuilding. The source lineup offsets are removed from export copies to retain local ground pivots. The script asserts upward roof normals and twin battlements before saving/exporting.
+## Regeneration and independent verification
 
-## What changed
-The starting hall exterior now uses a continuous bowed chestnut roof, custom shingles, softened walls/towers, stone battlements, curved cloth banners and warm arched windows. Two branching broadleaf variants are used as small non-resource garden trees with deterministic variation. Existing woodland terrain treatment remains. Most forest/resource trees, other buildings, and characters are still the prior art.
+Run commands from the repository root. A full default rebuild regenerates the source, Hall, both trees and manifest:
 
-Original voxel building meshes remain as invisible picking layers outdoors and visible cutaway presentation indoors. New meshes do not raycast; optional load failure retains original presentation. This fallback is source-reviewed, not network-fault-injection tested. No gameplay, collision, world data, schema, camera or streaming source edits were made in this slice.
+`"C:/Users/futur/AppData/Local/Programs/Blender-5.2.1/blender.exe" --background --factory-startup --python-exit-code 1 --python art/blender/build_lanternwood.py`
 
-## Verification
-- Blender export and independent reopen of final .blend: pass; 377 editable objects, 253 roof surfaces with upward normals, 12 front/back battlements (plus side merlons).
-- Four new tests parse actual GLBs with Three GLTFLoader, verify bounds/materials/finite vertices and placement/integration contracts.
-- 506 game tests pass; lint/typecheck/build/auth-invariant pass.
-- Full npm test is NOT green: baseline was rerun before implementation and has 12 pre-existing script failures (184/196 passed). See blender-baseline-test.log and LANTERNWOOD-PREVIEW.md. No tests weakened.
-- Local and deployed same-save desktop/day/dusk/mobile Playwright captures: no captured page or shader errors. Final deployed desktop/mobile images visually inspected.
-- Deployed all three GLB requests returned HTTP 200.
-- Hall-entry and exit through actual useTile + fixed tick simulation arrived at requested coordinates locally and deployed; local inside screenshot confirms roof cutaway.
-- Actual mouse click on local candidate produced same walk target/path as prior preview. On deployed check an animal occupied the click target and correctly triggered hunt/movement, so exact live ground-click parity is not claimed.
+Regenerate only the Hall export while preserving the existing tree GLBs and their manifest records:
+
+`LANTERNWOOD_HALL_ONLY=1 "C:/Users/futur/AppData/Local/Programs/Blender-5.2.1/blender.exe" --background --factory-startup --python-exit-code 1 --python art/blender/build_lanternwood.py`
+
+Hall-only mode still rebuilds the complete editable `.blend` lineup. It requires an existing manifest containing `tree-0` and `tree-1`; it exports only `hall.glb` and carries the tree manifest records forward.
+
+Independently reopen the saved source without saving or exporting:
+
+`"C:/Users/futur/AppData/Local/Programs/Blender-5.2.1/blender.exe" --background --factory-startup --python-exit-code 1 --python art/blender/verify_lanternwood_hall.py`
+
+Verify default-rebuild tree-byte preservation with system Python:
+
+`python art/blender/verify_lanternwood_rebuild.py`
+
+The standalone verifier copies only the current generator into a fresh temporary `art/blender` repository layout, explicitly removes `LANTERNWOOD_HALL_ONLY`, runs a full Blender regeneration with `--background --factory-startup --python-exit-code 1`, and SHA-256-compares both regenerated trees with the committed public GLBs. It prints actual and committed hashes, exits nonzero on mismatch, and never writes into the repository's `public/` or `art/blender` assets. `BLENDER_EXE` optionally overrides the verified default Blender path.
+
+## Current source contracts
+- The great-hall roof is a continuous bowed ridge-Z shell with varied scalloped shingles; saved-source roof and shingle normals must point upward.
+- Sixteen closed six-quad plaster prisms form the front gable. One pointed central gable lancet must be hit as honey glass before roof or plaster.
+- Five named stone treads rise from front to doorway at their declared heights. Nine doorway rays remain clear and six side-window rays reach honey glass first.
+- No tower or battlement source parts remain. The old twin-battlement/tower assertions and counts do not describe this candidate.
+- All 26 editable trunk, bough and root-flare parts use the original `carved walnut` material with linear base color `(.15, .075, .038)` within `1e-6`.
+- Every declared Hall wood part uses the separate `hall carved walnut` material with linear base color `(.13, .060, .030)`; Hall and trees must not share that material.
+- The standalone default-rebuild verifier requires exact SHA-256 equality for both tree GLBs, not just matching geometry counts or bounds.
+
+The two branching broadleaf variants remain small non-resource garden trees with deterministic variation. Original voxel building meshes remain as invisible picking layers outdoors and visible cutaway presentation indoors. Authored meshes do not raycast; load failure retains the original presentation. These integration contracts are source/test coverage, not a fresh browser, deployment, network-fault or hardware-performance claim for this material-separation fix.
 
 ## Remaining work
-Not a completed Tiny Glade-quality world makeover. Interiors retain original voxel appearance; most woodland/other buildings and characters remain unchanged. Existing mobile minimap-toolbar overlap, daylight-floor lighting and dense foreground occlusion remain. No new hardware-performance benchmark or old-device guarantee. Character art, larger forest replacement and more material/junction refinement are later slices.
+This is not a completed Tiny Glade-quality world makeover. Interiors retain original voxel appearance; most woodland/resource trees, other buildings and characters remain prior art. Character art, larger forest replacement, material/junction refinement and hardware-performance acceptance are separate slices.
 
-Evidence: profile `lanternwood-review/blender-before-*`, `blender-final-*`, `blender-live-*`; repo `blender-*.log`.
+## Historical first-slice preview/deployment — not this candidate
+The following readback belongs to the earlier `feature/emberhall-blender-courtyard` slice and must not be interpreted as a preview or deployment of the current Neon Hall candidate or this fix:
+
+- Preview: https://emberhall-vale-8xm6v7zds-andrews-projects-ffe8a9fd.vercel.app
+- Deployment: `dpl_9VBPkUJzRnecF4u62LvrWW41YzC2` (historically read back as Preview / Ready; no production promotion or merge).
+- Historical evidence references: profile `lanternwood-review/blender-before-*`, `blender-final-*`, `blender-live-*`; repository `blender-*.log`.
+
+No new preview, deployment, browser capture or runtime-performance result is claimed by the current source/material verification.

@@ -28,7 +28,8 @@ def material(name, color, emission=0):
 
 cream = material('warm lime plaster', (.72,.64,.49))
 stone = material('weathered limestone', (.48,.49,.43))
-wood = material('carved walnut', (.13,.060,.030))
+wood = material('carved walnut', (.15,.075,.038))
+hall_wood = material('hall carved walnut', (.13,.060,.030))
 roofm = [material('chestnut shingle '+str(i), (.34+i*.025,.105+i*.014,.055+i*.008)) for i in range(5)]
 gold = material('antique gold', (.72,.43,.12))
 red = material('oxblood linen', (.40,.045,.035))
@@ -123,9 +124,9 @@ def roof(name,cx,cz,w,d,y,h,ridge='x'):
                 mesh(name+' scalloped shingle',vs,[tuple(reversed(f)) if reverse else f for f in faces],roofm[(col*3+row*7)%5])
     # Trim is inset just enough to retain the old exact visual envelope.
     for u in [-.975,.975]:
-        branch(name+' curved verge',[(point(u,-.975+1.95*i/12,.025),1) for i in range(13)],.065,wood)
+        branch(name+' curved verge',[(point(u,-.975+1.95*i/12,.025),1) for i in range(13)],.065,hall_wood)
     for v in [-.97,.97]:
-        branch(name+' rolled eave',[(point(-.975+1.95*i/8,v),1) for i in range(9)],.08,wood)
+        branch(name+' rolled eave',[(point(-.975+1.95*i/8,v),1) for i in range(9)],.08,hall_wood)
     branch(name+' bowed ridge cap',[(point(-.96+1.92*i/12,0,.08),1) for i in range(13)],.09,gold)
     return point
 
@@ -144,13 +145,13 @@ def front_gable(roof_point):
                (x0,bottom,back),(x1,bottom,back),(x1,top(x1),back),(x0,top(x0),back)]
         faces=[(0,1,2,3),(7,6,5,4),(0,4,5,1),(1,5,6,2),(3,2,6,7),(0,3,7,4)]
         mesh('front gable lime plaster segment',verts,faces,cream)
-    box('front gable dark timber tie',(cx,2.60,z+.09),(5.25,.14,.16),wood,.025)
+    box('front gable dark timber tie',(cx,2.60,z+.09),(5.25,.14,.16),hall_wood,.025)
     for x in [cx-1.70,cx+1.70]:
         high=top(x)-.05
-        box('front gable dark timber post',(x,(bottom+high)/2,z+.085),(.11,high-bottom,.14),wood,.02)
+        box('front gable dark timber post',(x,(bottom+high)/2,z+.085),(.11,high-bottom,.14),hall_wood,.02)
     for side in [-1,1]:
-        branch('front gable diagonal brace',[( (cx+side*2.15,2.69,z+.10),1),((cx+side*1.72,top(cx+side*1.72)-.08,z+.10),1)],.052,wood)
-    pointed_arch('central gable lancet walnut surround',cx,2.79,z+.105,.71,1.30,wood)
+        branch('front gable diagonal brace',[( (cx+side*2.15,2.69,z+.10),1),((cx+side*1.72,top(cx+side*1.72)-.08,z+.10),1)],.052,hall_wood)
+    pointed_arch('central gable lancet walnut surround',cx,2.79,z+.105,.71,1.30,hall_wood)
     pointed_arch('central gable lancet honey glass',cx,2.85,z+.125,.55,1.15,glass)
     box('central gable lancet transom',(cx,3.08,z+.13),(.45,.035,.035),gold,.005)
 
@@ -165,7 +166,7 @@ def entry_hanging(x):
     for side in [-.17,.17]:
         branch('entry hanging gold border',[((x+side,2.10-t*1.20,2.525+.025*math.sin(t*6+(side/.38+.5)*2)),1) for t in [j/8 for j in range(9)]],.012,gold)
     mesh('entry hanging gold lozenge',[(x,1.64,2.54),(x+.085,1.46,2.54),(x,1.28,2.54),(x-.085,1.46,2.54)],[(0,1,2,3)],gold)
-    box('entry hanging crossbar',(x,2.16,2.50),(.48,.045,.055),wood,.012)
+    box('entry hanging crossbar',(x,2.16,2.50),(.48,.045,.055),hall_wood,.012)
 
 # Hall dimensions match the original voxel envelope, doorway remains open.
 # The central front of the plinth is notched so all five grounded treads read.
@@ -175,18 +176,18 @@ for x in [-1.70,2.20]:
 box('rear plaster wall',(.25,1.4,-1.94),(5.3,2.5,.25),cream)
 for x in [-2.35,2.85]: box('side plaster wall',(x,1.4,.15),(.24,2.5,4.35),cream)
 for x in [-1.28,1.78]: box('entrance plaster wing',(x,1.4,2.28),(1.55,2.5,.24),cream)
-box('door lintel',(.25,2.32,2.3),(1.6,.46,.30),wood)
-for x in [-.54,1.04]: box('carved door jamb',(x,1.1,2.34),(.12,2.15,.33),wood,.035)
+box('door lintel',(.25,2.32,2.3),(1.6,.46,.30),hall_wood)
+for x in [-.54,1.04]: box('carved door jamb',(x,1.1,2.34),(.12,2.15,.33),hall_wood,.035)
 for z in [-2.07,2.43]:
-    box('timber wall plate',(.25,2.54,z),(5.45,.17,.16),wood,.04)
-    for x in [-2.35,-1.3,1.8,2.85]: box('half timber post',(x,1.4,z),(.13,2.4,.12),wood,.035)
+    box('timber wall plate',(.25,2.54,z),(5.45,.17,.16),hall_wood,.04)
+    for x in [-2.35,-1.3,1.8,2.85]: box('half timber post',(x,1.4,z),(.13,2.4,.12),hall_wood,.035)
 for side,x in [(-1,-2.35),(1,2.85)]:
-    box('side timber wall plate',(x+side*.10,2.54,.15),(.14,.17,4.35),wood,.03)
+    box('side timber wall plate',(x+side*.10,2.54,.15),(.14,.17,4.35),hall_wood,.03)
     for z in [-1.95,-.525,.825,2.175]:
-        box('side half timber post',(x+side*.10,1.4,z),(.14,2.4,.12),wood,.025)
+        box('side half timber post',(x+side*.10,1.4,z),(.14,2.4,.12),hall_wood,.025)
     surface=x+side*.12
     for z in [-1.2,.15,1.5]:
-        side_arch('side window walnut surround',surface+side*.014,.91,z,.54,1.18,side,wood)
+        side_arch('side window walnut surround',surface+side*.014,.91,z,.54,1.18,side,hall_wood)
         side_arch('side window honey glass',surface+side*.027,1.00,z,.36,.96,side,glass)
 roof_point=roof('great hall',.25,.075,5.825,5.372,2.63,1.72,ridge='z')
 front_gable(roof_point)

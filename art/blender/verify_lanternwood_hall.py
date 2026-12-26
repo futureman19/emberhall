@@ -19,6 +19,65 @@ depsgraph = bpy.context.evaluated_depsgraph_get()
 hall = [ob for ob in bpy.context.scene.objects if ob.get('kit') == 'hall']
 assert hall, 'Missing editable Hall parts'
 
+TREE_WOOD_PREFIXES = ('living trunk', 'tapered reaching bough', 'root flare')
+tree_wood_parts = [
+    ob for ob in bpy.context.scene.objects
+    if ob.get('kit') in {'tree-0', 'tree-1'} and ob.name.startswith(TREE_WOOD_PREFIXES)
+]
+assert len(tree_wood_parts) == 26, f'Expected 26 editable tree wood parts, found {len(tree_wood_parts)}'
+tree_materials = {slot.material for ob in tree_wood_parts for slot in ob.material_slots if slot.material}
+assert len(tree_materials) == 1, f'Tree wood must share one material, found {len(tree_materials)}'
+tree_wood = next(iter(tree_materials))
+assert tree_wood.name == 'carved walnut', f'Tree material was renamed: {tree_wood.name}'
+
+HALL_WOOD_PREFIXES = (
+    'great hall curved verge',
+    'great hall rolled eave',
+    'front gable dark timber',
+    'front gable diagonal brace',
+    'central gable lancet walnut surround',
+    'entry hanging crossbar',
+    'door lintel',
+    'carved door jamb',
+    'timber wall plate',
+    'half timber post',
+    'side timber wall plate',
+    'side half timber post',
+    'side window walnut surround',
+)
+hall_wood_parts = [ob for ob in hall if ob.name.startswith(HALL_WOOD_PREFIXES)]
+assert hall_wood_parts, 'Missing editable Hall wood parts'
+hall_wood_materials = {slot.material for ob in hall_wood_parts for slot in ob.material_slots if slot.material}
+assert len(hall_wood_materials) == 1, f'Hall wood must share one material, found {len(hall_wood_materials)}'
+hall_wood = next(iter(hall_wood_materials))
+assert 'walnut' in hall_wood.name, f'Hall wood material family changed: {hall_wood.name}'
+hall_walnut_users = {
+    ob for ob in hall
+    if any(slot.material and 'walnut' in slot.material.name for slot in ob.material_slots)
+}
+assert hall_walnut_users == set(hall_wood_parts), 'Hall walnut assignments must cover all and only declared wood parts'
+
+def linear_base_color(material):
+    principled = material.node_tree.nodes.get('Principled BSDF')
+    assert principled is not None, f'{material.name}: missing Principled BSDF'
+    return tuple(material.diffuse_color[:3]), tuple(principled.inputs['Base Color'].default_value[:3])
+
+def color_error(actual, expected):
+    return max(abs(a - b) for a, b in zip(actual, expected))
+
+material_failures = []
+tree_colors = linear_base_color(tree_wood)
+for actual in tree_colors:
+    if color_error(actual, (.15, .075, .038)) > 1e-6:
+        material_failures.append(f'tree carved walnut linear base color {actual} != (.15, .075, .038)')
+if hall_wood == tree_wood:
+    material_failures.append(f'Hall and trees still share material {tree_wood.name}')
+hall_colors = linear_base_color(hall_wood)
+for actual in hall_colors:
+    if color_error(actual, (.13, .060, .030)) > 1e-6:
+        material_failures.append(f'Hall walnut linear base color {actual} != (.13, .060, .030)')
+assert not material_failures, '; '.join(material_failures)
+
 gables = [ob for ob in hall if ob.name.startswith('front gable lime plaster segment')]
 assert len(gables) == 16, f'Expected 16 closed gable segments, found {len(gables)}'
 assert all(ob.type == 'MESH' and len(ob.data.polygons) == 6 and all(len(p.vertices) == 4 for p in ob.data.polygons) for ob in gables), 'Gable segments must be closed six-quad prisms, not double-facing n-gons'
@@ -100,6 +159,12 @@ for z in [-1.2, .15, 1.5]:
 result = {
     'source': str(SOURCE.relative_to(ROOT)).replace('\\', '/'),
     'hallParts': len(hall),
+    'treeWoodParts': len(tree_wood_parts),
+    'treeWoodMaterial': tree_wood.name,
+    'treeWoodBaseColor': tree_colors[1],
+    'hallWoodParts': len(hall_wood_parts),
+    'hallWoodMaterial': hall_wood.name,
+    'hallWoodBaseColor': hall_colors[1],
     'gableSegments': len(gables),
     'lancet': lancet_hit[4].name,
     'treads': tread_records,
