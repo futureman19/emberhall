@@ -118,3 +118,18 @@ Evidence: `hosted-smoke/` and `hosted-capture/`.
 - Native desktop and `390×844` touch walking: PASS on the exact production deployment.
 - Two-viewport production captures: PASS with stable loaded assets and no page, shader, failed-response, or horizontal-overflow failures.
 - The production smoke uses a disposable injected review save in a fresh browser context; it does not read or modify a player's real save.
+
+## Pass 2 Hall-polish preview — acceptance pending
+
+- Source/reviewed HEAD: `881cf0b501c6b2e85ae2f8520ef6af48843453fd` on `feature/neon-hall-polish`.
+- Preview: https://emberhall-vale-2ezb4d2ou-andrews-projects-ffe8a9fd.vercel.app
+- Deployment: `dpl_6oJtv4NvgW4Fm6BENFc9tFgbCFKA`, target `preview`, state `READY`.
+- Production remains unchanged at `dpl_7VC95pGJ4cQG5ZpSJK8QrPtxbDrp`; no Hall production promotion is claimed.
+- Implementation: authored Hall mount `fd2dcaf`, refined geometry `184ebdb`, exact legacy-envelope correction `ef7bf28`, and tree-source/default-rebuild preservation `881cf0b`. Final spec review PASS and code-quality review APPROVED.
+- Final Hall bounds: X `[-2.6894858, 3.1894858]`, Z `[-2.6193477, 2.7799999]`, Y `[0, 5.0400001]`; 18,830 triangles, 23,014 vertices, 11 meshes, 857,732 bytes. It fits the measured parent envelope and all old cost ceilings.
+- Both tree GLBs are byte-identical to the parent and to an independent clean DEFAULT rebuild. Saved-source verification passes roof normals, gable closure, lancet/windows, doorway rays, five treads, material ownership and bounds.
+- Candidate build, typecheck, full zero-warning lint and Foreman: PASS. Focused Hall file: 10/11, with only the previously classified inherited `pickOnly` `1 !== 2` failure.
+- Built and hosted Hall GLBs match the reviewed public GLB byte-for-byte (SHA-256 `447781888b41f9cb2b933591889c5675606b53b85106088c2d6faf1a6767824f`).
+- Hosted native desktop and `390×844` touch walking: PASS. Hosted desktop/mobile capture: PASS with stable assets and no page, shader, failed-response or overflow failure. Evidence: `hall-hosted-smoke/`, `hall-hosted-capture/` and `hall-local-capture/`.
+- Visual QC: qualified meaningful improvement in the large roof/timber forms and grounded entry; no blocking static render defect. The amber lancet, cream gable and small cloth details remain compressed at the ordinary camera. Phone evidence is emulated on a desktop GPU, not physical-phone acceptance.
+- Local final interaction run: native desktop walk, native tavern entry and native mobile walk PASS. The native ghost-tree context check FAILED: all three projected attempts selected nearby hut `b-193`, not intended tree `(251,300)`, so chop dispatch/completion also did not occur. The failed evidence is preserved in `hall-interaction-final/`; it is not counted as a pass or attributed to the Hall without a clean parent control. Chop-picking acceptance remains OPEN.

@@ -1,0 +1,274 @@
+{
+  "scope": "Same-save Emberhall court captures at paused morning time. Emulated viewports, not physical-device performance evidence.",
+  "origin": "https://emberhall-vale-2ezb4d2ou-andrews-projects-ffe8a9fd.vercel.app",
+  "sourceCommit": "881cf0b501c6b2e85ae2f8520ef6af48843453fd",
+  "fixture": {
+    "path": "C:\\Users\\futur\\Desktop\\emberhall-neon-art-preview\\public\\art\\phase1-review-save.json",
+    "sha256": "75fa58ffab84d41e3f5fee43a2db1ddf96033ea3f4d3292000e0e7181019421c",
+    "player": [
+      256,
+      290
+    ],
+    "hour": 10.5,
+    "weather": {
+      "kind": "clear",
+      "cloud": 0.06,
+      "wet": 0,
+      "wind": 0.12,
+      "untilHour": 99999,
+      "douseHour": 0
+    }
+  },
+  "runs": [
+    {
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 960,
+        "mobile": false
+      },
+      "consoleErrors": [
+        "Access to fetch at 'https://auth.sigmaidentity.com/api/auth/get-session' from origin 'https://emberhall-vale-2ezb4d2ou-andrews-projects-ffe8a9fd.vercel.app' has been blocked by CORS policy: The value of the 'Access-Control-Allow-Origin' header in the response must not be the wildcard '*' when the request's credentials mode is 'include'.",
+        "Failed to load resource: net::ERR_FAILED"
+      ],
+      "renderErrors": [],
+      "pageErrors": [],
+      "failedResponses": [],
+      "screenshot": "desktop.png",
+      "pose": {
+        "camera": {
+          "x": 272,
+          "y": 22.999999999999968,
+          "z": 310
+        },
+        "target": {
+          "x": 256,
+          "y": 0.4,
+          "z": 290
+        },
+        "stableSamples": 4
+      },
+      "assets": {
+        "stable": true,
+        "stableSamples": 5,
+        "snapshot": {
+          "farTreeCount": 2166,
+          "figureMounted": "adventurer",
+          "adventurerMounted": true,
+          "figureHeights": {
+            "player": 1.815,
+            "folkMin": 1.608,
+            "folkMax": 2.019
+          }
+        },
+        "farTreeRange": [
+          2166,
+          2166
+        ],
+        "figureHeightRanges": {
+          "player": [
+            1.805,
+            1.823
+          ],
+          "folkMin": [
+            1.602,
+            1.621
+          ],
+          "folkMax": [
+            2.019,
+            2.033
+          ]
+        }
+      },
+      "state": {
+        "hour": 10.5,
+        "weather": {
+          "kind": "clear",
+          "cloud": 0.06,
+          "wet": 0,
+          "wind": 0.12,
+          "untilHour": 99999,
+          "rolls": 1,
+          "douseHour": 0
+        },
+        "player": {
+          "x": 256,
+          "z": 290,
+          "pathLength": 0
+        },
+        "panel": "none",
+        "graphics": {
+          "shadows": true,
+          "drawCalls": 1459,
+          "triangles": 1579413,
+          "antialias": true,
+          "farTreeCount": 2166,
+          "farTreeStock": 2200,
+          "farTreeCandidates": 2200,
+          "farTreeLimit": 2200,
+          "figureMounted": "adventurer",
+          "adventurerMounted": true,
+          "figureHeights": {
+            "player": 1.805,
+            "folkMin": 1.617,
+            "folkMax": 2.033
+          }
+        },
+        "terrain": {
+          "origin": {
+            "x": 256,
+            "z": 288,
+            "rev": 1
+          },
+          "rebuildCount": 7
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 960,
+          "dpr": 1
+        },
+        "canvas": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 960
+        },
+        "horizontalOverflow": false
+      },
+      "frameCadence": {
+        "samples": 90,
+        "medianMs": 16.700000000000728,
+        "p95Ms": 33.400000000001455,
+        "maxMs": 33.400000000001455,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "note": "Paused-scene RAF cadence only; not GPU elapsed time, moving-world performance, or physical-phone FPS."
+      }
+    },
+    {
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844,
+        "mobile": true
+      },
+      "consoleErrors": [
+        "Access to fetch at 'https://auth.sigmaidentity.com/api/auth/get-session' from origin 'https://emberhall-vale-2ezb4d2ou-andrews-projects-ffe8a9fd.vercel.app' has been blocked by CORS policy: The value of the 'Access-Control-Allow-Origin' header in the response must not be the wildcard '*' when the request's credentials mode is 'include'.",
+        "Failed to load resource: net::ERR_FAILED"
+      ],
+      "renderErrors": [],
+      "pageErrors": [],
+      "failedResponses": [],
+      "screenshot": "mobile.png",
+      "pose": {
+        "camera": {
+          "x": 272,
+          "y": 22.999999999999968,
+          "z": 310
+        },
+        "target": {
+          "x": 256,
+          "y": 0.4,
+          "z": 290
+        },
+        "stableSamples": 4
+      },
+      "assets": {
+        "stable": true,
+        "stableSamples": 5,
+        "snapshot": {
+          "farTreeCount": 1824,
+          "figureMounted": "adventurer",
+          "adventurerMounted": true,
+          "figureHeights": {
+            "player": 1.814,
+            "folkMin": 1.623,
+            "folkMax": 2.023
+          }
+        },
+        "farTreeRange": [
+          1824,
+          1824
+        ],
+        "figureHeightRanges": {
+          "player": [
+            1.799,
+            1.817
+          ],
+          "folkMin": [
+            1.608,
+            1.623
+          ],
+          "folkMax": [
+            2.017,
+            2.032
+          ]
+        }
+      },
+      "state": {
+        "hour": 10.5,
+        "weather": {
+          "kind": "clear",
+          "cloud": 0.06,
+          "wet": 0,
+          "wind": 0.12,
+          "untilHour": 99999,
+          "rolls": 1,
+          "douseHour": 0
+        },
+        "player": {
+          "x": 256,
+          "z": 290,
+          "pathLength": 0
+        },
+        "panel": "none",
+        "graphics": {
+          "shadows": false,
+          "drawCalls": 592,
+          "triangles": 735425,
+          "antialias": false,
+          "farTreeCount": 1824,
+          "farTreeStock": 1870,
+          "farTreeCandidates": 2200,
+          "farTreeLimit": 1870,
+          "figureMounted": "adventurer",
+          "adventurerMounted": true,
+          "figureHeights": {
+            "player": 1.816,
+            "folkMin": 1.625,
+            "folkMax": 2.026
+          }
+        },
+        "terrain": {
+          "origin": {
+            "x": 256,
+            "z": 288,
+            "rev": 1
+          },
+          "rebuildCount": 8
+        },
+        "viewport": {
+          "width": 390,
+          "height": 844,
+          "dpr": 1
+        },
+        "canvas": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        },
+        "horizontalOverflow": false
+      },
+      "frameCadence": {
+        "samples": 90,
+        "medianMs": 16.700000000000728,
+        "p95Ms": 16.80000000000291,
+        "maxMs": 16.80000000000291,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "note": "Paused-scene RAF cadence only; not GPU elapsed time, moving-world performance, or physical-phone FPS."
+      }
+    }
+  ],
+  "failure": null,
+  "passed": true
+}

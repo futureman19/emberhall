@@ -1,0 +1,532 @@
+{
+  "scope": "Local dev, unchanged review-save terrain. Native mouse/touch walking; native desktop ghost-tree context click and Chop; tavern entry native attempt plus separately labelled handler fallback. Repositioned player and supplied hatchet/lumberjack 100 are fixtures. Production RNG and ticks are not replaced. Emulated mobile, not physical-phone evidence.",
+  "origin": "http://127.0.0.1:5602",
+  "checks": [
+    {
+      "name": "desktop-native-walk",
+      "ok": true,
+      "projection": {
+        "point": {
+          "x": 704.465325982306,
+          "y": 527.840928027654
+        },
+        "hit": {
+          "tag": "CANVAS",
+          "text": ""
+        },
+        "target": [
+          257,
+          300
+        ],
+        "worldY": 0.405
+      },
+      "before": {
+        "x": 256,
+        "z": 298,
+        "path": [],
+        "intent": {
+          "kind": "none",
+          "tx": 0,
+          "ty": 0,
+          "targetId": null,
+          "spell": null
+        },
+        "toast": null,
+        "panel": "none",
+        "openCraft": false,
+        "ctx": null,
+        "terrain": {
+          "origin": {
+            "x": 256,
+            "z": 304,
+            "rev": 1
+          },
+          "rebuildCount": 5
+        }
+      },
+      "immediate": {
+        "x": 256,
+        "z": 298,
+        "path": [
+          {
+            "tx": 257,
+            "ty": 300
+          }
+        ],
+        "intent": {
+          "kind": "walk",
+          "tx": 257,
+          "ty": 300,
+          "targetId": null,
+          "spell": null
+        },
+        "toast": null,
+        "panel": "none",
+        "openCraft": false,
+        "ctx": null,
+        "terrain": {
+          "origin": {
+            "x": 256,
+            "z": 304,
+            "rev": 1
+          },
+          "rebuildCount": 5
+        }
+      },
+      "advance": {
+        "ticks": 18,
+        "x": 257,
+        "z": 300,
+        "pathLength": 0,
+        "intent": {
+          "kind": "walk",
+          "tx": 257,
+          "ty": 300,
+          "targetId": null,
+          "spell": null
+        }
+      },
+      "after": {
+        "x": 257,
+        "z": 300,
+        "path": [],
+        "intent": {
+          "kind": "walk",
+          "tx": 257,
+          "ty": 300,
+          "targetId": null,
+          "spell": null
+        },
+        "toast": null,
+        "panel": "none",
+        "openCraft": false,
+        "ctx": null,
+        "terrain": {
+          "origin": {
+            "x": 256,
+            "z": 304,
+            "rev": 1
+          },
+          "rebuildCount": 5
+        }
+      },
+      "walkDistance": 2.23606797749979
+    },
+    {
+      "name": "desktop-tavern-entry",
+      "ok": true,
+      "method": "native",
+      "intent": {
+        "x": 256,
+        "z": 298,
+        "path": [
+          {
+            "tx": 257,
+            "ty": 296
+          },
+          {
+            "tx": 261,
+            "ty": 300
+          },
+          {
+            "tx": 261,
+            "ty": 301
+          },
+          {
+            "tx": 262,
+            "ty": 302
+          }
+        ],
+        "intent": {
+          "kind": "walk",
+          "tx": 262,
+          "ty": 302,
+          "targetId": null,
+          "spell": null
+        },
+        "toast": null,
+        "panel": "none",
+        "openCraft": false,
+        "ctx": null,
+        "terrain": {
+          "origin": {
+            "x": 256,
+            "z": 304,
+            "rev": 1
+          },
+          "rebuildCount": 5
+        }
+      },
+      "advance": {
+        "ticks": 79,
+        "x": 262,
+        "z": 302,
+        "pathLength": 0,
+        "intent": {
+          "kind": "walk",
+          "tx": 262,
+          "ty": 302,
+          "targetId": null,
+          "spell": null
+        }
+      },
+      "after": {
+        "x": 262,
+        "z": 302,
+        "path": [],
+        "intent": {
+          "kind": "walk",
+          "tx": 262,
+          "ty": 302,
+          "targetId": null,
+          "spell": null
+        },
+        "toast": null,
+        "panel": "none",
+        "openCraft": false,
+        "ctx": null,
+        "terrain": {
+          "origin": {
+            "x": 256,
+            "z": 304,
+            "rev": 1
+          },
+          "rebuildCount": 5
+        }
+      },
+      "entryDistance": 0
+    },
+    {
+      "name": "desktop-chop-target-is-real-ghosted-tree",
+      "ok": true,
+      "setup": {
+        "target": {
+          "tx": 251,
+          "ty": 300,
+          "distance": 5.385164807134505
+        },
+        "tile": "tree",
+        "sightlineGhost": true,
+        "resources": 0,
+        "rebuildCount": 5
+      }
+    },
+    {
+      "name": "desktop-native-ghost-tree-context-target",
+      "ok": false,
+      "attempts": [
+        {
+          "projection": {
+            "point": {
+              "x": 555.4882936496942,
+              "y": 390.7686352014893
+            },
+            "hit": {
+              "tag": "CANVAS",
+              "text": ""
+            },
+            "target": [
+              251,
+              300
+            ],
+            "worldY": 2.75
+          },
+          "exact": false,
+          "ctx": {
+            "x": 555.48828125,
+            "y": 390.7686462402344,
+            "target": {
+              "kind": "building",
+              "id": "b-193",
+              "tx": 250,
+              "ty": 298,
+              "label": "hut"
+            }
+          }
+        },
+        {
+          "projection": {
+            "point": {
+              "x": 559.7269541016163,
+              "y": 424.5475943230231
+            },
+            "hit": {
+              "tag": "CANVAS",
+              "text": ""
+            },
+            "target": [
+              251,
+              300
+            ],
+            "worldY": 1.4
+          },
+          "exact": false,
+          "ctx": {
+            "x": 559.7269287109375,
+            "y": 424.547607421875,
+            "target": {
+              "kind": "building",
+              "id": "b-193",
+              "tx": 250,
+              "ty": 298,
+              "label": "hut"
+            }
+          }
+        },
+        {
+          "projection": {
+            "point": {
+              "x": 547.0164243439547,
+              "y": 323.2541621250246
+            },
+            "hit": {
+              "tag": "CANVAS",
+              "text": ""
+            },
+            "target": [
+              251,
+              300
+            ],
+            "worldY": 5.25
+          },
+          "exact": false,
+          "ctx": {
+            "x": 547.0164184570312,
+            "y": 323.254150390625,
+            "target": {
+              "kind": "building",
+              "id": "b-193",
+              "tx": 250,
+              "ty": 298,
+              "label": "hut"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "desktop-ghost-tree-chop-completes",
+      "ok": false,
+      "before": {
+        "target": {
+          "tx": 251,
+          "ty": 300,
+          "distance": 5.385164807134505
+        },
+        "tile": "tree",
+        "sightlineGhost": true,
+        "resources": 0,
+        "rebuildCount": 5
+      },
+      "immediate": null,
+      "outcome": null,
+      "after": {
+        "x": 256,
+        "z": 298,
+        "path": [],
+        "intent": {
+          "kind": "none",
+          "tx": 0,
+          "ty": 0,
+          "targetId": null,
+          "spell": null
+        },
+        "toast": null,
+        "panel": "none",
+        "openCraft": false,
+        "ctx": null,
+        "terrain": {
+          "origin": {
+            "x": 256,
+            "z": 304,
+            "rev": 1
+          },
+          "rebuildCount": 5
+        }
+      }
+    },
+    {
+      "name": "mobile-native-walk",
+      "ok": true,
+      "projection": {
+        "point": {
+          "x": 181.3285227236379,
+          "y": 463.00898596785777
+        },
+        "hit": {
+          "tag": "CANVAS",
+          "text": ""
+        },
+        "target": [
+          257,
+          300
+        ],
+        "worldY": 0.455
+      },
+      "before": {
+        "x": 256,
+        "z": 298,
+        "path": [],
+        "intent": {
+          "kind": "none",
+          "tx": 0,
+          "ty": 0,
+          "targetId": null,
+          "spell": null
+        },
+        "toast": null,
+        "panel": "none",
+        "openCraft": false,
+        "ctx": null,
+        "terrain": {
+          "origin": {
+            "x": 256,
+            "z": 304,
+            "rev": 1
+          },
+          "rebuildCount": 5
+        }
+      },
+      "immediate": {
+        "x": 256,
+        "z": 298,
+        "path": [
+          {
+            "tx": 257,
+            "ty": 300
+          }
+        ],
+        "intent": {
+          "kind": "walk",
+          "tx": 257,
+          "ty": 300,
+          "targetId": null,
+          "spell": null
+        },
+        "toast": null,
+        "panel": "none",
+        "openCraft": false,
+        "ctx": null,
+        "terrain": {
+          "origin": {
+            "x": 256,
+            "z": 304,
+            "rev": 1
+          },
+          "rebuildCount": 5
+        }
+      },
+      "advance": {
+        "ticks": 18,
+        "x": 257,
+        "z": 300,
+        "pathLength": 0,
+        "intent": {
+          "kind": "walk",
+          "tx": 257,
+          "ty": 300,
+          "targetId": null,
+          "spell": null
+        }
+      },
+      "after": {
+        "x": 257,
+        "z": 300,
+        "path": [],
+        "intent": {
+          "kind": "walk",
+          "tx": 257,
+          "ty": 300,
+          "targetId": null,
+          "spell": null
+        },
+        "toast": null,
+        "panel": "none",
+        "openCraft": false,
+        "ctx": null,
+        "terrain": {
+          "origin": {
+            "x": 256,
+            "z": 304,
+            "rev": 1
+          },
+          "rebuildCount": 5
+        }
+      },
+      "walkDistance": 2.23606797749979
+    }
+  ],
+  "observations": [
+    {
+      "name": "desktop-native-tavern-target-attempt",
+      "ok": true,
+      "projection": {
+        "point": {
+          "x": 801.9780199096901,
+          "y": 639.783456540291
+        },
+        "hit": {
+          "tag": "CANVAS",
+          "text": ""
+        },
+        "target": [
+          262,
+          302
+        ],
+        "worldY": 0.78
+      },
+      "immediate": {
+        "x": 256,
+        "z": 298,
+        "path": [
+          {
+            "tx": 257,
+            "ty": 296
+          },
+          {
+            "tx": 261,
+            "ty": 300
+          },
+          {
+            "tx": 261,
+            "ty": 301
+          },
+          {
+            "tx": 262,
+            "ty": 302
+          }
+        ],
+        "intent": {
+          "kind": "walk",
+          "tx": 262,
+          "ty": 302,
+          "targetId": null,
+          "spell": null
+        },
+        "toast": null,
+        "panel": "none",
+        "openCraft": false,
+        "ctx": null,
+        "terrain": {
+          "origin": {
+            "x": 256,
+            "z": 304,
+            "rev": 1
+          },
+          "rebuildCount": 5
+        }
+      },
+      "note": "A building hit may invoke its existing building interaction instead of a ground walk; this attempt is not silently counted as native entry."
+    }
+  ],
+  "consoleErrors": [
+    "desktop: Access to fetch at 'https://auth.sigmaidentity.com/api/auth/get-session' from origin 'http://127.0.0.1:5602' has been blocked by CORS policy: The value of the 'Access-Control-Allow-Origin' header in the response must not be the wildcard '*' when the request's credentials mode is 'include'.",
+    "desktop: Failed to load resource: net::ERR_FAILED",
+    "mobile: Access to fetch at 'https://auth.sigmaidentity.com/api/auth/get-session' from origin 'http://127.0.0.1:5602' has been blocked by CORS policy: The value of the 'Access-Control-Allow-Origin' header in the response must not be the wildcard '*' when the request's credentials mode is 'include'.",
+    "mobile: Failed to load resource: net::ERR_FAILED"
+  ],
+  "renderErrors": [],
+  "pageErrors": [],
+  "failure": null,
+  "passed": false
+}
