@@ -13,7 +13,7 @@ if (lwArea > 0.0) {
   float stoneMask = smoothstep(0.68, 0.86, vCover.z);
   // Broad, low-frequency color islands rather than high-frequency visual grit.
   vec3 meadow = mix(vec3(0.17, 0.27, 0.10), vec3(0.32, 0.40, 0.18), softPatch);
-  meadow *= 0.92 + noise(p * 1.1) * 0.13;
+  meadow *= 0.95 + noise(p * 1.1) * 0.08;
   close = mix(close, meadow, grassMask * lwArea * 0.72);
   // Interpolated terrain cover keeps the worn route centre exposed. Only the
   // shoulders pick up irregular moss; no path coordinates or widths change.
@@ -28,12 +28,12 @@ if (lwArea > 0.0) {
   vec2 q = abs(fract(row) - 0.5);
   float edge = max(q.x, q.y);
   float aa = max(fwidth(edge), 0.008);
-  float inset = 0.432 + hash(cell + 2.0) * 0.025;
+  float inset = 0.448 + hash(cell + 2.0) * 0.018;
   float face = 1.0 - smoothstep(inset - aa, inset + aa, edge);
   float bevel = smoothstep(0.32, inset, edge);
-  vec3 stone = mix(vec3(0.38, 0.39, 0.30), vec3(0.58, 0.55, 0.42), hash(cell));
+  vec3 stone = mix(vec3(0.45, 0.44, 0.36), vec3(0.60, 0.57, 0.46), hash(cell));
   stone *= 1.0 - bevel * 0.14;
-  vec3 joint = mix(vec3(0.20, 0.22, 0.14), vec3(0.24, 0.32, 0.14), smoothstep(0.35, 0.68, noise(p * 0.9)));
+  vec3 joint = mix(vec3(0.28, 0.29, 0.20), vec3(0.31, 0.34, 0.22), smoothstep(0.35, 0.68, noise(p * 0.9)));
   close = mix(close, mix(joint, stone, face), stoneMask * lwArea * 0.86);
 }
 `;

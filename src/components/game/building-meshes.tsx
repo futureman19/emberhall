@@ -17,6 +17,7 @@ import { hitAt, hoverAt, leftAt, liftAt } from "@/game/world-pointer";
 import type { Building, BuildingKind } from "@/game/types";
 
 import { LANTERNWOOD_BLOCKS, lanternwoodInfluence } from "./lanternwood-art";
+import { CourtDaylightFill } from "./court-daylight-fill.tsx";
 import { KayKitBuilding, hasKayKitBuilding } from "./kaykit-building";
 import { useArtistKit, usesBlenderHall } from "./lanternwood-kit";
 import { settlementKitName, retainSettlementInteriorVoxel } from "./settlement-kit";
@@ -420,6 +421,7 @@ export function Buildings() {
   return (
     <group>
       <pointLight ref={hearth} color="#ffaa54" intensity={0} distance={14} decay={1.7} />
+      <CourtDaylightFill />
       {list.map((b) => (
         <OneBuilding key={b.id} b={b} inside={here?.id === b.id} />
       ))}

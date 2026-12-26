@@ -50,6 +50,8 @@
     "src/components/game/commission-gump.tsx",
     "src/components/game/commons-kit.ts",
     "src/components/game/context-menu.tsx",
+    "src/components/game/court-daylight-fill.ts",
+    "src/components/game/court-daylight-fill.tsx",
     "src/components/game/craft-gump.tsx",
     "src/components/game/crafting/blunt-form.tsx",
     "src/components/game/crafting/confirm-craft.tsx",
@@ -172,6 +174,7 @@
     "src/components/game/tiny-glade-hero.tsx",
     "src/components/game/tool-geometry.ts",
     "src/components/game/tower-shield.tsx",
+    "src/components/game/tree-readability.ts",
     "src/components/game/use-ghostwood-touch.ts",
     "src/components/game/use-house-touch.ts",
     "src/components/game/use-panel-a11y.ts",
@@ -38422,13 +38425,13 @@
       "canonicalId": "src/components/game/building-meshes.tsx#insideLabel",
       "family": "renderer-helper",
       "catalogSources": [
-        "src/components/game/building-meshes.tsx:54"
+        "src/components/game/building-meshes.tsx:55"
       ],
       "sourceNames": [
         "insideLabel"
       ],
       "rendererLocations": [
-        "src/components/game/building-meshes.tsx:54"
+        "src/components/game/building-meshes.tsx:55"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -38488,13 +38491,13 @@
       "canonicalId": "src/components/game/building-meshes.tsx#occupant",
       "family": "renderer-helper",
       "catalogSources": [
-        "src/components/game/building-meshes.tsx:39"
+        "src/components/game/building-meshes.tsx:40"
       ],
       "sourceNames": [
         "occupant"
       ],
       "rendererLocations": [
-        "src/components/game/building-meshes.tsx:39"
+        "src/components/game/building-meshes.tsx:40"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -41397,6 +41400,228 @@
       "status": "inventoried",
       "evidence": [
         "src/components/game/commons-kit.ts:13"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
+      "id": "renderer-helper:src/components/game/court-daylight-fill.ts#courtDaylightFillIntensity",
+      "canonicalId": "src/components/game/court-daylight-fill.ts#courtDaylightFillIntensity",
+      "family": "renderer-helper",
+      "catalogSources": [
+        "src/components/game/court-daylight-fill.ts:35"
+      ],
+      "sourceNames": [
+        "courtDaylightFillIntensity"
+      ],
+      "rendererLocations": [
+        "src/components/game/court-daylight-fill.ts:35"
+      ],
+      "rendererMapping": "direct AST declaration/name",
+      "surfaces": [
+        "src/components/game/court-daylight-fill.ts"
+      ],
+      "jsxTags": [],
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/court-daylight-fill.ts:35"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:![hour, px, pz, cloud].every(Number.isFinite)",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/court-daylight-fill.ts:35"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:underground",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/court-daylight-fill.ts:35"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "present",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/court-daylight-fill.ts:35"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/components/game/court-daylight-fill.ts:35"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
+      "id": "renderer-helper:src/components/game/court-daylight-fill.ts#courtDaylightRamp",
+      "canonicalId": "src/components/game/court-daylight-fill.ts#courtDaylightRamp",
+      "family": "renderer-helper",
+      "catalogSources": [
+        "src/components/game/court-daylight-fill.ts:16"
+      ],
+      "sourceNames": [
+        "courtDaylightRamp"
+      ],
+      "rendererLocations": [
+        "src/components/game/court-daylight-fill.ts:16"
+      ],
+      "rendererMapping": "direct AST declaration/name",
+      "surfaces": [
+        "src/components/game/court-daylight-fill.ts"
+      ],
+      "jsxTags": [],
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/court-daylight-fill.ts:16"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:!Number.isFinite(hour)",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/court-daylight-fill.ts:16"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:wrapped < COURT_DAYLIGHT_FULL_START",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/court-daylight-fill.ts:16"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:wrapped <= COURT_DAYLIGHT_DAWN_START || wrapped >= COURT_DAYLIGHT_DUSK_END",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/court-daylight-fill.ts:16"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:wrapped >= COURT_DAYLIGHT_FULL_START && wrapped <= COURT_DAYLIGHT_FULL_END",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/court-daylight-fill.ts:16"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "present",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/court-daylight-fill.ts:16"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/components/game/court-daylight-fill.ts:16"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
+      "id": "renderer-helper:src/components/game/court-daylight-fill.ts#smoothstep",
+      "canonicalId": "src/components/game/court-daylight-fill.ts#smoothstep",
+      "family": "renderer-helper",
+      "catalogSources": [
+        "src/components/game/court-daylight-fill.ts:12"
+      ],
+      "sourceNames": [
+        "smoothstep"
+      ],
+      "rendererLocations": [
+        "src/components/game/court-daylight-fill.ts:12"
+      ],
+      "rendererMapping": "direct AST declaration/name",
+      "surfaces": [
+        "src/components/game/court-daylight-fill.ts"
+      ],
+      "jsxTags": [],
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/court-daylight-fill.ts:12"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "present",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/court-daylight-fill.ts:12"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/components/game/court-daylight-fill.ts:12"
       ],
       "batchOwner": "phase-0-inventory; future-authoring-unassigned",
       "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
@@ -54844,13 +55069,13 @@
       "canonicalId": "src/components/game/terrain.tsx#align",
       "family": "renderer-helper",
       "catalogSources": [
-        "src/components/game/terrain.tsx:987"
+        "src/components/game/terrain.tsx:991"
       ],
       "sourceNames": [
         "align"
       ],
       "rendererLocations": [
-        "src/components/game/terrain.tsx:987"
+        "src/components/game/terrain.tsx:991"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -56953,6 +57178,146 @@
       "status": "inventoried",
       "evidence": [
         "src/components/game/tool-geometry.ts:41"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
+      "id": "renderer-helper:src/components/game/tree-readability.ts#courtTreeSightline",
+      "canonicalId": "src/components/game/tree-readability.ts#courtTreeSightline",
+      "family": "renderer-helper",
+      "catalogSources": [
+        "src/components/game/tree-readability.ts:34"
+      ],
+      "sourceNames": [
+        "courtTreeSightline"
+      ],
+      "rendererLocations": [
+        "src/components/game/tree-readability.ts:34"
+      ],
+      "rendererMapping": "direct AST declaration/name",
+      "surfaces": [
+        "src/components/game/tree-readability.ts"
+      ],
+      "jsxTags": [],
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/tree-readability.ts:34"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:!Number.isFinite(tx) || !Number.isFinite(ty)",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/tree-readability.ts:34"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "present",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/tree-readability.ts:34"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/components/game/tree-readability.ts:34"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
+      "id": "renderer-helper:src/components/game/tree-readability.ts#shouldGhostTree",
+      "canonicalId": "src/components/game/tree-readability.ts#shouldGhostTree",
+      "family": "renderer-helper",
+      "catalogSources": [
+        "src/components/game/tree-readability.ts:16"
+      ],
+      "sourceNames": [
+        "shouldGhostTree"
+      ],
+      "rendererLocations": [
+        "src/components/game/tree-readability.ts:16"
+      ],
+      "rendererMapping": "direct AST declaration/name",
+      "surfaces": [
+        "src/components/game/tree-readability.ts"
+      ],
+      "jsxTags": [],
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/tree-readability.ts:16"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:![input.tx, input.ty, input.px, input.pz, input.grow, input.localInfluence].every(Number.isFinite)\n    || input.grow <= 0",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/tree-readability.ts:16"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:input.jungle",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/tree-readability.ts:16"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "present",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/tree-readability.ts:16"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/components/game/tree-readability.ts:16"
       ],
       "batchOwner": "phase-0-inventory; future-authoring-unassigned",
       "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
@@ -59426,6 +59791,64 @@
       "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
     },
     {
+      "id": "renderer-name:src/components/game/court-daylight-fill.tsx#court-daylight-fill",
+      "canonicalId": "src/components/game/court-daylight-fill.tsx#court-daylight-fill",
+      "family": "renderer-name",
+      "catalogSources": [
+        "src/components/game/court-daylight-fill.tsx:30"
+      ],
+      "sourceNames": [
+        "CourtDaylightFill"
+      ],
+      "rendererLocations": [
+        "src/components/game/court-daylight-fill.tsx:30"
+      ],
+      "rendererMapping": "direct AST declaration/name",
+      "surfaces": [
+        "src/components/game/court-daylight-fill.tsx"
+      ],
+      "jsxTags": null,
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/court-daylight-fill.tsx:30"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "present",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/court-daylight-fill.tsx:30"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/components/game/court-daylight-fill.tsx:30"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
       "id": "renderer-name:src/components/game/crop-meshes.tsx#authored-oak-sapling",
       "canonicalId": "src/components/game/crop-meshes.tsx#authored-oak-sapling",
       "family": "renderer-name",
@@ -61460,13 +61883,13 @@
       "canonicalId": "src/components/game/terrain.tsx#authored-field-rocks",
       "family": "renderer-name",
       "catalogSources": [
-        "src/components/game/terrain.tsx:952"
+        "src/components/game/terrain.tsx:956"
       ],
       "sourceNames": [
         "Terrain"
       ],
       "rendererLocations": [
-        "src/components/game/terrain.tsx:952"
+        "src/components/game/terrain.tsx:956"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -61518,13 +61941,13 @@
       "canonicalId": "src/components/game/terrain.tsx#far-horizon-trees",
       "family": "renderer-name",
       "catalogSources": [
-        "src/components/game/terrain.tsx:1147"
+        "src/components/game/terrain.tsx:1151"
       ],
       "sourceNames": [
         "Horizon"
       ],
       "rendererLocations": [
-        "src/components/game/terrain.tsx:1147"
+        "src/components/game/terrain.tsx:1151"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -61576,13 +61999,13 @@
       "canonicalId": "src/components/game/terrain.tsx#lanternwood-soft-canopies",
       "family": "renderer-name",
       "catalogSources": [
-        "src/components/game/terrain.tsx:909"
+        "src/components/game/terrain.tsx:913"
       ],
       "sourceNames": [
         "Terrain"
       ],
       "rendererLocations": [
-        "src/components/game/terrain.tsx:909"
+        "src/components/game/terrain.tsx:913"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -61634,13 +62057,13 @@
       "canonicalId": "src/components/game/terrain.tsx#reedwake-deck-pick",
       "family": "renderer-name",
       "catalogSources": [
-        "src/components/game/terrain.tsx:874"
+        "src/components/game/terrain.tsx:878"
       ],
       "sourceNames": [
         "Terrain"
       ],
       "rendererLocations": [
-        "src/components/game/terrain.tsx:874"
+        "src/components/game/terrain.tsx:878"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -62867,13 +63290,13 @@
       "canonicalId": "src/components/game/building-meshes.tsx#BlockLayer",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/building-meshes.tsx:59"
+        "src/components/game/building-meshes.tsx:60"
       ],
       "sourceNames": [
         "BlockLayer"
       ],
       "rendererLocations": [
-        "src/components/game/building-meshes.tsx:59"
+        "src/components/game/building-meshes.tsx:60"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -62993,13 +63416,13 @@
       "canonicalId": "src/components/game/building-meshes.tsx#BuildingGroundingAndLightPool",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/building-meshes.tsx:132"
+        "src/components/game/building-meshes.tsx:133"
       ],
       "sourceNames": [
         "BuildingGroundingAndLightPool"
       ],
       "rendererLocations": [
-        "src/components/game/building-meshes.tsx:132"
+        "src/components/game/building-meshes.tsx:133"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -63071,19 +63494,20 @@
       "canonicalId": "src/components/game/building-meshes.tsx#Buildings",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/building-meshes.tsx:378"
+        "src/components/game/building-meshes.tsx:379"
       ],
       "sourceNames": [
         "Buildings"
       ],
       "rendererLocations": [
-        "src/components/game/building-meshes.tsx:378"
+        "src/components/game/building-meshes.tsx:379"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
         "src/components/game/building-meshes.tsx"
       ],
       "jsxTags": [
+        "CourtDaylightFill",
         "OneBuilding",
         "PlaceGhost",
         "group",
@@ -63182,13 +63606,13 @@
       "canonicalId": "src/components/game/building-meshes.tsx#GhostAt",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/building-meshes.tsx:462"
+        "src/components/game/building-meshes.tsx:464"
       ],
       "sourceNames": [
         "GhostAt"
       ],
       "rendererLocations": [
-        "src/components/game/building-meshes.tsx:462"
+        "src/components/game/building-meshes.tsx:464"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -63274,13 +63698,13 @@
       "canonicalId": "src/components/game/building-meshes.tsx#OneBuilding",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/building-meshes.tsx:195"
+        "src/components/game/building-meshes.tsx:196"
       ],
       "sourceNames": [
         "OneBuilding"
       ],
       "rendererLocations": [
-        "src/components/game/building-meshes.tsx:195"
+        "src/components/game/building-meshes.tsx:196"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -63522,13 +63946,13 @@
       "canonicalId": "src/components/game/building-meshes.tsx#PlaceGhost",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/building-meshes.tsx:455"
+        "src/components/game/building-meshes.tsx:457"
       ],
       "sourceNames": [
         "PlaceGhost"
       ],
       "rendererLocations": [
-        "src/components/game/building-meshes.tsx:455"
+        "src/components/game/building-meshes.tsx:457"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -63590,13 +64014,13 @@
       "canonicalId": "src/components/game/building-meshes.tsx#PreviewLayer",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/building-meshes.tsx:431"
+        "src/components/game/building-meshes.tsx:433"
       ],
       "sourceNames": [
         "PreviewLayer"
       ],
       "rendererLocations": [
-        "src/components/game/building-meshes.tsx:431"
+        "src/components/game/building-meshes.tsx:433"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -66030,6 +66454,74 @@
       "status": "inventoried",
       "evidence": [
         "src/components/game/combat-juice-fx.tsx:48"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
+      "id": "renderer:src/components/game/court-daylight-fill.tsx#CourtDaylightFill",
+      "canonicalId": "src/components/game/court-daylight-fill.tsx#CourtDaylightFill",
+      "family": "renderer",
+      "catalogSources": [
+        "src/components/game/court-daylight-fill.tsx:9"
+      ],
+      "sourceNames": [
+        "CourtDaylightFill"
+      ],
+      "rendererLocations": [
+        "src/components/game/court-daylight-fill.tsx:9"
+      ],
+      "rendererMapping": "direct AST declaration/name",
+      "surfaces": [
+        "src/components/game/court-daylight-fill.tsx"
+      ],
+      "jsxTags": [
+        "pointLight"
+      ],
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/court-daylight-fill.tsx:9"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:light.current",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/court-daylight-fill.tsx:9"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "present",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/court-daylight-fill.tsx:9"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/components/game/court-daylight-fill.tsx:9"
       ],
       "batchOwner": "phase-0-inventory; future-authoring-unassigned",
       "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
@@ -79253,13 +79745,13 @@
       "canonicalId": "src/components/game/terrain.tsx#COL_FAR",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/terrain.tsx:983"
+        "src/components/game/terrain.tsx:987"
       ],
       "sourceNames": [
         "COL_FAR"
       ],
       "rendererLocations": [
-        "src/components/game/terrain.tsx:983"
+        "src/components/game/terrain.tsx:987"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -80447,13 +80939,13 @@
       "canonicalId": "src/components/game/terrain.tsx#Horizon",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/terrain.tsx:991"
+        "src/components/game/terrain.tsx:995"
       ],
       "sourceNames": [
         "Horizon"
       ],
       "rendererLocations": [
-        "src/components/game/terrain.tsx:991"
+        "src/components/game/terrain.tsx:995"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -80632,13 +81124,13 @@
       "canonicalId": "src/components/game/terrain.tsx#LW_GROUND",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/terrain.tsx:56"
+        "src/components/game/terrain.tsx:57"
       ],
       "sourceNames": [
         "LW_GROUND"
       ],
       "rendererLocations": [
-        "src/components/game/terrain.tsx:56"
+        "src/components/game/terrain.tsx:57"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -80690,13 +81182,13 @@
       "canonicalId": "src/components/game/terrain.tsx#LW_LEAF",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/terrain.tsx:55"
+        "src/components/game/terrain.tsx:56"
       ],
       "sourceNames": [
         "LW_LEAF"
       ],
       "rendererLocations": [
-        "src/components/game/terrain.tsx:55"
+        "src/components/game/terrain.tsx:56"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -284442,7 +284934,7 @@
         "Block"
       ],
       "rendererLocations": [
-        "src/components/game/building-meshes.tsx:27",
+        "src/components/game/building-meshes.tsx:28",
         "src/components/game/placeable-meshes.tsx:20"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -284494,7 +284986,7 @@
         "Block"
       ],
       "rendererLocations": [
-        "src/components/game/building-meshes.tsx:27",
+        "src/components/game/building-meshes.tsx:28",
         "src/components/game/placeable-meshes.tsx:20"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -284546,7 +285038,7 @@
         "Block"
       ],
       "rendererLocations": [
-        "src/components/game/building-meshes.tsx:27",
+        "src/components/game/building-meshes.tsx:28",
         "src/components/game/placeable-meshes.tsx:20"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -284598,7 +285090,7 @@
         "Block"
       ],
       "rendererLocations": [
-        "src/components/game/building-meshes.tsx:27",
+        "src/components/game/building-meshes.tsx:28",
         "src/components/game/placeable-meshes.tsx:20"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -284650,7 +285142,7 @@
         "Block"
       ],
       "rendererLocations": [
-        "src/components/game/building-meshes.tsx:27",
+        "src/components/game/building-meshes.tsx:28",
         "src/components/game/placeable-meshes.tsx:20"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -284702,7 +285194,7 @@
         "Block"
       ],
       "rendererLocations": [
-        "src/components/game/building-meshes.tsx:27",
+        "src/components/game/building-meshes.tsx:28",
         "src/components/game/placeable-meshes.tsx:20"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -284754,7 +285246,7 @@
         "Block"
       ],
       "rendererLocations": [
-        "src/components/game/building-meshes.tsx:27",
+        "src/components/game/building-meshes.tsx:28",
         "src/components/game/placeable-meshes.tsx:20"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -284806,7 +285298,7 @@
         "Block"
       ],
       "rendererLocations": [
-        "src/components/game/building-meshes.tsx:27",
+        "src/components/game/building-meshes.tsx:28",
         "src/components/game/placeable-meshes.tsx:20"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -284858,7 +285350,7 @@
         "Block"
       ],
       "rendererLocations": [
-        "src/components/game/building-meshes.tsx:27",
+        "src/components/game/building-meshes.tsx:28",
         "src/components/game/placeable-meshes.tsx:20"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -284910,7 +285402,7 @@
         "Block"
       ],
       "rendererLocations": [
-        "src/components/game/building-meshes.tsx:27",
+        "src/components/game/building-meshes.tsx:28",
         "src/components/game/placeable-meshes.tsx:20"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -284962,7 +285454,7 @@
         "Block"
       ],
       "rendererLocations": [
-        "src/components/game/building-meshes.tsx:27",
+        "src/components/game/building-meshes.tsx:28",
         "src/components/game/placeable-meshes.tsx:20"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",

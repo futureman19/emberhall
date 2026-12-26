@@ -1,0 +1,213 @@
+{
+  "fixtureHashEqual": true,
+  "viewports": [
+    {
+      "device": "desktop",
+      "stateMatch": {
+        "hour": true,
+        "weather": true,
+        "player": true,
+        "panel": true,
+        "horizontalOverflow": true
+      },
+      "cameraMaxDelta": 0,
+      "baseline": {
+        "drawCalls": 1398,
+        "triangles": 1575319,
+        "farTreeCount": 2155,
+        "medianMs": 16.69999999999709,
+        "p95Ms": 66.60000000000582,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "consoleErrors": 2,
+        "renderErrors": 0,
+        "pageErrors": 0,
+        "assetReadiness": {
+          "stable": true,
+          "stableSamples": 5,
+          "snapshot": {
+            "farTreeCount": 2155,
+            "figureMounted": "adventurer",
+            "adventurerMounted": true,
+            "figureHeights": {
+              "player": 1.794,
+              "folkMin": 1.465,
+              "folkMax": 2.024
+            }
+          },
+          "farTreeRange": [
+            2155,
+            2155
+          ],
+          "figureHeightRanges": {
+            "player": [
+              1.79,
+              1.805
+            ],
+            "folkMin": [
+              1.465,
+              1.617
+            ],
+            "folkMax": [
+              2.019,
+              2.032
+            ]
+          }
+        }
+      },
+      "candidate": {
+        "drawCalls": 1438,
+        "triangles": 1571089,
+        "farTreeCount": 2159,
+        "medianMs": 16.700000000000728,
+        "p95Ms": 50,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "consoleErrors": 2,
+        "renderErrors": 0,
+        "pageErrors": 0,
+        "assetReadiness": {
+          "stable": true,
+          "stableSamples": 5,
+          "snapshot": {
+            "farTreeCount": 2159,
+            "figureMounted": "adventurer",
+            "adventurerMounted": true,
+            "figureHeights": {
+              "player": 1.797,
+              "folkMin": 1.469,
+              "folkMax": 2.032
+            }
+          },
+          "farTreeRange": [
+            2159,
+            2159
+          ],
+          "figureHeightRanges": {
+            "player": [
+              1.796,
+              1.814
+            ],
+            "folkMin": [
+              1.469,
+              1.602
+            ],
+            "folkMax": [
+              2.017,
+              2.033
+            ]
+          }
+        }
+      },
+      "delta": {
+        "drawCalls": 40,
+        "triangles": -4230,
+        "farTreeCount": 4,
+        "medianMs": 3.637978807091713e-12,
+        "p95Ms": -16.60000000000582
+      }
+    },
+    {
+      "device": "mobile",
+      "stateMatch": {
+        "hour": true,
+        "weather": true,
+        "player": true,
+        "panel": true,
+        "horizontalOverflow": true
+      },
+      "cameraMaxDelta": 0,
+      "baseline": {
+        "drawCalls": 598,
+        "triangles": 753918,
+        "farTreeCount": 1837,
+        "medianMs": 16.700000000000728,
+        "p95Ms": 33.30000000000291,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "consoleErrors": 2,
+        "renderErrors": 0,
+        "pageErrors": 0,
+        "assetReadiness": {
+          "stable": true,
+          "stableSamples": 5,
+          "snapshot": {
+            "farTreeCount": 1837,
+            "figureMounted": "adventurer",
+            "adventurerMounted": true,
+            "figureHeights": {
+              "player": 1.807,
+              "folkMin": 1.588,
+              "folkMax": 2.017
+            }
+          },
+          "farTreeRange": [
+            1837,
+            1837
+          ],
+          "figureHeightRanges": {
+            "player": [
+              1.794,
+              1.812
+            ],
+            "folkMin": [
+              1.472,
+              1.612
+            ],
+            "folkMax": [
+              2.017,
+              2.033
+            ]
+          }
+        }
+      },
+      "candidate": {
+        "drawCalls": 612,
+        "triangles": 746671,
+        "farTreeCount": 1824,
+        "medianMs": 16.700000000000728,
+        "p95Ms": 33.20000000000073,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 (0x00002882) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "consoleErrors": 2,
+        "renderErrors": 0,
+        "pageErrors": 0,
+        "assetReadiness": {
+          "stable": true,
+          "stableSamples": 5,
+          "snapshot": {
+            "farTreeCount": 1824,
+            "figureMounted": "adventurer",
+            "adventurerMounted": true,
+            "figureHeights": {
+              "player": 1.797,
+              "folkMin": 1.441,
+              "folkMax": 2.032
+            }
+          },
+          "farTreeRange": [
+            1824,
+            1824
+          ],
+          "figureHeightRanges": {
+            "player": [
+              1.794,
+              1.81
+            ],
+            "folkMin": [
+              1.441,
+              1.611
+            ],
+            "folkMax": [
+              2.02,
+              2.032
+            ]
+          }
+        }
+      },
+      "delta": {
+        "drawCalls": 14,
+        "triangles": -7247,
+        "farTreeCount": -13,
+        "medianMs": 0.0,
+        "p95Ms": -0.10000000000218279
+      }
+    }
+  ]
+}
