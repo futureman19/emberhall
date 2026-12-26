@@ -4,7 +4,7 @@ import test from "node:test";
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { COURT } from "../../game/atlas.ts";
-import { gardenTreeTransform, usesBlenderHall } from "./lanternwood-kit.ts";
+import { gardenTreeTransform, selectHallExterior, usesBlenderHall } from "./lanternwood-kit.ts";
 
 const root = new URL("../../../", import.meta.url);
 const source = (file: string) => readFileSync(new URL(file, root), "utf8");
@@ -68,6 +68,27 @@ test("kit placement is deterministic and existing hall routing is worldwide", ()
     assert.deepEqual(value, gardenTreeTransform(i, i + 2));
     assert.ok(value.scale >= .68 && value.scale <= .84);
   }
+});
+
+test("hall exterior selection returns authored art only for an outside hall", () => {
+  const authored = new THREE.Group();
+  assert.equal(selectHallExterior("hall", false, authored), authored);
+  assert.equal(selectHallExterior("hall", true, authored), null);
+  assert.equal(selectHallExterior("hall", false, null), null);
+  assert.equal(selectHallExterior("keep", false, authored), null);
+  assert.equal(selectHallExterior("bank", false, authored), null);
+});
+
+test("authored hall exterior replaces KayKit only when loaded outside and preserves interior proxies", () => {
+  const building = source("src/components/game/building-meshes.tsx");
+  assert.match(building, /const hallExterior = selectHallExterior\(b\.kind, inside, authored\)/);
+  assert.match(building, /\{!hallExterior && <KayKitBuilding kind=\{b\.kind\} x=\{b\.tx\} y=\{y0\} z=\{b\.ty\} inside=\{inside\} \/>\}/);
+  assert.match(building, /\{hallExterior && <primitive name="blender-hall-exterior" object=\{authored\} position=\{\[b\.tx, y0, b\.ty\]\} dispose=\{null\} \/>\}/);
+  assert.match(building, /name=\{`blender-interior-\$\{b\.kind\}`\}/);
+  assert.match(building, /items=\{layers\.furnitureProxies\[k\]\} pickOnly/);
+  assert.match(building, /items=\{layers\.solid\[k\]\}[\s\S]*?pickOnly=\{hasKayKitBuilding\(b\.kind\) && !inside\}/);
+  assert.match(building, /items=\{layers\.cut\[k\]\}[\s\S]*?pickOnly=\{exterior\}/);
+  assert.match(building, /onPointerDown=\{\(e\) => \{/);
 });
 
 test("original building pick layers and inside presentation remain; kit never raycasts or mutates world", () => {

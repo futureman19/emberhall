@@ -39,6 +39,9 @@ export function useArtistKit(name: KitName | null): THREE.Group | null {
 export function usesBlenderHall(kind: string, x: number, z: number): boolean {
   return kind === "hall" && Number.isFinite(x) && Number.isFinite(z);
 }
+export function selectHallExterior(kind: string, inside: boolean, authored: THREE.Group | null): THREE.Group | null {
+  return kind === "hall" && !inside ? authored : null;
+}
 /** Small non-resource garden trees; deterministic, no gameplay RNG consumed. */
 export function gardenTreeTransform(x: number, z: number) {
   return { yaw: artNoise(x, z, 701) * Math.PI * 2, scale: .68 + artNoise(x, z, 702) * .16 };

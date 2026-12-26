@@ -47097,13 +47097,13 @@
       "canonicalId": "src/components/game/lanternwood-kit.ts#gardenTreeTransform",
       "family": "renderer-helper",
       "catalogSources": [
-        "src/components/game/lanternwood-kit.ts:43"
+        "src/components/game/lanternwood-kit.ts:46"
       ],
       "sourceNames": [
         "gardenTreeTransform"
       ],
       "rendererLocations": [
-        "src/components/game/lanternwood-kit.ts:43"
+        "src/components/game/lanternwood-kit.ts:46"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -47146,6 +47146,72 @@
       "status": "inventoried",
       "evidence": [
         "src/components/game/lanternwood-kit.ts:41"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
+      "id": "renderer-helper:src/components/game/lanternwood-kit.ts#selectHallExterior",
+      "canonicalId": "src/components/game/lanternwood-kit.ts#selectHallExterior",
+      "family": "renderer-helper",
+      "catalogSources": [
+        "src/components/game/lanternwood-kit.ts:42"
+      ],
+      "sourceNames": [
+        "selectHallExterior"
+      ],
+      "rendererLocations": [
+        "src/components/game/lanternwood-kit.ts:42"
+      ],
+      "rendererMapping": "direct AST declaration/name",
+      "surfaces": [
+        "src/components/game/lanternwood-kit.ts"
+      ],
+      "jsxTags": [],
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/lanternwood-kit.ts:42"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "predicate:kind === \"hall\" && !inside",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/lanternwood-kit.ts:42"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "present",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/lanternwood-kit.ts:42"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/components/game/lanternwood-kit.ts:42"
       ],
       "batchOwner": "phase-0-inventory; future-authoring-unassigned",
       "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
@@ -59443,6 +59509,64 @@
       "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
     },
     {
+      "id": "renderer-name:src/components/game/building-meshes.tsx#blender-hall-exterior",
+      "canonicalId": "src/components/game/building-meshes.tsx#blender-hall-exterior",
+      "family": "renderer-name",
+      "catalogSources": [
+        "src/components/game/building-meshes.tsx:339"
+      ],
+      "sourceNames": [
+        "OneBuilding"
+      ],
+      "rendererLocations": [
+        "src/components/game/building-meshes.tsx:339"
+      ],
+      "rendererMapping": "direct AST declaration/name",
+      "surfaces": [
+        "src/components/game/building-meshes.tsx"
+      ],
+      "jsxTags": null,
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/building-meshes.tsx:339"
+          ],
+          "applicability": "source contract; runtime unverified"
+        },
+        {
+          "id": "present",
+          "status": "inventoried",
+          "evidence": [
+            "src/components/game/building-meshes.tsx:339"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/components/game/building-meshes.tsx:339"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
       "id": "renderer-name:src/components/game/campfire-meshes.tsx#campfire-contact-shadow",
       "canonicalId": "src/components/game/campfire-meshes.tsx#campfire-contact-shadow",
       "family": "renderer-name",
@@ -63494,13 +63618,13 @@
       "canonicalId": "src/components/game/building-meshes.tsx#Buildings",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/building-meshes.tsx:379"
+        "src/components/game/building-meshes.tsx:381"
       ],
       "sourceNames": [
         "Buildings"
       ],
       "rendererLocations": [
-        "src/components/game/building-meshes.tsx:379"
+        "src/components/game/building-meshes.tsx:381"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -63606,13 +63730,13 @@
       "canonicalId": "src/components/game/building-meshes.tsx#GhostAt",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/building-meshes.tsx:464"
+        "src/components/game/building-meshes.tsx:466"
       ],
       "sourceNames": [
         "GhostAt"
       ],
       "rendererLocations": [
-        "src/components/game/building-meshes.tsx:464"
+        "src/components/game/building-meshes.tsx:466"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -63946,13 +64070,13 @@
       "canonicalId": "src/components/game/building-meshes.tsx#PlaceGhost",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/building-meshes.tsx:457"
+        "src/components/game/building-meshes.tsx:459"
       ],
       "sourceNames": [
         "PlaceGhost"
       ],
       "rendererLocations": [
-        "src/components/game/building-meshes.tsx:457"
+        "src/components/game/building-meshes.tsx:459"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -64014,13 +64138,13 @@
       "canonicalId": "src/components/game/building-meshes.tsx#PreviewLayer",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/building-meshes.tsx:433"
+        "src/components/game/building-meshes.tsx:435"
       ],
       "sourceNames": [
         "PreviewLayer"
       ],
       "rendererLocations": [
-        "src/components/game/building-meshes.tsx:433"
+        "src/components/game/building-meshes.tsx:435"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [

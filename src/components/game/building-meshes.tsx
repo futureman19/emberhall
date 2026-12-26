@@ -19,7 +19,7 @@ import type { Building, BuildingKind } from "@/game/types";
 import { LANTERNWOOD_BLOCKS, lanternwoodInfluence } from "./lanternwood-art";
 import { CourtDaylightFill } from "./court-daylight-fill.tsx";
 import { KayKitBuilding, hasKayKitBuilding } from "./kaykit-building";
-import { useArtistKit, usesBlenderHall } from "./lanternwood-kit";
+import { selectHallExterior, useArtistKit, usesBlenderHall } from "./lanternwood-kit";
 import { settlementKitName, retainSettlementInteriorVoxel } from "./settlement-kit";
 import { hospitalityKitName, retainHospitalityInteriorVoxel } from "./hospitality-kit";
 import { commonsKitName, retainCommonsInteriorVoxel, keepCommonsExteriorOnEntry } from "./commons-kit";
@@ -197,6 +197,7 @@ function OneBuilding({ b, inside }: { b: Building; inside: boolean }) {
   const settlement = settlementKitName(b.kind, b.tx, b.ty) ?? hospitalityKitName(b.kind, b.tx, b.ty) ?? commonsKitName(b.kind, b.tx, b.ty) ?? signageKitName(b.kind, b.tx, b.ty) ?? architectureKitName(b.kind, b.tx, b.ty);
   const kitName = usesBlenderHall(b.kind, b.tx, b.ty) ? "hall" : settlement;
   const authored = useArtistKit(kitName);
+  const hallExterior = selectHallExterior(b.kind, inside, authored);
   const interiorName = interiorKitName(b.kind, b.tx, b.ty);
   const furnishings = useArtistKit(interiorName);
   const exterior = Boolean(authored && !inside) || Boolean(authored && keepCommonsExteriorOnEntry(kitName));
@@ -334,7 +335,8 @@ function OneBuilding({ b, inside }: { b: Building; inside: boolean }) {
         liftAt(Math.round(e.point.x), Math.round(e.point.z));
       }}
     >
-      <KayKitBuilding kind={b.kind} x={b.tx} y={y0} z={b.ty} inside={inside} />
+      {!hallExterior && <KayKitBuilding kind={b.kind} x={b.tx} y={y0} z={b.ty} inside={inside} />}
+      {authored && <>{hallExterior && <primitive name="blender-hall-exterior" object={authored} position={[b.tx, y0, b.ty]} dispose={null} />}</>}
       <BuildingGroundingAndLightPool b={b} y0={y0} />
       {furnishings && <primitive name={`blender-interior-${b.kind}`} object={furnishings} position={[b.tx, y0, b.ty]} dispose={null} />}
       {furnishings && KINDS.map(k => (
