@@ -2,8 +2,10 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
 import { groundClump, LANTERNWOOD_GROUND_GLSL } from "./lanternwood-ground.ts";
-import { COURT, PLACES } from "../../game/atlas.ts";
+import { COURT, EMBERHALL_BANK, GATE, PLACES } from "../../game/atlas.ts";
+import { EMBERHALL_POND } from "../../game/emberhall-pond.ts";
 import { LANTERNWOOD, LANTERNWOOD_BLOCKS, artNoise, buildingDressing, fireflyPosition, gardenDressing, gardenSites, lanternwoodGround, lanternwoodInfluence, noArtRaycast } from "./lanternwood-art.ts";
+import { courtTreeSightline, shouldGhostTree, type TreeGhostInput } from "./tree-readability.ts";
 
 test("ground dressing stays sparse, low, deterministic and excludes distant towns", () => {
   let clumps = 0;
@@ -108,4 +110,112 @@ test("decorations cannot be raycast targets and renderers keep gameplay seams un
   assert.ok(terrain.includes('woodId === "ghostwood" && !w.player.ghost'));
   assert.ok(terrain.includes("local > 0 && !under && softCanopy.current"));
   assert.ok(terrain.includes("raycast={noArtRaycast}"));
+});
+
+function tree(overrides: Partial<TreeGhostInput> = {}): TreeGhostInput {
+  return {
+    tx: 100,
+    ty: 100,
+    px: 100,
+    pz: 100,
+    grow: 1,
+    jungle: false,
+    localInfluence: 0,
+    insideSightline: false,
+    ...overrides,
+  };
+}
+
+test("preserves the exact legacy under-canopy grow, jungle and strict-distance behavior", () => {
+  const cases: ReadonlyArray<readonly [TreeGhostInput, boolean]> = [
+    [tree({ tx: 101.44 }), true],
+    [tree({ tx: 101.45 }), false],
+    [tree({ tx: 100.72, grow: 0.5 }), true],
+    [tree({ tx: 100.73, grow: 0.5 }), false],
+    [tree({ tx: 101.81, jungle: true }), true],
+    [tree({ tx: 101.82, jungle: true }), false],
+    [tree({ tx: 101.66, grow: 2 }), true],
+    [tree({ tx: 101.67, grow: 2 }), false],
+  ];
+  for (const [input, expected] of cases) assert.equal(shouldGhostTree(input), expected);
+});
+
+test("ghosts a distant local tree when its render-only sightline is active", () => {
+  assert.equal(shouldGhostTree(tree({ px: 0, pz: 0, localInfluence: 1, insideSightline: true })), true);
+});
+
+test("court approach opens only its bounded fixture tree sightline", () => {
+  // Real blocking-tree coordinates observed in disposable world seed 766365557.
+  for (const [tx, ty] of [[258, 301], [259, 301], [260, 299], [258, 304]]) {
+    assert.equal(courtTreeSightline(tx, ty), true, `${tx},${ty}`);
+  }
+  assert.equal(courtTreeSightline(COURT.tx - 15, COURT.ty - 22), false);
+});
+
+test("gate and southern approach include the real blocking trees without a vale-wide fade", () => {
+  for (const [tx, ty] of [[253, 312], [251, 311], [259, 307], [261, 313]]) {
+    assert.equal(courtTreeSightline(tx, ty), true, `${tx},${ty}`);
+  }
+  assert.equal(courtTreeSightline(GATE.tx + 7, GATE.ty), false);
+});
+
+test("pond approach opens the two observed blockers but not the surrounding woods", () => {
+  for (const [tx, ty] of [[245, 298], [243, 305]]) {
+    assert.equal(courtTreeSightline(tx, ty), true, `${tx},${ty}`);
+  }
+  assert.equal(courtTreeSightline(EMBERHALL_POND.x - 8, EMBERHALL_POND.z - 10), false);
+});
+
+test("east bank route opens its observed blockers within a five-and-a-half-tile bound", () => {
+  for (const [tx, ty] of [[266, 297], [260, 299]]) {
+    assert.equal(courtTreeSightline(tx, ty), true, `${tx},${ty}`);
+  }
+  assert.equal(courtTreeSightline(EMBERHALL_BANK.tx + 7, EMBERHALL_BANK.ty), false);
+});
+
+test("composed ghosting keeps nonlocal trees solid and requires local lanternwood influence", () => {
+  const at = (tx: number, ty: number, localInfluence = 1) => tree({
+    tx,
+    ty,
+    px: 0,
+    pz: 0,
+    localInfluence,
+    insideSightline: courtTreeSightline(tx, ty),
+  });
+  assert.equal(shouldGhostTree(at(258, 301)), true);
+  for (const [tx, ty] of [[241, 270], [280, 316], [100, 100]]) {
+    assert.equal(shouldGhostTree(at(tx, ty)), false, `${tx},${ty}`);
+  }
+  assert.equal(shouldGhostTree(at(258, 301, 0)), false);
+  assert.equal(shouldGhostTree({ ...at(258, 301), insideSightline: false }), false);
+});
+
+test("invalid, nonpositive and nonfinite inputs fail closed", () => {
+  const sightline = { px: 0, pz: 0, localInfluence: 1, insideSightline: true } as const;
+  for (const input of [
+    tree({ grow: Infinity }),
+    tree({ ...sightline, grow: 0 }),
+    tree({ ...sightline, grow: -1 }),
+    tree({ ...sightline, tx: NaN }),
+    tree({ ...sightline, ty: Infinity }),
+    tree({ ...sightline, px: NaN }),
+    tree({ ...sightline, pz: Infinity }),
+    tree({ ...sightline, grow: NaN }),
+    tree({ ...sightline, localInfluence: Infinity }),
+  ]) {
+    assert.equal(shouldGhostTree(input), false);
+  }
+  for (const [tx, ty] of [[NaN, 0], [0, NaN], [Infinity, 0], [0, -Infinity]]) {
+    assert.equal(courtTreeSightline(tx, ty), false);
+  }
+});
+
+test("terrain delegates only the existing under decision to the pure helper", () => {
+  const source = readFileSync(new URL("./terrain.tsx", import.meta.url), "utf8");
+  assert.match(source, /const under = shouldGhostTree\(\{/);
+  assert.match(source, /jungle: climate === "jungle"/);
+  assert.match(source, /localInfluence: lanternwoodInfluence\(tx, ty\)/);
+  assert.match(source, /insideSightline: courtTreeSightline\(tx, ty\)/);
+  assert.doesNotMatch(source, /const UNDER =/);
+  assert.equal(source.match(/shouldGhostTree\(/g)?.length, 1);
 });

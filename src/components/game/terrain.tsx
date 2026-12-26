@@ -52,6 +52,7 @@ import { createTimberBatches, resetTimberBatches, claimTimberSlot, finishTimberB
 import { RESOURCE_CATALOG } from "@/game/resources/catalog";
 import { LANTERNWOOD_GROUND_GLSL } from "./lanternwood-ground";
 import { LW_COLOR, lanternwoodGround, lanternwoodInfluence, noArtRaycast } from "./lanternwood-art";
+import { courtTreeSightline, shouldGhostTree } from "./tree-readability.ts";
 const LW_LEAF = new THREE.Color(LW_COLOR.leaf);
 const LW_GROUND = new THREE.Color();
 
@@ -109,7 +110,6 @@ const STEP = TERRAIN_STREAM_WINDOW / SEGS;
 const TRUNK_H = TREE_WORLD_SILHOUETTE.trunkHeight;
 const CANOPY_H = TREE_WORLD_SILHOUETTE.canopyHeight;
 const CANOPY_R = TREE_WORLD_SILHOUETTE.canopyRadius;
-const UNDER = 1.45;
 const dummy = new THREE.Object3D();
 const pal = new THREE.Color();
 const COL_CANOPY = new THREE.Color("#3d4e2c");
@@ -577,8 +577,12 @@ export function Terrain() {
           const crownRadius = grow * climateShape.crownRadius * treeShape.crownRadius * nearFade;
           const crownScaleY = grow * climateShape.height * treeShape.crownHeight * nearFade;
           const trunkH = TRUNK_H * trunkScaleY;
-          const under =
-            Math.hypot(tx - px, ty - pz) < UNDER * (climate === "jungle" ? 1.25 : 1) * Math.min(1.15, grow);
+          const under = shouldGhostTree({
+            tx, ty, px, pz, grow,
+            jungle: climate === "jungle",
+            localInfluence: lanternwoodInfluence(tx, ty),
+            insideSightline: courtTreeSightline(tx, ty),
+          });
           const marked = w.player.intent.kind === "chop" && w.player.intent.tx === tx && w.player.intent.ty === ty;
           const strike = marked && !you?.path.length;
           const wobble = strike ? Math.sin(w.player.workT * 28) * 0.1 : 0;
