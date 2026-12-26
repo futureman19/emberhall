@@ -5,8 +5,10 @@ import path from "node:path";
 import { chromium } from "playwright";
 import { PerspectiveCamera, Vector3 } from "three";
 
-const [baseUrl, outputDir] = process.argv.slice(2);
-assert(baseUrl && outputDir, "usage: node scripts/neon-art-hosted-smoke.mjs <isolated-preview-url> <new-output-dir>");
+const [baseUrl, outputDir, target = "preview"] = process.argv.slice(2);
+assert(baseUrl && outputDir, "usage: node scripts/neon-art-hosted-smoke.mjs <deployment-url> <new-output-dir> [preview|production]");
+assert(target === "preview" || target === "production", "target must be preview or production");
+if (target === "production") assert(process.env.EMBERHALL_PRODUCTION_SMOKE === "1", "production smoke requires EMBERHALL_PRODUCTION_SMOKE=1");
 const url = new URL(baseUrl);
 assert(url.protocol === "https:" && url.hostname.endsWith(".vercel.app"), "hosted smoke requires an HTTPS Vercel preview");
 assert(url.hostname.startsWith("emberhall-vale-"), "refuse non-Emberhall or production-alias hosts");
@@ -15,7 +17,8 @@ assert(!fs.existsSync(outputDir), `preserve prior evidence: ${outputDir} already
 fs.mkdirSync(outputDir, { recursive: true });
 const saveText = fs.readFileSync("public/art/phase1-review-save.json", "utf8");
 const result = {
-  scope: "Built isolated Vercel preview; unchanged disposable review save; native mouse/touch walk to (257,300), then bounded production ticks. Repositioned player is fixture setup. Emulated phone viewport on desktop GPU, not physical-device performance evidence.",
+  scope: `${target === "production" ? "Exact production deployment" : "Built isolated Vercel preview"}; unchanged disposable review save; native mouse/touch walk to (257,300), then bounded production ticks. Repositioned player is fixture setup. Emulated phone viewport on desktop GPU, not physical-device performance evidence.`,
+  target,
   origin: url.origin,
   checks: [],
   consoleErrors: [],

@@ -1,0 +1,144 @@
+{
+  "scope": "Exact production deployment; unchanged disposable review save; native mouse/touch walk to (257,300), then bounded production ticks. Repositioned player is fixture setup. Emulated phone viewport on desktop GPU, not physical-device performance evidence.",
+  "target": "production",
+  "origin": "https://emberhall-vale-2qdlg6e76-andrews-projects-ffe8a9fd.vercel.app",
+  "checks": [
+    {
+      "name": "desktop-hosted-native-walk",
+      "ok": true,
+      "projection": {
+        "target": [
+          257,
+          300
+        ],
+        "worldY": 0.43000000000000005,
+        "point": {
+          "x": 704.4574192773779,
+          "y": 527.2434143341511
+        }
+      },
+      "immediate": {
+        "x": 256,
+        "z": 298,
+        "path": [
+          {
+            "tx": 257,
+            "ty": 300
+          }
+        ],
+        "intent": {
+          "kind": "walk",
+          "tx": 257,
+          "ty": 300,
+          "targetId": null,
+          "spell": null
+        }
+      },
+      "after": {
+        "ticks": 18,
+        "x": 257,
+        "z": 300,
+        "path": [],
+        "intent": {
+          "kind": "walk",
+          "tx": 257,
+          "ty": 300,
+          "targetId": null,
+          "spell": null
+        },
+        "graphics": {
+          "shadows": true,
+          "drawCalls": 699,
+          "triangles": 1069412,
+          "antialias": true,
+          "farTreeCount": 2157,
+          "farTreeStock": 2200,
+          "farTreeCandidates": 2200,
+          "farTreeLimit": 2200,
+          "figureMounted": "none",
+          "adventurerMounted": false,
+          "figureHeights": {
+            "player": null,
+            "folkMin": null,
+            "folkMax": null
+          }
+        },
+        "horizontalOverflow": false
+      }
+    },
+    {
+      "name": "mobile-hosted-native-walk",
+      "ok": true,
+      "projection": {
+        "target": [
+          257,
+          300
+        ],
+        "worldY": 0.43000000000000005,
+        "point": {
+          "x": 181.33548111469474,
+          "y": 463.5348351021079
+        }
+      },
+      "immediate": {
+        "x": 256,
+        "z": 298,
+        "path": [
+          {
+            "tx": 257,
+            "ty": 300
+          }
+        ],
+        "intent": {
+          "kind": "walk",
+          "tx": 257,
+          "ty": 300,
+          "targetId": null,
+          "spell": null
+        }
+      },
+      "after": {
+        "ticks": 18,
+        "x": 257,
+        "z": 300,
+        "path": [],
+        "intent": {
+          "kind": "walk",
+          "tx": 257,
+          "ty": 300,
+          "targetId": null,
+          "spell": null
+        },
+        "graphics": {
+          "shadows": false,
+          "drawCalls": 668,
+          "triangles": 764656,
+          "antialias": false,
+          "farTreeCount": 1827,
+          "farTreeStock": 1870,
+          "farTreeCandidates": 2200,
+          "farTreeLimit": 1870,
+          "figureMounted": "adventurer",
+          "adventurerMounted": true,
+          "figureHeights": {
+            "player": 1.73,
+            "folkMin": 1.621,
+            "folkMax": 2.027
+          }
+        },
+        "horizontalOverflow": false
+      }
+    }
+  ],
+  "consoleErrors": [
+    "desktop: Access to fetch at 'https://auth.sigmaidentity.com/api/auth/get-session' from origin 'https://emberhall-vale-2qdlg6e76-andrews-projects-ffe8a9fd.vercel.app' has been blocked by CORS policy: The value of the 'Access-Control-Allow-Origin' header in the response must not be the wildcard '*' when the request's credentials mode is 'include'.",
+    "desktop: Failed to load resource: net::ERR_FAILED",
+    "mobile: Access to fetch at 'https://auth.sigmaidentity.com/api/auth/get-session' from origin 'https://emberhall-vale-2qdlg6e76-andrews-projects-ffe8a9fd.vercel.app' has been blocked by CORS policy: The value of the 'Access-Control-Allow-Origin' header in the response must not be the wildcard '*' when the request's credentials mode is 'include'.",
+    "mobile: Failed to load resource: net::ERR_FAILED"
+  ],
+  "renderErrors": [],
+  "pageErrors": [],
+  "failedResponses": [],
+  "failure": null,
+  "passed": true
+}

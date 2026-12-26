@@ -107,3 +107,14 @@ Evidence: `hosted-smoke/` and `hosted-capture/`.
 - Hosted two-viewport capture: PASS; mounted adventurer and nonzero folk heights stabilized, no horizontal overflow, no failed responses, page exceptions, WebGL/shader errors, or missing visual assets.
 - Existing auth/CORS console errors remain recorded. Existing phone HUD crowding/edge cropping and the subtle court-readability limits are not claimed as fixed.
 - The first hosted-smoke attempt used raw tile height instead of smoothed render height and clicked valid but wrong actions. The QA projection was corrected to the existing ground-smoothing formula; only the harness changed, and the successful run is preserved separately. This was not an application fix or a hidden retry.
+
+## Production release
+
+- Approved merge: `d590b8f4044f013513849a16832c5df9c1572e6a` on `main`.
+- Production deployment: `dpl_7VC95pGJ4cQG5ZpSJK8QrPtxbDrp`, `READY`, replacing the previous production identity after approval.
+- Exact deployment tested: https://emberhall-vale-2qdlg6e76-andrews-projects-ffe8a9fd.vercel.app
+- Public production alias: https://emberhall-vale.vercel.app
+- Evidence: `production-smoke/` and `production-capture/`.
+- Native desktop and `390×844` touch walking: PASS on the exact production deployment.
+- Two-viewport production captures: PASS with stable loaded assets and no page, shader, failed-response, or horizontal-overflow failures.
+- The production smoke uses a disposable injected review save in a fresh browser context; it does not read or modify a player's real save.
