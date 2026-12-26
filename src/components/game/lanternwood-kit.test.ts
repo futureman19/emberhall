@@ -152,8 +152,14 @@ test("neon hall remains grounded below the old towers and inside every old expor
   });
   assert.ok(bounds.min.y >= -.05 && bounds.min.y <= .10, `grounded pivot: ${bounds.min.y}`);
   assert.ok(size.x <= 5.90 && size.z <= 5.42, `old footprint envelope: ${size.toArray()}`);
-  assert.ok(bounds.min.x >= -2.73 && bounds.max.x <= 3.23, `old X bounds: ${bounds.min.x}…${bounds.max.x}`);
-  assert.ok(bounds.min.z >= -2.66 && bounds.max.z <= 2.81, `old Z bounds: ${bounds.min.z}…${bounds.max.z}`);
+  assert.ok(
+    bounds.min.x >= -2.694999933242798 - 1e-4 && bounds.max.x <= 3.194999933242798 + 1e-4,
+    `legacy parent X bounds: ${bounds.min.x}…${bounds.max.x}`,
+  );
+  assert.ok(
+    bounds.min.z >= -2.629999876022339 - 1e-4 && bounds.max.z <= 2.7799999713897705 + 1e-4,
+    `legacy parent Z bounds: ${bounds.min.z}…${bounds.max.z}`,
+  );
   assert.ok(bounds.max.y < 5.50, `new silhouette must sit below old 5.545 tower height: ${bounds.max.y}`);
   assert.ok(triangles <= 23200, `triangle ceiling: ${triangles}`);
   assert.ok(vertices <= 29067, `vertex ceiling: ${vertices}`);

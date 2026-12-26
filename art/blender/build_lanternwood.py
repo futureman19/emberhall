@@ -130,7 +130,7 @@ def roof(name,cx,cz,w,d,y,h,ridge='x'):
     return point
 
 def front_gable(roof_point):
-    cx=.25; cz=.075; roof_w=5.845; roof_d=5.392; z=2.43
+    cx=.25; cz=.075; roof_w=5.825; roof_d=5.372; z=2.43
     u=(z-cz)/(roof_d/2)
     left=cx-2.6; right=cx+2.6; bottom=2.54
     def top(x):
@@ -188,7 +188,7 @@ for side,x in [(-1,-2.35),(1,2.85)]:
     for z in [-1.2,.15,1.5]:
         side_arch('side window walnut surround',surface+side*.014,.91,z,.54,1.18,side,wood)
         side_arch('side window honey glass',surface+side*.027,1.00,z,.36,.96,side,glass)
-roof_point=roof('great hall',.25,.075,5.845,5.392,2.63,1.72,ridge='z')
+roof_point=roof('great hall',.25,.075,5.825,5.372,2.63,1.72,ridge='z')
 front_gable(roof_point)
 for x in [-1.15,1.65]: entry_hanging(x)
 for i,(z,top) in enumerate([(2.70,.06),(2.57,.12),(2.44,.18),(2.31,.24),(2.18,.30)]):
