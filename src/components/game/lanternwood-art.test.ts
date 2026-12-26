@@ -1,11 +1,13 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { groundClump, LANTERNWOOD_GROUND_GLSL } from "./lanternwood-ground.ts";
 import { COURT, EMBERHALL_BANK, GATE, PLACES } from "../../game/atlas.ts";
 import { EMBERHALL_POND } from "../../game/emberhall-pond.ts";
 import { LANTERNWOOD, LANTERNWOOD_BLOCKS, artNoise, buildingDressing, fireflyPosition, gardenDressing, gardenSites, lanternwoodGround, lanternwoodInfluence, noArtRaycast } from "./lanternwood-art.ts";
 import { courtTreeSightline, shouldGhostTree, type TreeGhostInput } from "./tree-readability.ts";
+import { COURT_DAYLIGHT_FILL_PEAK_INTENSITY, courtDaylightFillIntensity, courtDaylightRamp, type CourtDaylightFillInput } from "./court-daylight-fill.ts";
 
 test("ground dressing stays sparse, low, deterministic and excludes distant towns", () => {
   let clumps = 0;
@@ -306,4 +308,107 @@ test("terrain delegates only the existing under decision to the pure helper", ()
   assert.match(source, /insideSightline: courtTreeSightline\(tx, ty\)/);
   assert.doesNotMatch(source, /const UNDER =/);
   assert.equal(source.match(/shouldGhostTree\(/g)?.length, 1);
+});
+
+test("court daylight ramp is smooth through local morning and evening and wraps hours", () => {
+  for (const hour of [0, 6, 6.5, 19.5, 20, 24]) assert.equal(courtDaylightRamp(hour), 0, `${hour}:00 must be off`);
+  for (const hour of [8, 12, 18, 32, 36, -12]) assert.equal(courtDaylightRamp(hour), 1, `${hour}:00 must be full daylight`);
+  assert.ok(Math.abs(courtDaylightRamp(7) - 7 / 27) < 1e-12, "smoothstep morning ramp");
+  assert.ok(Math.abs(courtDaylightRamp(19) - 7 / 27) < 1e-12, "symmetric smoothstep evening ramp");
+  assert.ok(courtDaylightRamp(7) < courtDaylightRamp(7.5));
+  assert.ok(courtDaylightRamp(18.5) > courtDaylightRamp(19));
+  assert.equal(courtDaylightRamp(7 + 24), courtDaylightRamp(7));
+  assert.equal(courtDaylightRamp(19 - 48), courtDaylightRamp(19));
+});
+
+function courtFill(overrides: Partial<CourtDaylightFillInput> = {}): number {
+  return courtDaylightFillIntensity({
+    hour: 12,
+    px: COURT.tx,
+    pz: COURT.ty,
+    cloud: 0,
+    underground: false,
+    ...overrides,
+  });
+}
+
+test("court daylight fill peaks at 16 and follows the local vale feather monotonically", () => {
+  assert.equal(COURT_DAYLIGHT_FILL_PEAK_INTENSITY, 16);
+  assert.equal(courtFill(), COURT_DAYLIGHT_FILL_PEAK_INTENSITY);
+  let previous = COURT_DAYLIGHT_FILL_PEAK_INTENSITY;
+  for (let d = 0; d <= LANTERNWOOD.outer + 4; d += 0.5) {
+    const actual = courtFill({ px: COURT.tx + d });
+    const expected = COURT_DAYLIGHT_FILL_PEAK_INTENSITY * lanternwoodInfluence(COURT.tx + d, COURT.ty);
+    assert.ok(Math.abs(actual - expected) < 1e-12, `local influence at ${d}`);
+    assert.ok(actual >= 0 && actual <= previous + 1e-12, `monotonic local fill at ${d}`);
+    previous = actual;
+  }
+  assert.equal(courtFill({ px: COURT.tx + LANTERNWOOD.outer }), 0);
+  assert.equal(courtFill({ hour: 6 }), 0);
+});
+
+test("court daylight fill clamps clouds to the existing 28 percent attenuation cap", () => {
+  assert.equal(courtFill({ cloud: -1 }), COURT_DAYLIGHT_FILL_PEAK_INTENSITY);
+  assert.equal(courtFill({ cloud: 0 }), COURT_DAYLIGHT_FILL_PEAK_INTENSITY);
+  assert.ok(Math.abs(courtFill({ cloud: 0.5 }) - COURT_DAYLIGHT_FILL_PEAK_INTENSITY * 0.86) < 1e-12);
+  assert.equal(courtFill({ cloud: 1 }), COURT_DAYLIGHT_FILL_PEAK_INTENSITY * 0.72);
+  assert.equal(courtFill({ cloud: 2 }), COURT_DAYLIGHT_FILL_PEAK_INTENSITY * 0.72);
+});
+
+test("court daylight fill is always off underground", () => {
+  for (const hour of [0, 7, 12, 18, 22]) assert.equal(courtFill({ hour, underground: true }), 0);
+});
+
+test("court daylight fill fails closed for every nonfinite required input", () => {
+  for (const hour of [NaN, Infinity, -Infinity]) assert.equal(courtDaylightRamp(hour), 0);
+  for (const overrides of [
+    { hour: NaN }, { hour: Infinity }, { hour: -Infinity },
+    { px: NaN }, { px: Infinity }, { px: -Infinity },
+    { pz: NaN }, { pz: Infinity }, { pz: -Infinity },
+    { cloud: NaN }, { cloud: Infinity }, { cloud: -Infinity },
+  ]) assert.equal(courtFill(overrides), 0);
+});
+
+test("court daylight fill is deterministic and never consumes gameplay RNG", () => {
+  const random = Math.random;
+  Math.random = () => { throw new Error("daylight fill must not consume gameplay randomness"); };
+  try {
+    const sample = () => [courtDaylightRamp(7), courtFill(), courtFill({ px: COURT.tx + 18, cloud: 0.25 })];
+    assert.deepEqual(sample(), sample());
+  } finally { Math.random = random; }
+});
+
+test("court daylight fill component mounts one shadowless neutral light and preserves frozen lighting", () => {
+  const component = readFileSync(new URL("./court-daylight-fill.tsx", import.meta.url), "utf8");
+  const buildings = readFileSync(new URL("./building-meshes.tsx", import.meta.url), "utf8");
+  assert.equal((component.match(/\bexport\s/g) ?? []).length, 1, "component module exports only CourtDaylightFill");
+  assert.match(component, /export function CourtDaylightFill\(\)/);
+  assert.equal((component.match(/<pointLight\b/g) ?? []).length, 1);
+  for (const prop of [
+    'name="court-daylight-fill"',
+    'color="#fff4e2"',
+    "distance={24}",
+    "decay={1.6}",
+    "position={[COURT.tx - 2, 14, COURT.ty + 3]}",
+    "intensity={0}",
+    "castShadow={false}",
+  ]) assert.ok(component.includes(prop), prop);
+  assert.match(component, /useFrame\(\(\) => \{/);
+  assert.match(component, /const w = getWorld\(\)/);
+  assert.match(component, /const p = w\.people\.find\(\(x\) => x\.isPlayer\)/);
+  assert.match(component, /const deep = inEmberdeep\(px, pz\)/);
+  assert.match(component, /inGreybarrow\(Math\.round\(p\.x\), Math\.round\(p\.z\)\)/);
+  assert.match(component, /hour: w\.hour/);
+  assert.match(component, /cloud: w\.weather\?\.cloud \?\? 0/);
+  assert.match(component, /courtDaylightFillIntensity\(\{/);
+  assert.doesNotMatch(component, /<mesh\b|<[a-z]+Geometry\b|raycast=|Math\.random/);
+
+  assert.match(buildings, /import \{ CourtDaylightFill \} from "\.\/court-daylight-fill\.tsx";/);
+  const section = buildings.slice(buildings.indexOf("export function Buildings()"), buildings.indexOf("function PreviewLayer"));
+  assert.equal((section.match(/<CourtDaylightFill \/>/g) ?? []).length, 1);
+  assert.equal((section.match(/<pointLight\b/g) ?? []).length, 1, "only the original hearth remains inline");
+  assert.match(section, /<group>\s*<pointLight ref=\{hearth\} color="#ffaa54" intensity=\{0\} distance=\{14\} decay=\{1\.7\} \/>\s*<CourtDaylightFill \/>/);
+
+  const lighting = readFileSync(new URL("./lighting.tsx", import.meta.url), "utf8").replaceAll("\r\n", "\n");
+  assert.equal(createHash("sha256").update(lighting).digest("hex"), "9d86b27fd61a9ed2b08c06bb5cab03875187d12080042f9808c27ccad34d8a4f");
 });
