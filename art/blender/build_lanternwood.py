@@ -5,6 +5,7 @@ No third-party assets. Roofs are sampled bowed surfaces, branches tapered curves
 import bpy
 import math
 import json
+import os
 from pathlib import Path
 from mathutils import Vector
 
@@ -25,10 +26,10 @@ def material(name, color, emission=0):
     p.inputs['Emission Strength'].default_value = emission
     return m
 
-cream = material('warm lime plaster', (.72,.61,.43))
-stone = material('weathered limestone', (.43,.43,.33))
-wood = material('carved walnut', (.15,.075,.038))
-roofm = [material('chestnut shingle '+str(i), (.19+i*.018,.09+i*.012,.045+i*.008)) for i in range(5)]
+cream = material('warm lime plaster', (.72,.64,.49))
+stone = material('weathered limestone', (.48,.49,.43))
+wood = material('carved walnut', (.13,.060,.030))
+roofm = [material('chestnut shingle '+str(i), (.34+i*.025,.105+i*.014,.055+i*.008)) for i in range(5)]
 gold = material('antique gold', (.72,.43,.12))
 red = material('oxblood linen', (.40,.045,.035))
 glass = material('honey window light', (1,.53,.12), .9)
@@ -70,14 +71,45 @@ def arch(name,x,y,z,w,h,mat):
     points += [(x+math.cos(a)*w/2,y+h-w/2+math.sin(a)*w/2,z) for a in [i*math.pi/16 for i in range(17)]]
     return mesh(name,points,[tuple(range(len(points)))],mat)
 
-def roof(name,cx,cz,w,d,y,h):
+def pointed_arch(name,x,y,z,w,h,mat):
+    # A true pointed lancet: two sampled quadratic branches meet at a cusp.
+    spring=h-.75*w
+    rise=h-spring
+    points=[(x-w/2,y,z),(x+w/2,y,z),(x+w/2,y+spring,z)]
+    def quadratic(a,b,c,t):
+        return (1-t)**2*a+2*(1-t)*t*b+t*t*c
+    for i in range(1,9):
+        t=i/8
+        px=quadratic(w/2,w/2,0,t)
+        py=quadratic(spring,spring+rise*.58,h,t)
+        points.append((x+px,y+py,z))
+    for i in range(1,9):
+        t=i/8
+        px=quadratic(0,-w/2,-w/2,t)
+        py=quadratic(h,spring+rise*.58,spring,t)
+        points.append((x+px,y+py,z))
+    return mesh(name,points,[tuple(range(len(points)))],mat)
+
+def side_arch(name,x,y,z,w,h,side,mat):
+    # The same outward winding as a +Z arch, rotated to face either +/-X.
+    local=[(-w/2,0),(w/2,0)]
+    local += [(math.cos(a)*w/2,h-w/2+math.sin(a)*w/2) for a in [i*math.pi/16 for i in range(17)]]
+    points=[(x,y+up,z-side*horizontal) for horizontal,up in local]
+    return mesh(name,points,[tuple(range(len(points)))],mat)
+
+def roof(name,cx,cz,w,d,y,h,ridge='x'):
     def point(u,v, lift=0):
         # Steep at ridge, concave toward generous curled eaves; bowed ridge.
         a=abs(v)
-        return (cx+u*w/2,y+h*(1-a)**1.6+.20*a**8+.12*u*u+lift,cz+v*d/2)
+        py=y+h*(1-a)**1.6+.20*a**8+.12*u*u+lift
+        if ridge == 'z':
+            return (cx+v*w/2,py,cz+u*d/2)
+        return (cx+u*w/2,py,cz+v*d/2)
     verts=[point(-1+2*i/16,-1+2*j/24) for i in range(17) for j in range(25)]
     faces=[(i*25+j,(i+1)*25+j,(i+1)*25+j+1,i*25+j+1) for i in range(16) for j in range(24)]
-    ob=mesh(name+' continuous bowed shell',verts,[tuple(reversed(f)) for f in faces],roofm[0])
+    # Swapping ridge axes swaps handedness: Z-ridge shells use original winding.
+    shell_faces=faces if ridge == 'z' else [tuple(reversed(f)) for f in faces]
+    ob=mesh(name+' continuous bowed shell',verts,shell_faces,roofm[0])
     sol=ob.modifiers.new('solid timber roof thickness','SOLIDIFY'); sol.thickness=.10
     # Individually curved shingles, not stacked slabs. Consolidated at export.
     for side in [-1,1]:
@@ -87,28 +119,59 @@ def roof(name,cx,cz,w,d,y,h):
                 ua=-1+2*col/14; ub=-1+2*(col+.97)/14
                 vs=[point(u,v,.035) for u,v in [(ua,va),(ub,va),(ub,(va+vb)/2),(ub,vb),(ua,vb),(ua,(va+vb)/2)]]
                 faces=[(0,1,2,5),(5,2,3,4)]
-                mesh(name+' scalloped shingle',vs,[tuple(reversed(f)) if side > 0 else f for f in faces],roofm[(col*3+row*7)%5])
-    for u in [-1,1]:
-        branch(name+' curved verge',[(point(u,-1+2*i/12,.025),1) for i in range(13)],.065,wood)
-    for v in [-1,1]:
-        branch(name+' rolled eave',[(point(-1+2*i/8,v),1) for i in range(9)],.08,wood)
-    branch(name+' bowed ridge cap',[(point(-1+2*i/12,0,.08),1) for i in range(13)],.09,gold)
+                reverse=(side < 0) if ridge == 'z' else (side > 0)
+                mesh(name+' scalloped shingle',vs,[tuple(reversed(f)) if reverse else f for f in faces],roofm[(col*3+row*7)%5])
+    # Trim is inset just enough to retain the old exact visual envelope.
+    for u in [-.975,.975]:
+        branch(name+' curved verge',[(point(u,-.975+1.95*i/12,.025),1) for i in range(13)],.065,wood)
+    for v in [-.97,.97]:
+        branch(name+' rolled eave',[(point(-.975+1.95*i/8,v),1) for i in range(9)],.08,wood)
+    branch(name+' bowed ridge cap',[(point(-.96+1.92*i/12,0,.08),1) for i in range(13)],.09,gold)
+    return point
 
-def banner(x):
+def front_gable(roof_point):
+    cx=.25; cz=.075; roof_w=5.845; roof_d=5.392; z=2.43
+    u=(z-cz)/(roof_d/2)
+    left=cx-2.6; right=cx+2.6; bottom=2.54
+    def top(x):
+        v=(x-cx)/(roof_w/2)
+        return roof_point(u,v)[1]-.11
+    # Sixteen closed plaster prisms follow the actual sampled roof, front and back.
+    for i in range(16):
+        x0=left+(right-left)*i/16; x1=left+(right-left)*(i+1)/16
+        front=z+.03; back=z-.11
+        verts=[(x0,bottom,front),(x1,bottom,front),(x1,top(x1),front),(x0,top(x0),front),
+               (x0,bottom,back),(x1,bottom,back),(x1,top(x1),back),(x0,top(x0),back)]
+        faces=[(0,1,2,3),(7,6,5,4),(0,4,5,1),(1,5,6,2),(3,2,6,7),(0,3,7,4)]
+        mesh('front gable lime plaster segment',verts,faces,cream)
+    box('front gable dark timber tie',(cx,2.60,z+.09),(5.25,.14,.16),wood,.025)
+    for x in [cx-1.70,cx+1.70]:
+        high=top(x)-.05
+        box('front gable dark timber post',(x,(bottom+high)/2,z+.085),(.11,high-bottom,.14),wood,.02)
+    for side in [-1,1]:
+        branch('front gable diagonal brace',[( (cx+side*2.15,2.69,z+.10),1),((cx+side*1.72,top(cx+side*1.72)-.08,z+.10),1)],.052,wood)
+    pointed_arch('central gable lancet walnut surround',cx,2.79,z+.105,.71,1.30,wood)
+    pointed_arch('central gable lancet honey glass',cx,2.85,z+.125,.55,1.15,glass)
+    box('central gable lancet transom',(cx,3.08,z+.13),(.45,.035,.035),gold,.005)
+
+def entry_hanging(x):
     verts=[]
-    for j in range(13):
+    for j in range(9):
         for i in range(5):
-            u=i/4; t=j/12
-            verts.append((x+(u-.5)*.60,4.55-t*1.65+.12*abs(u-.5)*2,2.66+.08*math.sin(t*7+u*2)))
-    ob=mesh('wind bowed red swallowtail banner',verts,[(j*5+i,j*5+i+1,(j+1)*5+i+1,(j+1)*5+i) for j in range(12) for i in range(4)],red)
-    ob.modifiers.new('woven cloth thickness','SOLIDIFY').thickness=.014
-    for side in [-.28,.28]:
-        branch('gold embroidered border',[((x+side,4.53-t*1.65,2.68+.08*math.sin(t*7+(side/.6+.5)*2)),1) for t in [j/12 for j in range(13)]],.015,gold)
-    mesh('gold heraldic lozenge',[(x,3.96,2.78),(x+.13,3.73,2.78),(x,3.50,2.78),(x-.13,3.73,2.78)],[(0,1,2,3)],gold)
-    box('banner crossbar',(x,4.62,2.68),(.85,.055,.065),wood,.02)
+            u=i/4; t=j/8
+            verts.append((x+(u-.5)*.38,2.12-t*1.24+.07*abs(u-.5)*2,2.50+.025*math.sin(t*6+u*2)))
+    ob=mesh('entry oxblood hanging',verts,[(j*5+i,(j+1)*5+i,(j+1)*5+i+1,j*5+i+1) for j in range(8) for i in range(4)],red)
+    ob.modifiers.new('woven cloth thickness','SOLIDIFY').thickness=.012
+    for side in [-.17,.17]:
+        branch('entry hanging gold border',[((x+side,2.10-t*1.20,2.525+.025*math.sin(t*6+(side/.38+.5)*2)),1) for t in [j/8 for j in range(9)]],.012,gold)
+    mesh('entry hanging gold lozenge',[(x,1.64,2.54),(x+.085,1.46,2.54),(x,1.28,2.54),(x-.085,1.46,2.54)],[(0,1,2,3)],gold)
+    box('entry hanging crossbar',(x,2.16,2.50),(.48,.045,.055),wood,.012)
 
 # Hall dimensions match the original voxel envelope, doorway remains open.
-box('hall stone plinth',(.25,.16,.25),(5.6,.3,4.6),stone)
+# The central front of the plinth is notched so all five grounded treads read.
+box('hall stone plinth rear',(.25,.16,.015),(5.6,.3,4.13),stone)
+for x in [-1.70,2.20]:
+    box('hall stone plinth stair cheek',(x,.16,2.315),(1.7,.3,.47),stone)
 box('rear plaster wall',(.25,1.4,-1.94),(5.3,2.5,.25),cream)
 for x in [-2.35,2.85]: box('side plaster wall',(x,1.4,.15),(.24,2.5,4.35),cream)
 for x in [-1.28,1.78]: box('entrance plaster wing',(x,1.4,2.28),(1.55,2.5,.24),cream)
@@ -117,27 +180,21 @@ for x in [-.54,1.04]: box('carved door jamb',(x,1.1,2.34),(.12,2.15,.33),wood,.0
 for z in [-2.07,2.43]:
     box('timber wall plate',(.25,2.54,z),(5.45,.17,.16),wood,.04)
     for x in [-2.35,-1.3,1.8,2.85]: box('half timber post',(x,1.4,z),(.13,2.4,.12),wood,.035)
-for x in [-1.25,1.75]:
-    arch('window walnut surround',x,.95,2.435,.61,1.15,wood)
-    arch('warm arched glass',x,1.04,2.446,.43,.96,glass)
-    box('window mullion',(x,1.5,2.46),(.035,.85,.035),gold,.005)
-    box('window transom',(x,1.44,2.47),(.43,.035,.035),gold,.005)
-roof('great hall',.25,-.20,5.0,4.7,2.63,1.72)
-for x in [-2,2.5]:
-    box('tower limestone foot',(x,.3,2),(1.37,.55,1.38),stone,.14)
-    box('tower softened plaster shaft',(x,2.58,2),(1.18,4.55,1.18),cream,.16)
-    for y in [.72,2.5,4.62]: box('tower limestone stringcourse',(x,y,2),(1.26,.16,1.26),stone,.065)
-    arch('tower lower window frame',x,1.1,2.60,.46,.95,wood)
-    arch('tower lower honey pane',x,1.17,2.615,.30,.78,glass)
-    # Open stone crown: supported parapet and softened medieval battlements.
-    box('tower crown floor',(x,4.86,2),(1.34,.20,1.34),stone,.065)
-    for side in [-1,1]:
-        box('stone parapet',(x,5.04,2+side*.57),(1.38,.30,.22),cream,.06)
-        box('stone parapet',(x+side*.57,5.04,2),(.22,.30,.98),cream,.06)
-        for step in [-1,0,1]:
-            box('rounded battlement',(x+step*.54,5.33,2+side*.57),(.27,.43,.25),cream,.045)
-        box('side battlement',(x+side*.57,5.33,2),(.25,.43,.27),cream,.045)
-    banner(x)
+for side,x in [(-1,-2.35),(1,2.85)]:
+    box('side timber wall plate',(x+side*.10,2.54,.15),(.14,.17,4.35),wood,.03)
+    for z in [-1.95,-.525,.825,2.175]:
+        box('side half timber post',(x+side*.10,1.4,z),(.14,2.4,.12),wood,.025)
+    surface=x+side*.12
+    for z in [-1.2,.15,1.5]:
+        side_arch('side window walnut surround',surface+side*.014,.91,z,.54,1.18,side,wood)
+        side_arch('side window honey glass',surface+side*.027,1.00,z,.36,.96,side,glass)
+roof_point=roof('great hall',.25,.075,5.845,5.392,2.63,1.72,ridge='z')
+front_gable(roof_point)
+for x in [-1.15,1.65]: entry_hanging(x)
+for i,(z,top) in enumerate([(2.70,.06),(2.57,.12),(2.44,.18),(2.31,.24),(2.18,.30)]):
+    ob=box('hall entry stone tread '+str(i+1),(.25,top/2,z),(2.2,top,.16),stone,.012)
+    ob['tread_index']=i+1; ob['declared_center_z']=z; ob['declared_top_y']=top
+box('hall grounded entry landing',(.25,.15,2.08),(2.2,.30,.20),stone,.012)
 # chimney visible above the rear roof slope
 box('chimney', (1.2,4.05,-1.25),(.46,1.8,.5),stone)
 box('chimney crown',(1.2,4.95,-1.25),(.60,.18,.65),cream)
@@ -169,7 +226,12 @@ for variant in range(2):
 # Validate the source surface winding before modifiers/export; Blender uses Z up.
 roof_surfaces=[o for o in bpy.context.scene.objects if o.type == 'MESH' and ('continuous bowed shell' in o.name or 'scalloped shingle' in o.name)]
 assert roof_surfaces and all(p.normal.z > 0 for o in roof_surfaces for p in o.data.polygons), 'Roof top faces must point upward'
-assert len([o for o in bpy.context.scene.objects if 'rounded battlement' in o.name]) == 12, 'Twin crenellated crowns required'
+hall_parts=[o for o in bpy.context.scene.objects if o.get('kit')=='hall']
+assert len([o for o in hall_parts if o.name.startswith('front gable lime plaster segment')]) == 16, 'Segmented front gable required'
+assert len([o for o in hall_parts if o.name == 'central gable lancet honey glass']) == 1, 'Central gable lancet required'
+treads=[o for o in hall_parts if o.name.startswith('hall entry stone tread ')]
+assert len(treads) == 5 and sorted(o['tread_index'] for o in treads) == [1,2,3,4,5], 'Five named entry treads required'
+assert not [o for o in hall_parts if 'tower' in o.name.lower() or 'battlement' in o.name.lower()], 'Towers and battlements must remain removed'
 
 # Save source with named parts and live bevel/curve modifiers; exports join by material.
 # Source is an explorable kit lineup; export copies return to a local ground pivot.
@@ -178,8 +240,12 @@ for o in bpy.context.scene.objects:
 bpy.ops.wm.save_as_mainfile(filepath=str(ROOT/'art/blender/lanternwood-kit.blend'), compress=False)
 for o in bpy.context.scene.objects:
     if o.get('kit','').startswith('tree-'): o.location.x -= 8 + int(o['kit'][-1])*5
-manifest={}
-for kit in ['hall','tree-0','tree-1']:
+hall_only=os.environ.get('LANTERNWOOD_HALL_ONLY') == '1'
+manifest_path=OUT/'manifest.json'
+manifest=json.loads(manifest_path.read_text()) if hall_only else {}
+if hall_only:
+    assert all(name in manifest for name in ['tree-0','tree-1']), 'Hall-only export requires existing tree manifest records'
+for kit in (['hall'] if hall_only else ['hall','tree-0','tree-1']):
     bpy.ops.object.select_all(action='DESELECT')
     objects=[o for o in bpy.context.scene.objects if o.get('kit')==kit]
     # Export copies: source .blend remains fully editable.
