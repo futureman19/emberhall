@@ -1,0 +1,93 @@
+# Neon court-readability preview — gate report
+
+Date: 2026-12-26
+Base: `77b88d25c9eb4cdc7506d381002dc26df2290a66`
+Candidate renderer: `9b0c3d95dc166d325b8d21cae495bacbd3fbbec6`
+Branch: `feature/neon-art-preview`
+
+## Verdict
+
+**Preview-ready with disclosed inherited baseline failures. Not production-approved.**
+
+The three renderer passes are deliberately small and reversible: bounded court-sightline tree ghosting, local court-ground calibration, and one bounded shadowless daylight point light. No building moves, terrain/collision/gameplay RNG, camera control, save format, global frozen-lighting source, or production deployment changed.
+
+## Automated gates
+
+- Full ESLint: PASS. The hosted-smoke script added afterward also passed targeted ESLint with zero warnings.
+- Focused Lanternwood art suite: **31/31 PASS**.
+- Script suite: **567/573 PASS**.
+- Source suite: **1710 tests; 1704 PASS, 6 FAIL**.
+- TypeScript `tsc --noEmit`: PASS.
+- Production Vite + Nitro Build Output build and migration step: PASS.
+- Dev/build auth consistency against the owned `:5601` server: PASS; sign-in off for this disposable preview.
+
+All 12 failures were separately rerun on unchanged parent `77b88d2` and reproduce there:
+
+- `audit-ui-classic-frame`: floating chrome tokenized/no carved frame.
+- `audit-ui-viewport-bounds`: Looking Glass card bound; decorative mirror short-height clamp.
+- `underground-readability`: three stale/frozen lighting-fixture checks.
+- `architecture-kit`: canonical `pickOnly` count.
+- `lanternwood-kit`: original building `pickOnly` count.
+- `settlement-kit`: cutaway/pick-proxy `pickOnly` count.
+- `stylized-shading`: curved-blade vertex-count expectation.
+- `emberhall-pond`: inherited terrain hash expectation.
+- `frontier-river`: inherited terrain hash expectation.
+
+These are not claimed as fixed and did not conceal later gates: source tests, typecheck, build, and auth were run separately after the script suite returned nonzero.
+
+## Runtime interaction proof
+
+Evidence: `interaction-local-v4/results.json` and PNGs.
+
+Using the unchanged disposable review save on local candidate `:5601`:
+
+- Native desktop mouse walk: PASS; arrived at `(257,300)`.
+- Native desktop tavern entry: PASS; arrived at `(262,302)` through the ordinary pointer dispatch, no handler fallback needed.
+- Real tree `(264,294)` satisfied the court sightline ghost predicate before selection.
+- Native right-click selected that exact ghosted tree; native **Chop** menu dispatch passed.
+- Ordinary production ticks completed the harvest: tile `tree → dirt`, two choice oak logs gained, terrain rebuild count `10 → 11`.
+- Native emulated `390×844` touch walk: PASS; arrived at `(257,300)`.
+- No page exceptions or WebGL/shader errors. Existing auth/CORS console noise is retained in the raw results.
+
+Scope: fixture repositioning and supplied hatchet/lumberjack skill are explicit test setup. Ticks were bounded production handler calls; RNG was not replaced. Emulated mobile is not a physical-phone journey.
+
+## Matched visual and render-cost proof
+
+Evidence:
+
+- `final-baseline/` — unchanged main on `:5600`.
+- `final-candidate/` — candidate on `:5601`.
+- `final-comparison.json`.
+- `final-desktop-comparison.jpg` and `final-mobile-comparison.jpg`.
+
+Both runs used the same capture harness, fresh contexts, identical save hash, player `(256,290)`, hour `10.5`, weather, panel, and settled camera. Mounted figure identity and loaded body heights stabilized before capture; animated height ranges and far-tree counts are retained rather than treated as frozen.
+
+Desktop `1440×960`:
+
+- Draw calls `1402 → 1442`; triangles `1,548,095 → 1,516,600`.
+- Paused RAF median `16.6667 ms` unchanged; p95 `16.7 → 16.8 ms`.
+
+Phone-size `390×844`:
+
+- Draw calls `599 → 613`; triangles `754,317 → 788,468`.
+- Paused RAF median `16.6667 ms` unchanged; p95 `16.8 → 16.7 ms`.
+
+Visual QC: desktop preview PASS; phone-size mild PASS. Court/routes/folk and entrance/material separation improve, with no overexposure or new clipping. Strong foreground-crown ghosting is an intentional trade-off, not a subtle effect. Phone ground flecks and some entrance/folk separation limits remain.
+
+These are draw submission and RAF-cadence measurements, not GPU elapsed time or physical-phone FPS. No dusk palette, hero-building replacement, complete multi-region temporal QA, or production approval is claimed.
+
+## Reproduce
+
+From the feature worktree, with its own dependencies:
+
+```sh
+npm run lint
+npm test
+npm run typecheck
+npm run build
+npm run check:auth -- --dev-url http://127.0.0.1:5601
+node scripts/neon-art-preview-capture.mjs http://127.0.0.1:5601 <new-output-dir>
+node scripts/neon-art-interaction-qa.mjs http://127.0.0.1:5601 <new-output-dir>
+```
+
+`npm test` stops after the inherited script failures. To run the source suite independently, execute the second command in `package.json` `scripts.test` (the `node --experimental-strip-types --test ...` portion). Harness output must be a new directory outside the watched repository during interaction runs; otherwise Vite can reload between scenarios.
