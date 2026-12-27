@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import * as sim from "./sim.ts";
 import { FLY_SPEED } from "./catalog.ts";
+import { NPC_STROLL_FACTOR } from "./living-motion.ts";
 import { astar, lineWalkable } from "./pathfinding.ts";
 import { EMBERDEEP_GATE } from "./emberdeep.ts";
 import { createPerson, createStubWorld } from "./world.ts";
@@ -48,7 +49,9 @@ test("omitted actor preserves solo flight and ordinary NPC movement", () => {
   sim.followPath(world, a, 0.1);
   sim.followPath(world, npc, 0.1);
   assert.ok(Math.abs(a.x - (100 + 2.6 * 0.1 * FLY_SPEED)) < 1e-9);
-  assert.ok(Math.abs(npc.x - 100.26) < 1e-9);
+  // Ordinary NPCs stroll at the Living Motion Guide ratio (~70/96) of the
+  // player's stride — see src/game/living-motion.ts.
+  assert.ok(Math.abs(npc.x - (100 + 2.6 * NPC_STROLL_FACTOR * 0.1)) < 1e-9);
 });
 
 test("unknown and mismatched explicit actors fail before movement or path mutation", () => {

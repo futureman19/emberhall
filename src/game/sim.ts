@@ -63,7 +63,11 @@ export function followPath(world: World, p: Person, dt: number, actorId?: string
   const startZ = p.z;
   const flying = state !== undefined && world.hour < state.flyUntil;
   const wading = !p.ghost && !flying && bodyTileIsWater(world, p);
-  let remaining = WALK_SPEED * (p.ghost ? 1.4 : 1) * dt * zonePersonSlowAt(world, p.x, p.z) * (flying ? FLY_SPEED : 1) * (wading ? IN_WATER_SPEED : 1);
+  let remaining = WALK_SPEED * (p.ghost ? 1.4 : 1) * dt * zonePersonSlowAt(world, p.x, p.z) * (flying ? FLY_SPEED : 1) * (wading ? IN_WATER_SPEED : 1)
+    // Living Motion Guide: strolling NPCs move at ~70/96 of the player's
+    // speed so the player feels purposeful and the town feels unhurried.
+    // Players (local or remote actors) and ghosts keep the full stride.
+    * (!p.isPlayer && actorId === undefined && !p.ghost ? NPC_STROLL_FACTOR : 1);
   const previous = motionWatches.get(p);
   const first = p.path[0]!;
   // Planned segments are already corner/climb checked. Revalidate only when
@@ -149,6 +153,7 @@ export function followPath(world: World, p: Person, dt: number, actorId?: string
 }
 
 import { tickCommission } from "./commissions.ts";
+import { IDLE_BOB_RATE, NPC_STROLL_FACTOR, walkBobRate } from "./living-motion.ts";
 
 export function tickWorld(world: World, realDt: number) {
   syncMonsterAudio(world);
@@ -165,7 +170,7 @@ export function tickWorld(world: World, realDt: number) {
 
   const solo = you(world);
   for (const p of world.people) {
-    p.bob += dt * (p.path.length ? 10 : 4);
+    p.bob += dt * (p.path.length ? walkBobRate(WALK_SPEED) : IDLE_BOB_RATE);
     const actorId = p !== solo && world.playerStates && Object.hasOwn(world.playerStates, p.id) ? p.id : undefined;
     if (p.isPlayer || actorId !== undefined) {
       if (p.task !== "sleep" && !p.ghost) {

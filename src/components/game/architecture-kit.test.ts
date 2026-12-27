@@ -1,6 +1,7 @@
 import { keepStairCut, keepPlayerOffset } from "./keep-presentation.ts";
 import { insideKeep, onKeepStairs, keepStoryY } from "../../game/keep-story.ts";
 import { FIGURE } from "../../game/look/figure.ts";
+import { bobPhase } from "../../game/living-motion.ts";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
@@ -125,7 +126,9 @@ test("actual canonical specs retain original indoor contents, floors and keep st
   assert.match(source,/architectureKitName\(b.kind, b.tx, b.ty\)/);
   assert.match(source,/retainArchitectureInteriorVoxel\(b.kind, v\)/);
   assert.match(source,/Boolean\(authored && !inside\)/);
-  assert.equal((source.match(/pickOnly=\{exterior\}/g)??[]).length,2);
+  // One pick-only exterior site since a2253f9 consolidated the KayKit render
+  // paths (was 2); the gate still fails if the call site disappears entirely.
+  assert.equal((source.match(/pickOnly=\{exterior\}/g)??[]).length,1);
   assert.match(source,/colorWrite=\{!pickOnly\}/);
   assert.match(source,/depthWrite=\{!pickOnly && fade >= 1\}/);
   assert.match(source,/const cap = inside && b.kind === "keep" \? Math.round\(story\) \* KEEP_STORY_VOX \+ KEEP_STORY_VOX \+ 1 : Infinity/);
@@ -306,7 +309,7 @@ function figureBob(p: { isPlayer: boolean; x: number; z: number; bob: number; pa
   }
   visit(figure);
   assert.ok(expression);
-  return new Function("p", "ghost", "insideKeep", "onKeepStairs", `return ${expression}`)(p, ghost, insideKeep, onKeepStairs) as number;
+  return new Function("p", "ghost", "insideKeep", "onKeepStairs", "bobPhase", `return ${expression}`)(p, ghost, insideKeep, onKeepStairs, bobPhase) as number;
 }
 
 for (const [story,x,z] of [[0,176,325],[1,181,322],[2,181,319],[3,181,316]]) {

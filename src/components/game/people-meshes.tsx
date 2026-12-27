@@ -19,6 +19,7 @@ import { useFrame } from "@react-three/fiber";
 import { useMemo, useRef } from "react";
 import { Quaternion, type Group, type Mesh, type MeshBasicMaterial, type PointLight } from "three";
 import { CLASS_META, SECONDS_PER_HOUR } from "@/game/catalog";
+import { bobPhase } from "@/game/living-motion";
 import { HEALING_DURATION, healingPose } from "@/game/healing-animation";
 import { TAMING_DURATION, tamingPose } from "@/game/taming-animation";
 import { CRAFTING_DURATION, craftingPose } from "@/game/crafting-animation";
@@ -928,8 +929,8 @@ function Figure({
   const ghost = ghost0 || faded;
   // The keep root already meets the fused floor top (+.51). Idle bob must
   // not lift/sink the soles; retain walking, stairs, NPC and ghost animation.
-  const bob = p.isPlayer && !ghost && p.path.length === 0 && insideKeep(p.x, p.z) && !onKeepStairs(p.x, p.z) ? 0 : Math.sin(p.bob) * (ghost ? 0.08 : 0.04);
-  const walkSwing = p.path.length ? Math.sin(p.bob) * 0.35 : 0;
+  const bob = p.isPlayer && !ghost && p.path.length === 0 && insideKeep(p.x, p.z) && !onKeepStairs(p.x, p.z) ? 0 : Math.sin(p.bob + bobPhase(p.id)) * (ghost ? 0.08 : 0.04);
+  const walkSwing = p.path.length ? Math.sin(p.bob + bobPhase(p.id)) * 0.35 : 0;
   const root = useRef<Group>(null);
   const left = useRef<Group>(null);
   const right = useRef<Group>(null);

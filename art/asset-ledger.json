@@ -275,6 +275,7 @@
     "src/game/iteminfo.ts",
     "src/game/keep-story.ts",
     "src/game/live.ts",
+    "src/game/living-motion.ts",
     "src/game/look/catalog.ts",
     "src/game/look/figure.ts",
     "src/game/look/parts.ts",
@@ -7228,7 +7229,7 @@
         "src/components/game/forged-weapon.tsx:3",
         "src/components/game/living-doll.tsx:5",
         "src/components/game/look-preview.tsx:15",
-        "src/components/game/people-meshes.tsx:38",
+        "src/components/game/people-meshes.tsx:39",
         "src/components/game/rowan-character-data.ts:3"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -7286,7 +7287,7 @@
         "src/components/game/forged-weapon.tsx:3",
         "src/components/game/living-doll.tsx:5",
         "src/components/game/look-preview.tsx:15",
-        "src/components/game/people-meshes.tsx:38",
+        "src/components/game/people-meshes.tsx:39",
         "src/components/game/rowan-character-data.ts:3"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -7344,7 +7345,7 @@
         "src/components/game/forged-weapon.tsx:3",
         "src/components/game/living-doll.tsx:5",
         "src/components/game/look-preview.tsx:15",
-        "src/components/game/people-meshes.tsx:38",
+        "src/components/game/people-meshes.tsx:39",
         "src/components/game/rowan-character-data.ts:3"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -7402,7 +7403,7 @@
         "src/components/game/forged-weapon.tsx:3",
         "src/components/game/living-doll.tsx:5",
         "src/components/game/look-preview.tsx:15",
-        "src/components/game/people-meshes.tsx:38",
+        "src/components/game/people-meshes.tsx:39",
         "src/components/game/rowan-character-data.ts:3"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -7460,7 +7461,7 @@
         "src/components/game/forged-weapon.tsx:3",
         "src/components/game/living-doll.tsx:5",
         "src/components/game/look-preview.tsx:15",
-        "src/components/game/people-meshes.tsx:38",
+        "src/components/game/people-meshes.tsx:39",
         "src/components/game/rowan-character-data.ts:3"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -7518,7 +7519,7 @@
         "src/components/game/forged-weapon.tsx:3",
         "src/components/game/living-doll.tsx:5",
         "src/components/game/look-preview.tsx:15",
-        "src/components/game/people-meshes.tsx:38",
+        "src/components/game/people-meshes.tsx:39",
         "src/components/game/rowan-character-data.ts:3"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -7576,7 +7577,7 @@
         "src/components/game/forged-weapon.tsx:3",
         "src/components/game/living-doll.tsx:5",
         "src/components/game/look-preview.tsx:15",
-        "src/components/game/people-meshes.tsx:38",
+        "src/components/game/people-meshes.tsx:39",
         "src/components/game/rowan-character-data.ts:3"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -7634,7 +7635,7 @@
         "src/components/game/forged-weapon.tsx:3",
         "src/components/game/living-doll.tsx:5",
         "src/components/game/look-preview.tsx:15",
-        "src/components/game/people-meshes.tsx:38",
+        "src/components/game/people-meshes.tsx:39",
         "src/components/game/rowan-character-data.ts:3"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -7692,7 +7693,7 @@
         "src/components/game/forged-weapon.tsx:3",
         "src/components/game/living-doll.tsx:5",
         "src/components/game/look-preview.tsx:15",
-        "src/components/game/people-meshes.tsx:38",
+        "src/components/game/people-meshes.tsx:39",
         "src/components/game/rowan-character-data.ts:3"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -7750,7 +7751,7 @@
         "src/components/game/forged-weapon.tsx:3",
         "src/components/game/living-doll.tsx:5",
         "src/components/game/look-preview.tsx:15",
-        "src/components/game/people-meshes.tsx:38",
+        "src/components/game/people-meshes.tsx:39",
         "src/components/game/rowan-character-data.ts:3"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -7808,7 +7809,7 @@
         "src/components/game/forged-weapon.tsx:3",
         "src/components/game/living-doll.tsx:5",
         "src/components/game/look-preview.tsx:15",
-        "src/components/game/people-meshes.tsx:38",
+        "src/components/game/people-meshes.tsx:39",
         "src/components/game/rowan-character-data.ts:3"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -7864,7 +7865,7 @@
       ],
       "rendererLocations": [
         "src/components/game/look-preview.tsx:15",
-        "src/components/game/people-meshes.tsx:38",
+        "src/components/game/people-meshes.tsx:39",
         "src/components/game/rowan-character-data.ts:3"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -7918,7 +7919,7 @@
       ],
       "rendererLocations": [
         "src/components/game/look-preview.tsx:15",
-        "src/components/game/people-meshes.tsx:38",
+        "src/components/game/people-meshes.tsx:39",
         "src/components/game/rowan-character-data.ts:3"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -7972,7 +7973,7 @@
       ],
       "rendererLocations": [
         "src/components/game/look-preview.tsx:15",
-        "src/components/game/people-meshes.tsx:38",
+        "src/components/game/people-meshes.tsx:39",
         "src/components/game/rowan-character-data.ts:3"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -8026,7 +8027,7 @@
       ],
       "rendererLocations": [
         "src/components/game/look-preview.tsx:15",
-        "src/components/game/people-meshes.tsx:38",
+        "src/components/game/people-meshes.tsx:39",
         "src/components/game/rowan-character-data.ts:3"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -8080,7 +8081,7 @@
       ],
       "rendererLocations": [
         "src/components/game/look-preview.tsx:15",
-        "src/components/game/people-meshes.tsx:38",
+        "src/components/game/people-meshes.tsx:39",
         "src/components/game/rowan-character-data.ts:3"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
@@ -8135,7 +8136,7 @@
       "rendererLocations": [
         "src/components/game/living-doll.tsx:6",
         "src/components/game/look-preview.tsx:16",
-        "src/components/game/people-meshes.tsx:39"
+        "src/components/game/people-meshes.tsx:40"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
@@ -8189,7 +8190,7 @@
       "rendererLocations": [
         "src/components/game/living-doll.tsx:6",
         "src/components/game/look-preview.tsx:16",
-        "src/components/game/people-meshes.tsx:39"
+        "src/components/game/people-meshes.tsx:40"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
@@ -8243,7 +8244,7 @@
       "rendererLocations": [
         "src/components/game/living-doll.tsx:6",
         "src/components/game/look-preview.tsx:16",
-        "src/components/game/people-meshes.tsx:39"
+        "src/components/game/people-meshes.tsx:40"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
@@ -8297,7 +8298,7 @@
       "rendererLocations": [
         "src/components/game/living-doll.tsx:6",
         "src/components/game/look-preview.tsx:16",
-        "src/components/game/people-meshes.tsx:39"
+        "src/components/game/people-meshes.tsx:40"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
@@ -21772,7 +21773,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -21886,7 +21887,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -22000,7 +22001,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -22114,7 +22115,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -22228,7 +22229,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -22342,7 +22343,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -22456,7 +22457,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -22570,7 +22571,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -22684,7 +22685,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -22798,7 +22799,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -22912,7 +22913,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -23026,7 +23027,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -23140,7 +23141,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -23254,7 +23255,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -23368,7 +23369,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -23482,7 +23483,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -23596,7 +23597,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -23710,7 +23711,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -23824,7 +23825,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -23938,7 +23939,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -24052,7 +24053,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -24166,7 +24167,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -24287,7 +24288,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -24401,7 +24402,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -24515,7 +24516,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -24629,7 +24630,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -24743,7 +24744,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -24857,7 +24858,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -24971,7 +24972,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -25085,7 +25086,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -25199,7 +25200,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -25313,7 +25314,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -25434,7 +25435,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -25548,7 +25549,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -25662,7 +25663,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -25776,7 +25777,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -25890,7 +25891,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -26011,7 +26012,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -26125,7 +26126,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -26239,7 +26240,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -26353,7 +26354,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -26467,7 +26468,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -26581,7 +26582,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -26695,7 +26696,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -26809,7 +26810,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -26923,7 +26924,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -27037,7 +27038,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -27151,7 +27152,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -27265,7 +27266,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -27379,7 +27380,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -27493,7 +27494,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -27607,7 +27608,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -27721,7 +27722,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -27835,7 +27836,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -27949,7 +27950,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -28063,7 +28064,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -28184,7 +28185,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -28298,7 +28299,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -28412,7 +28413,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -28526,7 +28527,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -28640,7 +28641,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -28754,7 +28755,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -28868,7 +28869,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -28982,7 +28983,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -29096,7 +29097,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -29210,7 +29211,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -29324,7 +29325,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -29438,7 +29439,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -29552,7 +29553,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -29666,7 +29667,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -29780,7 +29781,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -29894,7 +29895,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -30008,7 +30009,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -30122,7 +30123,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -30236,7 +30237,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -30350,7 +30351,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -30464,7 +30465,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -30578,7 +30579,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -30692,7 +30693,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -30806,7 +30807,7 @@
         "src/components/game/paperdoll.tsx:1",
         "src/components/game/paperdoll.tsx:9",
         "src/components/game/people-meshes.tsx:1",
-        "src/components/game/people-meshes.tsx:49",
+        "src/components/game/people-meshes.tsx:50",
         "src/components/game/pets-gump.tsx:7",
         "src/components/game/pile-meshes.tsx:1",
         "src/components/game/spell-gump.tsx:5",
@@ -49525,13 +49526,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#groundAt",
       "family": "renderer-helper",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:51"
+        "src/components/game/people-meshes.tsx:52"
       ],
       "sourceNames": [
         "groundAt"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:51"
+        "src/components/game/people-meshes.tsx:52"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -59228,7 +59229,7 @@
         "src/components/game/meadow-tufts-data.ts:15",
         "src/components/game/mirrors-mesh.tsx:5",
         "src/components/game/oak-stumps.tsx:4",
-        "src/components/game/people-meshes.tsx:33",
+        "src/components/game/people-meshes.tsx:34",
         "src/components/game/pile-meshes.tsx:5",
         "src/components/game/placeable-meshes.tsx:13",
         "src/components/game/pond-autumn.ts:13",
@@ -60955,13 +60956,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#character-contact-shadow",
       "family": "renderer-name",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:1189"
+        "src/components/game/people-meshes.tsx:1190"
       ],
       "sourceNames": [
         "Figure"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:1189"
+        "src/components/game/people-meshes.tsx:1190"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -61013,13 +61014,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#weapon-arm",
       "family": "renderer-name",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:1236"
+        "src/components/game/people-meshes.tsx:1237"
       ],
       "sourceNames": [
         "Figure"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:1236"
+        "src/components/game/people-meshes.tsx:1237"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -61071,13 +61072,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#weapon-held",
       "family": "renderer-name",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:1245"
+        "src/components/game/people-meshes.tsx:1246"
       ],
       "sourceNames": [
         "Figure"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:1245"
+        "src/components/game/people-meshes.tsx:1246"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -73276,13 +73277,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#BandageBillboard",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:645"
+        "src/components/game/people-meshes.tsx:646"
       ],
       "sourceNames": [
         "BandageBillboard"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:645"
+        "src/components/game/people-meshes.tsx:646"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -73370,13 +73371,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#BandageWrap",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:520"
+        "src/components/game/people-meshes.tsx:521"
       ],
       "sourceNames": [
         "BandageWrap"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:520"
+        "src/components/game/people-meshes.tsx:521"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -73460,13 +73461,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#Bow",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:215"
+        "src/components/game/people-meshes.tsx:216"
       ],
       "sourceNames": [
         "Bow"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:215"
+        "src/components/game/people-meshes.tsx:216"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -73537,13 +73538,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#Club",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:170"
+        "src/components/game/people-meshes.tsx:171"
       ],
       "sourceNames": [
         "Club"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:170"
+        "src/components/game/people-meshes.tsx:171"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -73601,13 +73602,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#ConstructionBillboard",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:874"
+        "src/components/game/people-meshes.tsx:875"
       ],
       "sourceNames": [
         "ConstructionBillboard"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:874"
+        "src/components/game/people-meshes.tsx:875"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -73694,13 +73695,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#ConstructionTool",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:855"
+        "src/components/game/people-meshes.tsx:856"
       ],
       "sourceNames": [
         "ConstructionTool"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:855"
+        "src/components/game/people-meshes.tsx:856"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -73781,13 +73782,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#CorpseBillboard",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:802"
+        "src/components/game/people-meshes.tsx:803"
       ],
       "sourceNames": [
         "CorpseBillboard"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:802"
+        "src/components/game/people-meshes.tsx:803"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -73882,13 +73883,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#CraftingBillboard",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:733"
+        "src/components/game/people-meshes.tsx:734"
       ],
       "sourceNames": [
         "CraftingBillboard"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:733"
+        "src/components/game/people-meshes.tsx:734"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -73999,13 +74000,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#CraftingTool",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:711"
+        "src/components/game/people-meshes.tsx:712"
       ],
       "sourceNames": [
         "CraftingTool"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:711"
+        "src/components/game/people-meshes.tsx:712"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -74096,13 +74097,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#EquipmentMat",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:98"
+        "src/components/game/people-meshes.tsx:99"
       ],
       "sourceNames": [
         "EquipmentMat"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:98"
+        "src/components/game/people-meshes.tsx:99"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -74156,13 +74157,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#ExtractionBillboard",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:823"
+        "src/components/game/people-meshes.tsx:824"
       ],
       "sourceNames": [
         "ExtractionBillboard"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:823"
+        "src/components/game/people-meshes.tsx:824"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -74313,13 +74314,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#Figure",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:915"
+        "src/components/game/people-meshes.tsx:916"
       ],
       "sourceNames": [
         "Figure"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:915"
+        "src/components/game/people-meshes.tsx:916"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -75011,13 +75012,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#FishingRod",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:309"
+        "src/components/game/people-meshes.tsx:310"
       ],
       "sourceNames": [
         "FishingRod"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:309"
+        "src/components/game/people-meshes.tsx:310"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -75077,13 +75078,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#GatheringBillboard",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:780"
+        "src/components/game/people-meshes.tsx:781"
       ],
       "sourceNames": [
         "GatheringBillboard"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:780"
+        "src/components/game/people-meshes.tsx:781"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -75202,13 +75203,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#GatheringTool",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:756"
+        "src/components/game/people-meshes.tsx:757"
       ],
       "sourceNames": [
         "GatheringTool"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:756"
+        "src/components/game/people-meshes.tsx:757"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -75298,13 +75299,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#HairMeshes",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:59"
+        "src/components/game/people-meshes.tsx:60"
       ],
       "sourceNames": [
         "HairMeshes"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:59"
+        "src/components/game/people-meshes.tsx:60"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -75369,13 +75370,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#Hatchet",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:121"
+        "src/components/game/people-meshes.tsx:122"
       ],
       "sourceNames": [
         "Hatchet"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:121"
+        "src/components/game/people-meshes.tsx:122"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -75434,13 +75435,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#Held",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:291"
+        "src/components/game/people-meshes.tsx:292"
       ],
       "sourceNames": [
         "Held"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:291"
+        "src/components/game/people-meshes.tsx:292"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -75610,13 +75611,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#Hoe",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:324"
+        "src/components/game/people-meshes.tsx:325"
       ],
       "sourceNames": [
         "Hoe"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:324"
+        "src/components/game/people-meshes.tsx:325"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -75675,13 +75676,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#Knife",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:136"
+        "src/components/game/people-meshes.tsx:137"
       ],
       "sourceNames": [
         "Knife"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:136"
+        "src/components/game/people-meshes.tsx:137"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -75740,13 +75741,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#Mace",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:185"
+        "src/components/game/people-meshes.tsx:186"
       ],
       "sourceNames": [
         "Mace"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:185"
+        "src/components/game/people-meshes.tsx:186"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -75805,13 +75806,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#Mat",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:102"
+        "src/components/game/people-meshes.tsx:103"
       ],
       "sourceNames": [
         "Mat"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:102"
+        "src/components/game/people-meshes.tsx:103"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -75873,13 +75874,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#MeleeSwingArc",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:383"
+        "src/components/game/people-meshes.tsx:384"
       ],
       "sourceNames": [
         "MeleeSwingArc"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:383"
+        "src/components/game/people-meshes.tsx:384"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -75983,13 +75984,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#NpcInteractionBillboard",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:894"
+        "src/components/game/people-meshes.tsx:895"
       ],
       "sourceNames": [
         "NpcInteractionBillboard"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:894"
+        "src/components/game/people-meshes.tsx:895"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -76092,13 +76093,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#PalmFlame",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:439"
+        "src/components/game/people-meshes.tsx:440"
       ],
       "sourceNames": [
         "PalmFlame"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:439"
+        "src/components/game/people-meshes.tsx:440"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -76205,13 +76206,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#People",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:1319"
+        "src/components/game/people-meshes.tsx:1320"
       ],
       "sourceNames": [
         "People"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:1319"
+        "src/components/game/people-meshes.tsx:1320"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -76274,13 +76275,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#Pick",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:339"
+        "src/components/game/people-meshes.tsx:340"
       ],
       "sourceNames": [
         "Pick"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:339"
+        "src/components/game/people-meshes.tsx:340"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -76339,13 +76340,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#Shield",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:270"
+        "src/components/game/people-meshes.tsx:271"
       ],
       "sourceNames": [
         "Shield"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:270"
+        "src/components/game/people-meshes.tsx:271"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -76420,13 +76421,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#Staff",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:200"
+        "src/components/game/people-meshes.tsx:201"
       ],
       "sourceNames": [
         "Staff"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:200"
+        "src/components/game/people-meshes.tsx:201"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -76485,13 +76486,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#StowingWeapon",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:370"
+        "src/components/game/people-meshes.tsx:371"
       ],
       "sourceNames": [
         "StowingWeapon"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:370"
+        "src/components/game/people-meshes.tsx:371"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -76562,13 +76563,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#Sword",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:151"
+        "src/components/game/people-meshes.tsx:152"
       ],
       "sourceNames": [
         "Sword"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:151"
+        "src/components/game/people-meshes.tsx:152"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -76627,13 +76628,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#Torch",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:249"
+        "src/components/game/people-meshes.tsx:250"
       ],
       "sourceNames": [
         "Torch"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:249"
+        "src/components/game/people-meshes.tsx:250"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -76693,13 +76694,13 @@
       "canonicalId": "src/components/game/people-meshes.tsx#WeaponGrip",
       "family": "renderer",
       "catalogSources": [
-        "src/components/game/people-meshes.tsx:355"
+        "src/components/game/people-meshes.tsx:356"
       ],
       "sourceNames": [
         "WeaponGrip"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:355"
+        "src/components/game/people-meshes.tsx:356"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -302193,7 +302194,7 @@
         "src/components/game/item-icon-catalog.ts:8",
         "src/components/game/living-doll.tsx:9",
         "src/components/game/paperdoll.tsx:9",
-        "src/components/game/people-meshes.tsx:49"
+        "src/components/game/people-meshes.tsx:50"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
@@ -302249,7 +302250,7 @@
         "src/components/game/item-icon-catalog.ts:8",
         "src/components/game/living-doll.tsx:9",
         "src/components/game/paperdoll.tsx:9",
-        "src/components/game/people-meshes.tsx:49"
+        "src/components/game/people-meshes.tsx:50"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
@@ -302305,7 +302306,7 @@
         "src/components/game/item-icon-catalog.ts:8",
         "src/components/game/living-doll.tsx:9",
         "src/components/game/paperdoll.tsx:9",
-        "src/components/game/people-meshes.tsx:49"
+        "src/components/game/people-meshes.tsx:50"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
@@ -302361,7 +302362,7 @@
         "src/components/game/item-icon-catalog.ts:8",
         "src/components/game/living-doll.tsx:9",
         "src/components/game/paperdoll.tsx:9",
-        "src/components/game/people-meshes.tsx:49"
+        "src/components/game/people-meshes.tsx:50"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
@@ -302417,7 +302418,7 @@
         "src/components/game/item-icon-catalog.ts:8",
         "src/components/game/living-doll.tsx:9",
         "src/components/game/paperdoll.tsx:9",
-        "src/components/game/people-meshes.tsx:49"
+        "src/components/game/people-meshes.tsx:50"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
@@ -302473,7 +302474,7 @@
         "src/components/game/item-icon-catalog.ts:8",
         "src/components/game/living-doll.tsx:9",
         "src/components/game/paperdoll.tsx:9",
-        "src/components/game/people-meshes.tsx:49"
+        "src/components/game/people-meshes.tsx:50"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
@@ -302529,7 +302530,7 @@
         "src/components/game/item-icon-catalog.ts:8",
         "src/components/game/living-doll.tsx:9",
         "src/components/game/paperdoll.tsx:9",
-        "src/components/game/people-meshes.tsx:49"
+        "src/components/game/people-meshes.tsx:50"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
@@ -302585,7 +302586,7 @@
         "src/components/game/item-icon-catalog.ts:8",
         "src/components/game/living-doll.tsx:9",
         "src/components/game/paperdoll.tsx:9",
-        "src/components/game/people-meshes.tsx:49"
+        "src/components/game/people-meshes.tsx:50"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
@@ -302641,7 +302642,7 @@
         "src/components/game/item-icon-catalog.ts:8",
         "src/components/game/living-doll.tsx:9",
         "src/components/game/paperdoll.tsx:9",
-        "src/components/game/people-meshes.tsx:49"
+        "src/components/game/people-meshes.tsx:50"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
@@ -302697,7 +302698,7 @@
         "src/components/game/item-icon-catalog.ts:8",
         "src/components/game/living-doll.tsx:9",
         "src/components/game/paperdoll.tsx:9",
-        "src/components/game/people-meshes.tsx:49"
+        "src/components/game/people-meshes.tsx:50"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
@@ -306384,7 +306385,7 @@
         "WeaponForm"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:43"
+        "src/components/game/people-meshes.tsx:44"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
@@ -306434,7 +306435,7 @@
         "WeaponForm"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:43"
+        "src/components/game/people-meshes.tsx:44"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
@@ -306484,7 +306485,7 @@
         "WeaponForm"
       ],
       "rendererLocations": [
-        "src/components/game/people-meshes.tsx:43"
+        "src/components/game/people-meshes.tsx:44"
       ],
       "rendererMapping": "family consumer; per-ID dispatch unverified",
       "surfaces": [
