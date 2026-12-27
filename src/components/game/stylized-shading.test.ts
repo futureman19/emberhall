@@ -44,7 +44,7 @@ test("world-wide curved blade grass builds tapered multi-blade clusters and stre
   const pos = geo.getAttribute("position");
   const norm = geo.getAttribute("normal");
   const col = geo.getAttribute("color");
-  assert.equal(pos.count, 36, "3 curved blades x 12 vertices per blade");
+  assert.equal(pos.count, 48, "4-blade meadow fescue cluster x 4 curve levels x 3 vertices (81e37e1 species pass)");
   assert.ok(norm && col);
   // Base normals tilt upward so grass roots melt into terrain normals
   assert.ok(norm.getY(0) > 0.45, "root normal tilts upward toward terrain normal");

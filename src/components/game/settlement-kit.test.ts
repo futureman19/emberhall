@@ -122,7 +122,8 @@ test("integration reuses guarded shared loader and preserves cutaway/pick proxie
   assert.match(source, /settlementKitName\(b.kind, b.tx, b.ty\)/);
   assert.match(source, /retainSettlementInteriorVoxel/);
   assert.match(source, /Boolean\(authored && !inside\)/);
-  assert.equal((source.match(/pickOnly=\{exterior\}/g) ?? []).length, 2);
+  // One pick-only exterior site since a2253f9 consolidated the KayKit render paths (was 2).
+  assert.equal((source.match(/pickOnly=\{exterior\}/g) ?? []).length, 1);
   assert.match(source, /dispose=\{null\}/);
   assert.match(loader, /o.raycast = noArtRaycast/);
   assert.match(loader, /if \(!active\) return/);

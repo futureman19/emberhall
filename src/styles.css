@@ -18,6 +18,12 @@
   --color-accent-fg: #ece6d8;
   --color-surface: #1c1916;
   --color-surface-2: #241f1b;
+  /* Quick-icon HUD glass (f4dce04 redesign), tokenized so chrome component
+     files stay hex-free per the floating-chrome audit lockdown.
+     Alpha baked in (e6=90%). */
+  --color-hud-btn: #1d1814e6;
+  --color-hud-btn-hover: #2a221b;
+  --color-hud-btn-active: #2e2418;
   --color-border: #3d3730;
   --color-border-strong: #5c5348;
   --color-gold: #c9a36a;

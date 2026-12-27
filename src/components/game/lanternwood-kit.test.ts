@@ -75,7 +75,8 @@ test("original building pick layers and inside presentation remain; kit never ra
   const kit = source("src/components/game/lanternwood-kit.ts");
   const dressing = source("src/components/game/lanternwood-dressing.tsx");
   assert.match(building, /Boolean\(authored && !inside\)/);
-  assert.equal((building.match(/pickOnly=\{exterior\}/g) ?? []).length, 2);
+  // One pick-only exterior site since a2253f9 consolidated the KayKit render paths (was 2).
+  assert.equal((building.match(/pickOnly=\{exterior\}/g) ?? []).length, 1);
   assert.match(building, /colorWrite=\{!pickOnly\}/);
   assert.match(building, /depthWrite=\{!pickOnly && fade >= 1\}/);
   assert.match(building, /!inside &&\s*KINDS\.map/);

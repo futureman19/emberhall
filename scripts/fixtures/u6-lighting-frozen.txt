@@ -1,3 +1,4 @@
+import { inEmberdeep } from "@/game/emberdeep";
 import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useLayoutEffect, useRef } from "react";
 import * as THREE from "three";
@@ -10,12 +11,13 @@ import { useGame } from "@/game/store";
 import { lanternwoodInfluence } from "./lanternwood-art";
 import { playSfx } from "@/game/vale-sfx";
 import { rainRate } from "@/game/weather";
+import { effectsReduced } from "./effects-preference";
 import { skyFlash, skyTone, sunColorFor, sunDirFor, sunHeight } from "./sky-math";
 
 // Distant land fades toward the sky's haze, tinted a touch groundward so
 // trees and hills keep their footing. The dome publishes skyTone each frame
 // (weather and lightning already folded in) — background and fog wear it.
-const GROUND_HAZE = new THREE.Color("#6f7a62");
+const GROUND_HAZE = new THREE.Color("#b8c8a2");
 
 export function Lighting({ shadows }: { shadows: boolean }) {
   const dir = useRef<THREE.DirectionalLight>(null);
@@ -28,9 +30,9 @@ export function Lighting({ shadows }: { shadows: boolean }) {
   const { scene, gl } = useThree();
 
   useLayoutEffect(() => {
-    gl.shadowMap.type = THREE.PCFShadowMap;
-    gl.toneMapping = THREE.ACESFilmicToneMapping;
-    gl.toneMappingExposure = 1.36;
+    gl.shadowMap.type = THREE.PCFSoftShadowMap;
+    gl.toneMapping = THREE.AgXToneMapping;
+    gl.toneMappingExposure = 1.38;
     gl.setClearColor("#1a1c18", 1);
     const light = dir.current;
     if (!light) return;
@@ -52,7 +54,8 @@ export function Lighting({ shadows }: { shadows: boolean }) {
     const px = p?.x ?? COURT.tx;
     const pz = p?.z ?? COURT.ty;
     const py = p ? groundY(w, p.x, p.z) : 0;
-    const pit = Boolean(p && inGreybarrow(Math.round(p.x), Math.round(p.z)));
+    const deep = inEmberdeep(px, pz);
+    const pit = deep || Boolean(p && inGreybarrow(Math.round(p.x), Math.round(p.z)));
     const sight = (w.player.nightSightUntil ?? 0) > w.hour;
     const night = !DEV_DAYLIGHT && useGame.getState().snap.isNight && !sight;
     const dusk = !DEV_DAYLIGHT && useGame.getState().snap.isDusk && !sight;
@@ -66,9 +69,11 @@ export function Lighting({ shadows }: { shadows: boolean }) {
 
     // Lightning: the storm picks its own moments; the sky dome and clouds
     // read skyFlash so the whole heavens answer the same strike.
+    // Reduced effects withhold only visuals, never storm events or thunder.
     const storm = !pit && w.weather?.kind === "storm";
+    if (effectsReduced()) skyFlash.v = 0;
     if (storm && Math.random() < dt * 0.32) {
-      skyFlash.v = 1;
+      if (!effectsReduced()) skyFlash.v = 1;
       thunderIn.current = 0.35 + Math.random() * 1.1;
     }
     if (thunderIn.current > 0) {
@@ -79,16 +84,16 @@ export function Lighting({ shadows }: { shadows: boolean }) {
     const flash = skyFlash.v * skyFlash.v;
 
     const ambI =
-      pit ? 0.1 : night ? 0.16 : dusk ? 0.46 : climate === "taiga" ? 0.42 : climate === "jungle" ? 0.52 : 0.58;
+      pit ? 0.44 : night ? 0.24 : dusk ? 0.36 : climate === "taiga" ? 0.36 : climate === "jungle" ? 0.40 : 0.42;
     const dirI =
-      pit ? 0.12 : night ? 0.22 : dusk ? 1.21 : climate === "taiga" ? 1.35 : climate === "jungle" ? 1.7 : 1.94;
+      pit ? 0.85 : night ? 0.55 : dusk ? 1.85 : climate === "taiga" ? 2.15 : climate === "jungle" ? 2.45 : 2.75;
     const local = lanternwoodInfluence(px, pz);
     const woodlandFill = !pit && w.hour >= 7 && w.hour <= 18 ? local : 0;
-    if (dir.current) dir.current.shadow.radius = 1 + local * 1.5;
-    const cloudDim = 1 - cloud * 0.55;
-    if (amb.current) amb.current.intensity = ambI * (1 - cloud * 0.22) + flash * 0.9 + woodlandFill * 0.24;
+    if (dir.current) dir.current.shadow.radius = 2.6 + local * 1.5;
+    const cloudDim = 1 - cloud * 0.28;
+    if (amb.current) amb.current.intensity = ambI * (1 - cloud * 0.14) + flash * 0.9 + woodlandFill * 0.18;
     if (hemi.current)
-      hemi.current.intensity = (pit ? 0.04 : night ? 0.08 : dusk ? 0.23 : climate === "taiga" ? 0.16 : 0.29) + woodlandFill * 0.15;
+      hemi.current.intensity = (pit ? 0.32 : night ? 0.18 : dusk ? 0.28 : climate === "taiga" ? 0.28 : 0.34) + woodlandFill * 0.14;
 
     const lx = px + sunDir.x * 48;
     const ly = py + sunDir.y * 48;
@@ -119,28 +124,32 @@ export function Lighting({ shadows }: { shadows: boolean }) {
     }
 
     if (bg.current) bg.current.copy(skyTone.horizon);
+    if (deep && bg.current) bg.current.set("#18171b");
     if (fog.current) {
       fog.current.color.copy(skyTone.haze).lerp(GROUND_HAZE, pit ? 0 : 0.22);
-      fog.current.density = pit ? 0.14 : 0.007 + cloud * 0.005 + rain * 0.008;
+      if (deep) fog.current.color.set("#262126");
+      // FogExp2 measures from the camera, not the player. At the fixed
+      // tactical view (~35 units), 0.14 erases even nearby cave geometry.
+      fog.current.density = pit ? 0.02 : 0.007 + cloud * 0.005 + rain * 0.008;
     }
     scene.background = bg.current;
   });
 
   return (
     <>
-      <color ref={bg} attach="background" args={["#e6ebe3"]} />
-      <fogExp2 ref={fog} attach="fog" args={["#c2cbbd", 0.007]} />
-      <ambientLight ref={amb} intensity={0.58} color="#ece6d8" />
+      <color ref={bg} attach="background" args={["#edf0e2"]} />
+      <fogExp2 ref={fog} attach="fog" args={["#d7e0c8", 0.0052]} />
+      <ambientLight ref={amb} intensity={0.64} color="#f6eedc" />
       <directionalLight
         ref={dir}
         castShadow={shadows}
         position={[COURT.tx + 22, 40, COURT.ty + 14]}
-        intensity={1.94}
-        color="#fff1c8"
+        intensity={2.05}
+        color="#fff0c2"
         shadow-mapSize-width={2048}
         shadow-mapSize-height={2048}
       />
-      <hemisphereLight ref={hemi} args={["#c5d0c4", "#3a3228", 0.29]} />
+      <hemisphereLight ref={hemi} args={["#fff0d0", "#3a462a", 0.34]} />
       <group ref={sun} frustumCulled={false}>
         <mesh frustumCulled={false} renderOrder={-1}>
           <sphereGeometry args={[2.4, 20, 14]} />

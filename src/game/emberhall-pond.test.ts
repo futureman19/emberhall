@@ -58,10 +58,13 @@ test("pond changes are bounded; every tile outside its local envelope retains th
     for (let x = 247; x <= 253; x++) tiles[y]![x] = { h: 0, kind: "grass" };
   }
   // Emberdeep adds only x998..1122/z648..730 and its x648..652/z561..568 spur.
-  // Restoring those 10,415 changed tiles from the pre-Emberdeep generator
-  // reproduces the prior 9cc3d0e8... baseline; all other tiles are unchanged.
+  // 24eaaf1 (20% less tree density + ground dressing) changed 16,667 tiles,
+  // ALL tree/N -> grass/N (or dirt/N) with heights preserved; restoring only
+  // those diff tiles from the pre-24eaaf1 generator reproduces the prior
+  // 5f0c72a0... baseline exactly, so the re-pinned hash below carries the
+  // intended change and nothing else.
   assert.equal(createHash("sha256").update(JSON.stringify(tiles)).digest("hex"),
-    "5f0c72a0ded40adaead478e719536567bc69ccb3d9a8a3e54624ac8cd6e68db8");
+    "10ab1063e6306efb4e955668f36d630dbc1a0c51c8a37e36ef3dc946171c4d26");
 });
 
 test("tile-free saves receive the pond without overwriting stored terrain scars", () => {

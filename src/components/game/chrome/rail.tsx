@@ -7,9 +7,9 @@ import { HUD_ACTION_ICON } from "@/components/game/rpg-icon-map";
 import { MusicToggle, SfxToggle } from "./sound-toggles";
 
 const QUICK_BTN_BASE =
-  "pointer-events-auto relative grid size-11 place-items-center rounded-[var(--radius-md)] border border-amber-900/50 bg-[#1d1814]/90 text-muted shadow-[inset_0_1px_0_rgba(255,215,150,0.12),0_4px_12px_rgba(0,0,0,0.4)] transition-all duration-150 hover:border-amber-500/60 hover:bg-[#2a221b] hover:text-fg active:scale-95";
+  "pointer-events-auto relative grid size-11 place-items-center rounded-[var(--radius-md)] border border-amber-900/50 bg-hud-btn text-muted shadow-[inset_0_1px_0_rgba(255,215,150,0.12),0_4px_12px_rgba(0,0,0,0.4)] transition-all duration-150 hover:border-amber-500/60 hover:bg-hud-btn-hover hover:text-fg active:scale-95";
 const QUICK_BTN_ACTIVE =
-  "border-gold/80 bg-[#2e2418] text-fg shadow-[inset_0_1px_0_rgba(255,220,140,0.28),0_0_12px_rgba(217,165,75,0.25)]";
+  "border-gold/80 bg-hud-btn-active text-fg shadow-[inset_0_1px_0_rgba(255,220,140,0.28),0_0_12px_rgba(217,165,75,0.25)]";
 
 export function YouButton() {
   const panel = useGame((s) => s.panel);

@@ -93,8 +93,11 @@ test("river preserves all legacy tiles and keeps landmark anchors dry and approa
     createHash("sha256")
       .update(JSON.stringify(tiles.slice(0, 512).map((r) => r.slice(0, 512))))
       .digest("hex"),
-    // Authored starter pond: only its 45 local tiles differ from the previous baseline.
-    "bceb35d774eed86b4185c09e05f2901088193e522b60c67f8f8d3cf9156f24e6",
+    // Authored starter pond: only its 45 local tiles differ from the previous
+    // baseline. Re-pinned after 24eaaf1 (tree density/dressing): the 4,559
+    // changed tiles inside this slice are all tree/N -> grass|dirt/N with
+    // heights preserved; restoring only the diff reproduces bceb35d7...
+    "299796d362a01256d6ab0c388ea7995613db502acada3f51ce6d7ddea39e8703",
   );
   for (const p of FRONTIER_ART) assert.notEqual(tiles[p.z]![p.x]!.kind, "water", p.id);
   const start = placeById("twinward");
