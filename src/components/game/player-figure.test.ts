@@ -60,9 +60,24 @@ test("the setting's bodies, their labels and their art are the same closed list"
   }
   for (const id of CUSTOM_FIGURE_IDS) {
     const art = CUSTOM_FIGURES[id];
-    assert.ok(art.scale >= 1.6 && art.scale <= 2, `${id}: about the adventurer body's height`);
+    assert.ok(art.scale > 0 && Number.isFinite(art.scale), `${id}: positive scale`);
     assert.ok(Number.isFinite(art.yaw) && Math.abs(art.yaw % (Math.PI / 2)) < 1e-9, `${id}: turned a quarter to face the figure front`);
     assert.match(art.url, /^\/art\/figures\/[a-z-]+\.glb$/, `${id}: served from the figures folder`);
+  }
+});
+
+test("scaled mesh heights match the adventuress except for the 30% taller warrior", () => {
+  function height(id: (typeof CUSTOM_FIGURE_IDS)[number]) {
+    const art = CUSTOM_FIGURES[id];
+    const glb = readGlb(art.url);
+    const y = floatColumn(glb, glb.json.meshes[0].primitives[0].attributes.POSITION, 1);
+    return (Math.max(...y) - Math.min(...y)) * art.scale;
+  }
+  const donor = height("adventuress");
+  assert.ok(donor >= 1.6 && donor <= 2);
+  for (const id of CUSTOM_FIGURE_IDS) {
+    assert.ok(Math.abs(height(id) / donor - (id === "warrior" ? 1.3 : 1)) < 0.02, `${id}: ground to crown`);
+    assert.equal(CUSTOM_FIGURES[id].yaw, CUSTOM_FIGURES.adventuress.yaw);
   }
 });
 

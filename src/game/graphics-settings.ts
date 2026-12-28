@@ -5,8 +5,8 @@ export const HORIZON_TREE_REDUCTIONS = [0, 15, 30] as const;
 export type HorizonTreeReduction = (typeof HORIZON_TREE_REDUCTIONS)[number];
 
 /** The player's body. "adventurer" is the KayKit body the vale has always drawn;
- *  the others are Tripo-made figures loaded on request (settings → Graphics → Your body). */
-export const PLAYER_FIGURE_IDS = ["adventurer", "skeleton", "hooded_skeleton", "dwarf", "adventuress"] as const;
+ *  the others are figures loaded on request (settings → Graphics → Your body). */
+export const PLAYER_FIGURE_IDS = ["adventurer", "skeleton", "hooded_skeleton", "dwarf", "adventuress", "warrior", "ranger", "mage"] as const;
 export type PlayerFigureId = (typeof PLAYER_FIGURE_IDS)[number];
 
 export function isPlayerFigureId(value: unknown): value is PlayerFigureId {
