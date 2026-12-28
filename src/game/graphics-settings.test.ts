@@ -167,7 +167,7 @@ test("the first cut of the body choice (a skeleton switch) becomes the skeleton 
 });
 
 test("the body is a closed set", () => {
-  for (const id of ["adventurer", "skeleton", "hooded_skeleton", "dwarf", "adventuress"]) {
+  for (const id of ["adventurer", "skeleton", "hooded_skeleton", "dwarf", "adventuress", "warrior", "ranger", "mage"]) {
     assert.equal(isPlayerFigureId(id), true, id);
   }
   for (const id of ["", "king", "Skeleton", null, undefined, 3]) {

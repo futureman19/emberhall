@@ -49838,13 +49838,13 @@
       "canonicalId": "src/components/game/player-figure-art.ts#figureClipNames",
       "family": "renderer-helper",
       "catalogSources": [
-        "src/components/game/player-figure-art.ts:46"
+        "src/components/game/player-figure-art.ts:55"
       ],
       "sourceNames": [
         "figureClipNames"
       ],
       "rendererLocations": [
-        "src/components/game/player-figure-art.ts:46"
+        "src/components/game/player-figure-art.ts:55"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -49904,13 +49904,13 @@
       "canonicalId": "src/components/game/player-figure-art.ts#figureClipState",
       "family": "renderer-helper",
       "catalogSources": [
-        "src/components/game/player-figure-art.ts:39"
+        "src/components/game/player-figure-art.ts:48"
       ],
       "sourceNames": [
         "figureClipState"
       ],
       "rendererLocations": [
-        "src/components/game/player-figure-art.ts:39"
+        "src/components/game/player-figure-art.ts:48"
       ],
       "rendererMapping": "direct AST declaration/name",
       "surfaces": [
@@ -154039,8 +154039,146 @@
       "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
     },
     {
+      "id": "state-vocabulary:src/game/graphics-settings.ts#GraphicsSettings.figure=mage",
+      "canonicalId": "src/game/graphics-settings.ts#GraphicsSettings.figure=mage",
+      "family": "state-vocabulary",
+      "catalogSources": [
+        "src/game/graphics-settings.ts:24"
+      ],
+      "sourceNames": [
+        "GraphicsSettings.figure"
+      ],
+      "rendererLocations": [],
+      "rendererMapping": "unresolved; vocabulary/catalog inventory only",
+      "surfaces": [],
+      "jsxTags": null,
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/game/graphics-settings.ts:24"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/game/graphics-settings.ts:24"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
+      "id": "state-vocabulary:src/game/graphics-settings.ts#GraphicsSettings.figure=ranger",
+      "canonicalId": "src/game/graphics-settings.ts#GraphicsSettings.figure=ranger",
+      "family": "state-vocabulary",
+      "catalogSources": [
+        "src/game/graphics-settings.ts:24"
+      ],
+      "sourceNames": [
+        "GraphicsSettings.figure"
+      ],
+      "rendererLocations": [],
+      "rendererMapping": "unresolved; vocabulary/catalog inventory only",
+      "surfaces": [],
+      "jsxTags": null,
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/game/graphics-settings.ts:24"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/game/graphics-settings.ts:24"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
       "id": "state-vocabulary:src/game/graphics-settings.ts#GraphicsSettings.figure=skeleton",
       "canonicalId": "src/game/graphics-settings.ts#GraphicsSettings.figure=skeleton",
+      "family": "state-vocabulary",
+      "catalogSources": [
+        "src/game/graphics-settings.ts:24"
+      ],
+      "sourceNames": [
+        "GraphicsSettings.figure"
+      ],
+      "rendererLocations": [],
+      "rendererMapping": "unresolved; vocabulary/catalog inventory only",
+      "surfaces": [],
+      "jsxTags": null,
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/game/graphics-settings.ts:24"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/game/graphics-settings.ts:24"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
+      "id": "state-vocabulary:src/game/graphics-settings.ts#GraphicsSettings.figure=warrior",
+      "canonicalId": "src/game/graphics-settings.ts#GraphicsSettings.figure=warrior",
       "family": "state-vocabulary",
       "catalogSources": [
         "src/game/graphics-settings.ts:24"
@@ -282753,8 +282891,170 @@
       "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
     },
     {
+      "id": "vocabulary/src/game/graphics-settings.ts#PlayerFigureId:mage",
+      "canonicalId": "mage",
+      "family": "vocabulary/src/game/graphics-settings.ts#PlayerFigureId",
+      "catalogSources": [
+        "src/game/graphics-settings.ts:10"
+      ],
+      "sourceNames": [
+        "PlayerFigureId"
+      ],
+      "rendererLocations": [
+        "src/components/game/player-figure-art.ts:5",
+        "src/components/game/settings-gump.tsx:10",
+        "src/components/game/world-scene.tsx:37"
+      ],
+      "rendererMapping": "family consumer; per-ID dispatch unverified",
+      "surfaces": [
+        "src/components/game/player-figure-art.ts",
+        "src/components/game/settings-gump.tsx",
+        "src/components/game/world-scene.tsx"
+      ],
+      "jsxTags": null,
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/game/graphics-settings.ts:10"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/game/graphics-settings.ts:10"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
+      "id": "vocabulary/src/game/graphics-settings.ts#PlayerFigureId:ranger",
+      "canonicalId": "ranger",
+      "family": "vocabulary/src/game/graphics-settings.ts#PlayerFigureId",
+      "catalogSources": [
+        "src/game/graphics-settings.ts:10"
+      ],
+      "sourceNames": [
+        "PlayerFigureId"
+      ],
+      "rendererLocations": [
+        "src/components/game/player-figure-art.ts:5",
+        "src/components/game/settings-gump.tsx:10",
+        "src/components/game/world-scene.tsx:37"
+      ],
+      "rendererMapping": "family consumer; per-ID dispatch unverified",
+      "surfaces": [
+        "src/components/game/player-figure-art.ts",
+        "src/components/game/settings-gump.tsx",
+        "src/components/game/world-scene.tsx"
+      ],
+      "jsxTags": null,
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/game/graphics-settings.ts:10"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/game/graphics-settings.ts:10"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
       "id": "vocabulary/src/game/graphics-settings.ts#PlayerFigureId:skeleton",
       "canonicalId": "skeleton",
+      "family": "vocabulary/src/game/graphics-settings.ts#PlayerFigureId",
+      "catalogSources": [
+        "src/game/graphics-settings.ts:10"
+      ],
+      "sourceNames": [
+        "PlayerFigureId"
+      ],
+      "rendererLocations": [
+        "src/components/game/player-figure-art.ts:5",
+        "src/components/game/settings-gump.tsx:10",
+        "src/components/game/world-scene.tsx:37"
+      ],
+      "rendererMapping": "family consumer; per-ID dispatch unverified",
+      "surfaces": [
+        "src/components/game/player-figure-art.ts",
+        "src/components/game/settings-gump.tsx",
+        "src/components/game/world-scene.tsx"
+      ],
+      "jsxTags": null,
+      "states": [
+        {
+          "id": "catalog-or-current-presentation",
+          "status": "inventoried",
+          "evidence": [
+            "src/game/graphics-settings.ts:10"
+          ],
+          "applicability": "source contract; runtime unverified"
+        }
+      ],
+      "source": {
+        "blend": null,
+        "script": null,
+        "export": null,
+        "parts": null,
+        "materials": null,
+        "attachments": null,
+        "lods": null
+      },
+      "metrics": {
+        "bounds": null,
+        "bytes": null,
+        "triangles": null,
+        "materialSlots": null
+      },
+      "status": "inventoried",
+      "evidence": [
+        "src/game/graphics-settings.ts:10"
+      ],
+      "batchOwner": "phase-0-inventory; future-authoring-unassigned",
+      "notes": "Not an authored replacement, runtime verification, or approval. Existing procedural/fallback presentation is not labeled complete."
+    },
+    {
+      "id": "vocabulary/src/game/graphics-settings.ts#PlayerFigureId:warrior",
+      "canonicalId": "warrior",
       "family": "vocabulary/src/game/graphics-settings.ts#PlayerFigureId",
       "catalogSources": [
         "src/game/graphics-settings.ts:10"
